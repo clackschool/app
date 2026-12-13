@@ -261,6 +261,9 @@ $('btnTentarDeNovo').onclick = () => { if (auth.currentUser) entrar(auth.current
 // ---------- estado de login ----------
 onAuthStateChanged(auth, (u) => {
   usuaria = u;
+  Object.keys(cadernos).forEach((k) => delete cadernos[k]);
+  ebookAberto = null;
+  if ($('ebookHost')) $('ebookHost').innerHTML = '';
   if (!u) { ficha = null; ehAdmin = false; ehProf = false; fichaProf = null; mostrar('login'); return; }
   entrar(u);
 });
@@ -286,7 +289,7 @@ async function entrar(u) {
   } catch (e) { /* não é professora */ }
   ehProf = !!fichaProf;
 
-  if (!ficha && !ehAdmin && ehProf) { abrirPainel('prof'); return; }
+  if (!ficha && !ehAdmin && ehProf) { abrirInicio(); return; }
   if (!ficha && !ehAdmin) {
     $('emailBloqueado').textContent = u.email;
     mostrar('bloqueada');
@@ -302,9 +305,17 @@ async function entrar(u) {
 async function abrirInicio() {
   const nome = (ficha && ficha.nome) || (fichaProf && fichaProf.nome) || (usuaria.displayName || '').split(' ')[0] || 'aluna';
   $('nomeAluna').textContent = nome.split(' ')[0];
+  const equipe = (ehAdmin || ehProf) && !ficha;
+  $('tituloInicio').innerHTML = equipe ? 'Materiais <span class="hl">das aulas</span>' : 'Seus <span class="hl">cadernos</span>';
+  $('textoInicio').textContent = equipe
+    ? 'Os cadernos e os slides de cada aula, do jeitinho que a aluna vê.'
+    : 'Toque no caderno pra abrir. Tudo o que você responde fica salvo na sua conta.';
   $('btnAdmin').hidden = !ehAdmin;
   $('btnProf').hidden = !ehProf;
   $('avisoAdmin').hidden = !((ehAdmin || ehProf) && !ficha);
+  $('avisoAdmin').innerHTML = (ehProf && !ehAdmin)
+    ? 'Aqui ficam os materiais das aulas. Use <b>Apresentar os slides</b> na aula (tem botão de tela cheia) e abra o caderno pra ver o que a aluna vai fazer. Pra acompanhar as respostas das suas alunas, toque em <b>Minhas alunas</b>, lá em cima.'
+    : 'Você entrou com a conta da escola. Pode abrir o caderno pra conferir, mas as respostas só ficam salvas neste aparelho. Pra testar como aluna, libere outro e-mail seu na área <b>Gestão</b>. Os slides abrem pelo botão <b>Apresentar os slides</b>.';
   const ids = cadernosDa(ficha);
   const lista = $('listaEbooks');
   lista.innerHTML = '';
@@ -321,6 +332,12 @@ async function abrirInicio() {
       '<span class="barra"><i></i></span><span class="prog">Carregando…</span></span>';
     b.onclick = () => abrirEbook(id);
     lista.appendChild(b);
+    if ((ehAdmin || ehProf) && !ficha && e.slides) {
+      const bar = document.createElement('div');
+      bar.className = 'acoes-equipe';
+      bar.innerHTML = '<a class="btn ouro" href="' + e.slides + '" target="_blank" rel="noopener">▶ Apresentar os slides</a>';
+      lista.appendChild(bar);
+    }
     carregarCaderno(id).then((store) => {
       const n = contar(store);
       const pct = Math.min(100, Math.round((n / e.total) * 100));
@@ -410,17 +427,14 @@ function abrirPainel(qual) {
   $('textoAdmin').textContent = dona
     ? 'Só entra no app quem estiver nesta lista. Quando a aluna sair da escola, é só tirar o acesso.'
     : 'Aqui aparecem as alunas que a Clack colocou com você. Toque em "Ver respostas" pra acompanhar o caderno de cada uma.';
-  $('btnVoltarAdmin').textContent = (dona || ficha) ? '← Início' : 'Sair';
+  $('btnVoltarAdmin').textContent = '← Início';
   $('marcaAdmin').textContent = dona ? 'GESTÃO' : 'MINHAS ALUNAS';
   trocarAba('alunas');
   mostrar('admin');
 }
 $('btnAdmin').onclick = () => abrirPainel('admin');
 $('btnProf').onclick = () => abrirPainel('prof');
-$('btnVoltarAdmin').onclick = () => {
-  if (painel === 'prof' && !ficha && !ehAdmin) { signOut(auth); return; }
-  abrirInicio();
-};
+$('btnVoltarAdmin').onclick = () => abrirInicio();
 function trocarAba(aba) {
   if (painel === 'admin') {
     $('tituloAdmin').innerHTML = aba === 'alunas' ? 'Liberar <span class="hl">alunas</span>' : 'Cadastrar <span class="hl">professoras</span>';

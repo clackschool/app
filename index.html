@@ -152,6 +152,8 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 .barra{display:block;height:8px;background:var(--creme);border-radius:99px;margin-top:10px;overflow:hidden}
 .barra i{display:block;height:100%;background:var(--ouro);border-radius:99px;width:0}
 .prog{font-size:13px;font-weight:700;margin-top:5px;color:#5b6b78}
+.acoes-equipe{margin:-6px 0 6px;display:flex;justify-content:flex-end}
+.acoes-equipe .btn{font-size:15px;padding:10px 18px}
 .aviso-admin{background:var(--rosa);border-radius:10px;padding:14px 16px;font-weight:600;margin-top:16px}
 
 /* admin */
@@ -253,8 +255,8 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
   <div class="wrap">
     <div class="ola">
       <p class="script">Oi, <span id="nomeAluna">aluna</span>!</p>
-      <h2>Seus <span class="hl">cadernos</span></h2>
-      <p>Toque no caderno pra abrir. Tudo o que você responde fica salvo na sua conta.</p>
+      <h2 id="tituloInicio">Seus <span class="hl">cadernos</span></h2>
+      <p id="textoInicio">Toque no caderno pra abrir. Tudo o que você responde fica salvo na sua conta.</p>
     </div>
     <div class="ebooks" id="listaEbooks"></div>
     <p class="aviso-admin" id="avisoAdmin" hidden>Você entrou com a conta da escola. Pode abrir o caderno pra conferir, mas as respostas só ficam salvas neste aparelho. Pra testar como aluna, libere outro e-mail seu na área <b>Alunas</b>.</p>

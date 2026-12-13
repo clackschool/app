@@ -638,6 +638,11 @@ function desenharPastas() {
     b.onclick = () => { pasta = pasta.slice(0, nivelPasta); desenharPastas(); };
     trilha.appendChild(b);
   });
+  const guia = document.createElement('button');
+  guia.type = 'button'; guia.className = 'btn-guia';
+  guia.innerHTML = '📖 <b>Guia da professora</b><small>Como conduzir qualquer aula da Clack</small>';
+  guia.onclick = () => abrirSlides('extras/guia.html');
+  lista.appendChild(guia);
   lista.appendChild(trilha);
 
   const grade = document.createElement('div');
@@ -691,11 +696,13 @@ function desenharPastas() {
     let botoes = '';
     if (A.normal) {
       botoes += '<button type="button" class="mini" data-cad="' + A.normal + '">Caderno</button>' +
-        (EBOOKS[A.normal].slides ? '<a class="mini" href="' + EBOOKS[A.normal].slides + '" target="_blank" rel="noopener">▶ Slides</a>' : '');
+        (EBOOKS[A.normal].slides ? '<a class="mini" href="' + EBOOKS[A.normal].slides + '?prof=1" target="_blank" rel="noopener">▶ Slides</a>' : '') +
+        '<a class="mini extra" href="extras/' + A.normal + '.html" target="_blank" rel="noopener">📋 Material extra</a>';
     }
     if (A.jw) {
       botoes += '<button type="button" class="mini jw" data-cad="' + A.jw + '">Caderno JW</button>' +
-        (EBOOKS[A.jw].slides ? '<a class="mini jw" href="' + EBOOKS[A.jw].slides + '" target="_blank" rel="noopener">▶ Slides JW</a>' : '');
+        (EBOOKS[A.jw].slides ? '<a class="mini jw" href="' + EBOOKS[A.jw].slides + '?prof=1" target="_blank" rel="noopener">▶ Slides JW</a>' : '') +
+        '<a class="mini jw extra" href="extras/' + A.jw + '.html" target="_blank" rel="noopener">📋 Material extra JW</a>';
     }
     card.innerHTML = '<span class="num" style="background:' + I.cor + ';color:' + I.tinta + '">' + n + '</span>' +
       '<div class="info"><small>AULA ' + n + '</small><b>' + esc(A.nome) + '</b><div class="botoes">' + botoes + '</div></div>';

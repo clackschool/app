@@ -17,6 +17,7 @@ function mostrar(nome) {
 }
 
 // ---------- catálogo de cadernos ----------
+// slides: link do PDF no Drive (qualquer pessoa com o link pode ver). Vazio = botão escondido.
 const EBOOKS = {
   'hello-aula1': {
     titulo: 'Hello! · Aula 1',
@@ -26,8 +27,22 @@ const EBOOKS = {
     capaTexto: 'Hello!',
     total: 50, // número aproximado de respostas do caderno, pra barra de progresso
     init: () => window.initEbookHello,
+    slides: '',
+  },
+  'hello-aula1-jw': {
+    titulo: 'Hello! · Aula 1',
+    sub: 'Alfabeto e cumprimentos · edição JW',
+    idioma: 'Inglês · Módulo 1 · JW',
+    capa: '#56061D',
+    capaTexto: 'Hello!',
+    total: 50,
+    init: () => window.initEbookHelloJW,
+    slides: '',
   },
 };
+// cadernos de cada versão (a ordem é a ordem das aulas)
+const TRILHA = { normal: ['hello-aula1'], jw: ['hello-aula1-jw'] };
+function cadernosDa(f) { return f ? TRILHA[f.jw ? 'jw' : 'normal'] : Object.keys(EBOOKS); }
 const ROTULOS_HELLO = {
   ex2_1: 'Ex. 2 · How is Emily on Monday?',
   ex2_2: 'Ex. 2 · Who does she meet on Tuesday?',
@@ -39,6 +54,7 @@ const ROTULOS_HELLO = {
 
 // ---------- relatório completo do caderno Hello! · Aula 1 ----------
 const H = {
+  titulo: 'Hello! · Aula 1', t2: 'A semana da Emily', t4: 'A ligação pra Chicago', t6: 'Siglas', t8: 'Mensagem pra colega nova',
   ex1: [['Sua chefe, às 8h da manhã', 'Good morning'], ['Chegando num jantar às 20h', 'Good evening'],
         ['Uma reunião às 15h', 'Good afternoon'], ['Indo dormir', 'Good night'],
         ['Uma amiga, a qualquer hora', 'Hi'], ['Saindo do escritório às 23h', 'Good night']],
@@ -59,6 +75,22 @@ const H = {
            ['fim1', 'Consegue cumprimentar em qualquer hora'], ['fim2', 'Consegue dizer como está, com porquê'],
            ['fim3', 'Consegue soletrar o nome'], ['fim4', 'Consegue pedir pra repetir ou soletrar']],
 };
+const H_JW = Object.assign({}, H, {
+  titulo: 'Hello! · Aula 1 · JW', t2: 'A semana da Ana', t4: 'A irmã que veio de Londres', t6: 'Qual é o livro?', t8: 'Mensagem pra irmã nova',
+  ex1: [['Sua chefe, às 8h da manhã', 'Good morning'], ['Chegando na reunião de quinta, às 19h30', 'Good evening'],
+        ['Encontrando uma irmã no congresso, às 14h', 'Good afternoon'], ['O grupo de campo, sábado às 9h', 'Good morning'],
+        ['Uma amiga, a qualquer hora', 'Hi'], ['Saindo da reunião, às 21h30', 'Good night']],
+  ex2: [['ex2_1', 'How is Ana on Monday?'], ['ex2_2', 'Where does she go on Thursday evening?'],
+        ['ex2_3', 'What does she say to her group on Saturday?'], ['ex2_4', 'When does she say "Good night"?'],
+        ['ex2_5', 'Como é a sua semana? Em que dias você diria Good evening na congregação?']],
+  ex3: [['A chefe, no primeiro dia de trabalho, às 9h', 'Good morning'], ['A melhor amiga da congregação, no WhatsApp', 'Hey!'],
+        ['Um morador que abre a porta no campo, às 15h', 'Good afternoon'], ['Um cliente, num e-mail de manhã', 'Good morning']],
+  ex4: [['Ana: Good ___! Welcome to our congregation!', 'evening'], ["Grace: I'm ___ London.", 'from'],
+        ['Ana: ___ are you?', 'how'], ["Grace: I'm ___, but…", 'tired'], ["Grace: …but I'm ___.", 'happy'],
+        ['Ana: Nice to ___ you too!', 'meet']],
+  ex6: [['G-E-N-E-S-I-S', 'Gênesis'], ['P-S-A-L-M-S', 'Salmos'], ['A-C-T-S', 'Atos'], ['J-O-H-N', 'João']],
+  checks: H.checks.concat([['fim5', 'Consegue receber uma irmã estrangeira na reunião']]),
+});
 function normR(s) { return (s || '').toLowerCase().replace(/[!?.,]/g, '').trim(); }
 function linhaCorrigida(pergunta, resposta, certa) {
   if (!resposta) return '<li>' + esc(pergunta) + ' → <span class="vazio">não respondeu</span></li>';
@@ -75,21 +107,22 @@ function blocoCorrigido(titulo, itens, pegar) {
   });
   return '<h4>' + titulo + ' · ' + ok + ' de ' + itens.length + ' certas</h4><ul>' + html + '</ul>';
 }
-function relatorioHello(c) {
+function relatorioHello(c, D) {
+  const H = D;
   const n = contar(c);
   if (!n) return '<p>Ela ainda não respondeu nada.</p>';
-  let h = '<p><b>Hello! · Aula 1</b> · ' + n + ' respostas salvas</p>';
+  let h = '<p><b>' + H.titulo + '</b> · ' + n + ' respostas salvas</p>';
   h += blocoCorrigido('Ex. 1 · Que horas são?', H.ex1, (i) => c['ex1_' + i]);
-  h += '<h4>Ex. 2 · A semana da Emily</h4><ul>';
+  h += '<h4>Ex. 2 · ' + H.t2 + '</h4><ul>';
   H.ex2.forEach(([k, p]) => {
     h += '<li>' + esc(p) + (c[k] ? '<div class="texto">' + esc(c[k]) + '</div>' : ' → <span class="vazio">não respondeu</span>') + '</li>';
   });
   h += '</ul>';
   h += blocoCorrigido('Ex. 3 · Formal ou informal?', H.ex3, (i) => c['ans_' + i]);
-  h += blocoCorrigido('Ex. 4 · A ligação pra Chicago', H.ex4, (i) => c['ans_' + (4 + i)]);
+  h += blocoCorrigido('Ex. 4 · ' + H.t4, H.ex4, (i) => c['ans_' + (4 + i)]);
   h += blocoCorrigido('Ex. 5 · Famílias de som', H.ex5.map(([l, f]) => ['Letra ' + l, f]), (i) => c['ans_' + (10 + i)]);
-  h += blocoCorrigido('Ex. 6 · Siglas', H.ex6, (i) => c['ans_' + (20 + i)]);
-  h += '<h4>Ex. 8 · Mensagem pra colega nova</h4>' +
+  h += blocoCorrigido('Ex. 6 · ' + H.t6, H.ex6, (i) => c['ans_' + (20 + i)]);
+  h += '<h4>Ex. 8 · ' + H.t8 + '</h4>' +
     (c.ex8_txt ? '<div class="texto">' + esc(c.ex8_txt) + '</div>' : '<p class="vazio">não escreveu</p>');
   h += '<h4>Tarefas e autoavaliação</h4><ul>';
   H.checks.forEach(([k, p]) => { h += '<li>' + (c[k] ? '<span class="ok">✓</span> ' : '<span class="vazio">☐</span> ') + esc(p) + '</li>'; });
@@ -272,7 +305,7 @@ async function abrirInicio() {
   $('btnAdmin').hidden = !ehAdmin;
   $('btnProf').hidden = !ehProf;
   $('avisoAdmin').hidden = !((ehAdmin || ehProf) && !ficha);
-  const ids = (ficha && Array.isArray(ficha.ebooks) && ficha.ebooks.length) ? ficha.ebooks : Object.keys(EBOOKS);
+  const ids = cadernosDa(ficha);
   const lista = $('listaEbooks');
   lista.innerHTML = '';
   for (const id of ids) {
@@ -316,7 +349,7 @@ async function carregarCaderno(id) {
       if (snap.exists() && snap.data().campos) store = Object.assign(store, snap.data().campos);
     } catch (e) { /* fica com a cópia do aparelho */ }
   }
-  cadernos[id] = { store, iniciado: false };
+  cadernos[id] = { store };
   return store;
 }
 
@@ -338,13 +371,20 @@ function salvar(id) {
   }, 700);
 }
 
+let ebookAberto = null;
 async function abrirEbook(id) {
   const store = await carregarCaderno(id);
-  const c = cadernos[id];
-  if (!c.iniciado) {
-    const init = EBOOKS[id].init();
-    init(store, () => salvar(id));
-    c.iniciado = true;
+  if (ebookAberto !== id) {
+    const host = $('ebookHost');
+    host.innerHTML = '';
+    host.appendChild($('tpl-' + id).content.cloneNode(true));
+    EBOOKS[id].init()(store, () => salvar(id));
+    ebookAberto = id;
+    const ls = host.querySelector('#linkSlides');
+    if (ls) {
+      if (EBOOKS[id].slides) ls.href = EBOOKS[id].slides;
+      else ls.hidden = true;
+    }
   }
   $('statusSalvo').textContent = ficha ? 'Salvo ✓' : 'Salvo neste aparelho';
   mostrar('ebook');
@@ -417,14 +457,15 @@ $('formAdd').onsubmit = async (ev) => {
   const nome = $('addNome').value.trim();
   const email = $('addEmail').value.trim().toLowerCase();
   const professora = $('addProf').value;
+  const jw = $('addJW').checked;
   if (!nome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     aviso($('msgAdd'), 'Preenche o nome e um e-mail válido.');
     return;
   }
   try {
-    await setDoc(doc(db, 'alunas', email), { nome, professora, ebooks: ['hello-aula1'], criadoEm: serverTimestamp() }, { merge: true });
+    await setDoc(doc(db, 'alunas', email), { nome, professora, jw, ebooks: TRILHA[jw ? 'jw' : 'normal'], criadoEm: serverTimestamp() }, { merge: true });
     aviso($('msgAdd'), nome + ' foi liberada! Ela já pode entrar no app com ' + email + '.', 'ok');
-    $('addNome').value = ''; $('addEmail').value = ''; $('addProf').value = '';
+    $('addNome').value = ''; $('addEmail').value = ''; $('addProf').value = ''; $('addJW').checked = false;
     listarAlunas();
   } catch (e) {
     aviso($('msgAdd'), 'Não deu pra liberar. Confere se você entrou com ' + ADMIN + '.');
@@ -509,10 +550,11 @@ async function listarAlunas() {
     el.className = 'aluna';
     const prof = painel === 'admin'
       ? '<span class="chip">' + (a.professora ? 'com ' + esc(nomeProf(a.professora)) : 'sem professora') + '</span>' : '';
+    const chipJW = a.jw ? '<span class="chip jw">JW</span>' : '';
     el.innerHTML =
-      '<div class="linha1"><div><b>' + esc(a.nome || a.email) + '</b><small>' + esc(a.email) + ' · ' + dataBR(a.ultimoAcesso) + '</small>' + prof + '</div></div>' +
+      '<div class="linha1"><div><b>' + esc(a.nome || a.email) + '</b><small>' + esc(a.email) + ' · ' + dataBR(a.ultimoAcesso) + '</small>' + prof + chipJW + '</div></div>' +
       '<div class="acoes"><button type="button" class="mini" data-ver>Ver respostas</button>' +
-      (painel === 'admin' ? '<select class="mini" data-prof aria-label="Professora"></select><button type="button" class="mini perigo" data-tirar>Tirar acesso</button>' : '') +
+      (painel === 'admin' ? '<select class="mini" data-prof aria-label="Professora"></select><button type="button" class="mini" data-jw>' + (a.jw ? 'Mudar pra versão normal' : 'Mudar pra versão JW') + '</button><button type="button" class="mini perigo" data-tirar>Tirar acesso</button>' : '') +
       '</div><div class="respostas" hidden></div>';
     const resp = el.querySelector('.respostas');
     el.querySelector('[data-ver]').onclick = async () => {
@@ -521,9 +563,10 @@ async function listarAlunas() {
       if (!a.uid) { resp.innerHTML = '<p>Ela ainda não entrou no app.</p>'; return; }
       resp.innerHTML = '<p>Carregando…</p>';
       try {
-        const s = await getDoc(doc(db, 'usuarias', a.uid, 'ebooks', 'hello-aula1'));
+        const id = a.jw ? 'hello-aula1-jw' : 'hello-aula1';
+        const s = await getDoc(doc(db, 'usuarias', a.uid, 'ebooks', id));
         const campos = (s.exists() && s.data().campos) || {};
-        resp.innerHTML = relatorioHello(campos);
+        resp.innerHTML = relatorioHello(campos, a.jw ? H_JW : H);
       } catch (e) { resp.innerHTML = '<p>Ela ainda não tem respostas salvas.</p>'; }
     };
     if (painel === 'admin') {
@@ -534,6 +577,11 @@ async function listarAlunas() {
         if (sel.selectedIndex === 0) return;
         try { await updateDoc(doc(db, 'alunas', a.email), { professora: sel.value }); listarAlunas(); }
         catch (e) { sel.selectedIndex = 0; }
+      };
+      el.querySelector('[data-jw]').onclick = async () => {
+        const novo = !a.jw;
+        try { await updateDoc(doc(db, 'alunas', a.email), { jw: novo, ebooks: TRILHA[novo ? 'jw' : 'normal'] }); listarAlunas(); }
+        catch (e) {}
       };
       botaoTirar(el.querySelector('[data-tirar]'), 'tirar o acesso de ' + (a.nome || a.email), async () => {
         await deleteDoc(doc(db, 'alunas', a.email)); listarAlunas();

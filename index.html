@@ -181,6 +181,7 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 .abas-admin{display:flex;gap:8px;margin-top:6px}
 .abas-admin button{font-family:inherit;font-weight:800;font-size:15px;border:2px solid var(--navy);border-radius:999px;padding:9px 16px;background:#fff;color:var(--navy);cursor:pointer}
 .abas-admin button.on{background:var(--navy);color:var(--creme)}
+.chip.jw{background:var(--ouro);color:var(--navy);margin-left:6px}
 .chip{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;background:var(--rosa);color:var(--vinho);border-radius:999px;padding:3px 10px;margin-top:4px}
 </style>
 </head>
@@ -288,6 +289,7 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
         <div class="campo" style="margin:0"><label for="addProf">PROFESSORA</label><select id="addProf"><option value="">sem professora ainda</option></select></div>
         <button class="btn" type="submit">Liberar</button>
       </div>
+      <label class="check" style="margin-top:6px"><input type="checkbox" id="addJW"> Aluna JW (recebe o caderno e os slides da versão JW)</label>
       <p class="msg" id="msgAdd" hidden></p>
     </form>
     <div class="admin-lista" id="listaAlunas"></div>
@@ -299,7 +301,9 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 <!-- E-BOOK -->
 <div id="tela-ebook" class="tela" hidden>
   <div class="topo"><button type="button" id="btnVoltarEbook">← Início</button><span class="status" id="statusSalvo">Salvo ✓</span></div>
-
+  <div id="ebookHost"></div>
+</div>
+<template id="tpl-hello-aula1">
 
 <header class="capa">
   <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
@@ -521,8 +525,219 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 <footer>Clack School | Idiomas · Hello! · Aula 1</footer>
 </main>
 
+</template>
+<template id="tpl-hello-aula1-jw">
 
-</div>
+<header class="capa">
+  <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
+  <svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+  <p class="script">inglês · módulo 1 · edição JW</p>
+  <h1>Hello!</h1>
+  <p class="sub"><span class="hl">Aula 1 · alfabeto e cumprimentos</span></p>
+  <p class="trilha">Com a Emily, de <i>Emily in Paris</i>. E Jeová se apresentando em Isaías 42:8. Não conhece a série? Fica a indicação pra sua listinha!</p>
+  <a class="btn ouro" id="linkSlides" href="https://claude.ai/artifact/H6kycrHsDwAAHUZt1wjRzz" target="_blank" rel="noopener">▶ Rever os slides da aula</a>
+  <div class="tira" aria-hidden="true"></div>
+</header>
+
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#cola">Cola da aula</a><a href="#ex1">1 · Que horas são?</a><a href="#ex2">2 · Leitura</a><a href="#ex3">3 · Formal?</a><a href="#ex4">4 · Diálogo</a><a href="#ex5">5 · Letras</a><a href="#ex6">6 · Livros</a><a href="#ex7">7 · Shadowing</a><a href="#ex8">8 · Writing</a><a href="#ex9">9 · Áudio e vídeo</a><a href="#fim">Checklist</a>
+</nav>
+
+<main class="wrap">
+
+<!-- COLA -->
+<section class="bloco" id="cola">
+  <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia.</p></div>
+  <div class="card">
+    <p class="rot">CUMPRIMENTOS</p>
+    <table>
+      <tr><th>EXPRESSÃO</th><th>COMO SE FALA</th><th>QUANDO</th></tr>
+      <tr><td><b>Hello / Hi</b> <button class="ouvir" data-say="Hello! Hi!">▶</button></td><td class="p">rê-LÔU / RÁI</td><td>Qualquer hora</td></tr>
+      <tr><td><b>Good morning</b> <button class="ouvir" data-say="Good morning">▶</button></td><td class="p">gud MÓR-nin</td><td>De manhã</td></tr>
+      <tr><td><b>Good afternoon</b> <button class="ouvir" data-say="Good afternoon">▶</button></td><td class="p">gud éf-ter-NUUN</td><td>À tarde</td></tr>
+      <tr><td><b>Good evening</b> <button class="ouvir" data-say="Good evening">▶</button></td><td class="p">gud ÍV-nin</td><td>À noite, chegando</td></tr>
+      <tr><td><b>Good night</b> <button class="ouvir" data-say="Good night">▶</button></td><td class="p">gud NÁIT</td><td>À noite, indo embora</td></tr>
+    </table>
+    <p class="dica">Cuidado! Chegou na reunião de quinta à noite? É <b>Good evening</b>. <b>Good night</b> é só pra tchau ou boa noite de dormir.</p>
+  </div>
+  <div class="card az">
+    <p class="rot">HOW ARE YOU?</p>
+    <div class="grid2">
+      <p>😄 <b>happy</b> · RÉ-pi · feliz</p><p>😴 <b>tired</b> · TÁI-erd · cansada</p>
+      <p>🤩 <b>excited</b> · ik-SÁI-tid · animada</p><p>😬 <b>nervous</b> · NÂR-vâs · nervosa</p>
+      <p>🍽️ <b>hungry</b> · RÂN-gri · com fome</p><p>🥱 <b>bored</b> · BÓRD · entediada</p>
+    </div>
+    <p>Responda sempre com um porquê: <b>I'm tired because I worked a lot.</b> <button class="ouvir" data-say="I'm tired because I worked a lot.">▶</button></p>
+  </div>
+  <div class="card vi">
+    <p class="rot">O ALFABETO</p>
+    <div class="letras" id="alfabeto"></div>
+    <p class="dica">As letras amarelas são as que mais confundem: <b>E (Í)</b> e <b>I (ÁI)</b>, <b>G (DJÍ)</b> e <b>J (DJÊI)</b>.</p>
+    <p style="margin-top:14px"><b>Frases que salvam:</b> How do you spell it? <button class="ouvir" data-say="How do you spell it?">▶</button> · Can you repeat, please? <button class="ouvir" data-say="Can you repeat, please?">▶</button></p>
+  </div>
+  <div class="card az">
+    <p class="rot">NA CONGREGAÇÃO E NO CAMPO</p>
+    <p><b>Welcome to our congregation!</b> · bem-vinda à nossa congregação <button class="ouvir" data-say="Welcome to our congregation!">▶</button></p>
+    <p><b>Nice to meet you, sister!</b> · prazer em te conhecer, irmã <button class="ouvir" data-say="Nice to meet you, sister!">▶</button></p>
+    <p><b>Where are you from?</b> · de onde você é? <button class="ouvir" data-say="Where are you from?">▶</button></p>
+    <p><b>I'm Ana. That is my name.</b> · eu sou a Ana. Esse é o meu nome. <button class="ouvir" data-say="I'm Ana. That is my name.">▶</button></p>
+    <p class="dica">Jeová também se apresenta assim: “I am Jehovah. That is my name.” (Isaías 42:8, Tradução do Novo Mundo). <a href="https://www.jw.org/en/library/bible/study-bible/books/isaiah/42/" target="_blank" rel="noopener">▶ Ler Isaías 42 no jw.org</a></p>
+  </div>
+</section>
+
+<!-- EX 1 -->
+<section class="bloco" id="ex1">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 1</span><span class="tag o">GRAMÁTICA</span></div><h2>Que horas <span class="hl">são?</span></h2>
+  <p>Escolha o cumprimento certo pra cada situação.</p></div>
+  <div class="card" id="quiz1"></div>
+</section>
+
+<!-- EX 2 -->
+<section class="bloco" id="ex2">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>A semana <span class="hl">da Ana</span></h2>
+  <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda.</p></div>
+  <div class="card az">
+    <p class="rot">ANA'S WEEK <button class="ouvir" data-say="Ana's week. On Monday morning, Ana goes to work. She says Good morning to her boss. She is tired. On Thursday evening, she goes to the meeting. Good evening, brother! She is happy. On Saturday morning, she goes in the ministry with her group. Good morning, everyone! She is excited. On Saturday night, she says Good night to her family and goes to bed. It is a busy week, but Ana is happy.">▶ ouvir</button></p>
+    <div class="citacao">
+      <p>On Monday morning, Ana goes to work. She says “Good morning!” to her boss. She is tired.</p>
+      <p>On Thursday evening, she goes to the meeting. “Good evening, brother!” She is happy.</p>
+      <p>On Saturday morning, she goes in the ministry with her group. “Good morning, everyone!” She is excited.</p>
+      <p>On Saturday night, she says “Good night!” to her family and goes to bed.</p>
+      <p style="margin:0">It is a busy week, but Ana is happy.</p>
+    </div>
+    <div class="q"><p class="enun">1. How is Ana on Monday?</p><input type="text" data-save="ex2_1"></div>
+    <div class="q"><p class="enun">2. Where does she go on Thursday evening?</p><input type="text" data-save="ex2_2"></div>
+    <div class="q"><p class="enun">3. What does she say to her group on Saturday?</p><input type="text" data-save="ex2_3"></div>
+    <div class="q"><p class="enun">4. When does she say “Good night”?</p><input type="text" data-save="ex2_4"></div>
+    <div class="q"><p class="enun">5. Em português: como é a sua semana? Em que dias você diria Good evening na congregação?</p><textarea data-save="ex2_5"></textarea></div>
+  </div>
+</section>
+
+<!-- EX 3 -->
+<section class="bloco" id="ex3">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">VOCABULÁRIO</span></div><h2>Formal ou <span class="hl">informal?</span></h2>
+  <p>Em inglês, o cumprimento muda com a pessoa. <b>Hey!</b> e <b>What's up?</b> são bem informais, só pra amigas. Escolha o melhor pra cada pessoa.</p></div>
+  <div class="card vi" id="sel3">
+    <div class="q"><p class="enun">1. A chefe, no primeiro dia de trabalho, às 9h</p><select data-ans="Good morning"><option value="">escolha…</option><option>Good morning</option><option>Hey!</option><option>What's up?</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">2. A sua melhor amiga da congregação, no WhatsApp</p><select data-ans="Hey!"><option value="">escolha…</option><option>Good evening</option><option>Hey!</option><option>Good afternoon</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">3. Um morador que abre a porta no campo, às 15h</p><select data-ans="Good afternoon"><option value="">escolha…</option><option>What's up?</option><option>Good afternoon</option><option>Good night</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">4. Um cliente, num e-mail de manhã</p><select data-ans="Good morning"><option value="">escolha…</option><option>Hey!</option><option>Good morning</option><option>Good night</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
+  </div>
+</section>
+
+<!-- EX 4 -->
+<section class="bloco" id="ex4">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 4</span><span class="tag o">LISTENING + WRITING</span></div><h2>A irmã <span class="hl">que veio de Londres</span></h2>
+  <p>É noite de reunião. A Grace, uma irmã de Londres, chega na congregação da Ana. Ouça e complete com as palavras da caixa.</p>
+  <p class="dica" style="margin:0">evening · from · How · tired · happy · meet</p></div>
+  <div class="card az" id="dial4">
+    <p><button class="ouvir" data-say="Good evening! Welcome to our congregation! ... Good evening! Thank you. I'm Grace. I'm from London. ... Nice to meet you, Grace! I'm Ana. How are you? ... I'm tired, but I'm happy. It's my first time in Brazil! ... Nice to meet you too!">▶ ouvir o diálogo</button></p>
+    <div class="fala b"><small>ANA</small>Good <input class="inline" type="text" data-ans="evening">! Welcome to our congregation!</div>
+    <div class="fala a"><small>GRACE</small>Good evening! Thank you. I'm Grace. I'm <input class="inline" type="text" data-ans="from"> London.</div>
+    <div class="fala b"><small>ANA</small>Nice to meet you, Grace! I'm Ana. <input class="inline" type="text" data-ans="how"> are you?</div>
+    <div class="fala a"><small>GRACE</small>I'm <input class="inline" type="text" data-ans="tired">, but I'm <input class="inline" type="text" data-ans="happy">. It's my first time in Brazil!</div>
+    <div class="fala b"><small>ANA</small>Nice to <input class="inline" type="text" data-ans="meet"> you too!</div>
+    <p class="fb" id="fb4"></p>
+    <div class="acoes"><button class="btn" data-check="dial4">Conferir</button></div>
+    <p class="dica">Por que elas dizem <b>Good evening</b> e não <b>Good night</b>? Pensa: estão chegando ou indo embora?</p>
+  </div>
+</section>
+
+<!-- EX 5 -->
+<section class="bloco" id="ex5">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">PRONÚNCIA</span></div><h2>As famílias <span class="hl">de som</span></h2>
+  <p>As letras do inglês se juntam pelo som. <b>ÊI:</b> A, H, J, K · <b>Í:</b> B, C, D, E, G, P, T, V, Z · <b>É:</b> F, L, M, N, S, X · <b>ÁI:</b> I, Y · <b>ÔU:</b> O · <b>IÚ:</b> Q, U, W · <b>ÁR:</b> R. Agora, sem olhar: de qual família é cada letra?</p></div>
+  <div class="card" id="sel5">
+    <div class="grid2" id="fam5"></div>
+    <div class="acoes"><button class="btn" data-check="sel5">Conferir</button></div>
+  </div>
+</section>
+
+<!-- EX 6 -->
+<section class="bloco" id="ex6">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">JOGO</span></div><h2>Qual é <span class="hl">o livro?</span></h2>
+  <p>Toque ▶ pra ouvir cada livro da Bíblia soletrado em inglês e descubra qual é.</p></div>
+  <div class="card vi" id="sel6">
+    <div class="q"><p class="enun">G-E-N-E-S-I-S <button class="ouvir" data-say="G. E. N. E. S. I. S.">▶</button></p><select data-ans="Gênesis"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">P-S-A-L-M-S <button class="ouvir" data-say="P. S. A. L. M. S.">▶</button></p><select data-ans="Salmos"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">A-C-T-S <button class="ouvir" data-say="A. C. T. S.">▶</button></p><select data-ans="Atos"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">J-O-H-N <button class="ouvir" data-say="J. O. H. N.">▶</button></p><select data-ans="João"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
+    <p class="dica">Desafio: soletre em voz alta o seu nome, <b>JEHOVAH</b> (sem trocar o J pelo G!) e o seu e-mail. Lembra: <b>@</b> se fala <b>at</b> e <b>.</b> se fala <b>dot</b>.</p>
+  </div>
+</section>
+
+<!-- EX 7 -->
+<section class="bloco" id="ex7">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">SHADOWING</span></div><h2>Fala junto <span class="hl">com a Emily</span></h2>
+  <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
+  <div class="card az">
+    <div class="fala a"><small>CLAIRE</small>Good morning! You're Emily, right? <button class="ouvir" data-say="Good morning! You're Emily, right?">▶</button></div>
+    <div class="fala b"><small>EMILY</small>Yes! Hi! Nice to meet you. <button class="ouvir" data-say="Yes! Hi! Nice to meet you.">▶</button></div>
+    <div class="fala a"><small>CLAIRE</small>Nice to meet you too. How are you? <button class="ouvir" data-say="Nice to meet you too. How are you?">▶</button></div>
+    <div class="fala b"><small>EMILY</small>I'm a little nervous. It's my first day! <button class="ouvir" data-say="I'm a little nervous. It's my first day!">▶</button></div>
+    <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
+  </div>
+</section>
+
+<!-- EX 8 -->
+<section class="bloco" id="ex8">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 8</span><span class="tag o">WRITING</span></div><h2>Mensagem <span class="hl">pra irmã nova</span></h2>
+  <p>Você conheceu uma irmã estrangeira no congresso hoje. Escreva uma mensagem de WhatsApp de 3 a 4 linhas, em inglês, com:</p></div>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-save="ex8_c1"> um cumprimento certo pra hora</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c2"> como você está e por quê</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c3"> seu nome soletrado no fim</label>
+    <p class="rot" style="margin-top:12px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao">Good evening, Grace! It's Ana, from the convention. I'm tired, but I'm happy because today was a great day. See you tomorrow! P.S.: my name is A-N-A!</p>
+    <textarea data-save="ex8_txt" placeholder="Escreva sua mensagem aqui…"></textarea>
+    <p class="dica">Depois, leia em voz alta e mande pra professora no WhatsApp (pode ser print ou áudio lendo).</p>
+  </div>
+</section>
+
+<!-- EX 9 -->
+<section class="bloco" id="ex9">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 9</span><span class="tag o">ÁUDIO + VÍDEO</span></div><h2>Sua cena: <span class="hl">você escolhe!</span></h2>
+  <p>Agora é você na tela!</p></div>
+  <div class="card vi">
+    <p class="rot">ÁUDIO · 30 SEGUNDOS</p>
+    <p>Grave um áudio respondendo: <b>“How are you today?”</b>. Use uma emoção, um <b>because</b> e termine com <b>“Good night!”</b> ou <b>“See you!”</b>.</p>
+    <p class="rot" style="margin-top:18px">VÍDEO · OPCIONAL</p>
+    <p>Grave um vídeo de até 40 segundos como se fosse seu primeiro dia em Paris ou seu primeiro dia num congresso internacional: cumprimente pela hora do dia, diga como está e por quê, e soletre seu nome. Pode ser no espelho, na cozinha, onde quiser!</p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511963332192?text=Oi!%20Segue%20meu%20%C3%A1udio%20da%20Aula%201%20JW%20(Hello!)" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_a"> Mandei o áudio</label>
+    <label class="check"><input type="checkbox" data-save="ex9_v"> Mandei o vídeo (opcional)</label>
+  </div>
+  <div class="card az">
+    <p class="rot">DESAFIO DA VIDA REAL</p>
+    <p>Até a próxima aula, cumprimente <b>3 pessoas</b> em inglês (vale amiga, família, uma irmã que fala inglês, o espelho…). Marque aqui:</p>
+    <label class="check"><input type="checkbox" data-save="ex9_d1"> 1ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d2"> 2ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d3"> 3ª pessoa</label>
+  </div>
+</section>
+
+<!-- FIM -->
+<section class="bloco" id="fim">
+  <div class="cab"><div class="tags"><span class="tag o">AUTOAVALIAÇÃO</span></div><h2>Cena <span class="hl">gravada!</span></h2>
+  <p>Marque o que você já consegue fazer sozinha:</p></div>
+  <div class="card rosa-bg">
+    <label class="check"><input type="checkbox" data-save="fim1"> Cumprimentar em qualquer hora do dia</label>
+    <label class="check"><input type="checkbox" data-save="fim2"> Dizer como estou, com um porquê</label>
+    <label class="check"><input type="checkbox" data-save="fim3"> Soletrar meu nome sem travar</label>
+    <label class="check"><input type="checkbox" data-save="fim4"> Pedir pra alguém repetir ou soletrar</label>
+    <label class="check"><input type="checkbox" data-save="fim5"> Receber uma irmã estrangeira na reunião</label>
+    <p style="margin-top:14px"><b>Próxima cena:</b> pronomes e verbo to be. A Emily vai se apresentar pra equipe, e você, pra uma congregação nova!</p>
+    <p class="salvo" id="salvo">Suas respostas ficam salvas na sua conta da Clack. Pode fechar e voltar quando quiser!</p>
+  </div>
+</section>
+
+<footer>Clack School | Idiomas · Hello! · Aula 1 · JW</footer>
+</main>
+
+</template>
 
 <script>
 
@@ -602,8 +817,85 @@ window.initEbookHello=function(store,save){
     });
   });
 };
+
+window.initEbookHelloJW=function(store,save){
+
+  // pronúncia (voz do navegador)
+  function say(t){
+    try{
+      if(!('speechSynthesis' in window)){return}
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.85;
+      var v=speechSynthesis.getVoices().filter(function(x){return /^en(-|_)US/i.test(x.lang)});
+      if(v.length)u.voice=v[0];
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.ouvir');if(b){e.preventDefault();say(b.getAttribute('data-say'))}
+  });
+
+  // alfabeto
+  var L=[['A','ÊI'],['B','BÍ'],['C','SÍ'],['D','DÍ'],['E','Í',1],['F','ÉF'],['G','DJÍ',1],['H','ÊITCH'],['I','ÁI',1],['J','DJÊI',1],['K','KÊI'],['L','ÉL'],['M','ÉM'],['N','ÉN'],['O','ÔU'],['P','PÍ'],['Q','KIÚ'],['R','ÁR'],['S','ÉS'],['T','TÍ'],['U','IÚ'],['V','VÍ'],['W','DÂ-bliu'],['X','ÉKS'],['Y','UÁI'],['Z','ZÍ']];
+  var al=document.getElementById('alfabeto');
+  L.forEach(function(x){var d=document.createElement('button');d.type='button';d.className='letra'+(x[2]?' ok':'');d.style.border='0';d.style.cursor='pointer';d.style.fontFamily='inherit';d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.setAttribute('aria-label','Ouvir a letra '+x[0]);d.onclick=function(){say(x[0])};al.appendChild(d)});
+
+  // ex1 quiz
+  var Q1=[['Sua chefe, às 8h da manhã','Good morning',['Good morning','Good evening','Good night']],
+          ['Chegando na reunião de quinta, às 19h30','Good evening',['Good night','Good evening','Good afternoon']],
+          ['Encontrando uma irmã no congresso, às 14h','Good afternoon',['Good morning','Good afternoon','Good night']],
+          ['O grupo de campo, sábado às 9h','Good morning',['Good evening','Good night','Good morning']],
+          ['Uma amiga, a qualquer hora','Hi',['Hi','Good night','Good afternoon']],
+          ['Saindo da reunião, às 21h30','Good night',['Good morning','Good evening','Good night']]];
+  var q1=document.getElementById('quiz1');
+  Q1.forEach(function(q,i){
+    var w=document.createElement('div');w.className='q';
+    w.innerHTML='<p class="enun">'+(i+1)+'. '+q[0]+'</p><div class="opcoes"></div><p class="fb"></p>';
+    var op=w.querySelector('.opcoes'),fb=w.querySelector('.fb');
+    q[2].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;
+      b.onclick=function(){op.querySelectorAll('button').forEach(function(x){x.className=''});
+        if(o===q[1]){b.className='certo';fb.className='fb ok';fb.textContent='Isso! 👏'}else{b.className='errado';fb.className='fb no';fb.textContent='Quase! Pensa na hora do dia.'}
+        store['ex1_'+i]=o;save()};
+      if(store['ex1_'+i]===o){b.className=(o===q[1])?'certo':'errado'}
+      op.appendChild(b)});
+    q1.appendChild(w)});
+
+  // ex5 famílias
+  var F={'A':'ÊI','E':'Í','G':'Í','J':'ÊI','F':'É','I':'ÁI','O':'ÔU','W':'IÚ','R':'ÁR','Y':'ÁI'};
+  var fam=['ÊI','Í','É','ÁI','ÔU','IÚ','ÁR'];
+  var f5=document.getElementById('fam5');
+  Object.keys(F).forEach(function(l){var d=document.createElement('div');d.className='q';
+    d.innerHTML='<p class="enun">Letra '+l+' <button class="ouvir" data-say="'+l+'">▶</button></p><select data-ans="'+F[l]+'"><option value="">família…</option>'+fam.map(function(f){return '<option>'+f+'</option>'}).join('')+'</select><p class="fb"></p>';
+    f5.appendChild(d)});
+
+  // salvar campos
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){store[k]=el.type==='checkbox'?el.checked:el.value;save()});
+  });
+  document.querySelectorAll('select[data-ans], input[data-ans]').forEach(function(el,i){
+    var k='ans_'+i; if(store[k])el.value=store[k];
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){store[k]=el.value;save()});
+  });
+
+  // conferir
+  function norm(s){return (s||'').toLowerCase().replace(/[!?.,]/g,'').trim()}
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=document.getElementById(btn.getAttribute('data-check'));var ok=0,tot=0;
+      box.querySelectorAll('[data-ans]').forEach(function(el){tot++;
+        var right=norm(el.value)===norm(el.getAttribute('data-ans'));if(right)ok++;
+        el.style.borderColor=right?'#2E7D4F':'#56061D';el.style.background=right?'#E3F2E8':'#F7E1E5';
+        var fb=el.parentNode.querySelector('.fb');
+        if(fb&&el.tagName==='SELECT'){fb.className='fb '+(right?'ok':'no');fb.textContent=right?'Certinho!':'Tenta de novo 😉'}
+      });
+      var gfb=box.querySelector('#fb4');if(gfb){gfb.className='fb '+(ok===tot?'ok':'no');gfb.textContent=ok+' de '+tot+' certas'+(ok===tot?'! Arrasou!':'. Ouve de novo e tenta!')}
+    });
+  });
+};
 </script>
-<script src="config.js?v=3"></script>
-<script type="module" src="app.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>

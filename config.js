@@ -1,22 +1,15 @@
-// ============================================================
-//  CONFIGURAÇÃO DO FIREBASE · App das alunas · Clack School
-// ============================================================
-//  Cole aqui dentro das chaves { } os dados do seu app.
-//  Onde achar: console.firebase.google.com › projeto clack-school ›
-//  engrenagem (Configurações do projeto) › Geral › Seus apps ›
-//  "App das alunas" › Configuração do SDK › opção "Config".
-//
-//  Copie só o que está ENTRE as chaves do "const firebaseConfig = { ... }"
-//  (as linhas apiKey, authDomain, projectId, storageBucket,
-//  messagingSenderId e appId) e cole no lugar da linha COLE_AQUI.
-// ============================================================
-
-window.CLACK_FIREBASE_CONFIG = {
-  COLE_AQUI: true
+// >>> COLE NA LINHA 2 (logo abaixo desta) o que voce copiou do Firebase <<<
+const firebaseConfig = {
+  apiKey: "AIzaSyAWxFl-OjhgrBf8HWA95tP50DYKdjYD8_k",
+  authDomain: "clack-school.firebaseapp.com",
+  projectId: "clack-school",
+  storageBucket: "clack-school.firebasestorage.app",
+  messagingSenderId: "246722644974",
+  appId: "1:246722644974:web:c6acc96e5eeaa8aab91cff"
 };
 
-// E-mail da dona da escola (quem pode liberar e tirar alunas):
-window.CLACK_ADMIN_EMAIL = "clack.school@gmail.com";
 
-// WhatsApp da escola (para a aluna pedir ajuda):
+// ===== Nao precisa mexer daqui pra baixo =====
+window.CLACK_FIREBASE_CONFIG = (typeof firebaseConfig !== 'undefined') ? firebaseConfig : {};
+window.CLACK_ADMIN_EMAIL = "clack.school@gmail.com";
 window.CLACK_WHATSAPP = "5511963332192";

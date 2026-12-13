@@ -16,6 +16,8 @@ html,body{margin:0;height:100%;background:#1b2833;overflow:hidden;font-family:Ra
 #barra button:disabled{opacity:.35;cursor:default}
 #barra .fechar{position:absolute;left:12px;background:#E0BC58}
 #barra .cheia{position:absolute;right:12px;background:#669BBC;color:#F8F3E8}
+#barra .extra{position:absolute;right:170px;background:#E0BC58;color:#022E4C}
+@media (max-width:900px){#barra .extra{position:static}}
 @media (max-width:560px){#barra .cheia{display:none}#barra button{padding:9px 12px;font-size:14px}}
 #cont{font-weight:800;min-width:70px;text-align:center}
 #girar{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#E0BC58;color:#022E4C;font-weight:800;font-size:14px;border-radius:999px;padding:8px 14px;display:none;z-index:5}
@@ -592,10 +594,12 @@ table.t .p{color:#56061D;font-weight:800}
   <button type="button" id="ant" aria-label="Slide anterior">‹ Voltar</button>
   <span id="cont">1 / 1</span>
   <button type="button" id="prox" aria-label="Próximo slide">Próximo ›</button>
+  <button type="button" class="extra" id="extra" hidden>📋 Material extra</button>
   <button type="button" class="cheia" id="cheia">⛶ Tela cheia</button>
 </div>
 <script>
 (function(){
+  try{ if(/[?&]prof=1/.test(location.search)){var ex=document.getElementById('extra');ex.hidden=false;ex.onclick=function(){var id=location.pathname.split('/').pop().replace('.html','');window.open('../extras/'+id+'.html','_blank','noopener')};} }catch(e){}
   var secs=[].slice.call(document.querySelectorAll('#deck > section'));
   var deck=document.getElementById('deck'), palco=document.getElementById('palco');
   var i=0;

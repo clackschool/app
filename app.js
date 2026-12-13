@@ -16,32 +16,11 @@ function mostrar(nome) {
   window.scrollTo(0, 0);
 }
 
-// ---------- catálogo de cadernos ----------
-// slides: link do PDF no Drive (qualquer pessoa com o link pode ver). Vazio = botão escondido.
-const EBOOKS = {
-  'hello-aula1': {
-    titulo: 'Hello! · Aula 1',
-    sub: 'Alfabeto e cumprimentos',
-    idioma: 'Inglês · Módulo 1',
-    capa: '#669BBC',
-    capaTexto: 'Hello!',
-    total: 50, // número aproximado de respostas do caderno, pra barra de progresso
-    init: () => window.initEbookHello,
-    slides: 'slides/hello-aula1.html',
-    idioma: 'ingles', nivel: 'A1', modulo: 1, moduloNome: 'Hello!', aula: 1, aulaNome: 'Alfabeto e cumprimentos', versao: 'normal',
-  },
-  'hello-aula1-jw': {
-    titulo: 'Hello! · Aula 1',
-    sub: 'Alfabeto e cumprimentos · edição JW',
-    idioma: 'Inglês · Módulo 1 · JW',
-    capa: '#56061D',
-    capaTexto: 'Hello!',
-    total: 50,
-    init: () => window.initEbookHelloJW,
-    slides: 'slides/hello-aula1-jw.html',
-    idioma: 'ingles', nivel: 'A1', modulo: 1, moduloNome: 'Hello!', aula: 1, aulaNome: 'Alfabeto e cumprimentos', versao: 'jw',
-  },
-};
+// ---------- catálogo de cadernos (vem do catalogo.js) ----------
+const EBOOKS = {};
+Object.entries(window.CLACK_EBOOKS || {}).forEach(([id, e]) => {
+  EBOOKS[id] = Object.assign({}, e, { init: () => window[e.init] });
+});
 // pastas: idioma › nível › módulo › aulas
 const IDIOMAS = [
   { id: 'ingles', nome: 'Inglês', cor: '#669BBC', tinta: '#022E4C' },
@@ -50,94 +29,50 @@ const IDIOMAS = [
 ];
 const NIVEIS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 let pasta = []; // caminho aberto: [idioma, nivel, modulo]
-
-// cadernos de cada versão (a ordem é a ordem das aulas)
-const TRILHA = { normal: ['hello-aula1'], jw: ['hello-aula1-jw'] };
-function cadernosDa(f) { return f ? TRILHA[f.jw ? 'jw' : 'normal'] : Object.keys(EBOOKS); }
-const ROTULOS_HELLO = {
-  ex2_1: 'Ex. 2 · How is Emily on Monday?',
-  ex2_2: 'Ex. 2 · Who does she meet on Tuesday?',
-  ex2_3: 'Ex. 2 · What does she say at the party?',
-  ex2_4: 'Ex. 2 · When does she say "Good night"? Why?',
-  ex2_5: 'Ex. 2 · O que mudou na Emily (e em você)?',
-  ex8_txt: 'Ex. 8 · Mensagem pra colega nova',
-};
-
-// ---------- relatório completo do caderno Hello! · Aula 1 ----------
-const H = {
-  titulo: 'Hello! · Aula 1', t2: 'A semana da Emily', t4: 'A ligação pra Chicago', t6: 'Siglas', t8: 'Mensagem pra colega nova',
-  ex1: [['Sua chefe, às 8h da manhã', 'Good morning'], ['Chegando num jantar às 20h', 'Good evening'],
-        ['Uma reunião às 15h', 'Good afternoon'], ['Indo dormir', 'Good night'],
-        ['Uma amiga, a qualquer hora', 'Hi'], ['Saindo do escritório às 23h', 'Good night']],
-  ex2: [['ex2_1', 'How is Emily on Monday?'], ['ex2_2', 'Who does she meet on Tuesday?'],
-        ['ex2_3', 'What does she say at the party?'], ['ex2_4', 'When does she say "Good night"? Why?'],
-        ['ex2_5', 'O que mudou na Emily do começo pro fim da semana? E em você?']],
-  ex3: [['A chefe, no primeiro dia de trabalho, às 9h', 'Good morning'], ['A melhor amiga, no direct', 'Hey!'],
-        ['O médico, às 15h', 'Good afternoon'], ['Um cliente, num e-mail de manhã', 'Good morning']],
-  ex4: [['Emily: Hi, Mom! Good ___!', 'evening'], ['Mom: Good ___, honey!', 'afternoon'],
-        ["Emily: I'm so ___.", 'tired'], ['Mom: ___ are you?', 'how'],
-        ["Emily: I'm tired, but I'm ___.", 'happy'], ['Mom: Good ___, sweetie.', 'night']],
-  ex5: [['A', 'ÊI'], ['E', 'Í'], ['G', 'Í'], ['J', 'ÊI'], ['F', 'É'], ['I', 'ÁI'], ['O', 'ÔU'], ['W', 'IÚ'], ['R', 'ÁR'], ['Y', 'ÁI']],
-  ex6: [['ASAP', 'o mais rápido possível'], ['BFF', 'melhores amigas'], ['LOL', 'rindo alto, kkkk'], ['DIY', 'faça você mesma']],
-  checks: [['ex7_ok', 'Ex. 7 · Fez o shadowing 3 vezes'],
-           ['ex8_c1', 'Ex. 8 · Cumprimento certo pra hora'], ['ex8_c2', 'Ex. 8 · Como está e por quê'], ['ex8_c3', 'Ex. 8 · Nome soletrado'],
-           ['ex9_a', 'Ex. 9 · Mandou o áudio'], ['ex9_v', 'Ex. 9 · Mandou o vídeo (opcional)'],
-           ['ex9_d1', 'Desafio · 1ª pessoa'], ['ex9_d2', 'Desafio · 2ª pessoa'], ['ex9_d3', 'Desafio · 3ª pessoa'],
-           ['fim1', 'Consegue cumprimentar em qualquer hora'], ['fim2', 'Consegue dizer como está, com porquê'],
-           ['fim3', 'Consegue soletrar o nome'], ['fim4', 'Consegue pedir pra repetir ou soletrar']],
-};
-const H_JW = Object.assign({}, H, {
-  titulo: 'Hello! · Aula 1 · JW', t2: 'A semana da Ana', t4: 'A irmã que veio de Londres', t6: 'Qual é o livro?', t8: 'Mensagem pra irmã nova',
-  ex1: [['Sua chefe, às 8h da manhã', 'Good morning'], ['Chegando na reunião de quinta, às 19h30', 'Good evening'],
-        ['Encontrando uma irmã no congresso, às 14h', 'Good afternoon'], ['O grupo de campo, sábado às 9h', 'Good morning'],
-        ['Uma amiga, a qualquer hora', 'Hi'], ['Saindo da reunião, às 21h30', 'Good night']],
-  ex2: [['ex2_1', 'How is Ana on Monday?'], ['ex2_2', 'Where does she go on Thursday evening?'],
-        ['ex2_3', 'What does she say to her group on Saturday?'], ['ex2_4', 'When does she say "Good night"?'],
-        ['ex2_5', 'Como é a sua semana? Em que dias você diria Good evening na congregação?']],
-  ex3: [['A chefe, no primeiro dia de trabalho, às 9h', 'Good morning'], ['A melhor amiga da congregação, no WhatsApp', 'Hey!'],
-        ['Um morador que abre a porta no campo, às 15h', 'Good afternoon'], ['Um cliente, num e-mail de manhã', 'Good morning']],
-  ex4: [['Ana: Good ___! Welcome to our congregation!', 'evening'], ["Grace: I'm ___ London.", 'from'],
-        ['Ana: ___ are you?', 'how'], ["Grace: I'm ___, but…", 'tired'], ["Grace: …but I'm ___.", 'happy'],
-        ['Ana: Nice to ___ you too!', 'meet']],
-  ex6: [['G-E-N-E-S-I-S', 'Gênesis'], ['P-S-A-L-M-S', 'Salmos'], ['A-C-T-S', 'Atos'], ['J-O-H-N', 'João']],
-  checks: H.checks.concat([['fim5', 'Consegue receber uma irmã estrangeira na reunião']]),
-});
-function normR(s) { return (s || '').toLowerCase().replace(/[!?.,]/g, '').trim(); }
-function linhaCorrigida(pergunta, resposta, certa) {
-  if (!resposta) return '<li>' + esc(pergunta) + ' → <span class="vazio">não respondeu</span></li>';
-  const ok = normR(resposta) === normR(certa);
-  return '<li>' + esc(pergunta) + ' → <b>' + esc(resposta) + '</b> ' +
-    (ok ? '<span class="ok">✓</span>' : '<span class="no">✗</span> <small>(certo: ' + esc(certa) + ')</small>') + '</li>';
+function ordemCaderno(a, b) {
+  const A = EBOOKS[a], B = EBOOKS[b];
+  return NIVEIS.indexOf(A.nivel) - NIVEIS.indexOf(B.nivel) || A.modulo - B.modulo || A.aula - B.aula;
 }
-function blocoCorrigido(titulo, itens, pegar) {
-  let ok = 0, feitas = 0, html = '';
-  itens.forEach((it, i) => {
-    const r = pegar(i);
-    if (r) { feitas++; if (normR(r) === normR(it[1])) ok++; }
-    html += linhaCorrigida(it[0], r, it[1]);
-  });
-  return '<h4>' + titulo + ' · ' + ok + ' de ' + itens.length + ' certas</h4><ul>' + html + '</ul>';
+// cadernos da aluna: idioma dela + versão (normal ou JW), na ordem das aulas
+function trilhaDe(idioma, jw) {
+  return Object.keys(EBOOKS).filter((k) => EBOOKS[k].idioma === idioma && EBOOKS[k].versao === (jw ? 'jw' : 'normal')).sort(ordemCaderno);
 }
-function relatorioHello(c, D) {
-  const H = D;
+function cadernosDa(f) { return f ? trilhaDe(f.idioma || 'ingles', !!f.jw) : Object.keys(EBOOKS); }
+
+// ---------- relatório de respostas (montado a partir do próprio caderno) ----------
+function normR(s) { return (s || '').toLowerCase().replace(/[!?.,¡¿]/g, '').replace(/\s+/g, ' ').trim(); }
+function relatorio(id, c) {
+  const E = EBOOKS[id];
   const n = contar(c);
-  if (!n) return '<p>Ela ainda não respondeu nada.</p>';
-  let h = '<p><b>' + H.titulo + '</b> · ' + n + ' respostas salvas</p>';
-  h += blocoCorrigido('Ex. 1 · Que horas são?', H.ex1, (i) => c['ex1_' + i]);
-  h += '<h4>Ex. 2 · ' + H.t2 + '</h4><ul>';
-  H.ex2.forEach(([k, p]) => {
-    h += '<li>' + esc(p) + (c[k] ? '<div class="texto">' + esc(c[k]) + '</div>' : ' → <span class="vazio">não respondeu</span>') + '</li>';
+  let h = '<h4 style="margin-top:0">' + esc(E.titulo) + (E.versao === 'jw' ? ' · JW' : '') + '</h4>';
+  if (!n) return h + '<p>Ela ainda não respondeu nada.</p>';
+  h += '<p>' + n + ' respostas salvas</p>';
+  const checks = [];
+  E.rel.forEach((s) => {
+    const certos = s.itens.filter((i) => i.t === 'certo');
+    const textos = s.itens.filter((i) => i.t === 'texto');
+    s.itens.filter((i) => i.t === 'check').forEach((i) => checks.push([s, i]));
+    if (!certos.length && !textos.length) return;
+    const nome = (s.tag ? s.tag.replace('EXERCÍCIO', 'Ex.') + ' · ' : '') + s.titulo;
+    let ok = 0, corpo = '';
+    certos.forEach((i) => {
+      const r = c[i.k];
+      if (!r) { corpo += '<li>' + esc(i.p) + ' → <span class="vazio">não respondeu</span></li>'; return; }
+      const acertou = normR(r) === normR(i.r);
+      if (acertou) ok++;
+      corpo += '<li>' + esc(i.p) + ' → <b>' + esc(r) + '</b> ' +
+        (acertou ? '<span class="ok">✓</span>' : '<span class="no">✗</span> <small>(certo: ' + esc(i.r) + ')</small>') + '</li>';
+    });
+    textos.forEach((i) => {
+      corpo += '<li>' + esc(i.p) + (c[i.k] ? '<div class="texto">' + esc(c[i.k]) + '</div>' : ' → <span class="vazio">não respondeu</span>') + '</li>';
+    });
+    h += '<h4>' + esc(nome) + (certos.length ? ' · ' + ok + ' de ' + certos.length + ' certas' : '') + '</h4><ul>' + corpo + '</ul>';
   });
-  h += '</ul>';
-  h += blocoCorrigido('Ex. 3 · Formal ou informal?', H.ex3, (i) => c['ans_' + i]);
-  h += blocoCorrigido('Ex. 4 · ' + H.t4, H.ex4, (i) => c['ans_' + (4 + i)]);
-  h += blocoCorrigido('Ex. 5 · Famílias de som', H.ex5.map(([l, f]) => ['Letra ' + l, f]), (i) => c['ans_' + (10 + i)]);
-  h += blocoCorrigido('Ex. 6 · ' + H.t6, H.ex6, (i) => c['ans_' + (20 + i)]);
-  h += '<h4>Ex. 8 · ' + H.t8 + '</h4>' +
-    (c.ex8_txt ? '<div class="texto">' + esc(c.ex8_txt) + '</div>' : '<p class="vazio">não escreveu</p>');
-  h += '<h4>Tarefas e autoavaliação</h4><ul>';
-  H.checks.forEach(([k, p]) => { h += '<li>' + (c[k] ? '<span class="ok">✓</span> ' : '<span class="vazio">☐</span> ') + esc(p) + '</li>'; });
-  h += '</ul>';
+  if (checks.length) {
+    h += '<h4>Tarefas e autoavaliação</h4><ul>';
+    checks.forEach(([s, i]) => { h += '<li>' + (c[i.k] ? '<span class="ok">✓</span> ' : '<span class="vazio">☐</span> ') + esc(i.p) + '</li>'; });
+    h += '</ul>';
+  }
   return h;
 }
 
@@ -338,8 +273,8 @@ async function abrirInicio() {
     b.type = 'button';
     b.className = 'ebook-card';
     b.innerHTML =
-      '<span class="capinha" style="background:' + e.capa + '">' + e.capaTexto + '</span>' +
-      '<span style="flex:1"><small>' + e.idioma + '</small><b>' + e.titulo + '</b>' +
+      '<span class="capinha" style="background:' + e.capa + ';color:' + ((IDIOMAS.find((I) => I.id === e.idioma) || {}).tinta || '#F8F3E8') + '">' + e.capaTexto + '</span>' +
+      '<span style="flex:1"><small>' + e.rotulo + '</small><b>' + e.titulo + '</b>' +
       '<span style="display:block;font-weight:600">' + e.sub + '</span>' +
       '<span class="barra"><i></i></span><span class="prog">Carregando…</span></span>';
     b.onclick = () => abrirEbook(id);
@@ -487,12 +422,13 @@ $('formAdd').onsubmit = async (ev) => {
   const email = $('addEmail').value.trim().toLowerCase();
   const professora = $('addProf').value;
   const jw = $('addJW').checked;
+  const idioma = $('addIdioma').value;
   if (!nome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     aviso($('msgAdd'), 'Preenche o nome e um e-mail válido.');
     return;
   }
   try {
-    await setDoc(doc(db, 'alunas', email), { nome, professora, jw, ebooks: TRILHA[jw ? 'jw' : 'normal'], criadoEm: serverTimestamp() }, { merge: true });
+    await setDoc(doc(db, 'alunas', email), { nome, professora, jw, idioma, criadoEm: serverTimestamp() }, { merge: true });
     aviso($('msgAdd'), nome + ' foi liberada! Ela já pode entrar no app com ' + email + '.', 'ok');
     $('addNome').value = ''; $('addEmail').value = ''; $('addProf').value = ''; $('addJW').checked = false;
     listarAlunas();
@@ -505,12 +441,13 @@ $('formProf').onsubmit = async (ev) => {
   ev.preventDefault();
   const nome = $('profNome').value.trim();
   const email = $('profEmail').value.trim().toLowerCase();
+  const idioma = $('profIdioma').value;
   if (!nome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     aviso($('msgProf'), 'Preenche o nome e um e-mail válido.');
     return;
   }
   try {
-    await setDoc(doc(db, 'professoras', email), { nome, criadoEm: serverTimestamp() }, { merge: true });
+    await setDoc(doc(db, 'professoras', email), { nome, idioma, criadoEm: serverTimestamp() }, { merge: true });
     aviso($('msgProf'), nome + ' foi cadastrada! Ela entra no app com ' + email + ' e vê as alunas que você colocar com ela.', 'ok');
     $('profNome').value = ''; $('profEmail').value = '';
     await carregarProfs(); listarProfs();
@@ -546,8 +483,16 @@ async function listarProfs() {
   for (const p of professoras) {
     const el = document.createElement('div');
     el.className = 'aluna';
-    el.innerHTML = '<div class="linha1"><div><b>' + esc(p.nome || p.email) + '</b><small>' + esc(p.email) + '</small></div></div>' +
-      '<div class="acoes"><button type="button" class="mini perigo">Tirar acesso</button></div>';
+    el.innerHTML = '<div class="linha1"><div><b>' + esc(p.nome || p.email) + '</b><small>' + esc(p.email) + '</small>' +
+      '<span class="chip idi">' + (p.idioma ? 'ensina ' + nomeIdioma(p.idioma) : 'idioma não escolhido') + '</span></div></div>' +
+      '<div class="acoes"><select class="mini" data-pidi aria-label="Idioma que ensina"><option value="">trocar idioma…</option>' +
+      IDIOMAS.map((I) => '<option value="' + I.id + '">' + I.nome + '</option>').join('') + '</select>' +
+      '<button type="button" class="mini perigo">Tirar acesso</button></div>';
+    el.querySelector('[data-pidi]').onchange = async (ev) => {
+      if (!ev.target.value) return;
+      try { await updateDoc(doc(db, 'professoras', p.email), { idioma: ev.target.value }); await carregarProfs(); listarProfs(); }
+      catch (e) { ev.target.value = ''; }
+    };
     botaoTirar(el.querySelector('.perigo'), 'tirar o acesso de ' + (p.nome || p.email), async () => {
       await deleteDoc(doc(db, 'professoras', p.email));
       await carregarProfs(); listarProfs();
@@ -579,11 +524,11 @@ async function listarAlunas() {
     el.className = 'aluna';
     const prof = painel === 'admin'
       ? '<span class="chip">' + (a.professora ? 'com ' + esc(nomeProf(a.professora)) : 'sem professora') + '</span>' : '';
-    const chipJW = a.jw ? '<span class="chip jw">JW</span>' : '';
+    const chipJW = '<span class="chip idi">' + nomeIdioma(a.idioma || 'ingles') + '</span>' + (a.jw ? '<span class="chip jw">JW</span>' : '');
     el.innerHTML =
       '<div class="linha1"><div><b>' + esc(a.nome || a.email) + '</b><small>' + esc(a.email) + ' · ' + dataBR(a.ultimoAcesso) + '</small>' + prof + chipJW + '</div></div>' +
       '<div class="acoes"><button type="button" class="mini" data-ver>Ver respostas</button>' +
-      (painel === 'admin' ? '<select class="mini" data-prof aria-label="Professora"></select><button type="button" class="mini" data-jw>' + (a.jw ? 'Mudar pra versão normal' : 'Mudar pra versão JW') + '</button><button type="button" class="mini perigo" data-tirar>Tirar acesso</button>' : '') +
+      (painel === 'admin' ? '<select class="mini" data-prof aria-label="Professora"></select><select class="mini" data-idi aria-label="Idioma"><option value="">trocar idioma…</option>' + IDIOMAS.map((I) => '<option value="' + I.id + '">' + I.nome + '</option>').join('') + '</select><button type="button" class="mini" data-jw>' + (a.jw ? 'Mudar pra versão normal' : 'Mudar pra versão JW') + '</button><button type="button" class="mini perigo" data-tirar>Tirar acesso</button>' : '') +
       '</div><div class="respostas" hidden></div>';
     const resp = el.querySelector('.respostas');
     el.querySelector('[data-ver]').onclick = async () => {
@@ -592,10 +537,16 @@ async function listarAlunas() {
       if (!a.uid) { resp.innerHTML = '<p>Ela ainda não entrou no app.</p>'; return; }
       resp.innerHTML = '<p>Carregando…</p>';
       try {
-        const id = a.jw ? 'hello-aula1-jw' : 'hello-aula1';
-        const s = await getDoc(doc(db, 'usuarias', a.uid, 'ebooks', id));
-        const campos = (s.exists() && s.data().campos) || {};
-        resp.innerHTML = relatorioHello(campos, a.jw ? H_JW : H);
+        let html = '';
+        for (const id of trilhaDe(a.idioma || 'ingles', !!a.jw)) {
+          let campos = {};
+          try {
+            const s = await getDoc(doc(db, 'usuarias', a.uid, 'ebooks', id));
+            campos = (s.exists() && s.data().campos) || {};
+          } catch (e) { /* ainda sem respostas */ }
+          html += relatorio(id, campos);
+        }
+        resp.innerHTML = html || '<p>Ainda não tem caderno pra esse idioma.</p>';
       } catch (e) { resp.innerHTML = '<p>Ela ainda não tem respostas salvas.</p>'; }
     };
     if (painel === 'admin') {
@@ -607,9 +558,14 @@ async function listarAlunas() {
         try { await updateDoc(doc(db, 'alunas', a.email), { professora: sel.value }); listarAlunas(); }
         catch (e) { sel.selectedIndex = 0; }
       };
+      el.querySelector('[data-idi]').onchange = async (ev) => {
+        if (!ev.target.value) return;
+        try { await updateDoc(doc(db, 'alunas', a.email), { idioma: ev.target.value }); listarAlunas(); }
+        catch (e) { ev.target.value = ''; }
+      };
       el.querySelector('[data-jw]').onclick = async () => {
         const novo = !a.jw;
-        try { await updateDoc(doc(db, 'alunas', a.email), { jw: novo, ebooks: TRILHA[novo ? 'jw' : 'normal'] }); listarAlunas(); }
+        try { await updateDoc(doc(db, 'alunas', a.email), { jw: novo }); listarAlunas(); }
         catch (e) {}
       };
       botaoTirar(el.querySelector('[data-tirar]'), 'tirar o acesso de ' + (a.nome || a.email), async () => {
@@ -648,17 +604,20 @@ function itensDe(filtro) { return Object.keys(EBOOKS).filter((k) => filtro(EBOOK
 function desenharPastas() {
   const lista = $('listaEbooks');
   lista.innerHTML = '';
+  const travado = ehProf && !ehAdmin && fichaProf && fichaProf.idioma;
+  if (travado && pasta[0] !== fichaProf.idioma) pasta = [fichaProf.idioma];
   const [idi, niv, mod] = pasta;
   // trilha (breadcrumb)
   const trilha = document.createElement('nav');
   trilha.className = 'trilha-pastas';
   trilha.setAttribute('aria-label', 'Onde você está');
-  const partes = [['Materiais', 0]];
+  const partes = travado ? [] : [['Materiais', 0]];
   if (idi) partes.push([nomeIdioma(idi), 1]);
   if (niv) partes.push([niv, 2]);
   if (mod) partes.push(['Módulo ' + mod, 3]);
   partes.forEach(([txt, nivelPasta], i) => {
     if (i) trilha.appendChild(document.createTextNode(' › '));
+    if (travado && nivelPasta === 1) nivelPasta = 1;
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = txt;
     b.disabled = i === partes.length - 1;

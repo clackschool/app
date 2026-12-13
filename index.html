@@ -107,6 +107,14 @@ input.inline{display:inline-block;width:150px;padding:6px 10px;margin:0 4px}
 footer{text-align:center;font-weight:800;font-size:14px;margin-top:64px;color:var(--navy)}
 .adesivo{position:absolute;width:70px;height:70px}
 
+/* extras dos cadernos */
+<style>
+a.ouvir{display:inline-block;text-decoration:none;white-space:nowrap;margin:4px 0 0}
+.glosa{font-weight:800;letter-spacing:.03em}
+.letra{border:0}
+.sinais{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sinais a{display:block;background:var(--creme);border-radius:8px;padding:12px;text-align:center;text-decoration:none;color:var(--navy);font-weight:800}
+.sinais a span{display:block;font-size:13px;color:var(--vinho);margin-top:4px}
 
 /* ===== App ===== */
 [hidden]{display:none!important}
@@ -155,11 +163,11 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 .trilha-pastas{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-weight:800;margin:4px 0 14px}
 .trilha-pastas button{font-family:inherit;font-weight:800;font-size:15px;border:0;background:none;color:var(--vinho);text-decoration:underline;cursor:pointer;padding:4px 2px}
 .trilha-pastas button:disabled{color:var(--navy);text-decoration:none;cursor:default}
-.grade-pastas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.grade-pastas{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
 .pasta{position:relative;border:0;background:none;padding:14px 0 0;cursor:pointer;font-family:inherit;text-align:left}
 .pasta .aba{position:absolute;top:0;left:0;width:46%;height:22px;border-radius:10px 10px 0 0;filter:brightness(.92)}
 .pasta .corpo{display:flex;flex-direction:column;justify-content:flex-end;min-height:110px;border-radius:0 12px 12px 12px;padding:14px 16px;box-shadow:0 10px 22px rgba(2,46,76,.16)}
-.pasta .corpo b{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:24px;text-transform:uppercase;line-height:1.05}
+.pasta .corpo b{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(18px,5.2vw,23px);letter-spacing:.01em;text-transform:uppercase;line-height:1.05;overflow-wrap:anywhere}
 .pasta .corpo small{font-weight:800;font-size:13px;letter-spacing:.06em;margin-top:4px;opacity:.92}
 .pasta:hover .corpo{transform:translateY(-2px)}
 .pasta.vazia{cursor:default;opacity:.45}
@@ -196,12 +204,13 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 .respostas .no{color:var(--vinho);font-weight:800}
 .respostas .vazio{color:#8a96a0;font-style:italic}
 .respostas .texto{background:#fff;border-radius:6px;padding:8px 10px;margin-top:4px;white-space:pre-wrap}
-.form-add{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end}
-.form-add.dois{grid-template-columns:1fr 1fr auto}
+.form-add{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:10px;align-items:end}
+.form-add.dois{grid-template-columns:1fr 1fr 1fr auto}
 @media (max-width:760px){.form-add,.form-add.dois{grid-template-columns:1fr}}
 .abas-admin{display:flex;gap:8px;margin-top:6px}
 .abas-admin button{font-family:inherit;font-weight:800;font-size:15px;border:2px solid var(--navy);border-radius:999px;padding:9px 16px;background:#fff;color:var(--navy);cursor:pointer}
 .abas-admin button.on{background:var(--navy);color:var(--creme)}
+.chip.idi{background:var(--creme);color:var(--navy);border:1px solid #CDBFA6;margin-left:6px}
 .chip.jw{background:var(--ouro);color:var(--navy);margin-left:6px}
 .chip{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;background:var(--rosa);color:var(--vinho);border-radius:999px;padding:3px 10px;margin-top:4px}
 </style>
@@ -295,6 +304,7 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
         <div class="form-add dois">
           <div class="campo" style="margin:0"><label for="profNome">NOME</label><input type="text" id="profNome" placeholder="Melanie"></div>
           <div class="campo" style="margin:0"><label for="profEmail">E-MAIL DELA</label><input type="text" id="profEmail" inputmode="email" placeholder="melanie@gmail.com"></div>
+          <div class="campo" style="margin:0"><label for="profIdioma">IDIOMA QUE ENSINA</label><select id="profIdioma"><option value="ingles">Inglês</option><option value="espanhol">Espanhol</option><option value="libras">Libras</option></select></div>
           <button class="btn" type="submit">Cadastrar</button>
         </div>
         <p class="msg" id="msgProf" hidden></p>
@@ -304,13 +314,14 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
     <div id="secAlunas">
     <form class="card" id="formAdd" novalidate>
       <p class="rot">NOVA ALUNA</p>
+      <label class="check" style="margin:0 0 8px"><input type="checkbox" id="addJW"> Aluna JW (recebe o caderno e os slides da versão JW)</label>
       <div class="form-add">
         <div class="campo" style="margin:0"><label for="addNome">NOME</label><input type="text" id="addNome" placeholder="Ana Clara"></div>
         <div class="campo" style="margin:0"><label for="addEmail">E-MAIL DELA</label><input type="text" id="addEmail" inputmode="email" placeholder="ana@gmail.com"></div>
+        <div class="campo" style="margin:0"><label for="addIdioma">IDIOMA</label><select id="addIdioma"><option value="ingles">Inglês</option><option value="espanhol">Espanhol</option><option value="libras">Libras</option></select></div>
         <div class="campo" style="margin:0"><label for="addProf">PROFESSORA</label><select id="addProf"><option value="">sem professora ainda</option></select></div>
         <button class="btn" type="submit">Liberar</button>
       </div>
-      <label class="check" style="margin-top:6px"><input type="checkbox" id="addJW"> Aluna JW (recebe o caderno e os slides da versão JW)</label>
       <p class="msg" id="msgAdd" hidden></p>
     </form>
     <div class="admin-lista" id="listaAlunas"></div>
@@ -759,10 +770,900 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 </main>
 
 </template>
+<template id="tpl-hola-aula1">
+
+<header class="capa">
+  <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
+  <svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+  <p class="script">espanhol · módulo 1 · seu caderno</p>
+  <h1>¡Hola!</h1>
+  <p class="sub"><span class="hl">Aula 1 · alfabeto e cumprimentos</span></p>
+  <p class="trilha">Com a turma do Chaves (<i>El Chavo del Ocho</i>), agora no espanhol original, e a música <i>Waka Waka (Esto es África)</i>, da Shakira.</p>
+  <a class="btn ouro" id="linkSlides" href="https://claude.ai/artifact/Lm2116TXvi97rcKL4Nei9S" target="_blank" rel="noopener">▶ Rever os slides da aula</a>
+  <div class="tira" aria-hidden="true"></div>
+</header>
+
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#cola">Cola da aula</a><a href="#ex1">1 · Que horas são?</a><a href="#ex2">2 · Leitura</a><a href="#ex3">3 · Tú ou usted?</a><a href="#ex4">4 · Diálogo</a><a href="#ex5">5 · Letras especiais</a><a href="#ex6">6 · Estoy ou soy?</a><a href="#ex7">7 · Shadowing</a><a href="#ex8">8 · Writing</a><a href="#ex9">9 · Áudio e vídeo</a><a href="#fim">Checklist</a>
+</nav>
+
+<main class="wrap">
+
+<!-- COLA -->
+<section class="bloco" id="cola">
+  <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia.</p></div>
+  <div class="card">
+    <p class="rot">SALUDOS · CUMPRIMENTOS</p>
+    <table>
+      <tr><th>EXPRESSÃO</th><th>COMO SE FALA</th><th>QUANDO</th></tr>
+      <tr><td><b>¡Hola!</b> <button class="ouvir" data-say="¡Hola!">▶</button></td><td class="p">Ô-la</td><td>Qualquer hora</td></tr>
+      <tr><td><b>Buenos días</b> <button class="ouvir" data-say="Buenos días">▶</button></td><td class="p">BUÊ-nos DÍ-as</td><td>De manhã</td></tr>
+      <tr><td><b>Buenas tardes</b> <button class="ouvir" data-say="Buenas tardes">▶</button></td><td class="p">BUÊ-nas TÁR-des</td><td>À tarde</td></tr>
+      <tr><td><b>Buenas noches</b> <button class="ouvir" data-say="Buenas noches">▶</button></td><td class="p">BUÊ-nas NÔ-tches</td><td>À noite</td></tr>
+      <tr><td><b>¡Chau! / Adiós</b> <button class="ouvir" data-say="¡Chau! Adiós.">▶</button></td><td class="p">TCHÁU / a-DIÓS</td><td>Tchau</td></tr>
+    </table>
+    <p class="dica">Cuidado! É <b>Buenos días</b>, no plural. E <b>Buenas noches</b> serve pra chegar e pra ir embora.</p>
+  </div>
+  <div class="card az">
+    <p class="rot">¿CÓMO ESTÁS?</p>
+    <div class="grid2">
+      <p>😄 <b>feliz</b> · fe-LÍS · feliz</p><p>😴 <b>cansada</b> · can-SÁ-da · cansada</p>
+      <p>🤩 <b>emocionada</b> · e-mo-sio-NÁ-da · animada</p><p>😬 <b>nerviosa</b> · ner-BIÔ-sa · nervosa</p>
+      <p>🍽️ <b>con hambre</b> · con ÂM-bre · com fome</p><p>🥱 <b>aburrida</b> · a-bu-RRÍ-da · entediada</p>
+    </div>
+    <p>Responda sempre com um porquê: <b>Estoy cansada porque trabajé mucho.</b> <button class="ouvir" data-say="Estoy cansada porque trabajé mucho.">▶</button></p>
+    <p class="dica">Pra como você está agora, é <b>estoy</b>, nunca “soy”.</p>
+  </div>
+  <div class="card">
+    <p class="rot">CENAS E MÚSICA DA AULA</p>
+    <p>🎬 <b>“Buenos días, linda”</b><br>Canal oficial do Chavo · de 0:00 até 0:17<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=BYiJfuaHVmQ" target="_blank" rel="noopener">▶ Ver a cena</a></p>
+    <p>🎬 <b>“Hola, hola” na cafeteria</b><br>Dreaming Spanish · de 0:00 até 0:20<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=jDPGnj1DAg4" target="_blank" rel="noopener">▶ Ver a cena</a></p>
+    <p>🎵 <b>Waka Waka · trecho 1</b><br>Vídeo com a letra · de 0:36 até 1:14<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=YOm6fMOoy_A&amp;t=36s" target="_blank" rel="noopener">▶ Ouvir com a letra</a></p>
+    <p class="dica"><b>se siente</b> = se sente · <b>tu gente</b> = seu povo, quem torce por você · <b>vamos por todo</b> = vamos com tudo · <b>te acompaña la suerte</b> = a sorte te acompanha</p>
+  </div>
+  <div class="card az">
+    <p class="rot">CUIDADO! OS 3 ERROS MAIS COMUNS</p>
+    <p>✗ De manhã: <s>Bueno día!</s> → ✓ <b>¡Buenos días!</b></p>
+    <p>✗ Sempre: <s>Bien, gracias.</s> → ✓ <b>Estoy cansada porque…</b></p>
+    <p style="margin:0">✗ Falar o H: “RRÔ-la” → ✓ <b>H é muda:</b> Hola = Ô-la</p>
+  </div>
+  <div class="card vi">
+    <p class="rot">EL ABECEDARIO</p>
+    <div class="letras" id="alfabeto"></div>
+    <p class="dica">As letras amarelas são as que mais pegam: <b>G</b> e <b>J</b> (som de RR), <b>H</b> (muda), <b>Ñ</b> (NH) e <b>V</b> (igual ao B).</p>
+    <p style="margin-top:14px"><b>Frases que salvam:</b> ¿Cómo se escribe? <button class="ouvir" data-say="¿Cómo se escribe?">▶</button> · ¿Puedes repetir, por favor? <button class="ouvir" data-say="¿Puedes repetir, por favor?">▶</button></p>
+  </div>
+</section>
+
+<!-- EX 1 -->
+<section class="bloco" id="ex1">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 1</span><span class="tag o">GRAMÁTICA</span></div><h2>Que horas <span class="hl">são?</span></h2>
+  <p>Escolha o cumprimento certo pra cada situação.</p></div>
+  <div class="card" id="quiz1"></div>
+</section>
+
+<!-- EX 2 -->
+<section class="bloco" id="ex2">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>La semana <span class="hl">de Ana</span></h2>
+  <p>A Ana acabou de se mudar pra vila. Leia o texto em voz alta (pode ouvir antes no ▶) e responda.</p></div>
+  <div class="card az">
+    <p class="rot">LA SEMANA DE ANA EN LA VECINDAD <button class="ouvir" data-say="El lunes por la mañana, Ana dice ¡Buenos días! a Doña Florinda. Está nerviosa. El martes por la tarde, conoce a Quico. ¡Buenas tardes! Soy Ana. Quico sonríe. El sábado por la noche, hay una fiesta en la vecindad. ¡Buenas noches! ¡Hola a todos! Ana está emocionada. Después, muy cansada, dice ¡Buenas noches! a Don Ramón y se va a dormir. Todo es nuevo, pero Ana está feliz.">▶ ouvir</button></p>
+    <div class="citacao">
+      <p>El lunes por la mañana, Ana dice “¡Buenos días!” a Doña Florinda. Está nerviosa.</p>
+      <p>El martes por la tarde, conoce a Quico. “¡Buenas tardes! Soy Ana.” Quico sonríe.</p>
+      <p>El sábado por la noche, hay una fiesta en la vecindad. “¡Buenas noches! ¡Hola a todos!” Ana está emocionada.</p>
+      <p>Después, muy cansada, dice “¡Buenas noches!” a Don Ramón y se va a dormir.</p>
+      <p style="margin:0">Todo es nuevo, pero Ana está feliz.</p>
+    </div>
+    <div class="q"><p class="enun">1. ¿Cómo está Ana el lunes?</p><input type="text" data-save="ex2_1"></div>
+    <div class="q"><p class="enun">2. ¿A quién conoce el martes?</p><input type="text" data-save="ex2_2"></div>
+    <div class="q"><p class="enun">3. ¿Qué dice en la fiesta?</p><input type="text" data-save="ex2_3"></div>
+    <div class="q"><p class="enun">4. Ana diz “Buenas noches” duas vezes no sábado. Em português, qual é a diferença entre as duas?</p><input type="text" data-save="ex2_4"></div>
+    <div class="q"><p class="enun">5. Em português: o que mudou em você desde que começou o espanhol?</p><textarea data-save="ex2_5"></textarea></div>
+  </div>
+</section>
+
+<!-- EX 3 -->
+<section class="bloco" id="ex3">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">VOCABULÁRIO</span></div><h2>¿Tú o <span class="hl">usted?</span></h2>
+  <p>Em espanhol, com gente mais velha ou em situação formal, a gente usa <b>usted</b>. Com amigas e gente da mesma idade, <b>tú</b>. Escolha a pergunta certa pra cada pessoa.</p></div>
+  <div class="card vi" id="sel3">
+    <div class="q"><p class="enun">1. A avó da sua amiga</p><select data-ans="¿Cómo está usted?"><option value="">escolha…</option><option>¿Cómo estás?</option><option>¿Cómo está usted?</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">2. A melhor amiga, no WhatsApp</p><select data-ans="¿Cómo estás?"><option value="">escolha…</option><option>¿Cómo estás?</option><option>¿Cómo está usted?</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">3. O médico, às 15h</p><select data-ans="¿Cómo está usted?"><option value="">escolha…</option><option>¿Cómo estás?</option><option>¿Cómo está usted?</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">4. Uma colega de 20 anos</p><select data-ans="¿Cómo estás?"><option value="">escolha…</option><option>¿Cómo estás?</option><option>¿Cómo está usted?</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
+  </div>
+</section>
+
+<!-- EX 4 -->
+<section class="bloco" id="ex4">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 4</span><span class="tag o">LISTENING + WRITING</span></div><h2>La llamada <span class="hl">a Brasil</span></h2>
+  <p>A Ana liga da vila, no México, pra mãe, no Brasil. No México são 18h; no Brasil, 21h. Ouça e complete com as palavras da caixa.</p>
+  <p class="dica" style="margin:0">tardes · noches · cansada · Cómo · feliz · mamá</p></div>
+  <div class="card az" id="dial4">
+    <p><button class="ouvir" data-say="¡Hola, mamá! ¡Buenas tardes! ... ¿Buenas tardes? ¡Aquí son las nueve! ¡Buenas noches, hija! ... ¡Ay, es verdad! Estoy muy cansada. ... ¿Cómo estás? ¿Qué tal la vecindad? ... Estoy cansada, pero estoy feliz. ¡Todo es nuevo! ... ¡Buenas noches, mamá!">▶ ouvir o diálogo</button></p>
+    <div class="fala b"><small>ANA</small>¡Hola, mamá! ¡Buenas <input class="inline" type="text" data-ans="tardes">!</div>
+    <div class="fala a"><small>MAMÁ</small>¿Buenas tardes? ¡Aquí son las nueve! ¡Buenas <input class="inline" type="text" data-ans="noches">, hija!</div>
+    <div class="fala b"><small>ANA</small>¡Ay, es verdad! Estoy muy <input class="inline" type="text" data-ans="cansada">.</div>
+    <div class="fala a"><small>MAMÁ</small>¿<input class="inline" type="text" data-ans="cómo"> estás? ¿Qué tal la vecindad?</div>
+    <div class="fala b"><small>ANA</small>Estoy cansada, pero estoy <input class="inline" type="text" data-ans="feliz">. ¡Todo es nuevo!</div>
+    <div class="fala b"><small>ANA</small>¡Buenas noches, <input class="inline" type="text" data-ans="mamá">!</div>
+    <p class="fb" id="fb4"></p>
+    <div class="acoes"><button class="btn" data-check="dial4">Conferir</button></div>
+    <p class="dica">Por que a Ana diz <b>Buenas tardes</b> e a mãe diz <b>Buenas noches</b>? Pensa no fuso!</p>
+  </div>
+</section>
+
+<!-- EX 5 -->
+<section class="bloco" id="ex5">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">PRONÚNCIA</span></div><h2>Letras <span class="hl">especiais</span></h2>
+  <p>Algumas letras do espanhol soam diferente do português. Ouça cada palavra no ▶ e escolha o som da letra destacada.</p></div>
+  <div class="card" id="sel5">
+    <div class="grid2" id="fam5"></div>
+    <div class="acoes"><button class="btn" data-check="sel5">Conferir</button></div>
+  </div>
+</section>
+
+<!-- EX 6 -->
+<section class="bloco" id="ex6">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">GRAMÁTICA</span></div><h2>¿Estoy o <span class="hl">soy?</span></h2>
+  <p><b>Estoy</b> é pra como você está agora (cansada, feliz, nerviosa). <b>Soy</b> é pra quem você é (seu nome, de onde é, sua profissão). Complete cada frase.</p></div>
+  <div class="card vi" id="sel6">
+    <div class="q"><p class="enun">1. ___ cansada porque trabajé mucho.</p><select data-ans="Estoy"><option value="">escolha…</option><option>Estoy</option><option>Soy</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">2. ___ Ana, mucho gusto.</p><select data-ans="Soy"><option value="">escolha…</option><option>Estoy</option><option>Soy</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">3. Hoy ___ muy feliz.</p><select data-ans="Estoy"><option value="">escolha…</option><option>Estoy</option><option>Soy</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">4. ___ brasileña.</p><select data-ans="Soy"><option value="">escolha…</option><option>Estoy</option><option>Soy</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">5. ___ un poco nerviosa. ¡Es mi primer día!</p><select data-ans="Estoy"><option value="">escolha…</option><option>Estoy</option><option>Soy</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
+    <p class="dica">Desafio: soletre em voz alta o seu nome, o nome da sua cidade e o seu e-mail. Lembra: <b>@</b> se fala <b>arroba</b> e <b>.</b> se fala <b>punto</b>.</p>
+  </div>
+</section>
+
+<!-- EX 7 -->
+<section class="bloco" id="ex7">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">SHADOWING</span></div><h2>Fala <span class="hl">junto</span></h2>
+  <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
+  <div class="card az">
+    <p class="rot">CENA 1 · LUCÍA E MATEO</p>
+    <div class="fala a"><small>LUCÍA</small>¡Hola, Mateo! ¿Café y pan dulce? <button class="ouvir" data-say="¡Hola, Mateo! ¿Café y pan dulce?">▶</button></div>
+    <div class="fala b"><small>MATEO</small>¡Sí, por favor! Tengo mucho sueño. Me desperté a las seis. <button class="ouvir" data-say="¡Sí, por favor! Tengo mucho sueño. Me desperté a las seis.">▶</button></div>
+    <div class="fala a"><small>LUCÍA</small>¡Yo también! ¿Qué tal? <button class="ouvir" data-say="¡Yo también! ¿Qué tal?">▶</button></div>
+    <div class="fala b"><small>MATEO</small>Bien. Un poco cansado, pero feliz. <button class="ouvir" data-say="Bien. Un poco cansado, pero feliz.">▶</button></div>
+    <p class="rot" style="margin-top:18px">CENA 2 · DIEGO E SOFÍA</p>
+    <div class="fala a"><small>DIEGO</small>¡Buenas noches, Sofía! ¿Hora de cenar? <button class="ouvir" data-say="¡Buenas noches, Sofía! ¿Hora de cenar?">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>¡Sí! Tengo mucha hambre. Fue un día largo. <button class="ouvir" data-say="¡Sí! Tengo mucha hambre. Fue un día largo.">▶</button></div>
+    <div class="fala a"><small>DIEGO</small>¿Cómo estás? <button class="ouvir" data-say="¿Cómo estás?">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>Estoy cansada, pero feliz. ¡Es viernes! <button class="ouvir" data-say="Estoy cansada, pero feliz. ¡Es viernes!">▶</button></div>
+    <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
+  </div>
+</section>
+
+<!-- EX 8 -->
+<section class="bloco" id="ex8">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 8</span><span class="tag o">WRITING</span></div><h2>Mensagem <span class="hl">pra vizinha nova</span></h2>
+  <p>Você acabou de se mudar pra vila e conheceu uma vizinha nova. Escreva uma mensagem de WhatsApp de 3 a 4 linhas, em espanhol, com:</p></div>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-save="ex8_c1"> um cumprimento certo pra hora</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c2"> como você está e por quê</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c3"> seu nome soletrado no fim</label>
+    <p class="rot" style="margin-top:12px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao">¡Buenas noches, Chilindrina! Soy Ana, la vecina nueva. Estoy cansada, pero estoy feliz porque hoy fue un buen día. ¡Hasta mañana! P.D.: mi nombre se escribe A-N-A.</p>
+    <textarea data-save="ex8_txt" placeholder="Escreva sua mensagem aqui…"></textarea>
+    <p class="dica">Depois, leia em voz alta e mande pra professora no WhatsApp (pode ser print ou áudio lendo).</p>
+  </div>
+</section>
+
+<!-- EX 9 -->
+<section class="bloco" id="ex9">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 9</span><span class="tag o">ÁUDIO + VÍDEO</span></div><h2>Sua cena <span class="hl">na vila</span></h2>
+  <p>Agora é você na tela!</p></div>
+  <div class="card vi">
+    <p class="rot">ÁUDIO · 30 SEGUNDOS</p>
+    <p>Grave um áudio respondendo: <b>“¿Cómo estás hoy?”</b>. Use uma emoção, um <b>porque</b> e termine com <b>“¡Chau!”</b> ou <b>“¡Hasta luego!”</b>.</p>
+    <p class="rot" style="margin-top:18px">VÍDEO · OPCIONAL</p>
+    <p>Grave um vídeo de até 40 segundos como se fosse seu primeiro dia na vila do Chaves: cumprimente pela hora do dia, diga como está e por quê, e soletre seu nome. Pode ser no espelho, na cozinha, onde quiser!</p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511963332192?text=Oi!%20Segue%20meu%20%C3%A1udio%20da%20Aula%201%20de%20espanhol%20(%C2%A1Hola!)" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_a"> Mandei o áudio</label>
+    <label class="check"><input type="checkbox" data-save="ex9_v"> Mandei o vídeo (opcional)</label>
+  </div>
+  <div class="card az">
+    <p class="rot">DESAFIO DA VIDA REAL</p>
+    <p>Até a próxima aula, cumprimente <b>3 pessoas</b> em espanhol (vale amiga, família, o espelho, o pet…). Marque aqui:</p>
+    <label class="check"><input type="checkbox" data-save="ex9_d1"> 1ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d2"> 2ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d3"> 3ª pessoa</label>
+  </div>
+</section>
+
+<!-- FIM -->
+<section class="bloco" id="fim">
+  <div class="cab"><div class="tags"><span class="tag o">AUTOAVALIAÇÃO</span></div><h2>Cena <span class="hl">gravada!</span></h2>
+  <p>Marque o que você já consegue fazer sozinha:</p></div>
+  <div class="card rosa-bg">
+    <label class="check"><input type="checkbox" data-save="fim1"> Cumprimentar em qualquer hora do dia</label>
+    <label class="check"><input type="checkbox" data-save="fim2"> Dizer como estou, com um porquê</label>
+    <label class="check"><input type="checkbox" data-save="fim3"> Soletrar meu nome sem travar</label>
+    <label class="check"><input type="checkbox" data-save="fim4"> Pedir pra alguém repetir ou soletrar</label>
+    <label class="check"><input type="checkbox" data-save="fim5"> Usar estoy (e não soy) pra dizer como estou</label>
+    <p style="margin-top:14px"><b>Próxima cena:</b> pronomes e verbo ser. A turma da vila vai se apresentar, e você também!</p>
+    <p class="salvo" id="salvo">Suas respostas ficam salvas na sua conta da Clack. Pode fechar e voltar quando quiser!</p>
+  </div>
+</section>
+
+<footer>Clack School | Idiomas · ¡Hola! · Aula 1</footer>
+</main>
+
+</template>
+<template id="tpl-hola-aula1-jw">
+
+<header class="capa">
+  <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
+  <svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+  <p class="script">espanhol · módulo 1 · edição JW</p>
+  <h1>¡Hola!</h1>
+  <p class="sub"><span class="hl">Aula 1 · alfabeto e cumprimentos</span></p>
+  <p class="trilha">Com a turma do Chaves (<i>El Chavo del Ocho</i>), agora no espanhol original. E Jeová se apresentando em Isaías 42:8.</p>
+  <a class="btn ouro" id="linkSlides" href="https://claude.ai/artifact/5fYQHEKEryHYpfGAQLPsLm" target="_blank" rel="noopener">▶ Rever os slides da aula</a>
+  <div class="tira" aria-hidden="true"></div>
+</header>
+
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#cola">Cola da aula</a><a href="#ex1">1 · Que horas são?</a><a href="#ex2">2 · Leitura</a><a href="#ex3">3 · Tú ou usted?</a><a href="#ex4">4 · Diálogo</a><a href="#ex5">5 · Letras especiais</a><a href="#ex6">6 · Estoy ou soy?</a><a href="#ex7">7 · Shadowing</a><a href="#ex8">8 · Writing</a><a href="#ex9">9 · Áudio e vídeo</a><a href="#fim">Checklist</a>
+</nav>
+
+<main class="wrap">
+
+<!-- COLA -->
+<section class="bloco" id="cola">
+  <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia.</p></div>
+  <div class="card">
+    <p class="rot">SALUDOS · CUMPRIMENTOS</p>
+    <table>
+      <tr><th>EXPRESSÃO</th><th>COMO SE FALA</th><th>QUANDO</th></tr>
+      <tr><td><b>¡Hola!</b> <button class="ouvir" data-say="¡Hola!">▶</button></td><td class="p">Ô-la</td><td>Qualquer hora</td></tr>
+      <tr><td><b>Buenos días</b> <button class="ouvir" data-say="Buenos días">▶</button></td><td class="p">BUÊ-nos DÍ-as</td><td>De manhã</td></tr>
+      <tr><td><b>Buenas tardes</b> <button class="ouvir" data-say="Buenas tardes">▶</button></td><td class="p">BUÊ-nas TÁR-des</td><td>À tarde</td></tr>
+      <tr><td><b>Buenas noches</b> <button class="ouvir" data-say="Buenas noches">▶</button></td><td class="p">BUÊ-nas NÔ-tches</td><td>À noite</td></tr>
+      <tr><td><b>¡Chau! / Adiós</b> <button class="ouvir" data-say="¡Chau! Adiós.">▶</button></td><td class="p">TCHÁU / a-DIÓS</td><td>Tchau</td></tr>
+    </table>
+    <p class="dica">Cuidado! É <b>Buenos días</b>, no plural. Chegou na reunião de quinta à noite? <b>Buenas noches!</b> E na saída também.</p>
+  </div>
+  <div class="card az">
+    <p class="rot">¿CÓMO ESTÁS?</p>
+    <div class="grid2">
+      <p>😄 <b>feliz</b> · fe-LÍS · feliz</p><p>😴 <b>cansada</b> · can-SÁ-da · cansada</p>
+      <p>🤩 <b>emocionada</b> · e-mo-sio-NÁ-da · animada</p><p>😬 <b>nerviosa</b> · ner-BIÔ-sa · nervosa</p>
+      <p>🍽️ <b>con hambre</b> · con ÂM-bre · com fome</p><p>🥱 <b>aburrida</b> · a-bu-RRÍ-da · entediada</p>
+    </div>
+    <p>Responda sempre com um porquê: <b>Estoy cansada porque trabajé mucho.</b> <button class="ouvir" data-say="Estoy cansada porque trabajé mucho.">▶</button></p>
+    <p class="dica">Pra como você está agora, é <b>estoy</b>, nunca “soy”.</p>
+  </div>
+  <div class="card vi">
+    <p class="rot">EL ABECEDARIO</p>
+    <div class="letras" id="alfabeto"></div>
+    <p class="dica">As letras amarelas são as que mais pegam: <b>G</b> e <b>J</b> (som de RR), <b>H</b> (muda), <b>Ñ</b> (NH) e <b>V</b> (igual ao B).</p>
+    <p style="margin-top:14px"><b>Frases que salvam:</b> ¿Cómo se escribe? <button class="ouvir" data-say="¿Cómo se escribe?">▶</button> · ¿Puedes repetir, por favor? <button class="ouvir" data-say="¿Puedes repetir, por favor?">▶</button></p>
+  </div>
+  <div class="card az">
+    <p class="rot">EN LA CONGREGACIÓN Y EN LA PREDICACIÓN</p>
+    <p><b>¡Bienvenida a nuestra congregación!</b> · bem-vinda à nossa congregação <button class="ouvir" data-say="¡Bienvenida a nuestra congregación!">▶</button></p>
+    <p><b>¡Mucho gusto, hermana!</b> · prazer, irmã <button class="ouvir" data-say="¡Mucho gusto, hermana!">▶</button></p>
+    <p><b>¿De dónde eres?</b> · de onde você é? <button class="ouvir" data-say="¿De dónde eres?">▶</button></p>
+    <p><b>Soy Ana. Ese es mi nombre.</b> · eu sou a Ana. Esse é o meu nome. <button class="ouvir" data-say="Soy Ana. Ese es mi nombre.">▶</button></p>
+    <p class="dica">Jeová também se apresenta assim: “Yo soy Jehová. Ese es mi nombre” (Isaías 42:8, Traducción del Nuevo Mundo). <a href="https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/isaias/42/" target="_blank" rel="noopener">▶ Ler Isaías 42 no jw.org</a></p>
+  </div>
+</section>
+
+<!-- EX 1 -->
+<section class="bloco" id="ex1">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 1</span><span class="tag o">GRAMÁTICA</span></div><h2>Que horas <span class="hl">são?</span></h2>
+  <p>Escolha o cumprimento certo pra cada situação.</p></div>
+  <div class="card" id="quiz1"></div>
+</section>
+
+<!-- EX 2 -->
+<section class="bloco" id="ex2">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>La semana <span class="hl">de Ana</span></h2>
+  <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda.</p></div>
+  <div class="card az">
+    <p class="rot">LA SEMANA DE ANA <button class="ouvir" data-say="El lunes por la mañana, Ana va al trabajo. Dice ¡Buenos días! a su jefa. Está cansada. El jueves por la noche, va a la reunión. ¡Buenas noches, hermano! Está feliz. El sábado por la mañana, sale a la predicación con su grupo. ¡Buenos días a todos! Está emocionada. El sábado por la noche, dice ¡Buenas noches! a su familia y se va a dormir. Es una semana ocupada, pero Ana está feliz.">▶ ouvir</button></p>
+    <div class="citacao">
+      <p>El lunes por la mañana, Ana va al trabajo. Dice “¡Buenos días!” a su jefa. Está cansada.</p>
+      <p>El jueves por la noche, va a la reunión. “¡Buenas noches, hermano!” Está feliz.</p>
+      <p>El sábado por la mañana, sale a la predicación con su grupo. “¡Buenos días a todos!” Está emocionada.</p>
+      <p>El sábado por la noche, dice “¡Buenas noches!” a su familia y se va a dormir.</p>
+      <p style="margin:0">Es una semana ocupada, pero Ana está feliz.</p>
+    </div>
+    <div class="q"><p class="enun">1. ¿Cómo está Ana el lunes?</p><input type="text" data-save="ex2_1"></div>
+    <div class="q"><p class="enun">2. ¿Adónde va el jueves por la noche?</p><input type="text" data-save="ex2_2"></div>
+    <div class="q"><p class="enun">3. ¿Qué dice a su grupo el sábado?</p><input type="text" data-save="ex2_3"></div>
+    <div class="q"><p class="enun">4. Ana diz “Buenas noches” na quinta e no sábado. Em português, qual é a diferença?</p><input type="text" data-save="ex2_4"></div>
+    <div class="q"><p class="enun">5. Em português: como é a sua semana? Em que dias você diria Buenas noches na congregação?</p><textarea data-save="ex2_5"></textarea></div>
+  </div>
+</section>
+
+<!-- EX 3 -->
+<section class="bloco" id="ex3">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">VOCABULÁRIO</span></div><h2>¿Tú o <span class="hl">usted?</span></h2>
+  <p>Em espanhol, com gente mais velha ou em situação formal, a gente usa <b>usted</b>. Com amigas e gente da mesma idade, <b>tú</b>. Escolha a pergunta certa pra cada pessoa.</p></div>
+  <div class="card vi" id="sel3">
+    <div class="q"><p class="enun">1. Uma senhora que abre a porta na predicación</p><select data-ans="¿Cómo está usted?"><option value="">escolha…</option><option>¿Cómo estás?</option><option>¿Cómo está usted?</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">2. A melhor amiga, no WhatsApp</p><select data-ans="¿Cómo estás?"><option value="">escolha…</option><option>¿Cómo estás?</option><option>¿Cómo está usted?</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">3. O orador visitante, antes da reunião de domingo</p><select data-ans="¿Cómo está usted?"><option value="">escolha…</option><option>¿Cómo estás?</option><option>¿Cómo está usted?</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">4. Uma colega de 20 anos</p><select data-ans="¿Cómo estás?"><option value="">escolha…</option><option>¿Cómo estás?</option><option>¿Cómo está usted?</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
+  </div>
+</section>
+
+<!-- EX 4 -->
+<section class="bloco" id="ex4">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 4</span><span class="tag o">LISTENING + WRITING</span></div><h2>La hermana <span class="hl">que vino de Bogotá</span></h2>
+  <p>É noite de reunião. A Lucía, uma irmã de Bogotá, chega na congregação da Ana. Ouça e complete com as palavras da caixa.</p>
+  <p class="dica" style="margin:0">noches · Soy · Cómo · cansada · feliz · gusto</p></div>
+  <div class="card az" id="dial4">
+    <p><button class="ouvir" data-say="¡Buenas noches! ¡Bienvenida a nuestra congregación! ... ¡Buenas noches! Gracias. Soy Lucía. Soy de Bogotá. ... ¡Mucho gusto, Lucía! Soy Ana. ¿Cómo estás? ... Estoy cansada, pero estoy feliz. ¡Es mi primera vez en Brasil! ... ¡Mucho gusto!">▶ ouvir o diálogo</button></p>
+    <div class="fala b"><small>ANA</small>¡Buenas <input class="inline" type="text" data-ans="noches">! ¡Bienvenida a nuestra congregación!</div>
+    <div class="fala a"><small>LUCÍA</small>¡Buenas noches! Gracias. Soy Lucía. <input class="inline" type="text" data-ans="soy"> de Bogotá.</div>
+    <div class="fala b"><small>ANA</small>¡Mucho gusto, Lucía! Soy Ana. ¿<input class="inline" type="text" data-ans="cómo"> estás?</div>
+    <div class="fala a"><small>LUCÍA</small>Estoy <input class="inline" type="text" data-ans="cansada">, pero estoy <input class="inline" type="text" data-ans="feliz">. ¡Es mi primera vez en Brasil!</div>
+    <div class="fala b"><small>ANA</small>¡Mucho <input class="inline" type="text" data-ans="gusto">!</div>
+    <p class="fb" id="fb4"></p>
+    <div class="acoes"><button class="btn" data-check="dial4">Conferir</button></div>
+    <p class="dica">Elas estão chegando na reunião à noite. Por isso é <b>Buenas noches</b>, e não Buenas tardes.</p>
+  </div>
+</section>
+
+<!-- EX 5 -->
+<section class="bloco" id="ex5">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">PRONÚNCIA</span></div><h2>Letras <span class="hl">especiais</span></h2>
+  <p>Algumas letras do espanhol soam diferente do português. Ouça cada palavra no ▶ e escolha o som da letra destacada.</p></div>
+  <div class="card" id="sel5">
+    <div class="grid2" id="fam5"></div>
+    <div class="acoes"><button class="btn" data-check="sel5">Conferir</button></div>
+  </div>
+</section>
+
+<!-- EX 6 -->
+<section class="bloco" id="ex6">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">GRAMÁTICA</span></div><h2>¿Estoy o <span class="hl">soy?</span></h2>
+  <p><b>Estoy</b> é pra como você está agora (cansada, feliz, nerviosa). <b>Soy</b> é pra quem você é (seu nome, de onde é, sua profissão). Complete cada frase.</p></div>
+  <div class="card vi" id="sel6">
+    <div class="q"><p class="enun">1. ___ cansada porque trabajé mucho.</p><select data-ans="Estoy"><option value="">escolha…</option><option>Estoy</option><option>Soy</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">2. ___ Ana, mucho gusto.</p><select data-ans="Soy"><option value="">escolha…</option><option>Estoy</option><option>Soy</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">3. Hoy ___ muy feliz porque voy a la asamblea.</p><select data-ans="Estoy"><option value="">escolha…</option><option>Estoy</option><option>Soy</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">4. ___ testigo de Jehová.</p><select data-ans="Soy"><option value="">escolha…</option><option>Estoy</option><option>Soy</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">5. ___ un poco nerviosa. ¡Es mi primer día!</p><select data-ans="Estoy"><option value="">escolha…</option><option>Estoy</option><option>Soy</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
+    <p class="dica">Desafio: soletre em voz alta o seu nome, o nome da sua cidade e o seu e-mail. Lembra: <b>@</b> se fala <b>arroba</b> e <b>.</b> se fala <b>punto</b>.</p>
+  </div>
+</section>
+
+<!-- EX 7 -->
+<section class="bloco" id="ex7">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">SHADOWING</span></div><h2>Fala junto <span class="hl">com a vila</span></h2>
+  <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
+  <div class="card az">
+    <div class="fala a"><small>DOÑA FLORINDA</small>¡Buenos días! Tú eres la vecina nueva, ¿verdad? <button class="ouvir" data-say="¡Buenos días! Tú eres la vecina nueva, ¿verdad?">▶</button></div>
+    <div class="fala b"><small>ANA</small>¡Sí! ¡Hola! Mucho gusto. <button class="ouvir" data-say="¡Sí! ¡Hola! Mucho gusto.">▶</button></div>
+    <div class="fala a"><small>DOÑA FLORINDA</small>Igualmente. ¿Cómo estás? <button class="ouvir" data-say="Igualmente. ¿Cómo estás?">▶</button></div>
+    <div class="fala b"><small>ANA</small>Estoy un poco nerviosa. ¡Es mi primer día aquí! <button class="ouvir" data-say="Estoy un poco nerviosa. ¡Es mi primer día aquí!">▶</button></div>
+    <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
+  </div>
+</section>
+
+<!-- EX 8 -->
+<section class="bloco" id="ex8">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 8</span><span class="tag o">WRITING</span></div><h2>Mensagem <span class="hl">pra irmã nova</span></h2>
+  <p>Você conheceu uma irmã de língua espanhola na asamblea. Escreva uma mensagem de WhatsApp de 3 a 4 linhas, em espanhol, com:</p></div>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-save="ex8_c1"> um cumprimento certo pra hora</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c2"> como você está e por quê</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c3"> seu nome soletrado no fim</label>
+    <p class="rot" style="margin-top:12px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao">¡Buenas noches, Lucía! Soy Ana, de la asamblea. Estoy cansada, pero estoy feliz porque hoy fue un día muy bonito. ¡Hasta mañana! P.D.: mi nombre se escribe A-N-A.</p>
+    <textarea data-save="ex8_txt" placeholder="Escreva sua mensagem aqui…"></textarea>
+    <p class="dica">Depois, leia em voz alta e mande pra professora no WhatsApp (pode ser print ou áudio lendo).</p>
+  </div>
+</section>
+
+<!-- EX 9 -->
+<section class="bloco" id="ex9">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 9</span><span class="tag o">ÁUDIO + VÍDEO</span></div><h2>Sua cena: <span class="hl">você escolhe!</span></h2>
+  <p>Agora é você na tela!</p></div>
+  <div class="card vi">
+    <p class="rot">ÁUDIO · 30 SEGUNDOS</p>
+    <p>Grave um áudio respondendo: <b>“¿Cómo estás hoy?”</b>. Use uma emoção, um <b>porque</b> e termine com <b>“¡Chau!”</b> ou <b>“¡Hasta luego!”</b>.</p>
+    <p class="rot" style="margin-top:18px">VÍDEO · OPCIONAL</p>
+    <p>Grave um vídeo de até 40 segundos como se fosse seu primeiro dia na vila do Chaves ou numa asamblea internacional: cumprimente pela hora do dia, diga como está e por quê, e soletre seu nome. Pode ser no espelho, na cozinha, onde quiser!</p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511963332192?text=Oi!%20Segue%20meu%20%C3%A1udio%20da%20Aula%201%20JW%20de%20espanhol%20(%C2%A1Hola!)" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_a"> Mandei o áudio</label>
+    <label class="check"><input type="checkbox" data-save="ex9_v"> Mandei o vídeo (opcional)</label>
+  </div>
+  <div class="card az">
+    <p class="rot">DESAFIO DA VIDA REAL</p>
+    <p>Até a próxima aula, cumprimente <b>3 pessoas</b> em espanhol (vale amiga, família, o espelho, o pet…). Marque aqui:</p>
+    <label class="check"><input type="checkbox" data-save="ex9_d1"> 1ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d2"> 2ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d3"> 3ª pessoa</label>
+  </div>
+</section>
+
+<!-- FIM -->
+<section class="bloco" id="fim">
+  <div class="cab"><div class="tags"><span class="tag o">AUTOAVALIAÇÃO</span></div><h2>Cena <span class="hl">gravada!</span></h2>
+  <p>Marque o que você já consegue fazer sozinha:</p></div>
+  <div class="card rosa-bg">
+    <label class="check"><input type="checkbox" data-save="fim1"> Cumprimentar em qualquer hora do dia</label>
+    <label class="check"><input type="checkbox" data-save="fim2"> Dizer como estou, com um porquê</label>
+    <label class="check"><input type="checkbox" data-save="fim3"> Soletrar meu nome sem travar</label>
+    <label class="check"><input type="checkbox" data-save="fim4"> Pedir pra alguém repetir ou soletrar</label>
+    <label class="check"><input type="checkbox" data-save="fim5"> Usar estoy (e não soy) pra dizer como estou</label>
+    <label class="check"><input type="checkbox" data-save="fim6"> Receber uma irmã de língua espanhola na reunião</label>
+    <p style="margin-top:14px"><b>Próxima cena:</b> pronomes e verbo ser. A turma da vila vai se apresentar, e você, pra uma congregação nova!</p>
+    <p class="salvo" id="salvo">Suas respostas ficam salvas na sua conta da Clack. Pode fechar e voltar quando quiser!</p>
+  </div>
+</section>
+
+<footer>Clack School | Idiomas · ¡Hola! · Aula 1 · JW</footer>
+</main>
+
+</template>
+<template id="tpl-ola-aula1">
+
+<header class="capa">
+  <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
+  <svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+  <p class="script">libras · módulo 1 · seu caderno</p>
+  <h1>Olá!</h1>
+  <p class="sub"><span class="hl">Aula 1 · alfabeto manual e cumprimentos</span></p>
+  <p class="trilha">Com a Bia, sua vizinha surda, e a Min, de <i>Min e as Mãozinhas</i>.</p>
+  <a class="btn ouro" id="linkSlides" href="https://claude.ai/artifact/9sebuoZ8TvwpnEr1ZiFLLe" target="_blank" rel="noopener">▶ Rever os slides da aula</a>
+  <div class="tira" aria-hidden="true"></div>
+</header>
+
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#cola">Cola da aula</a><a href="#ex1">1 · Que horas são?</a><a href="#ex2">2 · Leitura</a><a href="#ex3">3 · Etiqueta surda</a><a href="#ex4">4 · Diálogo</a><a href="#ex5">5 · O rosto conta</a><a href="#ex6">6 · Sinalize junto</a><a href="#ex7">7 · Glosa</a><a href="#ex8">8 · Vídeo</a><a href="#fim">Checklist</a>
+</nav>
+
+<main class="wrap">
+
+<!-- COLA -->
+<section class="bloco" id="cola">
+  <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶ ver</b> pra assistir ao sinal num dicionário de Libras.</p>
+  <p class="dica" style="margin:0">Este caderno acompanha a aula. O sinal você aprende com a professora, ao vivo; aqui você revisa, escreve e grava. Sinal que não tem vídeo, você revê na aula.</p></div>
+  <div class="card">
+    <p class="rot">CUMPRIMENTOS</p>
+    <table>
+      <tr><th>SINAL</th><th>COMO É</th><th>QUANDO</th></tr>
+      <tr><td class="glosa">OI / OLÁ <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/1774/ola/" target="_blank" rel="noopener">▶ ver</a></td><td class="p">um sinal só</td><td>Qualquer hora</td></tr>
+      <tr><td class="glosa">BOM DIA <a class="ouvir" href="https://www.singlibras.com/dicionario/bom-dia" target="_blank" rel="noopener">▶ ver</a></td><td class="p">BOM + DIA</td><td>De manhã</td></tr>
+      <tr><td class="glosa">BOA TARDE <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/508/tarde/" target="_blank" rel="noopener">▶ TARDE</a></td><td class="p">BOM + TARDE</td><td>À tarde</td></tr>
+      <tr><td class="glosa">BOA NOITE <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/1665/noite/" target="_blank" rel="noopener">▶ NOITE</a></td><td class="p">BOM + NOITE</td><td>À noite</td></tr>
+      <tr><td class="glosa">TUDO BEM? <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/23179/tudo-bem/" target="_blank" rel="noopener">▶ ver</a></td><td class="p">com cara de pergunta</td><td>Logo depois do oi</td></tr>
+      <tr><td class="glosa">TCHAU <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/10855/tchau/" target="_blank" rel="noopener">▶ ver</a></td><td class="p">um sinal só</td><td>Na despedida</td></tr>
+    </table>
+    <p class="dica">Cuidado! O sinal <b>BOM</b> aparece no vídeo do BOM DIA. E na pergunta, as sobrancelhas também perguntam: sem o rosto, TUDO BEM? vira TUDO BEM.</p>
+  </div>
+  <div class="card az">
+    <p class="rot">TUDO BEM? EU ___</p>
+    <div class="sinais">
+      <a href="https://www.spreadthesign.com/pt.br/word/91/bem/" target="_blank" rel="noopener">🙂 BEM<span>▶ ver o sinal</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/1479/feliz/" target="_blank" rel="noopener">😄 FELIZ<span>▶ ver o sinal</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/560/cansado/" target="_blank" rel="noopener">😴 CANSADA<span>▶ ver o sinal</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/1480/triste/" target="_blank" rel="noopener">😢 TRISTE<span>▶ ver o sinal</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/423/obrigado/" target="_blank" rel="noopener">🙏 OBRIGADO<span>▶ ver o sinal</span></a>
+    </div>
+    <p class="dica">Em Libras, o rosto faz parte do sinal. FELIZ com cara triste não é FELIZ.</p>
+  </div>
+  <div class="card">
+    <p class="rot">VÍDEOS DA AULA</p>
+    <p>🎬 <b>BOM DIA com a Min</b><br>Min e as Mãozinhas · de 0:00 até 0:15<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=ebAm9pllz-s" target="_blank" rel="noopener">▶ Ver o vídeo</a></p>
+    <p style="margin:0">🎬 <b>Episódio “Presente”</b><br>Min e as Mãozinhas · Ep. 2 · de 0:00 até 2:00<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=Rgphn9dLAz4" target="_blank" rel="noopener">▶ Ver o episódio</a></p>
+  </div>
+  <div class="card az">
+    <p class="rot">CUIDADO! OS 3 ERROS MAIS COMUNS</p>
+    <p>✗ Chamar gritando ou estalando o dedo → ✓ <b>Toque leve no ombro ou aceno</b></p>
+    <p>✗ TUDO BEM? com o rosto parado → ✓ <b>Sobrancelhas fazem a pergunta</b></p>
+    <p style="margin:0">✗ Soletrar olhando pra própria mão → ✓ <b>Mão parada, olho na pessoa</b></p>
+  </div>
+  <div class="card vi">
+    <p class="rot">ALFABETO MANUAL</p>
+    <div class="letras" id="alfabeto"></div>
+    <p class="dica">As letras amarelas têm <b>movimento</b>: H, J, K, X, Y, Z e Ç. As outras ficam paradas.</p>
+    <p style="margin-top:14px"><b>Pra soletrar bem:</b> mão parada na altura do ombro, sem pular. Letra repetida (como em ANNA): um deslize pro lado. Não entendeu? Peça com o rosto: <span class="glosa">DE NOVO?</span></p>
+  </div>
+</section>
+
+<!-- EX 1 -->
+<section class="bloco" id="ex1">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 1</span><span class="tag o">COMPREENSÃO</span></div><h2>Que horas <span class="hl">são?</span></h2>
+  <p>Escolha o sinal certo pra cada situação. Depois, faça o sinal com as mãos.</p></div>
+  <div class="card" id="quiz1"></div>
+</section>
+
+<!-- EX 2 -->
+<section class="bloco" id="ex2">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>A semana <span class="hl">com a Bia</span></h2>
+  <p>Leia o texto. As palavras em MAIÚSCULAS são os sinais que você usaria (isso é a <b>glosa</b>). Depois responda.</p></div>
+  <div class="card az">
+    <p class="rot">MINHA PRIMEIRA SEMANA NO PRÉDIO NOVO</p>
+    <div class="citacao">
+      <p>Na segunda de manhã, encontrei a Bia no portão. Ela acenou e eu sinalizei <span class="glosa">OI! BOM DIA!</span> Ela sorriu. Eu estava nervosa.</p>
+      <p>Na quarta à tarde, a Bia trouxe uma encomenda minha. Toquei de leve no ombro dela e sinalizei <span class="glosa">OBRIGADO!</span></p>
+      <p>Na sexta à noite, conheci o Léo, irmão da Bia. Ele também é surdo. Soletrei meu nome devagar, olhando pra ele, não pra minha mão.</p>
+      <p style="margin:0">No domingo, eu estava cansada, mas feliz. Sinalizei pra Bia: <span class="glosa">EU CANSADA. EU FELIZ!</span></p>
+    </div>
+    <div class="q"><p class="enun">1. Que sinal você usou na segunda de manhã?</p><input type="text" data-save="ex2_1"></div>
+    <div class="q"><p class="enun">2. Como você chamou a atenção da Bia na quarta?</p><input type="text" data-save="ex2_2"></div>
+    <div class="q"><p class="enun">3. Que sinal você usaria pra cumprimentar o Léo na sexta à noite?</p><input type="text" data-save="ex2_3"></div>
+    <div class="q"><p class="enun">4. Por que é importante olhar pra pessoa, e não pra própria mão, ao soletrar?</p><input type="text" data-save="ex2_4"></div>
+    <div class="q"><p class="enun">5. E você? Por que decidiu aprender Libras?</p><textarea data-save="ex2_5"></textarea></div>
+  </div>
+</section>
+
+<!-- EX 3 -->
+<section class="bloco" id="ex3">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">CULTURA SURDA</span></div><h2>Pode ou <span class="hl">não pode?</span></h2>
+  <p>Na conversa com uma pessoa surda, o que é educado e o que não é? Escolha pra cada atitude.</p></div>
+  <div class="card vi" id="sel3">
+    <div class="q"><p class="enun">1. Tocar de leve no ombro pra chamar a atenção</p><select data-ans="Pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">2. Gritar o nome da pessoa</p><select data-ans="Não pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">3. Piscar a luz pra chamar um grupo</p><select data-ans="Pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">4. Olhar o celular no meio da conversa</p><select data-ans="Não pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">5. Escrever no celular quando travar</p><select data-ans="Pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">6. Dizer “deixa pra lá” quando não entender</p><select data-ans="Não pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
+    <p class="dica">Em Libras, o olhar é o canal da conversa. Desviar o olhar é como tampar os ouvidos.</p>
+  </div>
+</section>
+
+<!-- EX 4 -->
+<section class="bloco" id="ex4">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 4</span><span class="tag o">GLOSA + SINALIZAÇÃO</span></div><h2>A chamada <span class="hl">de vídeo</span></h2>
+  <p>São 15h. A Bia te liga por vídeo (pessoas surdas usam muito, porque dá pra ver as mãos e o rosto). Complete com os sinais da caixa.</p>
+  <p class="dica" style="margin:0">TARDE · BEM · CANSADA · FELIZ · OBRIGADO · TCHAU</p></div>
+  <div class="card az" id="dial4">
+    <div class="fala a"><small>BIA</small>OI! BOA <input class="inline" type="text" data-ans="tarde">!</div>
+    <div class="fala b"><small>VOCÊ</small>OI, BIA! BOA TARDE! TUDO <input class="inline" type="text" data-ans="bem">? <i>(cara de pergunta)</i></div>
+    <div class="fala a"><small>BIA</small>TUDO BEM! EU <input class="inline" type="text" data-ans="cansada">. <i>(olhos meio fechados)</i></div>
+    <div class="fala b"><small>VOCÊ</small>EU <input class="inline" type="text" data-ans="feliz">! <i>(sorrindo)</i></div>
+    <div class="fala a"><small>BIA</small><input class="inline" type="text" data-ans="obrigado">! TCHAU!</div>
+    <div class="fala b"><small>VOCÊ</small><input class="inline" type="text" data-ans="tchau">!</div>
+    <p class="fb" id="fb4"></p>
+    <div class="acoes"><button class="btn" data-check="dial4">Conferir</button></div>
+    <p class="dica">Agora sinalize o diálogo inteiro, sem voz, fazendo as duas falas. Lembre do rosto!</p>
+  </div>
+</section>
+
+<!-- EX 5 -->
+<section class="bloco" id="ex5">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">EXPRESSÃO FACIAL</span></div><h2>O rosto <span class="hl">conta</span></h2>
+  <p>O mesmo sinal muda de sentido com o rosto. Leia como a pessoa sinalizou e escolha o que ela quis dizer.</p></div>
+  <div class="card" id="sel5">
+    <div class="q"><p class="enun">1. TUDO BEM com sobrancelhas pra cima e cabeça pra frente</p><select data-ans="Uma pergunta"><option value="">escolha…</option><option>Uma pergunta</option><option>Uma afirmação</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">2. TUDO BEM com rosto neutro e um aceno de cabeça</p><select data-ans="Uma afirmação"><option value="">escolha…</option><option>Uma pergunta</option><option>Uma afirmação</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">3. FELIZ com sorriso grande e movimento maior</p><select data-ans="Muito feliz"><option value="">escolha…</option><option>Um pouco feliz</option><option>Muito feliz</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">4. FELIZ com sorriso pequeno e movimento curto</p><select data-ans="Um pouco feliz"><option value="">escolha…</option><option>Um pouco feliz</option><option>Muito feliz</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">5. FELIZ com cara triste</p><select data-ans="A mensagem fica confusa"><option value="">escolha…</option><option>Muito feliz</option><option>A mensagem fica confusa</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel5">Conferir</button></div>
+    <p class="dica">Desafio do espelho: faça os 5 na frente do espelho e veja se o seu rosto acompanha.</p>
+  </div>
+</section>
+
+<!-- EX 6 -->
+<section class="bloco" id="ex6">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">SINALIZE JUNTO</span></div><h2>Copie <span class="hl">o sinal</span></h2>
+  <p>É o shadowing do Libras: assista ao sinal, pause e faça junto, copiando a mão, o movimento e o rosto. Faça cada um 3 vezes.</p></div>
+  <div class="card">
+    <p class="rot">CENA 1 · JÚLIA E PEDRO</p>
+    <div class="fala a"><small>JÚLIA</small>OI, P-E-D-R-O! BOM DIA!</div>
+    <div class="fala b"><small>PEDRO</small>BOM DIA! EU CANSADO. ACORDAR CEDO.</div>
+    <div class="fala a"><small>JÚLIA</small>EU TAMBÉM! TUDO BEM? <i>(sobrancelhas pra cima)</i></div>
+    <div class="fala b"><small>PEDRO</small>TUDO BEM. CANSADO, MAS FELIZ! <i>(sorrindo)</i></div>
+    <p class="rot" style="margin-top:18px">CENA 2 · LUCAS E BIA</p>
+    <div class="fala a"><small>LUCAS</small>OI, BIA! BOA NOITE!</div>
+    <div class="fala b"><small>BIA</small>BOA NOITE! TRABALHAR MUITO HOJE.</div>
+    <div class="fala a"><small>LUCAS</small>TUDO BEM? <i>(sobrancelhas pra cima)</i></div>
+    <div class="fala b"><small>BIA</small>CANSADA, MAS FELIZ. SEXTA-FEIRA!</div>
+    <p class="dica">Sinalize as duas cenas sem voz, fazendo as duas falas. Lembre do rosto!</p>
+  </div>
+  <div class="card az">
+    <div class="sinais">
+      <a href="https://www.spreadthesign.com/pt.br/word/1774/ola/" target="_blank" rel="noopener">OI / OLÁ<span>▶ ver</span></a>
+      <a href="https://www.singlibras.com/dicionario/bom-dia" target="_blank" rel="noopener">BOM DIA<span>▶ ver</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/508/tarde/" target="_blank" rel="noopener">TARDE<span>▶ ver</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/1665/noite/" target="_blank" rel="noopener">NOITE<span>▶ ver</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/23179/tudo-bem/" target="_blank" rel="noopener">TUDO BEM?<span>▶ ver</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/10855/tchau/" target="_blank" rel="noopener">TCHAU<span>▶ ver</span></a>
+    </div>
+    <label class="check" style="margin-top:12px"><input type="checkbox" data-save="ex7_ok"> Copiei os 6 sinais, 3 vezes cada</label>
+  </div>
+</section>
+
+<!-- EX 7 -->
+<section class="bloco" id="ex7">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">REGISTRO EM GLOSA</span></div><h2>Bilhete <span class="hl">pra Bia</span></h2>
+  <p>Escreva em glosa (MAIÚSCULAS) o que você sinalizaria pra dar boas-vindas à Bia. Precisa ter:</p></div>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-save="ex8_c1"> um cumprimento certo pra hora</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c2"> como você está</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c3"> seu nome soletrado (com hífens: A-N-A)</label>
+    <p class="rot" style="margin-top:12px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao glosa">OI, BIA! BOA NOITE! EU FELIZ. NOME EU A-N-A. TCHAU!</p>
+    <textarea data-save="ex8_txt" placeholder="Escreva seu bilhete em glosa aqui…"></textarea>
+    <p class="dica">Depois, sinalize o bilhete sem olhar o papel.</p>
+  </div>
+</section>
+
+<!-- EX 8 -->
+<section class="bloco" id="ex8">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 8</span><span class="tag o">VÍDEO</span></div><h2>Sua cena <span class="hl">com a Bia</span></h2>
+  <p>Agora é você na tela! Em Libras, a tarefa é sempre em vídeo.</p></div>
+  <div class="card vi">
+    <p class="rot">VÍDEO · 20 A 30 SEGUNDOS</p>
+    <p>Grave um vídeo se apresentando pra Bia: o cumprimento certo pra hora em que você está gravando, <span class="glosa">TUDO BEM?</span>, <span class="glosa">EU ___</span> com o rosto certo e seu nome soletrado.</p>
+    <p class="dica">Enquadre do peito pra cima, com luz no rosto. A mão precisa aparecer inteira!</p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511963332192?text=Oi!%20Segue%20meu%20v%C3%ADdeo%20da%20Aula%201%20de%20Libras%20(Ol%C3%A1!)" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_v"> Mandei o vídeo</label>
+  </div>
+  <div class="card az">
+    <p class="rot">BÔNUS · CAÇA AO SINAL</p>
+    <p>Assista ao episódio <b>“Presente”</b>, de <i>Min e as Mãozinhas</i>. A Min leva presentes pros amigos. Toda vez que aparecer <span class="glosa">FELIZ</span> ou <span class="glosa">OBRIGADO</span>, faça o sinal junto!</p>
+    <div class="acoes"><a class="btn" href="https://www.youtube.com/watch?v=Rgphn9dLAz4" target="_blank" rel="noopener">▶ Ver: Min, “Presente”</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_min"> Assisti e cacei os sinais</label>
+  </div>
+  <div class="card">
+    <p class="rot">DESAFIO DA VIDA REAL</p>
+    <p>Até a próxima aula, cumprimente <b>3 pessoas</b> em Libras e ensine o sinal pra elas (vale amiga, família, o espelho…). Marque aqui:</p>
+    <label class="check"><input type="checkbox" data-save="ex9_d1"> 1ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d2"> 2ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d3"> 3ª pessoa</label>
+  </div>
+</section>
+
+<!-- FIM -->
+<section class="bloco" id="fim">
+  <div class="cab"><div class="tags"><span class="tag o">AUTOAVALIAÇÃO</span></div><h2>Cena <span class="hl">gravada!</span></h2>
+  <p>Marque o que você já consegue fazer sozinha:</p></div>
+  <div class="card rosa-bg">
+    <label class="check"><input type="checkbox" data-save="fim1"> Chamar a atenção de uma pessoa surda do jeito certo</label>
+    <label class="check"><input type="checkbox" data-save="fim2"> Cumprimentar em Libras em qualquer hora do dia</label>
+    <label class="check"><input type="checkbox" data-save="fim3"> Dizer como estou, com as mãos e com o rosto</label>
+    <label class="check"><input type="checkbox" data-save="fim4"> Soletrar meu nome olhando pra pessoa</label>
+    <label class="check"><input type="checkbox" data-save="fim5"> Fazer a cara de pergunta no TUDO BEM?</label>
+    <p style="margin-top:14px"><b>Próxima cena:</b> nome e sinal pessoal. A Bia vai te mostrar o sinal dela, e você vai descobrir como uma pessoa ganha o próprio sinal!</p>
+    <p class="salvo" id="salvo">Suas respostas ficam salvas na sua conta da Clack. Pode fechar e voltar quando quiser!</p>
+  </div>
+</section>
+
+<footer>Clack School | Idiomas · Olá! · Libras · Aula 1</footer>
+</main>
+
+</template>
+<template id="tpl-ola-aula1-jw">
+
+<header class="capa">
+  <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
+  <svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+  <p class="script">libras · módulo 1 · JW · seu caderno</p>
+  <h1>Olá!</h1>
+  <p class="sub"><span class="hl">Aula 1 · alfabeto manual e cumprimentos</span></p>
+  <p class="trilha">Com a Bia, sua vizinha surda, e a Min, de <i>Min e as Mãozinhas</i>.</p>
+  <a class="btn ouro" id="linkSlides" href="https://claude.ai/artifact/WLLgdSbTauXVTCBXSBqDxW" target="_blank" rel="noopener">▶ Rever os slides da aula</a>
+  <div class="tira" aria-hidden="true"></div>
+</header>
+
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#cola">Cola da aula</a><a href="#ex1">1 · Que horas são?</a><a href="#ex2">2 · Leitura</a><a href="#ex3">3 · Etiqueta surda</a><a href="#ex4">4 · Diálogo</a><a href="#ex5">5 · O rosto conta</a><a href="#ex6">6 · Sinalize junto</a><a href="#ex7">7 · Glosa</a><a href="#ex8">8 · Vídeo</a><a href="#fim">Checklist</a>
+</nav>
+
+<main class="wrap">
+
+<!-- COLA -->
+<section class="bloco" id="cola">
+  <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶ ver</b> pra assistir ao sinal num dicionário de Libras.</p>
+  <p class="dica" style="margin:0">Este caderno acompanha a aula. O sinal você aprende com a professora, ao vivo; aqui você revisa, escreve e grava. Sinal que não tem vídeo, você revê na aula.</p></div>
+  <div class="card">
+    <p class="rot">CUMPRIMENTOS</p>
+    <table>
+      <tr><th>SINAL</th><th>COMO É</th><th>QUANDO</th></tr>
+      <tr><td class="glosa">OI / OLÁ <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/1774/ola/" target="_blank" rel="noopener">▶ ver</a></td><td class="p">um sinal só</td><td>Qualquer hora</td></tr>
+      <tr><td class="glosa">BOM DIA <a class="ouvir" href="https://www.singlibras.com/dicionario/bom-dia" target="_blank" rel="noopener">▶ ver</a></td><td class="p">BOM + DIA</td><td>De manhã</td></tr>
+      <tr><td class="glosa">BOA TARDE <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/508/tarde/" target="_blank" rel="noopener">▶ TARDE</a></td><td class="p">BOM + TARDE</td><td>À tarde</td></tr>
+      <tr><td class="glosa">BOA NOITE <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/1665/noite/" target="_blank" rel="noopener">▶ NOITE</a></td><td class="p">BOM + NOITE</td><td>À noite</td></tr>
+      <tr><td class="glosa">TUDO BEM? <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/23179/tudo-bem/" target="_blank" rel="noopener">▶ ver</a></td><td class="p">com cara de pergunta</td><td>Logo depois do oi</td></tr>
+      <tr><td class="glosa">TCHAU <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/10855/tchau/" target="_blank" rel="noopener">▶ ver</a></td><td class="p">um sinal só</td><td>Na despedida</td></tr>
+    </table>
+    <p class="dica">Cuidado! O sinal <b>BOM</b> aparece no vídeo do BOM DIA. E na pergunta, as sobrancelhas também perguntam: sem o rosto, TUDO BEM? vira TUDO BEM.</p>
+  </div>
+  <div class="card az">
+    <p class="rot">TUDO BEM? EU ___</p>
+    <div class="sinais">
+      <a href="https://www.spreadthesign.com/pt.br/word/91/bem/" target="_blank" rel="noopener">🙂 BEM<span>▶ ver o sinal</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/1479/feliz/" target="_blank" rel="noopener">😄 FELIZ<span>▶ ver o sinal</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/560/cansado/" target="_blank" rel="noopener">😴 CANSADA<span>▶ ver o sinal</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/1480/triste/" target="_blank" rel="noopener">😢 TRISTE<span>▶ ver o sinal</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/423/obrigado/" target="_blank" rel="noopener">🙏 OBRIGADO<span>▶ ver o sinal</span></a>
+    </div>
+    <p class="dica">Em Libras, o rosto faz parte do sinal. FELIZ com cara triste não é FELIZ.</p>
+  </div>
+  <div class="card vi">
+    <p class="rot">ALFABETO MANUAL</p>
+    <div class="letras" id="alfabeto"></div>
+    <p class="dica">As letras amarelas têm <b>movimento</b>: H, J, K, X, Y, Z e Ç. As outras ficam paradas.</p>
+    <p style="margin-top:14px"><b>Pra soletrar bem:</b> mão parada na altura do ombro, sem pular. Letra repetida (como em ANNA): um deslize pro lado. Não entendeu? Peça com o rosto: <span class="glosa">DE NOVO?</span></p>
+  </div>
+</section>
+
+<!-- EX 1 -->
+<section class="bloco" id="ex1">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 1</span><span class="tag o">COMPREENSÃO</span></div><h2>Que horas <span class="hl">são?</span></h2>
+  <p>Escolha o sinal certo pra cada situação. Depois, faça o sinal com as mãos.</p></div>
+  <div class="card" id="quiz1"></div>
+</section>
+
+<!-- EX 2 -->
+<section class="bloco" id="ex2">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>A semana <span class="hl">com a Bia</span></h2>
+  <p>Leia o texto. As palavras em MAIÚSCULAS são os sinais que você usaria (isso é a <b>glosa</b>). Depois responda.</p></div>
+  <div class="card az">
+    <p class="rot">MINHA PRIMEIRA SEMANA COM A BIA</p>
+    <div class="citacao">
+      <p>Na segunda de manhã, encontrei a Bia no portão. Ela acenou e eu sinalizei <span class="glosa">OI! BOM DIA!</span> Ela sorriu. Eu estava nervosa.</p>
+      <p>Na quinta à noite, encontrei a Bia na reunião, no Salão do Reino. Toquei de leve no ombro dela e sinalizei <span class="glosa">BOA NOITE! TUDO BEM?</span></p>
+      <p>No sábado à tarde, na pregação, conheci o Léo, irmão da Bia. Ele também é surdo. Soletrei meu nome devagar, olhando pra ele, não pra minha mão.</p>
+      <p style="margin:0">No domingo, eu estava cansada, mas feliz. Sinalizei pra Bia: <span class="glosa">EU CANSADA. EU FELIZ!</span></p>
+    </div>
+    <div class="q"><p class="enun">1. Que sinal você usou na segunda de manhã?</p><input type="text" data-save="ex2_1"></div>
+    <div class="q"><p class="enun">2. Como você chamou a atenção da Bia na reunião?</p><input type="text" data-save="ex2_2"></div>
+    <div class="q"><p class="enun">3. Que sinal você usaria pra cumprimentar o Léo no sábado à tarde?</p><input type="text" data-save="ex2_3"></div>
+    <div class="q"><p class="enun">4. Por que é importante olhar pra pessoa, e não pra própria mão, ao soletrar?</p><input type="text" data-save="ex2_4"></div>
+    <div class="q"><p class="enun">5. E você? Na reunião, na assembleia ou na pregação, como o Libras vai te ajudar?</p><textarea data-save="ex2_5"></textarea></div>
+  </div>
+</section>
+
+<!-- EX 3 -->
+<section class="bloco" id="ex3">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">CULTURA SURDA</span></div><h2>Pode ou <span class="hl">não pode?</span></h2>
+  <p>Na conversa com uma pessoa surda, o que é educado e o que não é? Escolha pra cada atitude.</p></div>
+  <div class="card vi" id="sel3">
+    <div class="q"><p class="enun">1. Tocar de leve no ombro pra chamar a atenção</p><select data-ans="Pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">2. Gritar o nome da pessoa</p><select data-ans="Não pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">3. Piscar a luz pra chamar um grupo</p><select data-ans="Pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">4. Olhar o celular no meio da conversa</p><select data-ans="Não pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">5. Escrever no celular quando travar</p><select data-ans="Pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">6. Dizer “deixa pra lá” quando não entender</p><select data-ans="Não pode"><option value="">escolha…</option><option>Pode</option><option>Não pode</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
+    <p class="dica">Em Libras, o olhar é o canal da conversa. Desviar o olhar é como tampar os ouvidos.</p>
+  </div>
+</section>
+
+<!-- EX 4 -->
+<section class="bloco" id="ex4">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 4</span><span class="tag o">GLOSA + SINALIZAÇÃO</span></div><h2>A chamada <span class="hl">de vídeo</span></h2>
+  <p>São 15h. A Bia te liga por vídeo (pessoas surdas usam muito, porque dá pra ver as mãos e o rosto). Complete com os sinais da caixa.</p>
+  <p class="dica" style="margin:0">TARDE · BEM · CANSADA · FELIZ · OBRIGADO · TCHAU</p></div>
+  <div class="card az" id="dial4">
+    <div class="fala a"><small>BIA</small>OI! BOA <input class="inline" type="text" data-ans="tarde">!</div>
+    <div class="fala b"><small>VOCÊ</small>OI, BIA! BOA TARDE! TUDO <input class="inline" type="text" data-ans="bem">? <i>(cara de pergunta)</i></div>
+    <div class="fala a"><small>BIA</small>TUDO BEM! EU <input class="inline" type="text" data-ans="cansada">. <i>(olhos meio fechados)</i></div>
+    <div class="fala b"><small>VOCÊ</small>EU <input class="inline" type="text" data-ans="feliz">! <i>(sorrindo)</i></div>
+    <div class="fala a"><small>BIA</small><input class="inline" type="text" data-ans="obrigado">! TCHAU!</div>
+    <div class="fala b"><small>VOCÊ</small><input class="inline" type="text" data-ans="tchau">!</div>
+    <p class="fb" id="fb4"></p>
+    <div class="acoes"><button class="btn" data-check="dial4">Conferir</button></div>
+    <p class="dica">Agora sinalize o diálogo inteiro, sem voz, fazendo as duas falas. Lembre do rosto!</p>
+  </div>
+</section>
+
+<!-- EX 5 -->
+<section class="bloco" id="ex5">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">EXPRESSÃO FACIAL</span></div><h2>O rosto <span class="hl">conta</span></h2>
+  <p>O mesmo sinal muda de sentido com o rosto. Leia como a pessoa sinalizou e escolha o que ela quis dizer.</p></div>
+  <div class="card" id="sel5">
+    <div class="q"><p class="enun">1. TUDO BEM com sobrancelhas pra cima e cabeça pra frente</p><select data-ans="Uma pergunta"><option value="">escolha…</option><option>Uma pergunta</option><option>Uma afirmação</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">2. TUDO BEM com rosto neutro e um aceno de cabeça</p><select data-ans="Uma afirmação"><option value="">escolha…</option><option>Uma pergunta</option><option>Uma afirmação</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">3. FELIZ com sorriso grande e movimento maior</p><select data-ans="Muito feliz"><option value="">escolha…</option><option>Um pouco feliz</option><option>Muito feliz</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">4. FELIZ com sorriso pequeno e movimento curto</p><select data-ans="Um pouco feliz"><option value="">escolha…</option><option>Um pouco feliz</option><option>Muito feliz</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">5. FELIZ com cara triste</p><select data-ans="A mensagem fica confusa"><option value="">escolha…</option><option>Muito feliz</option><option>A mensagem fica confusa</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel5">Conferir</button></div>
+    <p class="dica">Desafio do espelho: faça os 5 na frente do espelho e veja se o seu rosto acompanha.</p>
+  </div>
+</section>
+
+<!-- EX 6 -->
+<section class="bloco" id="ex6">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">SINALIZE JUNTO</span></div><h2>Copie <span class="hl">o sinal</span></h2>
+  <p>É o shadowing do Libras: assista ao sinal, pause e faça junto, copiando a mão, o movimento e o rosto. Faça cada um 3 vezes.</p></div>
+  <div class="card az">
+    <div class="sinais">
+      <a href="https://www.spreadthesign.com/pt.br/word/1774/ola/" target="_blank" rel="noopener">OI / OLÁ<span>▶ ver</span></a>
+      <a href="https://www.singlibras.com/dicionario/bom-dia" target="_blank" rel="noopener">BOM DIA<span>▶ ver</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/508/tarde/" target="_blank" rel="noopener">TARDE<span>▶ ver</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/1665/noite/" target="_blank" rel="noopener">NOITE<span>▶ ver</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/23179/tudo-bem/" target="_blank" rel="noopener">TUDO BEM?<span>▶ ver</span></a>
+      <a href="https://www.spreadthesign.com/pt.br/word/10855/tchau/" target="_blank" rel="noopener">TCHAU<span>▶ ver</span></a>
+    </div>
+    <label class="check" style="margin-top:12px"><input type="checkbox" data-save="ex7_ok"> Copiei os 6 sinais, 3 vezes cada</label>
+  </div>
+</section>
+
+<!-- EX 7 -->
+<section class="bloco" id="ex7">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">REGISTRO EM GLOSA</span></div><h2>Bilhete <span class="hl">pra Bia</span></h2>
+  <p>Escreva em glosa (MAIÚSCULAS) o que você sinalizaria pra dar boas-vindas à Bia. Precisa ter:</p></div>
+  <div class="card">
+    <label class="check"><input type="checkbox" data-save="ex8_c1"> um cumprimento certo pra hora</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c2"> como você está</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c3"> seu nome soletrado (com hífens: A-N-A)</label>
+    <p class="rot" style="margin-top:12px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao glosa">OI, BIA! BOA NOITE! EU FELIZ. NOME EU A-N-A. TCHAU!</p>
+    <textarea data-save="ex8_txt" placeholder="Escreva seu bilhete em glosa aqui…"></textarea>
+    <p class="dica">Depois, sinalize o bilhete sem olhar o papel.</p>
+  </div>
+</section>
+
+<!-- EX 8 -->
+<section class="bloco" id="ex8">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 8</span><span class="tag o">VÍDEO</span></div><h2>Sua cena <span class="hl">com a Bia</span></h2>
+  <p>Agora é você na tela! Em Libras, a tarefa é sempre em vídeo.</p></div>
+  <div class="card vi">
+    <p class="rot">VÍDEO · 20 A 30 SEGUNDOS</p>
+    <p>Grave um vídeo se apresentando pra Bia: o cumprimento certo pra hora em que você está gravando, <span class="glosa">TUDO BEM?</span>, <span class="glosa">EU ___</span> com o rosto certo e seu nome soletrado.</p>
+    <p class="dica">Enquadre do peito pra cima, com luz no rosto. A mão precisa aparecer inteira!</p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511963332192?text=Oi!%20Segue%20meu%20v%C3%ADdeo%20da%20Aula%201%20de%20Libras%20JW%20(Ol%C3%A1!)" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_v"> Mandei o vídeo</label>
+  </div>
+  <div class="card az">
+    <p class="rot">BÔNUS · CAÇA AO SINAL</p>
+    <p>Assista ao episódio <b>“Presente”</b>, de <i>Min e as Mãozinhas</i>. A Min leva presentes pros amigos. Toda vez que aparecer <span class="glosa">FELIZ</span> ou <span class="glosa">OBRIGADO</span>, faça o sinal junto!</p>
+    <div class="acoes"><a class="btn" href="https://www.youtube.com/watch?v=Rgphn9dLAz4" target="_blank" rel="noopener">▶ Ver: Min, “Presente”</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_min"> Assisti e cacei os sinais</label>
+  </div>
+  <div class="card vi">
+    <p class="rot">BÔNUS · QUEM MAIS SE APRESENTA?</p>
+    <p><b>Jeová!</b> <span class="hl">“Eu sou Jeová. Esse é o meu nome.”</span> (Isaías 42:8)</p>
+    <p>Assista ao livro de Isaías em Libras no jw.org e procure o capítulo 42. Depois, soletre <span class="glosa">J-E-O-V-Á</span> olhando no espelho.</p>
+    <div class="acoes"><a class="btn" href="https://www.jw.org/bzs/biblioteca/biblia/nwt/Nomes-e-ordem-dos-livros-da-B%C3%ADblia/Isa%C3%ADas/" target="_blank" rel="noopener">▶ Ver Isaías em Libras</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_jw"> Assisti e soletrei J-E-O-V-Á</label>
+  </div>
+  <div class="card">
+    <p class="rot">DESAFIO DA VIDA REAL</p>
+    <p>Até a próxima aula, cumprimente <b>3 pessoas</b> em Libras e ensine o sinal pra elas (vale um irmão ou uma irmã da congregação, a família, o espelho…). Marque aqui:</p>
+    <label class="check"><input type="checkbox" data-save="ex9_d1"> 1ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d2"> 2ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d3"> 3ª pessoa</label>
+  </div>
+</section>
+
+<!-- FIM -->
+<section class="bloco" id="fim">
+  <div class="cab"><div class="tags"><span class="tag o">AUTOAVALIAÇÃO</span></div><h2>Cena <span class="hl">gravada!</span></h2>
+  <p>Marque o que você já consegue fazer sozinha:</p></div>
+  <div class="card rosa-bg">
+    <label class="check"><input type="checkbox" data-save="fim1"> Chamar a atenção de uma pessoa surda do jeito certo</label>
+    <label class="check"><input type="checkbox" data-save="fim2"> Cumprimentar em Libras em qualquer hora do dia</label>
+    <label class="check"><input type="checkbox" data-save="fim3"> Dizer como estou, com as mãos e com o rosto</label>
+    <label class="check"><input type="checkbox" data-save="fim4"> Soletrar meu nome olhando pra pessoa</label>
+    <label class="check"><input type="checkbox" data-save="fim5"> Fazer a cara de pergunta no TUDO BEM?</label>
+    <p style="margin-top:14px"><b>Próxima cena:</b> nome e sinal pessoal. A Bia vai te mostrar o sinal dela, e você vai descobrir como uma pessoa ganha o próprio sinal!</p>
+    <p class="salvo" id="salvo">Suas respostas ficam salvas na sua conta da Clack. Pode fechar e voltar quando quiser!</p>
+  </div>
+</section>
+
+<footer>Clack School | Idiomas · Olá! · Libras · Aula 1 · JW</footer>
+</main>
+
+</template>
 
 <script>
 
-window.initEbookHello=function(store,save){
+window.initEbook_hello_aula1=function(store,save){
 
   // pronúncia (voz do navegador)
   function say(t){
@@ -839,7 +1740,7 @@ window.initEbookHello=function(store,save){
   });
 };
 
-window.initEbookHelloJW=function(store,save){
+window.initEbook_hello_aula1_jw=function(store,save){
 
   // pronúncia (voz do navegador)
   function say(t){
@@ -915,8 +1816,273 @@ window.initEbookHelloJW=function(store,save){
     });
   });
 };
+
+window.initEbook_hola_aula1=function(store,save){
+
+  // pronúncia (voz do navegador)
+  function say(t){
+    try{
+      if(!('speechSynthesis' in window)){return}
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=0.85;
+      var v=speechSynthesis.getVoices().filter(function(x){return /^es/i.test(x.lang)});
+      if(v.length)u.voice=v[0];
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.ouvir');if(b){e.preventDefault();say(b.getAttribute('data-say'))}
+  });
+
+  // alfabeto
+  var L=[['A','A'],['B','BÊ'],['C','SÊ'],['D','DÊ'],['E','Ê'],['F','ÊFE'],['G','RRÊ',1],['H','ÁTCHE',1],['I','I'],['J','RRÔTA',1],['K','CÁ'],['L','ÊLE'],['M','ÊME'],['N','ÊNE'],['Ñ','ÊNHE',1],['O','Ô'],['P','PÊ'],['Q','CU'],['R','ÉRRE'],['S','ÊSE'],['T','TÊ'],['U','U'],['V','ÚBE',1],['W','ÚBE DÔBLE'],['X','ÊQUIS'],['Y','IÊ'],['Z','SÊTA']];
+  var LN={'A':'a','B':'be','C':'ce','D':'de','E':'e','F':'efe','G':'ge','H':'hache','I':'i','J':'jota','K':'ka','L':'ele','M':'eme','N':'ene','Ñ':'eñe','O':'o','P':'pe','Q':'cu','R':'erre','S':'ese','T':'te','U':'u','V':'uve','W':'uve doble','X':'equis','Y':'ye','Z':'zeta'};
+  var al=document.getElementById('alfabeto');
+  L.forEach(function(x){var d=document.createElement('button');d.type='button';d.className='letra'+(x[2]?' ok':'');d.style.border='0';d.style.cursor='pointer';d.style.fontFamily='inherit';d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.setAttribute('aria-label','Ouvir a letra '+x[0]);d.onclick=function(){say(LN[x[0]])};al.appendChild(d)});
+
+  // ex1 quiz
+  var Q1=[['Sua chefe, às 8h da manhã','Buenos días',['Buenos días','Buenas noches','Bueno día']],
+          ['Chegando num jantar às 20h','Buenas noches',['Buenas tardes','Buenas noches','Buenos días']],
+          ['Uma reunião às 15h','Buenas tardes',['Buenos días','Buenas tardes','Buenas noches']],
+          ['Indo dormir','Buenas noches',['Buenas tardes','Buenas noches','Buenos días']],
+          ['Uma amiga, a qualquer hora','¡Hola!',['¡Hola!','Buenas noches','Buenas tardes']],
+          ['Saindo do escritório às 18h','¡Chau!',['Buenos días','¡Chau!','¡Hola!']]];
+  var q1=document.getElementById('quiz1');
+  Q1.forEach(function(q,i){
+    var w=document.createElement('div');w.className='q';
+    w.innerHTML='<p class="enun">'+(i+1)+'. '+q[0]+'</p><div class="opcoes"></div><p class="fb"></p>';
+    var op=w.querySelector('.opcoes'),fb=w.querySelector('.fb');
+    q[2].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;
+      b.onclick=function(){op.querySelectorAll('button').forEach(function(x){x.className=''});
+        if(o===q[1]){b.className='certo';fb.className='fb ok';fb.textContent='Isso! 👏'}else{b.className='errado';fb.className='fb no';fb.textContent='Quase! Pensa na hora do dia.'}
+        store['ex1_'+i]=o;save()};
+      if(store['ex1_'+i]===o){b.className=(o===q[1])?'certo':'errado'}
+      op.appendChild(b)});
+    q1.appendChild(w)});
+
+  // ex5 letras especiais
+  var W5=[['jueves','J','RR aspirado'],['gente','G','RR aspirado'],['hola','H','muda'],['mañana','Ñ','NH'],['Valencia','V','igual ao B'],['zapato','Z','S']];
+  var fam=['RR aspirado','muda','NH','igual ao B','S'];
+  var f5=document.getElementById('fam5');
+  W5.forEach(function(w){var d=document.createElement('div');d.className='q';
+    d.innerHTML='<p class="enun">'+w[0].replace(new RegExp(w[1],'i'),function(m){return '<b class="vinho-t" style="text-decoration:underline">'+m+'</b>'})+' <button class="ouvir" data-say="'+w[0]+'">▶</button></p><select data-ans="'+w[2]+'"><option value="">som…</option>'+fam.map(function(f){return '<option>'+f+'</option>'}).join('')+'</select><p class="fb"></p>';
+    f5.appendChild(d)});
+
+  // salvar campos
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){store[k]=el.type==='checkbox'?el.checked:el.value;save()});
+  });
+  document.querySelectorAll('select[data-ans], input[data-ans]').forEach(function(el,i){
+    var k='ans_'+i; if(store[k])el.value=store[k];
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){store[k]=el.value;save()});
+  });
+
+  // conferir
+  function norm(s){return (s||'').toLowerCase().replace(/[!?.,¡¿]/g,'').trim()}
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=document.getElementById(btn.getAttribute('data-check'));var ok=0,tot=0;
+      box.querySelectorAll('[data-ans]').forEach(function(el){tot++;
+        var right=norm(el.value)===norm(el.getAttribute('data-ans'));if(right)ok++;
+        el.style.borderColor=right?'#2E7D4F':'#56061D';el.style.background=right?'#E3F2E8':'#F7E1E5';
+        var fb=el.parentNode.querySelector('.fb');
+        if(fb&&el.tagName==='SELECT'){fb.className='fb '+(right?'ok':'no');fb.textContent=right?'Certinho!':'Tenta de novo 😉'}
+      });
+      var gfb=box.querySelector('#fb4');if(gfb){gfb.className='fb '+(ok===tot?'ok':'no');gfb.textContent=ok+' de '+tot+' certas'+(ok===tot?'! Arrasou!':'. Ouve de novo e tenta!')}
+    });
+  });
+};
+
+window.initEbook_hola_aula1_jw=function(store,save){
+
+  // pronúncia (voz do navegador)
+  function say(t){
+    try{
+      if(!('speechSynthesis' in window)){return}
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=0.85;
+      var v=speechSynthesis.getVoices().filter(function(x){return /^es/i.test(x.lang)});
+      if(v.length)u.voice=v[0];
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.ouvir');if(b){e.preventDefault();say(b.getAttribute('data-say'))}
+  });
+
+  // alfabeto
+  var L=[['A','A'],['B','BÊ'],['C','SÊ'],['D','DÊ'],['E','Ê'],['F','ÊFE'],['G','RRÊ',1],['H','ÁTCHE',1],['I','I'],['J','RRÔTA',1],['K','CÁ'],['L','ÊLE'],['M','ÊME'],['N','ÊNE'],['Ñ','ÊNHE',1],['O','Ô'],['P','PÊ'],['Q','CU'],['R','ÉRRE'],['S','ÊSE'],['T','TÊ'],['U','U'],['V','ÚBE',1],['W','ÚBE DÔBLE'],['X','ÊQUIS'],['Y','IÊ'],['Z','SÊTA']];
+  var LN={'A':'a','B':'be','C':'ce','D':'de','E':'e','F':'efe','G':'ge','H':'hache','I':'i','J':'jota','K':'ka','L':'ele','M':'eme','N':'ene','Ñ':'eñe','O':'o','P':'pe','Q':'cu','R':'erre','S':'ese','T':'te','U':'u','V':'uve','W':'uve doble','X':'equis','Y':'ye','Z':'zeta'};
+  var al=document.getElementById('alfabeto');
+  L.forEach(function(x){var d=document.createElement('button');d.type='button';d.className='letra'+(x[2]?' ok':'');d.style.border='0';d.style.cursor='pointer';d.style.fontFamily='inherit';d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.setAttribute('aria-label','Ouvir a letra '+x[0]);d.onclick=function(){say(LN[x[0]])};al.appendChild(d)});
+
+  // ex1 quiz
+  var Q1=[['Sua chefe, às 8h da manhã','Buenos días',['Buenos días','Buenas noches','Bueno día']],
+          ['Chegando na reunião de quinta, às 19h30','Buenas noches',['Buenas tardes','Buenas noches','Buenos días']],
+          ['Encontrando uma irmã na asamblea, às 14h','Buenas tardes',['Buenos días','Buenas tardes','Buenas noches']],
+          ['O grupo de predicación, sábado às 9h','Buenos días',['Buenas tardes','Buenas noches','Buenos días']],
+          ['Uma amiga, a qualquer hora','¡Hola!',['¡Hola!','Buenas noches','Buenas tardes']],
+          ['Saindo da reunião, às 21h30','Buenas noches',['Buenos días','¡Hola!','Buenas noches']]];
+  var q1=document.getElementById('quiz1');
+  Q1.forEach(function(q,i){
+    var w=document.createElement('div');w.className='q';
+    w.innerHTML='<p class="enun">'+(i+1)+'. '+q[0]+'</p><div class="opcoes"></div><p class="fb"></p>';
+    var op=w.querySelector('.opcoes'),fb=w.querySelector('.fb');
+    q[2].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;
+      b.onclick=function(){op.querySelectorAll('button').forEach(function(x){x.className=''});
+        if(o===q[1]){b.className='certo';fb.className='fb ok';fb.textContent='Isso! 👏'}else{b.className='errado';fb.className='fb no';fb.textContent='Quase! Pensa na hora do dia.'}
+        store['ex1_'+i]=o;save()};
+      if(store['ex1_'+i]===o){b.className=(o===q[1])?'certo':'errado'}
+      op.appendChild(b)});
+    q1.appendChild(w)});
+
+  // ex5 letras especiais
+  var W5=[['jueves','J','RR aspirado'],['gente','G','RR aspirado'],['hola','H','muda'],['mañana','Ñ','NH'],['Valencia','V','igual ao B'],['zapato','Z','S']];
+  var fam=['RR aspirado','muda','NH','igual ao B','S'];
+  var f5=document.getElementById('fam5');
+  W5.forEach(function(w){var d=document.createElement('div');d.className='q';
+    d.innerHTML='<p class="enun">'+w[0].replace(new RegExp(w[1],'i'),function(m){return '<b class="vinho-t" style="text-decoration:underline">'+m+'</b>'})+' <button class="ouvir" data-say="'+w[0]+'">▶</button></p><select data-ans="'+w[2]+'"><option value="">som…</option>'+fam.map(function(f){return '<option>'+f+'</option>'}).join('')+'</select><p class="fb"></p>';
+    f5.appendChild(d)});
+
+  // salvar campos
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){store[k]=el.type==='checkbox'?el.checked:el.value;save()});
+  });
+  document.querySelectorAll('select[data-ans], input[data-ans]').forEach(function(el,i){
+    var k='ans_'+i; if(store[k])el.value=store[k];
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){store[k]=el.value;save()});
+  });
+
+  // conferir
+  function norm(s){return (s||'').toLowerCase().replace(/[!?.,¡¿]/g,'').trim()}
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=document.getElementById(btn.getAttribute('data-check'));var ok=0,tot=0;
+      box.querySelectorAll('[data-ans]').forEach(function(el){tot++;
+        var right=norm(el.value)===norm(el.getAttribute('data-ans'));if(right)ok++;
+        el.style.borderColor=right?'#2E7D4F':'#56061D';el.style.background=right?'#E3F2E8':'#F7E1E5';
+        var fb=el.parentNode.querySelector('.fb');
+        if(fb&&el.tagName==='SELECT'){fb.className='fb '+(right?'ok':'no');fb.textContent=right?'Certinho!':'Tenta de novo 😉'}
+      });
+      var gfb=box.querySelector('#fb4');if(gfb){gfb.className='fb '+(ok===tot?'ok':'no');gfb.textContent=ok+' de '+tot+' certas'+(ok===tot?'! Arrasou!':'. Ouve de novo e tenta!')}
+    });
+  });
+};
+
+window.initEbook_ola_aula1=function(store,save){
+
+  // alfabeto
+  var MOV={'H':1,'J':1,'K':1,'X':1,'Y':1,'Z':1,'Ç':1};
+  var al=document.getElementById('alfabeto');
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZÇ'.split('').forEach(function(c){var d=document.createElement('div');d.className='letra'+(MOV[c]?' ok':'');d.innerHTML='<b>'+c+'</b><span>'+(MOV[c]?'mexe':'parada')+'</span>';al.appendChild(d)});
+
+  // ex1 quiz
+  var Q1=[['A Bia, regando as plantas às 8h','BOM DIA',['BOM DIA','BOA NOITE','TCHAU']],
+          ['Chegando no aniversário da Bia às 20h','BOA NOITE',['BOA TARDE','BOA NOITE','BOM DIA']],
+          ['O porteiro surdo, às 15h','BOA TARDE',['BOM DIA','BOA TARDE','BOA NOITE']],
+          ['Uma amiga surda, a qualquer hora','OI',['OI','BOA NOITE','BOA TARDE']],
+          ['Logo depois do oi, querendo saber como ela está','TUDO BEM?',['TCHAU','TUDO BEM?','OBRIGADO']],
+          ['Saindo da casa da Bia','TCHAU',['BOM DIA','TCHAU','OI']]];
+  var q1=document.getElementById('quiz1');
+  Q1.forEach(function(q,i){
+    var w=document.createElement('div');w.className='q';
+    w.innerHTML='<p class="enun">'+(i+1)+'. '+q[0]+'</p><div class="opcoes"></div><p class="fb"></p>';
+    var op=w.querySelector('.opcoes'),fb=w.querySelector('.fb');
+    q[2].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;
+      b.onclick=function(){op.querySelectorAll('button').forEach(function(x){x.className=''});
+        if(o===q[1]){b.className='certo';fb.className='fb ok';fb.textContent='Isso! 👏 Agora faça o sinal.'}else{b.className='errado';fb.className='fb no';fb.textContent='Quase! Pensa na hora e na situação.'}
+        store['ex1_'+i]=o;save()};
+      if(store['ex1_'+i]===o){b.className=(o===q[1])?'certo':'errado'}
+      op.appendChild(b)});
+    q1.appendChild(w)});
+
+  // salvar campos
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){store[k]=el.type==='checkbox'?el.checked:el.value;save()});
+  });
+  document.querySelectorAll('select[data-ans], input[data-ans]').forEach(function(el,i){
+    var k='ans_'+i; if(store[k])el.value=store[k];
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){store[k]=el.value;save()});
+  });
+
+  // conferir
+  function norm(s){return (s||'').toLowerCase().replace(/[!?.,¡¿]/g,'').trim()}
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=document.getElementById(btn.getAttribute('data-check'));var ok=0,tot=0;
+      box.querySelectorAll('[data-ans]').forEach(function(el){tot++;
+        var right=norm(el.value)===norm(el.getAttribute('data-ans'));if(right)ok++;
+        el.style.borderColor=right?'#2E7D4F':'#56061D';el.style.background=right?'#E3F2E8':'#F7E1E5';
+        var fb=el.parentNode.querySelector('.fb');
+        if(fb&&el.tagName==='SELECT'){fb.className='fb '+(right?'ok':'no');fb.textContent=right?'Certinho!':'Tenta de novo 😉'}
+      });
+      var gfb=box.querySelector('#fb4');if(gfb){gfb.className='fb '+(ok===tot?'ok':'no');gfb.textContent=ok+' de '+tot+' certas'+(ok===tot?'! Arrasou!':'. Confere a caixa e tenta de novo!')}
+    });
+  });
+};
+
+window.initEbook_ola_aula1_jw=function(store,save){
+
+  // alfabeto
+  var MOV={'H':1,'J':1,'K':1,'X':1,'Y':1,'Z':1,'Ç':1};
+  var al=document.getElementById('alfabeto');
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZÇ'.split('').forEach(function(c){var d=document.createElement('div');d.className='letra'+(MOV[c]?' ok':'');d.innerHTML='<b>'+c+'</b><span>'+(MOV[c]?'mexe':'parada')+'</span>';al.appendChild(d)});
+
+  // ex1 quiz
+  var Q1=[['A Bia, regando as plantas às 8h','BOM DIA',['BOM DIA','BOA NOITE','TCHAU']],
+          ['Chegando na reunião no Salão do Reino às 19h30','BOA NOITE',['BOA TARDE','BOA NOITE','BOM DIA']],
+          ['Uma irmã surda, na assembleia, às 15h','BOA TARDE',['BOM DIA','BOA TARDE','BOA NOITE']],
+          ['Uma moradora surda abre a porta na pregação, a qualquer hora','OI',['OI','BOA NOITE','BOA TARDE']],
+          ['Logo depois do oi, querendo saber como ela está','TUDO BEM?',['TCHAU','TUDO BEM?','OBRIGADO']],
+          ['Saindo da casa da Bia','TCHAU',['BOM DIA','TCHAU','OI']]];
+  var q1=document.getElementById('quiz1');
+  Q1.forEach(function(q,i){
+    var w=document.createElement('div');w.className='q';
+    w.innerHTML='<p class="enun">'+(i+1)+'. '+q[0]+'</p><div class="opcoes"></div><p class="fb"></p>';
+    var op=w.querySelector('.opcoes'),fb=w.querySelector('.fb');
+    q[2].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;
+      b.onclick=function(){op.querySelectorAll('button').forEach(function(x){x.className=''});
+        if(o===q[1]){b.className='certo';fb.className='fb ok';fb.textContent='Isso! 👏 Agora faça o sinal.'}else{b.className='errado';fb.className='fb no';fb.textContent='Quase! Pensa na hora e na situação.'}
+        store['ex1_'+i]=o;save()};
+      if(store['ex1_'+i]===o){b.className=(o===q[1])?'certo':'errado'}
+      op.appendChild(b)});
+    q1.appendChild(w)});
+
+  // salvar campos
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){store[k]=el.type==='checkbox'?el.checked:el.value;save()});
+  });
+  document.querySelectorAll('select[data-ans], input[data-ans]').forEach(function(el,i){
+    var k='ans_'+i; if(store[k])el.value=store[k];
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){store[k]=el.value;save()});
+  });
+
+  // conferir
+  function norm(s){return (s||'').toLowerCase().replace(/[!?.,¡¿]/g,'').trim()}
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=document.getElementById(btn.getAttribute('data-check'));var ok=0,tot=0;
+      box.querySelectorAll('[data-ans]').forEach(function(el){tot++;
+        var right=norm(el.value)===norm(el.getAttribute('data-ans'));if(right)ok++;
+        el.style.borderColor=right?'#2E7D4F':'#56061D';el.style.background=right?'#E3F2E8':'#F7E1E5';
+        var fb=el.parentNode.querySelector('.fb');
+        if(fb&&el.tagName==='SELECT'){fb.className='fb '+(right?'ok':'no');fb.textContent=right?'Certinho!':'Tenta de novo 😉'}
+      });
+      var gfb=box.querySelector('#fb4');if(gfb){gfb.className='fb '+(ok===tot?'ok':'no');gfb.textContent=ok+' de '+tot+' certas'+(ok===tot?'! Arrasou!':'. Confere a caixa e tenta de novo!')}
+    });
+  });
+};
 </script>
-<script src="config.js?v=9"></script>
-<script type="module" src="app.js?v=9"></script>
+<script src="config.js?v=10"></script>
+<script src="catalogo.js?v=10"></script>
+<script type="module" src="app.js?v=10"></script>
 </body>
 </html>

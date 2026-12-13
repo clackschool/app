@@ -1,0 +1,483 @@
+// App das alunas · Clack School
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {
+  getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
+  signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification,
+  sendPasswordResetEmail, signOut
+} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {
+  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, serverTimestamp, query, where
+} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const $ = (id) => document.getElementById(id);
+const TELAS = ['carregando', 'config', 'login', 'verificar', 'bloqueada', 'inicio', 'admin', 'ebook'];
+function mostrar(nome) {
+  TELAS.forEach((t) => { $('tela-' + t).hidden = t !== nome; });
+  window.scrollTo(0, 0);
+}
+
+// ---------- catálogo de cadernos ----------
+const EBOOKS = {
+  'hello-aula1': {
+    titulo: 'Hello! · Aula 1',
+    sub: 'Alfabeto e cumprimentos',
+    idioma: 'Inglês · Módulo 1',
+    capa: '#669BBC',
+    capaTexto: 'Hello!',
+    total: 50, // número aproximado de respostas do caderno, pra barra de progresso
+    init: () => window.initEbookHello,
+  },
+};
+const ROTULOS_HELLO = {
+  ex2_1: 'Ex. 2 · How is Emily on Monday?',
+  ex2_2: 'Ex. 2 · Who does she meet on Tuesday?',
+  ex2_3: 'Ex. 2 · What does she say at the party?',
+  ex2_4: 'Ex. 2 · When does she say "Good night"? Why?',
+  ex2_5: 'Ex. 2 · O que mudou na Emily (e em você)?',
+  ex8_txt: 'Ex. 8 · Mensagem pra colega nova',
+};
+
+// ---------- configuração ----------
+const cfg = window.CLACK_FIREBASE_CONFIG || {};
+const ADMIN = (window.CLACK_ADMIN_EMAIL || '').toLowerCase();
+if (!cfg.apiKey || cfg.COLE_AQUI) {
+  mostrar('config');
+  throw new Error('Falta a configuração do Firebase em config.js');
+}
+const app = initializeApp(cfg);
+const auth = getAuth(app);
+auth.languageCode = 'pt';
+const db = getFirestore(app);
+
+let usuaria = null;     // usuário do Firebase
+let ficha = null;       // dados da aluna (alunas/{email})
+let ehAdmin = false;
+let ehProf = false;     // professora cadastrada
+let fichaProf = null;
+let painel = 'admin';   // 'admin' ou 'prof'
+const cadernos = {};    // ebookId -> { store, iniciado }
+
+$('linkZap').href = 'https://wa.me/' + (window.CLACK_WHATSAPP || '') + '?text=' +
+  encodeURIComponent('Oi! Quero acesso ao app da Clack.');
+
+// ---------- mensagens em português ----------
+function erroPT(e) {
+  const c = (e && e.code) || '';
+  const m = {
+    'auth/invalid-email': 'Esse e-mail não parece certo. Confere?',
+    'auth/missing-password': 'Faltou a senha.',
+    'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
+    'auth/email-already-in-use': 'Esse e-mail já tem conta. Use "Já tenho senha".',
+    'auth/invalid-credential': 'E-mail ou senha não conferem. Tenta de novo ou use "Esqueci minha senha".',
+    'auth/wrong-password': 'Senha errada. Tenta de novo ou use "Esqueci minha senha".',
+    'auth/user-not-found': 'Não achamos esse e-mail. É seu primeiro acesso?',
+    'auth/too-many-requests': 'Muitas tentativas. Espera uns minutinhos e tenta de novo.',
+    'auth/popup-closed-by-user': 'A janela do Google fechou antes de terminar. Tenta de novo.',
+    'auth/network-request-failed': 'Parece que a internet caiu. Confere a conexão.',
+    'auth/unauthorized-domain': 'Este endereço ainda não foi autorizado no Firebase.',
+  };
+  return m[c] || 'Algo deu errado. Tenta de novo daqui a pouco.';
+}
+function aviso(el, texto, tipo) {
+  el.textContent = texto;
+  el.className = 'msg ' + (tipo || 'erro');
+  el.hidden = !texto;
+}
+
+// ---------- login ----------
+let modo = 'entrar';
+function setModo(m) {
+  modo = m;
+  $('abaEntrar').classList.toggle('on', m === 'entrar');
+  $('abaPrimeiro').classList.toggle('on', m === 'primeiro');
+  $('abaEntrar').setAttribute('aria-selected', m === 'entrar');
+  $('abaPrimeiro').setAttribute('aria-selected', m === 'primeiro');
+  $('btnEmail').textContent = m === 'entrar' ? 'Entrar' : 'Criar minha senha';
+  $('senha').autocomplete = m === 'entrar' ? 'current-password' : 'new-password';
+  aviso($('msgLogin'), '');
+}
+$('abaEntrar').onclick = () => setModo('entrar');
+$('abaPrimeiro').onclick = () => setModo('primeiro');
+
+$('btnGoogle').onclick = async () => {
+  aviso($('msgLogin'), '');
+  const prov = new GoogleAuthProvider();
+  prov.setCustomParameters({ prompt: 'select_account' });
+  try {
+    await signInWithPopup(auth, prov);
+  } catch (e) {
+    if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
+      await signInWithRedirect(auth, prov);
+    } else {
+      aviso($('msgLogin'), erroPT(e));
+    }
+  }
+};
+
+$('formEmail').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const email = $('email').value.trim();
+  const senha = $('senha').value;
+  aviso($('msgLogin'), '');
+  $('btnEmail').disabled = true;
+  try {
+    if (modo === 'entrar') {
+      await signInWithEmailAndPassword(auth, email, senha);
+    } else {
+      const cred = await createUserWithEmailAndPassword(auth, email, senha);
+      await sendEmailVerification(cred.user);
+    }
+  } catch (e) {
+    aviso($('msgLogin'), erroPT(e));
+  } finally {
+    $('btnEmail').disabled = false;
+  }
+};
+
+$('btnEsqueci').onclick = async () => {
+  const email = $('email').value.trim();
+  if (!email) { aviso($('msgLogin'), 'Escreve seu e-mail no campo acima e toca de novo em "Esqueci minha senha".'); return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    aviso($('msgLogin'), 'Pronto! Mandamos um link pra criar uma senha nova. Olha no spam também.', 'ok');
+  } catch (e) {
+    aviso($('msgLogin'), erroPT(e));
+  }
+};
+
+document.querySelectorAll('[data-sair]').forEach((b) => { b.onclick = () => signOut(auth); });
+
+// ---------- confirmar e-mail ----------
+$('btnReenviar').onclick = async () => {
+  try {
+    await sendEmailVerification(auth.currentUser);
+    aviso($('msgVerificar'), 'Mandamos de novo! Olha no spam também.', 'ok');
+  } catch (e) { aviso($('msgVerificar'), erroPT(e)); }
+};
+$('btnJaConfirmei').onclick = async () => {
+  await auth.currentUser.reload();
+  if (auth.currentUser.emailVerified) {
+    await auth.currentUser.getIdToken(true);
+    entrar(auth.currentUser);
+  } else {
+    aviso($('msgVerificar'), 'Ainda não chegou a confirmação. Toca no link do e-mail e tenta de novo.');
+  }
+};
+$('btnTentarDeNovo').onclick = () => { if (auth.currentUser) entrar(auth.currentUser); };
+
+// ---------- estado de login ----------
+onAuthStateChanged(auth, (u) => {
+  usuaria = u;
+  if (!u) { ficha = null; ehAdmin = false; ehProf = false; fichaProf = null; mostrar('login'); return; }
+  entrar(u);
+});
+
+async function entrar(u) {
+  if (!u.emailVerified) {
+    $('emailVerificar').textContent = u.email;
+    mostrar('verificar');
+    return;
+  }
+  const email = (u.email || '').toLowerCase();
+  ehAdmin = email === ADMIN;
+  mostrar('carregando');
+  ficha = null;
+  try {
+    const snap = await getDoc(doc(db, 'alunas', email));
+    if (snap.exists()) ficha = snap.data();
+  } catch (e) { /* sem permissão = não liberada */ }
+  fichaProf = null;
+  try {
+    const sp = await getDoc(doc(db, 'professoras', email));
+    if (sp.exists()) fichaProf = sp.data();
+  } catch (e) { /* não é professora */ }
+  ehProf = !!fichaProf;
+
+  if (!ficha && !ehAdmin && ehProf) { abrirPainel('prof'); return; }
+  if (!ficha && !ehAdmin) {
+    $('emailBloqueado').textContent = u.email;
+    mostrar('bloqueada');
+    return;
+  }
+  if (ficha && !ehAdmin) {
+    updateDoc(doc(db, 'alunas', email), { uid: u.uid, ultimoAcesso: serverTimestamp() }).catch(() => {});
+  }
+  abrirInicio();
+}
+
+// ---------- início ----------
+async function abrirInicio() {
+  const nome = (ficha && ficha.nome) || (fichaProf && fichaProf.nome) || (usuaria.displayName || '').split(' ')[0] || 'aluna';
+  $('nomeAluna').textContent = nome.split(' ')[0];
+  $('btnAdmin').hidden = !ehAdmin;
+  $('btnProf').hidden = !ehProf;
+  $('avisoAdmin').hidden = !((ehAdmin || ehProf) && !ficha);
+  const ids = (ficha && Array.isArray(ficha.ebooks) && ficha.ebooks.length) ? ficha.ebooks : Object.keys(EBOOKS);
+  const lista = $('listaEbooks');
+  lista.innerHTML = '';
+  for (const id of ids) {
+    const e = EBOOKS[id];
+    if (!e) continue;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ebook-card';
+    b.innerHTML =
+      '<span class="capinha" style="background:' + e.capa + '">' + e.capaTexto + '</span>' +
+      '<span style="flex:1"><small>' + e.idioma + '</small><b>' + e.titulo + '</b>' +
+      '<span style="display:block;font-weight:600">' + e.sub + '</span>' +
+      '<span class="barra"><i></i></span><span class="prog">Carregando…</span></span>';
+    b.onclick = () => abrirEbook(id);
+    lista.appendChild(b);
+    carregarCaderno(id).then((store) => {
+      const n = contar(store);
+      const pct = Math.min(100, Math.round((n / e.total) * 100));
+      b.querySelector('.barra i').style.width = pct + '%';
+      b.querySelector('.prog').textContent = n ? (n + ' respostas salvas') : 'Ainda não começou. Bora?';
+    });
+  }
+  mostrar('inicio');
+}
+function contar(store) {
+  return Object.keys(store || {}).filter((k) => {
+    const v = store[k];
+    return v === true || (typeof v === 'string' && v.trim() !== '');
+  }).length;
+}
+
+// ---------- caderno: carregar e salvar ----------
+function chaveLocal(id) { return 'clack_' + id + '_' + (usuaria ? usuaria.uid : 'anon'); }
+async function carregarCaderno(id) {
+  if (cadernos[id]) return cadernos[id].store;
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem(chaveLocal(id)) || '{}'); } catch (e) { store = {}; }
+  if (ficha) {
+    try {
+      const snap = await getDoc(doc(db, 'usuarias', usuaria.uid, 'ebooks', id));
+      if (snap.exists() && snap.data().campos) store = Object.assign(store, snap.data().campos);
+    } catch (e) { /* fica com a cópia do aparelho */ }
+  }
+  cadernos[id] = { store, iniciado: false };
+  return store;
+}
+
+let timer = null;
+function salvar(id) {
+  const c = cadernos[id];
+  try { localStorage.setItem(chaveLocal(id), JSON.stringify(c.store)); } catch (e) {}
+  if (!ficha) { $('statusSalvo').textContent = 'Salvo neste aparelho'; return; }
+  $('statusSalvo').textContent = 'Salvando…';
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    try {
+      await setDoc(doc(db, 'usuarias', usuaria.uid, 'ebooks', id),
+        { campos: c.store, email: (usuaria.email || '').toLowerCase(), atualizadoEm: serverTimestamp() }, { merge: true });
+      $('statusSalvo').textContent = 'Salvo ✓';
+    } catch (e) {
+      $('statusSalvo').textContent = 'Sem internet · salvo no aparelho';
+    }
+  }, 700);
+}
+
+async function abrirEbook(id) {
+  const store = await carregarCaderno(id);
+  const c = cadernos[id];
+  if (!c.iniciado) {
+    const init = EBOOKS[id].init();
+    init(store, () => salvar(id));
+    c.iniciado = true;
+  }
+  $('statusSalvo').textContent = ficha ? 'Salvo ✓' : 'Salvo neste aparelho';
+  mostrar('ebook');
+}
+$('btnVoltarEbook').onclick = () => abrirInicio();
+window.addEventListener('beforeunload', () => {
+  Object.keys(cadernos).forEach((id) => {
+    try { localStorage.setItem(chaveLocal(id), JSON.stringify(cadernos[id].store)); } catch (e) {}
+  });
+});
+
+// ---------- área da Clack (dona) e das professoras ----------
+let professoras = []; // [{email, nome}]
+function abrirPainel(qual) {
+  painel = qual;
+  const dona = qual === 'admin';
+  $('abasAdmin').hidden = !dona;
+  $('formAdd').hidden = !dona;
+  $('tituloAdmin').innerHTML = dona ? 'Liberar <span class="hl">alunas</span>' : 'Suas <span class="hl">alunas</span>';
+  $('textoAdmin').textContent = dona
+    ? 'Só entra no app quem estiver nesta lista. Quando a aluna sair da escola, é só tirar o acesso.'
+    : 'Aqui aparecem as alunas que a Clack colocou com você. Toque em "Ver respostas" pra acompanhar o caderno de cada uma.';
+  $('btnVoltarAdmin').textContent = (dona || ficha) ? '← Início' : 'Sair';
+  trocarAba('alunas');
+  mostrar('admin');
+}
+$('btnAdmin').onclick = () => abrirPainel('admin');
+$('btnProf').onclick = () => abrirPainel('prof');
+$('btnVoltarAdmin').onclick = () => {
+  if (painel === 'prof' && !ficha && !ehAdmin) { signOut(auth); return; }
+  abrirInicio();
+};
+function trocarAba(aba) {
+  $('abaAlunas').classList.toggle('on', aba === 'alunas');
+  $('abaProfs').classList.toggle('on', aba === 'profs');
+  $('secAlunas').hidden = aba !== 'alunas';
+  $('secProfs').hidden = aba !== 'profs';
+  if (aba === 'alunas') carregarProfs().then(listarAlunas);
+  else carregarProfs().then(listarProfs);
+}
+$('abaAlunas').onclick = () => trocarAba('alunas');
+$('abaProfs').onclick = () => trocarAba('profs');
+
+async function carregarProfs() {
+  if (painel !== 'admin') return;
+  professoras = [];
+  try {
+    const sn = await getDocs(collection(db, 'professoras'));
+    sn.forEach((d) => professoras.push({ email: d.id, ...d.data() }));
+    professoras.sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  } catch (e) {}
+  const sel = $('addProf');
+  sel.innerHTML = '<option value="">sem professora ainda</option>' +
+    professoras.map((p) => '<option value="' + esc(p.email) + '">' + esc(p.nome || p.email) + '</option>').join('');
+}
+function nomeProf(email) {
+  const p = professoras.find((x) => x.email === email);
+  return p ? (p.nome || p.email) : email;
+}
+
+$('formAdd').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const nome = $('addNome').value.trim();
+  const email = $('addEmail').value.trim().toLowerCase();
+  const professora = $('addProf').value;
+  if (!nome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    aviso($('msgAdd'), 'Preenche o nome e um e-mail válido.');
+    return;
+  }
+  try {
+    await setDoc(doc(db, 'alunas', email), { nome, professora, ebooks: ['hello-aula1'], criadoEm: serverTimestamp() }, { merge: true });
+    aviso($('msgAdd'), nome + ' foi liberada! Ela já pode entrar no app com ' + email + '.', 'ok');
+    $('addNome').value = ''; $('addEmail').value = ''; $('addProf').value = '';
+    listarAlunas();
+  } catch (e) {
+    aviso($('msgAdd'), 'Não deu pra liberar. Confere se você entrou com ' + ADMIN + '.');
+  }
+};
+
+$('formProf').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const nome = $('profNome').value.trim();
+  const email = $('profEmail').value.trim().toLowerCase();
+  if (!nome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    aviso($('msgProf'), 'Preenche o nome e um e-mail válido.');
+    return;
+  }
+  try {
+    await setDoc(doc(db, 'professoras', email), { nome, criadoEm: serverTimestamp() }, { merge: true });
+    aviso($('msgProf'), nome + ' foi cadastrada! Ela entra no app com ' + email + ' e vê as alunas que você colocar com ela.', 'ok');
+    $('profNome').value = ''; $('profEmail').value = '';
+    await carregarProfs(); listarProfs();
+  } catch (e) {
+    aviso($('msgProf'), 'Não deu pra cadastrar. Tenta de novo.');
+  }
+};
+
+function dataBR(ts) {
+  if (!ts || !ts.toDate) return 'ainda não entrou';
+  const d = ts.toDate();
+  return 'último acesso ' + d.toLocaleDateString('pt-BR') + ' às ' +
+    d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function botaoTirar(btn, rotulo, acao) {
+  btn.onclick = async () => {
+    if (!btn.classList.contains('sim')) {
+      btn.classList.add('sim');
+      btn.textContent = 'Confirmar: ' + rotulo;
+      setTimeout(() => { btn.classList.remove('sim'); btn.textContent = 'Tirar acesso'; }, 5000);
+      return;
+    }
+    try { await acao(); } catch (e) { btn.textContent = 'Não deu. Tenta de novo.'; }
+  };
+}
+
+async function listarProfs() {
+  const box = $('listaProfs');
+  box.innerHTML = '';
+  if (!professoras.length) { box.innerHTML = '<p>Nenhuma professora cadastrada ainda.</p>'; return; }
+  for (const p of professoras) {
+    const el = document.createElement('div');
+    el.className = 'aluna';
+    el.innerHTML = '<div class="linha1"><div><b>' + esc(p.nome || p.email) + '</b><small>' + esc(p.email) + '</small></div></div>' +
+      '<div class="acoes"><button type="button" class="mini perigo">Tirar acesso</button></div>';
+    botaoTirar(el.querySelector('.perigo'), 'tirar o acesso de ' + (p.nome || p.email), async () => {
+      await deleteDoc(doc(db, 'professoras', p.email));
+      await carregarProfs(); listarProfs();
+    });
+    box.appendChild(el);
+  }
+}
+
+async function listarAlunas() {
+  const box = $('listaAlunas');
+  box.innerHTML = '<p>Carregando…</p>';
+  let snaps;
+  const meuEmail = (usuaria.email || '').toLowerCase();
+  try {
+    snaps = painel === 'admin'
+      ? await getDocs(collection(db, 'alunas'))
+      : await getDocs(query(collection(db, 'alunas'), where('professora', '==', meuEmail)));
+  } catch (e) { box.innerHTML = '<p class="msg erro">Não deu pra carregar a lista.</p>'; return; }
+  box.innerHTML = '';
+  if (snaps.empty) {
+    box.innerHTML = painel === 'admin' ? '<p>Nenhuma aluna liberada ainda.</p>' : '<p>Ainda não tem aluna com você. A Clack vai colocar logo, logo!</p>';
+    return;
+  }
+  const itens = [];
+  snaps.forEach((s) => itens.push({ email: s.id, ...s.data() }));
+  itens.sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  for (const a of itens) {
+    const el = document.createElement('div');
+    el.className = 'aluna';
+    const prof = painel === 'admin'
+      ? '<span class="chip">' + (a.professora ? 'com ' + esc(nomeProf(a.professora)) : 'sem professora') + '</span>' : '';
+    el.innerHTML =
+      '<div class="linha1"><div><b>' + esc(a.nome || a.email) + '</b><small>' + esc(a.email) + ' · ' + dataBR(a.ultimoAcesso) + '</small>' + prof + '</div></div>' +
+      '<div class="acoes"><button type="button" class="mini" data-ver>Ver respostas</button>' +
+      (painel === 'admin' ? '<select class="mini" data-prof aria-label="Professora"></select><button type="button" class="mini perigo" data-tirar>Tirar acesso</button>' : '') +
+      '</div><div class="respostas" hidden></div>';
+    const resp = el.querySelector('.respostas');
+    el.querySelector('[data-ver]').onclick = async () => {
+      if (!resp.hidden) { resp.hidden = true; return; }
+      resp.hidden = false;
+      if (!a.uid) { resp.innerHTML = '<p>Ela ainda não entrou no app.</p>'; return; }
+      resp.innerHTML = '<p>Carregando…</p>';
+      try {
+        const s = await getDoc(doc(db, 'usuarias', a.uid, 'ebooks', 'hello-aula1'));
+        const campos = (s.exists() && s.data().campos) || {};
+        const n = contar(campos);
+        let html = '<p><b>Hello! · Aula 1:</b> ' + n + ' respostas salvas</p>';
+        Object.keys(ROTULOS_HELLO).forEach((k) => {
+          if (campos[k]) html += '<p><b>' + ROTULOS_HELLO[k] + '</b><br>' + esc(campos[k]) + '</p>';
+        });
+        if (!n) html += '<p>Ela ainda não respondeu nada.</p>';
+        resp.innerHTML = html;
+      } catch (e) { resp.innerHTML = '<p>Ela ainda não tem respostas salvas.</p>'; }
+    };
+    if (painel === 'admin') {
+      const sel = el.querySelector('[data-prof]');
+      sel.innerHTML = '<option value="">trocar professora…</option><option value="">sem professora</option>' +
+        professoras.map((p) => '<option value="' + esc(p.email) + '">' + esc(p.nome || p.email) + '</option>').join('');
+      sel.onchange = async () => {
+        if (sel.selectedIndex === 0) return;
+        try { await updateDoc(doc(db, 'alunas', a.email), { professora: sel.value }); listarAlunas(); }
+        catch (e) { sel.selectedIndex = 0; }
+      };
+      botaoTirar(el.querySelector('[data-tirar]'), 'tirar o acesso de ' + (a.nome || a.email), async () => {
+        await deleteDoc(doc(db, 'alunas', a.email)); listarAlunas();
+      });
+    }
+    box.appendChild(el);
+  }
+}

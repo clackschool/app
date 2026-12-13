@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logada() {
+      return request.auth != null;
+    }
+    function emailDela() {
+      return request.auth.token.email.lower();
+    }
+    function verificada() {
+      return request.auth.token.email_verified == true;
+    }
+    function ehAdmin() {
+      return logada() && verificada() && emailDela() == 'clack.school@gmail.com';
+    }
+    function ehAluna() {
+      return logada() && verificada()
+        && exists(/databases/$(database)/documents/alunas/$(emailDela()));
+    }
+    function ehProfessora() {
+      return logada() && verificada()
+        && exists(/databases/$(database)/documents/professoras/$(emailDela()));
+    }
+
+    // Professoras: só a Clack cadastra; cada professora lê a própria ficha
+    match /professoras/{email} {
+      allow read: if ehAdmin() || (logada() && verificada() && emailDela() == email);
+      allow write: if ehAdmin();
+    }
+
+    // Alunas liberadas: a Clack mexe em tudo; a aluna lê a própria ficha;
+    // a professora lê as fichas das alunas dela
+    match /alunas/{email} {
+      allow read: if ehAdmin()
+        || (logada() && verificada() && emailDela() == email)
+        || (ehProfessora() && resource.data.professora == emailDela());
+      allow write: if ehAdmin();
+      // a aluna só pode registrar o próprio acesso (uid e data)
+      allow update: if logada() && verificada() && emailDela() == email
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uid', 'ultimoAcesso']);
+    }
+
+    // Respostas dos cadernos: cada aluna lê e grava só as dela;
+    // a Clack lê tudo; a professora lê as das alunas dela
+    match /usuarias/{uid}/ebooks/{ebook} {
+      allow read: if ehAluna() && request.auth.uid == uid;
+      allow write: if ehAluna() && request.auth.uid == uid
+        && request.resource.data.email == emailDela();
+      allow read: if ehAdmin();
+      allow read: if ehProfessora()
+        && get(/databases/$(database)/documents/alunas/$(resource.data.email)).data.professora == emailDela();
+    }
+  }
+}

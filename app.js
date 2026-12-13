@@ -28,6 +28,7 @@ const EBOOKS = {
     total: 50, // número aproximado de respostas do caderno, pra barra de progresso
     init: () => window.initEbookHello,
     slides: 'slides/hello-aula1.html',
+    idioma: 'ingles', nivel: 'A1', modulo: 1, moduloNome: 'Hello!', aula: 1, aulaNome: 'Alfabeto e cumprimentos', versao: 'normal',
   },
   'hello-aula1-jw': {
     titulo: 'Hello! · Aula 1',
@@ -38,8 +39,18 @@ const EBOOKS = {
     total: 50,
     init: () => window.initEbookHelloJW,
     slides: 'slides/hello-aula1-jw.html',
+    idioma: 'ingles', nivel: 'A1', modulo: 1, moduloNome: 'Hello!', aula: 1, aulaNome: 'Alfabeto e cumprimentos', versao: 'jw',
   },
 };
+// pastas: idioma › nível › módulo › aulas
+const IDIOMAS = [
+  { id: 'ingles', nome: 'Inglês', cor: '#669BBC', tinta: '#022E4C' },
+  { id: 'espanhol', nome: 'Espanhol', cor: '#56061D', tinta: '#F8F3E8' },
+  { id: 'libras', nome: 'Libras', cor: '#E0BC58', tinta: '#56061D' },
+];
+const NIVEIS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+let pasta = []; // caminho aberto: [idioma, nivel, modulo]
+
 // cadernos de cada versão (a ordem é a ordem das aulas)
 const TRILHA = { normal: ['hello-aula1'], jw: ['hello-aula1-jw'] };
 function cadernosDa(f) { return f ? TRILHA[f.jw ? 'jw' : 'normal'] : Object.keys(EBOOKS); }
@@ -303,19 +314,20 @@ async function entrar(u) {
 
 // ---------- início ----------
 async function abrirInicio() {
-  const nome = (ficha && ficha.nome) || (fichaProf && fichaProf.nome) || (usuaria.displayName || '').split(' ')[0] || 'aluna';
+  const nome = (ficha && ficha.nome) || (fichaProf && fichaProf.nome) || (ehAdmin ? 'Lari' : '') || (usuaria.displayName || '').split(' ')[0] || 'aluna';
   $('nomeAluna').textContent = nome.split(' ')[0];
   const equipe = (ehAdmin || ehProf) && !ficha;
   $('tituloInicio').innerHTML = equipe ? 'Materiais <span class="hl">das aulas</span>' : 'Seus <span class="hl">cadernos</span>';
   $('textoInicio').textContent = equipe
-    ? 'Os cadernos e os slides de cada aula, do jeitinho que a aluna vê.'
+    ? 'Tudo organizado por idioma, nível e módulo.'
     : 'Toque no caderno pra abrir. Tudo o que você responde fica salvo na sua conta.';
   $('btnAdmin').hidden = !ehAdmin;
   $('btnProf').hidden = !ehProf;
   $('avisoAdmin').hidden = !((ehAdmin || ehProf) && !ficha);
   $('avisoAdmin').innerHTML = (ehProf && !ehAdmin)
-    ? 'Aqui ficam os materiais das aulas. Use <b>Apresentar os slides</b> na aula (tem botão de tela cheia) e abra o caderno pra ver o que a aluna vai fazer. Pra acompanhar as respostas das suas alunas, toque em <b>Minhas alunas</b>, lá em cima.'
-    : 'Você entrou com a conta da escola. Pode abrir o caderno pra conferir, mas as respostas só ficam salvas neste aparelho. Pra testar como aluna, libere outro e-mail seu na área <b>Gestão</b>. Os slides abrem pelo botão <b>Apresentar os slides</b>.';
+    ? 'Escolha o idioma, o nível e o módulo. Em cada aula tem o <b>caderno</b> (do jeitinho que a aluna vê) e os <b>slides</b> pra apresentar, com botão de tela cheia. Pra acompanhar as respostas das suas alunas, toque em <b>Minhas alunas</b>, lá em cima.'
+    : 'Escolha o idioma, o nível e o módulo. No caderno da conta da escola as respostas ficam salvas só neste aparelho; pra testar como aluna, libere outro e-mail seu em <b>Gestão</b>.';
+  if ((ehAdmin || ehProf) && !ficha) { mostrar('inicio'); desenharPastas(); return; }
   const ids = cadernosDa(ficha);
   const lista = $('listaEbooks');
   lista.innerHTML = '';
@@ -629,3 +641,92 @@ window.addEventListener('message', (e) => {
     document.body.style.overflow = '';
   }
 });
+
+// ---------- pastas de materiais (dona e professoras) ----------
+function nomeIdioma(id) { return (IDIOMAS.find((i) => i.id === id) || {}).nome || id; }
+function itensDe(filtro) { return Object.keys(EBOOKS).filter((k) => filtro(EBOOKS[k])); }
+function desenharPastas() {
+  const lista = $('listaEbooks');
+  lista.innerHTML = '';
+  const [idi, niv, mod] = pasta;
+  // trilha (breadcrumb)
+  const trilha = document.createElement('nav');
+  trilha.className = 'trilha-pastas';
+  trilha.setAttribute('aria-label', 'Onde você está');
+  const partes = [['Materiais', 0]];
+  if (idi) partes.push([nomeIdioma(idi), 1]);
+  if (niv) partes.push([niv, 2]);
+  if (mod) partes.push(['Módulo ' + mod, 3]);
+  partes.forEach(([txt, nivelPasta], i) => {
+    if (i) trilha.appendChild(document.createTextNode(' › '));
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = txt;
+    b.disabled = i === partes.length - 1;
+    b.onclick = () => { pasta = pasta.slice(0, nivelPasta); desenharPastas(); };
+    trilha.appendChild(b);
+  });
+  lista.appendChild(trilha);
+
+  const grade = document.createElement('div');
+  grade.className = 'grade-pastas';
+  lista.appendChild(grade);
+  const pastaCard = (titulo, sub, cor, tinta, vazia, onclick) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pasta' + (vazia ? ' vazia' : '');
+    b.innerHTML = '<span class="aba" style="background:' + cor + '"></span>' +
+      '<span class="corpo" style="background:' + cor + ';color:' + tinta + '"><b>' + titulo + '</b><small>' + sub + '</small></span>';
+    if (vazia) b.disabled = true; else b.onclick = onclick;
+    grade.appendChild(b);
+  };
+
+  if (!idi) {
+    IDIOMAS.forEach((I) => {
+      const n = itensDe((e) => e.idioma === I.id && e.versao === 'normal').length;
+      pastaCard(I.nome, n ? n + (n === 1 ? ' aula' : ' aulas') : 'em breve', I.cor, I.tinta, false, () => { pasta = [I.id]; desenharPastas(); });
+    });
+    return;
+  }
+  const I = IDIOMAS.find((x) => x.id === idi);
+  if (!niv) {
+    NIVEIS.forEach((N) => {
+      const mods = new Set(itensDe((e) => e.idioma === idi && e.nivel === N).map((k) => EBOOKS[k].modulo));
+      pastaCard(N, mods.size ? mods.size + (mods.size === 1 ? ' módulo' : ' módulos') : 'em breve', I.cor, I.tinta, !mods.size,
+        () => { pasta = [idi, N]; desenharPastas(); });
+    });
+    return;
+  }
+  if (!mod) {
+    const mods = {};
+    itensDe((e) => e.idioma === idi && e.nivel === niv).forEach((k) => { mods[EBOOKS[k].modulo] = EBOOKS[k].moduloNome; });
+    Object.keys(mods).sort((x, y) => x - y).forEach((m) => {
+      pastaCard('Módulo ' + m, mods[m], I.cor, I.tinta, false, () => { pasta = [idi, niv, Number(m)]; desenharPastas(); });
+    });
+    return;
+  }
+  // aulas do módulo
+  grade.className = 'lista-aulas';
+  const aulas = {};
+  itensDe((e) => e.idioma === idi && e.nivel === niv && e.modulo === mod).forEach((k) => {
+    const e = EBOOKS[k];
+    (aulas[e.aula] = aulas[e.aula] || { nome: e.aulaNome })[e.versao] = k;
+  });
+  Object.keys(aulas).sort((x, y) => x - y).forEach((n) => {
+    const A = aulas[n];
+    const card = document.createElement('div');
+    card.className = 'aula-card';
+    let botoes = '';
+    if (A.normal) {
+      botoes += '<button type="button" class="mini" data-cad="' + A.normal + '">Caderno</button>' +
+        (EBOOKS[A.normal].slides ? '<a class="mini" href="' + EBOOKS[A.normal].slides + '" target="_blank" rel="noopener">▶ Slides</a>' : '');
+    }
+    if (A.jw) {
+      botoes += '<button type="button" class="mini jw" data-cad="' + A.jw + '">Caderno JW</button>' +
+        (EBOOKS[A.jw].slides ? '<a class="mini jw" href="' + EBOOKS[A.jw].slides + '" target="_blank" rel="noopener">▶ Slides JW</a>' : '');
+    }
+    card.innerHTML = '<span class="num" style="background:' + I.cor + ';color:' + I.tinta + '">' + n + '</span>' +
+      '<div class="info"><small>AULA ' + n + '</small><b>' + esc(A.nome) + '</b><div class="botoes">' + botoes + '</div></div>';
+    card.querySelectorAll('[data-cad]').forEach((b) => { b.onclick = () => abrirEbook(b.dataset.cad); });
+    grade.appendChild(card);
+  });
+}

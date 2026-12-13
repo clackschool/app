@@ -37,7 +37,14 @@ function ordemCaderno(a, b) {
 function trilhaDe(idioma, jw) {
   return Object.keys(EBOOKS).filter((k) => EBOOKS[k].idioma === idioma && EBOOKS[k].versao === (jw ? 'jw' : 'normal')).sort(ordemCaderno);
 }
-function cadernosDa(f) { return f ? trilhaDe(f.idioma || 'ingles', !!f.jw) : Object.keys(EBOOKS); }
+// idiomas que a aluna faz (pode ser mais de um)
+function idiomasDe(f) { return (f && Array.isArray(f.idiomas) && f.idiomas.length) ? f.idiomas : [(f && f.idioma) || 'ingles']; }
+function cadernosDa(f) {
+  if (!f) return Object.keys(EBOOKS);
+  const ids = [];
+  IDIOMAS.forEach((I) => { if (idiomasDe(f).includes(I.id)) ids.push(...trilhaDe(I.id, !!f.jw)); });
+  return ids;
+}
 
 // ---------- relatório de respostas (montado a partir do próprio caderno) ----------
 function normR(s) { return (s || '').toLowerCase().replace(/[!?.,¡¿]/g, '').replace(/\s+/g, ' ').trim(); }
@@ -422,15 +429,17 @@ $('formAdd').onsubmit = async (ev) => {
   const email = $('addEmail').value.trim().toLowerCase();
   const professora = $('addProf').value;
   const jw = $('addJW').checked;
-  const idioma = $('addIdioma').value;
+  const idiomas = Array.from(document.querySelectorAll('input[name=addIdi]:checked')).map((x) => x.value);
   if (!nome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     aviso($('msgAdd'), 'Preenche o nome e um e-mail válido.');
     return;
   }
+  if (!idiomas.length) { aviso($('msgAdd'), 'Marca pelo menos um idioma.'); return; }
   try {
-    await setDoc(doc(db, 'alunas', email), { nome, professora, jw, idioma, criadoEm: serverTimestamp() }, { merge: true });
+    await setDoc(doc(db, 'alunas', email), { nome, professora, jw, idiomas, idioma: idiomas[0], criadoEm: serverTimestamp() }, { merge: true });
     aviso($('msgAdd'), nome + ' foi liberada! Ela já pode entrar no app com ' + email + '.', 'ok');
     $('addNome').value = ''; $('addEmail').value = ''; $('addProf').value = ''; $('addJW').checked = false;
+    document.querySelectorAll('input[name=addIdi]').forEach((x) => { x.checked = x.value === 'ingles'; });
     listarAlunas();
   } catch (e) {
     aviso($('msgAdd'), 'Não deu pra liberar. Confere se você entrou com ' + ADMIN + '.');
@@ -524,11 +533,11 @@ async function listarAlunas() {
     el.className = 'aluna';
     const prof = painel === 'admin'
       ? '<span class="chip">' + (a.professora ? 'com ' + esc(nomeProf(a.professora)) : 'sem professora') + '</span>' : '';
-    const chipJW = '<span class="chip idi">' + nomeIdioma(a.idioma || 'ingles') + '</span>' + (a.jw ? '<span class="chip jw">JW</span>' : '');
+    const chipJW = idiomasDe(a).map((i) => '<span class="chip idi">' + nomeIdioma(i) + '</span>').join('') + (a.jw ? '<span class="chip jw">JW</span>' : '');
     el.innerHTML =
       '<div class="linha1"><div><b>' + esc(a.nome || a.email) + '</b><small>' + esc(a.email) + ' · ' + dataBR(a.ultimoAcesso) + '</small>' + prof + chipJW + '</div></div>' +
       '<div class="acoes"><button type="button" class="mini" data-ver>Ver respostas</button>' +
-      (painel === 'admin' ? '<select class="mini" data-prof aria-label="Professora"></select><select class="mini" data-idi aria-label="Idioma"><option value="">trocar idioma…</option>' + IDIOMAS.map((I) => '<option value="' + I.id + '">' + I.nome + '</option>').join('') + '</select><button type="button" class="mini" data-jw>' + (a.jw ? 'Mudar pra versão normal' : 'Mudar pra versão JW') + '</button><button type="button" class="mini perigo" data-tirar>Tirar acesso</button>' : '') +
+      (painel === 'admin' ? '<select class="mini" data-prof aria-label="Professora"></select>' + IDIOMAS.map((I) => '<button type="button" class="mini' + (idiomasDe(a).includes(I.id) ? ' on' : '') + '" data-tidi="' + I.id + '" aria-pressed="' + idiomasDe(a).includes(I.id) + '">' + (idiomasDe(a).includes(I.id) ? '✓ ' : '+ ') + I.nome + '</button>').join('') + '<button type="button" class="mini" data-jw>' + (a.jw ? 'Mudar pra versão normal' : 'Mudar pra versão JW') + '</button><button type="button" class="mini perigo" data-tirar>Tirar acesso</button>' : '') +
       '</div><div class="respostas" hidden></div>';
     const resp = el.querySelector('.respostas');
     el.querySelector('[data-ver]').onclick = async () => {
@@ -538,7 +547,8 @@ async function listarAlunas() {
       resp.innerHTML = '<p>Carregando…</p>';
       try {
         let html = '';
-        for (const id of trilhaDe(a.idioma || 'ingles', !!a.jw)) {
+        const soMeu = painel === 'prof' && fichaProf && fichaProf.idioma;
+        for (const id of cadernosDa(a).filter((k) => !soMeu || EBOOKS[k].idioma === fichaProf.idioma)) {
           let campos = {};
           try {
             const s = await getDoc(doc(db, 'usuarias', a.uid, 'ebooks', id));
@@ -558,11 +568,15 @@ async function listarAlunas() {
         try { await updateDoc(doc(db, 'alunas', a.email), { professora: sel.value }); listarAlunas(); }
         catch (e) { sel.selectedIndex = 0; }
       };
-      el.querySelector('[data-idi]').onchange = async (ev) => {
-        if (!ev.target.value) return;
-        try { await updateDoc(doc(db, 'alunas', a.email), { idioma: ev.target.value }); listarAlunas(); }
-        catch (e) { ev.target.value = ''; }
-      };
+      el.querySelectorAll('[data-tidi]').forEach((b) => {
+        b.onclick = async () => {
+          const atual = idiomasDe(a);
+          const novos = atual.includes(b.dataset.tidi) ? atual.filter((x) => x !== b.dataset.tidi) : atual.concat(b.dataset.tidi);
+          if (!novos.length) { b.textContent = 'Precisa de 1 idioma'; return; }
+          const ordem = IDIOMAS.map((I) => I.id).filter((x) => novos.includes(x));
+          try { await updateDoc(doc(db, 'alunas', a.email), { idiomas: ordem, idioma: ordem[0] }); listarAlunas(); } catch (e) {}
+        };
+      });
       el.querySelector('[data-jw]').onclick = async () => {
         const novo = !a.jw;
         try { await updateDoc(doc(db, 'alunas', a.email), { jw: novo }); listarAlunas(); }
@@ -689,3 +703,12 @@ function desenharPastas() {
     grade.appendChild(card);
   });
 }
+
+// ---------- botão "Clack School" lá em cima: volta pra página inicial ----------
+document.querySelectorAll('[data-home]').forEach((b) => {
+  b.onclick = () => {
+    if ($('slidesOverlay')) { $('slidesOverlay').hidden = true; document.body.style.overflow = ''; }
+    pasta = [];
+    if (usuaria) abrirInicio();
+  };
+});

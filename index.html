@@ -145,7 +145,14 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 .rodape{font-weight:800;font-size:13px;margin-top:18px;color:var(--navy)}
 
 .topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--navy);color:var(--creme)}
-.topo .marca{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:18px;letter-spacing:.04em}
+.topo .marca,.topo button.marca{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:18px;letter-spacing:.04em;background:none;color:var(--creme);padding:6px 4px;border-radius:6px}
+.topo button.marca:hover{text-decoration:underline}
+.topo .sec-topo{font-weight:800;font-size:12px;letter-spacing:.12em;opacity:.8}
+.idiomas-box{border:0;padding:0}
+.idiomas-box legend{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:5px;padding:0}
+.idiomas-box label{display:inline-flex;align-items:center;gap:6px;font-weight:700;margin-right:12px;padding:8px 0}
+.idiomas-box input{width:20px;height:20px;accent-color:var(--vinho)}
+.mini.on{background:var(--navy);color:var(--creme)}
 .topo button{font-family:inherit;font-weight:800;font-size:14px;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--creme);color:var(--navy)}
 .topo .status{font-size:13px;font-weight:700;opacity:.9}
 
@@ -279,7 +286,7 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 
 <!-- INÍCIO -->
 <div id="tela-inicio" class="tela" hidden>
-  <div class="topo"><span class="marca">CLACK SCHOOL</span><span style="display:flex;gap:8px"><button type="button" id="btnAdmin" hidden>Gestão</button><button type="button" id="btnProf" hidden>Minhas alunas</button><button type="button" data-sair>Sair</button></span></div>
+  <div class="topo"><button type="button" class="marca" data-home aria-label="Ir pra página inicial">CLACK SCHOOL</button><span style="display:flex;gap:8px"><button type="button" id="btnAdmin" hidden>Gestão</button><button type="button" id="btnProf" hidden>Minhas alunas</button><button type="button" data-sair>Sair</button></span></div>
   <div class="wrap">
     <div class="ola">
       <p class="script">Oi, <span id="nomeAluna">aluna</span>!</p>
@@ -294,7 +301,7 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 
 <!-- ADMIN -->
 <div id="tela-admin" class="tela" hidden>
-  <div class="topo"><button type="button" id="btnVoltarAdmin">← Início</button><span class="marca" id="marcaAdmin">GESTÃO</span><span></span></div>
+  <div class="topo"><button type="button" id="btnVoltarAdmin">← Início</button><button type="button" class="marca" data-home aria-label="Ir pra página inicial">CLACK SCHOOL</button><span class="sec-topo" id="marcaAdmin">GESTÃO</span></div>
   <div class="wrap">
     <div class="ola"><h2 id="tituloAdmin">Liberar <span class="hl">alunas</span></h2><p id="textoAdmin">Só entra no app quem estiver nesta lista. Quando a aluna sair da escola, é só tirar o acesso.</p>
       <div class="abas-admin" id="abasAdmin"><button type="button" id="abaAlunas" class="on">Alunas</button><button type="button" id="abaProfs">Professoras</button></div></div>
@@ -318,7 +325,7 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
       <div class="form-add">
         <div class="campo" style="margin:0"><label for="addNome">NOME</label><input type="text" id="addNome" placeholder="Ana Clara"></div>
         <div class="campo" style="margin:0"><label for="addEmail">E-MAIL DELA</label><input type="text" id="addEmail" inputmode="email" placeholder="ana@gmail.com"></div>
-        <div class="campo" style="margin:0"><label for="addIdioma">IDIOMA</label><select id="addIdioma"><option value="ingles">Inglês</option><option value="espanhol">Espanhol</option><option value="libras">Libras</option></select></div>
+        <fieldset class="campo idiomas-box" style="margin:0"><legend>IDIOMAS QUE ELA FAZ</legend><label><input type="checkbox" name="addIdi" value="ingles" checked> Inglês</label><label><input type="checkbox" name="addIdi" value="espanhol"> Espanhol</label><label><input type="checkbox" name="addIdi" value="libras"> Libras</label></fieldset>
         <div class="campo" style="margin:0"><label for="addProf">PROFESSORA</label><select id="addProf"><option value="">sem professora ainda</option></select></div>
         <button class="btn" type="submit">Liberar</button>
       </div>
@@ -332,7 +339,7 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 
 <!-- E-BOOK -->
 <div id="tela-ebook" class="tela" hidden>
-  <div class="topo"><button type="button" id="btnVoltarEbook">← Início</button><span class="status" id="statusSalvo">Salvo ✓</span></div>
+  <div class="topo"><button type="button" id="btnVoltarEbook">← Voltar</button><button type="button" class="marca" data-home aria-label="Ir pra página inicial">CLACK SCHOOL</button><span class="status" id="statusSalvo">Salvo ✓</span></div>
   <div id="ebookHost"></div>
 </div>
 <template id="tpl-hello-aula1">
@@ -2081,8 +2088,8 @@ window.initEbook_ola_aula1_jw=function(store,save){
   });
 };
 </script>
-<script src="config.js?v=10"></script>
-<script src="catalogo.js?v=10"></script>
-<script type="module" src="app.js?v=10"></script>
+<script src="config.js?v=11"></script>
+<script src="catalogo.js?v=11"></script>
+<script type="module" src="app.js?v=11"></script>
 </body>
 </html>

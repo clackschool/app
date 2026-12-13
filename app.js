@@ -37,6 +37,66 @@ const ROTULOS_HELLO = {
   ex8_txt: 'Ex. 8 · Mensagem pra colega nova',
 };
 
+// ---------- relatório completo do caderno Hello! · Aula 1 ----------
+const H = {
+  ex1: [['Sua chefe, às 8h da manhã', 'Good morning'], ['Chegando num jantar às 20h', 'Good evening'],
+        ['Uma reunião às 15h', 'Good afternoon'], ['Indo dormir', 'Good night'],
+        ['Uma amiga, a qualquer hora', 'Hi'], ['Saindo do escritório às 23h', 'Good night']],
+  ex2: [['ex2_1', 'How is Emily on Monday?'], ['ex2_2', 'Who does she meet on Tuesday?'],
+        ['ex2_3', 'What does she say at the party?'], ['ex2_4', 'When does she say "Good night"? Why?'],
+        ['ex2_5', 'O que mudou na Emily do começo pro fim da semana? E em você?']],
+  ex3: [['A chefe, no primeiro dia de trabalho, às 9h', 'Good morning'], ['A melhor amiga, no direct', 'Hey!'],
+        ['O médico, às 15h', 'Good afternoon'], ['Um cliente, num e-mail de manhã', 'Good morning']],
+  ex4: [['Emily: Hi, Mom! Good ___!', 'evening'], ['Mom: Good ___, honey!', 'afternoon'],
+        ["Emily: I'm so ___.", 'tired'], ['Mom: ___ are you?', 'how'],
+        ["Emily: I'm tired, but I'm ___.", 'happy'], ['Mom: Good ___, sweetie.', 'night']],
+  ex5: [['A', 'ÊI'], ['E', 'Í'], ['G', 'Í'], ['J', 'ÊI'], ['F', 'É'], ['I', 'ÁI'], ['O', 'ÔU'], ['W', 'IÚ'], ['R', 'ÁR'], ['Y', 'ÁI']],
+  ex6: [['ASAP', 'o mais rápido possível'], ['BFF', 'melhores amigas'], ['LOL', 'rindo alto, kkkk'], ['DIY', 'faça você mesma']],
+  checks: [['ex7_ok', 'Ex. 7 · Fez o shadowing 3 vezes'],
+           ['ex8_c1', 'Ex. 8 · Cumprimento certo pra hora'], ['ex8_c2', 'Ex. 8 · Como está e por quê'], ['ex8_c3', 'Ex. 8 · Nome soletrado'],
+           ['ex9_a', 'Ex. 9 · Mandou o áudio'], ['ex9_v', 'Ex. 9 · Mandou o vídeo (opcional)'],
+           ['ex9_d1', 'Desafio · 1ª pessoa'], ['ex9_d2', 'Desafio · 2ª pessoa'], ['ex9_d3', 'Desafio · 3ª pessoa'],
+           ['fim1', 'Consegue cumprimentar em qualquer hora'], ['fim2', 'Consegue dizer como está, com porquê'],
+           ['fim3', 'Consegue soletrar o nome'], ['fim4', 'Consegue pedir pra repetir ou soletrar']],
+};
+function normR(s) { return (s || '').toLowerCase().replace(/[!?.,]/g, '').trim(); }
+function linhaCorrigida(pergunta, resposta, certa) {
+  if (!resposta) return '<li>' + esc(pergunta) + ' → <span class="vazio">não respondeu</span></li>';
+  const ok = normR(resposta) === normR(certa);
+  return '<li>' + esc(pergunta) + ' → <b>' + esc(resposta) + '</b> ' +
+    (ok ? '<span class="ok">✓</span>' : '<span class="no">✗</span> <small>(certo: ' + esc(certa) + ')</small>') + '</li>';
+}
+function blocoCorrigido(titulo, itens, pegar) {
+  let ok = 0, feitas = 0, html = '';
+  itens.forEach((it, i) => {
+    const r = pegar(i);
+    if (r) { feitas++; if (normR(r) === normR(it[1])) ok++; }
+    html += linhaCorrigida(it[0], r, it[1]);
+  });
+  return '<h4>' + titulo + ' · ' + ok + ' de ' + itens.length + ' certas</h4><ul>' + html + '</ul>';
+}
+function relatorioHello(c) {
+  const n = contar(c);
+  if (!n) return '<p>Ela ainda não respondeu nada.</p>';
+  let h = '<p><b>Hello! · Aula 1</b> · ' + n + ' respostas salvas</p>';
+  h += blocoCorrigido('Ex. 1 · Que horas são?', H.ex1, (i) => c['ex1_' + i]);
+  h += '<h4>Ex. 2 · A semana da Emily</h4><ul>';
+  H.ex2.forEach(([k, p]) => {
+    h += '<li>' + esc(p) + (c[k] ? '<div class="texto">' + esc(c[k]) + '</div>' : ' → <span class="vazio">não respondeu</span>') + '</li>';
+  });
+  h += '</ul>';
+  h += blocoCorrigido('Ex. 3 · Formal ou informal?', H.ex3, (i) => c['ans_' + i]);
+  h += blocoCorrigido('Ex. 4 · A ligação pra Chicago', H.ex4, (i) => c['ans_' + (4 + i)]);
+  h += blocoCorrigido('Ex. 5 · Famílias de som', H.ex5.map(([l, f]) => ['Letra ' + l, f]), (i) => c['ans_' + (10 + i)]);
+  h += blocoCorrigido('Ex. 6 · Siglas', H.ex6, (i) => c['ans_' + (20 + i)]);
+  h += '<h4>Ex. 8 · Mensagem pra colega nova</h4>' +
+    (c.ex8_txt ? '<div class="texto">' + esc(c.ex8_txt) + '</div>' : '<p class="vazio">não escreveu</p>');
+  h += '<h4>Tarefas e autoavaliação</h4><ul>';
+  H.checks.forEach(([k, p]) => { h += '<li>' + (c[k] ? '<span class="ok">✓</span> ' : '<span class="vazio">☐</span> ') + esc(p) + '</li>'; });
+  h += '</ul>';
+  return h;
+}
+
 // ---------- configuração ----------
 const cfg = window.CLACK_FIREBASE_CONFIG || {};
 const ADMIN = (window.CLACK_ADMIN_EMAIL || '').toLowerCase();
@@ -308,6 +368,7 @@ function abrirPainel(qual) {
     ? 'Só entra no app quem estiver nesta lista. Quando a aluna sair da escola, é só tirar o acesso.'
     : 'Aqui aparecem as alunas que a Clack colocou com você. Toque em "Ver respostas" pra acompanhar o caderno de cada uma.';
   $('btnVoltarAdmin').textContent = (dona || ficha) ? '← Início' : 'Sair';
+  $('marcaAdmin').textContent = dona ? 'GESTÃO' : 'MINHAS ALUNAS';
   trocarAba('alunas');
   mostrar('admin');
 }
@@ -318,6 +379,12 @@ $('btnVoltarAdmin').onclick = () => {
   abrirInicio();
 };
 function trocarAba(aba) {
+  if (painel === 'admin') {
+    $('tituloAdmin').innerHTML = aba === 'alunas' ? 'Liberar <span class="hl">alunas</span>' : 'Cadastrar <span class="hl">professoras</span>';
+    $('textoAdmin').textContent = aba === 'alunas'
+      ? 'Só entra no app quem estiver nesta lista. Quando a aluna sair da escola, é só tirar o acesso.'
+      : 'A professora entra no app com o e-mail cadastrado aqui e vê só as alunas que você colocar com ela.';
+  }
   $('abaAlunas').classList.toggle('on', aba === 'alunas');
   $('abaProfs').classList.toggle('on', aba === 'profs');
   $('secAlunas').hidden = aba !== 'alunas';
@@ -456,13 +523,7 @@ async function listarAlunas() {
       try {
         const s = await getDoc(doc(db, 'usuarias', a.uid, 'ebooks', 'hello-aula1'));
         const campos = (s.exists() && s.data().campos) || {};
-        const n = contar(campos);
-        let html = '<p><b>Hello! · Aula 1:</b> ' + n + ' respostas salvas</p>';
-        Object.keys(ROTULOS_HELLO).forEach((k) => {
-          if (campos[k]) html += '<p><b>' + ROTULOS_HELLO[k] + '</b><br>' + esc(campos[k]) + '</p>';
-        });
-        if (!n) html += '<p>Ela ainda não respondeu nada.</p>';
-        resp.innerHTML = html;
+        resp.innerHTML = relatorioHello(campos);
       } catch (e) { resp.innerHTML = '<p>Ela ainda não tem respostas salvas.</p>'; }
     };
     if (painel === 'admin') {

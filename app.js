@@ -27,7 +27,7 @@ const EBOOKS = {
     capaTexto: 'Hello!',
     total: 50, // número aproximado de respostas do caderno, pra barra de progresso
     init: () => window.initEbookHello,
-    slides: '',
+    slides: 'slides/hello-aula1.html',
   },
   'hello-aula1-jw': {
     titulo: 'Hello! · Aula 1',
@@ -37,7 +37,7 @@ const EBOOKS = {
     capaTexto: 'Hello!',
     total: 50,
     init: () => window.initEbookHelloJW,
-    slides: '',
+    slides: 'slides/hello-aula1-jw.html',
   },
 };
 // cadernos de cada versão (a ordem é a ordem das aulas)
@@ -382,8 +382,11 @@ async function abrirEbook(id) {
     ebookAberto = id;
     const ls = host.querySelector('#linkSlides');
     if (ls) {
-      if (EBOOKS[id].slides) ls.href = EBOOKS[id].slides;
-      else ls.hidden = true;
+      if (EBOOKS[id].slides) {
+        ls.href = EBOOKS[id].slides;
+        ls.removeAttribute('target');
+        ls.onclick = (ev) => { ev.preventDefault(); abrirSlides(EBOOKS[id].slides); };
+      } else ls.hidden = true;
     }
   }
   $('statusSalvo').textContent = ficha ? 'Salvo ✓' : 'Salvo neste aparelho';
@@ -590,3 +593,25 @@ async function listarAlunas() {
     box.appendChild(el);
   }
 }
+
+// ---------- slides dentro do app ----------
+function abrirSlides(url) {
+  let ov = $('slidesOverlay');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'slidesOverlay';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:100;background:#1b2833';
+    ov.innerHTML = '<iframe title="Slides da aula" style="width:100%;height:100%;border:0" allow="fullscreen"></iframe>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector('iframe').src = url + '?v=1';
+  ov.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+window.addEventListener('message', (e) => {
+  if (e.data === 'fecharSlides' && $('slidesOverlay')) {
+    $('slidesOverlay').hidden = true;
+    $('slidesOverlay').querySelector('iframe').src = 'about:blank';
+    document.body.style.overflow = '';
+  }
+});

@@ -186,12 +186,82 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
 .aula-card .num{flex:none;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:24px}
 .aula-card small{font-weight:800;font-size:12px;letter-spacing:.1em;color:#5b6b78}
 .aula-card b{display:block;font-size:18px;margin-bottom:8px}
+.aula-card.fechada{opacity:.55;box-shadow:none}
+.aula-card.fechada b{margin-bottom:0}
+.liberar{margin-top:10px;background:var(--creme);border-radius:8px;padding:10px 12px;font-size:15px}
+.liberar p{margin:0 0 8px}
+.liberar .aulas-lib{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .aula-card .botoes{display:flex;flex-wrap:wrap;gap:8px}
 .aula-card a.mini{text-decoration:none;display:inline-block}
 .mini.jw{border-color:var(--vinho);color:var(--vinho)}
 .acoes-equipe{margin:-6px 0 6px;display:flex;justify-content:flex-end}
 .acoes-equipe .btn{font-size:15px;padding:10px 18px}
 .aviso-admin{background:var(--rosa);border-radius:10px;padding:14px 16px;font-weight:600;margin-top:16px}
+
+
+/* ===== página inicial, chamada e ficha ===== */
+.frase{font-size:clamp(30px,7vw,40px)!important;line-height:1.12;max-width:22em}
+#casa>section,.duo{margin-top:22px}
+.inicio-bloco h3{font-size:24px;margin:0 0 12px;color:var(--navy)}
+.inicio-bloco h3 small{font-family:Raleway,Arial,sans-serif;font-size:15px;font-weight:700;color:#5b6b78}
+.bolinha{display:inline-block;min-width:28px;text-align:center;background:var(--vinho);color:var(--creme);border-radius:99px;font:800 16px/28px Raleway,Arial,sans-serif;padding:0 6px;vertical-align:middle}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.ingresso{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;border:0;border-radius:12px;padding:18px 26px;background:var(--navy);color:var(--creme)}
+.ingresso::before,.ingresso::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--creme)}
+.ingresso::before{left:-11px}.ingresso::after{right:-11px}
+.ingresso small{font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--ouro)}
+.ingresso b{font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.15}.ingresso b::first-letter{text-transform:uppercase}
+.ingresso.claro{background:var(--ouro);color:var(--navy);cursor:pointer}.ingresso.claro small{color:var(--vinho)}.ingresso .barra{background:rgba(255,253,248,.6)}.ingresso .barra i{background:var(--vinho)}
+.novidade{background:var(--rosa);border-radius:10px;padding:12px 16px;font-weight:700;margin:0 0 8px}
+.coisa{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-weight:700;background:var(--papel);color:var(--navy);border:0;border-left:0;border-radius:10px;padding:14px 16px;margin-bottom:8px;cursor:pointer;box-shadow:0 6px 16px rgba(2,46,76,.08)}
+.card-aula{display:flex;background:var(--papel);border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(2,46,76,.1);margin-bottom:12px}
+.card-aula .hora{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 24px Fraunces,Georgia,serif}
+.card-aula .hora small{font:800 13px Raleway,Arial,sans-serif;margin-bottom:2px}
+.card-aula .miolo{flex:1;min-width:0;padding:14px 16px}.card-aula .miolo>small{font-weight:700;font-size:13px;color:#5b6b78}
+.linha-aluna{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:6px}
+.linha-aluna .nome{font:inherit;font-weight:800;font-size:18px;background:none;border:0;padding:4px 0;color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;text-align:left}
+.etq{display:inline-block;font:800 12px/1.3 Raleway,Arial,sans-serif;border-radius:99px;padding:3px 9px;background:var(--creme);color:var(--navy);border:1px solid #CDBFA6;white-space:nowrap}.etq.repo{background:var(--vinho);border-color:var(--vinho);color:var(--creme)}
+.repoe{display:block;margin-top:4px}.pag-topo .etq{margin-top:6px;min-width:82px;text-align:center}.coisa .etq{align-self:center}
+.semana{display:grid;gap:0;margin:6px 0 12px}.semana>div{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EADFCC}.semana>div>b{font-size:16px}.semana>div>span{display:flex;flex-wrap:wrap;gap:7px}.semana .mini{min-height:38px;min-width:58px}
+.hlivre{display:inline-flex;align-items:center;gap:4px;background:#E3F2E8;color:#1F5C38;font-weight:800;font-size:15px;border-radius:99px;padding:4px 6px 4px 12px}.hlivre button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;min-width:28px;min-height:28px;padding:0}.hlivre.com{background:var(--creme);color:var(--navy);font-weight:600;padding:8px 12px;border:1px solid #CDBFA6}
+.proposta{background:#E6F0F6;border-radius:10px;padding:12px 14px;margin-bottom:12px}.proposta p{margin:0}.proposta.nao{background:var(--rosa)}.proposta .botoes-pag{margin-top:10px}.etq.sim{background:#2E7D4F;border-color:#2E7D4F;color:#fff}
+.confirma{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px}.confirma .vou{background:var(--ouro);border-color:var(--ouro);color:var(--navy);font-size:15px;padding:10px 16px}.confirma .nvou{font:inherit;font-weight:700;font-size:15px;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 2px}.confirma strong{background:#E3F2E8;color:#1F5C38;border-radius:99px;padding:8px 14px;font-size:15px}.confirma p{margin:0 0 8px}.confirma label{font-weight:600;font-size:15px}.confirma textarea{min-height:56px;margin-top:4px}
+.ingresso .prazo{margin:8px 0 0;font-size:15px;line-height:1.45}
+.ingresso.avisei{background:#B3201F;color:#fff}.ingresso.avisei small{color:#fff}.ingresso.avisei .msg{color:#fff}
+.coisa.aviso{background:var(--rosa)}.coisa small{display:block;font-weight:600;font-size:13px;color:#5b6b78;margin-top:3px}.linha-aluna .onde{margin-left:auto}
+.convite{background:#B3201F;color:#fff;border:0;border-radius:14px;padding:18px 20px;margin-top:22px}.convite small{font-weight:800;font-size:13px;letter-spacing:.08em;color:#fff}.convite .btn{background:var(--ouro);color:var(--navy);box-shadow:0 5px 0 rgba(0,0,0,.28)}.convite .mini,.convite .mini.on{background:#fff;border-color:#fff;color:#8C1514}.convite .msg{color:#fff}.convite>b{display:block;font:700 26px/1.2 Fraunces,Georgia,serif;margin:4px 0}.convite p{margin:0}.convite .botoes-pag{align-items:center}.recusa{margin-top:14px}.recusa label{font-weight:700;display:block}.recusa textarea{margin:6px 0 8px;min-height:60px}
+.presenca{display:flex;flex-wrap:wrap;gap:6px}.presenca .mini{padding:9px 13px}
+.presenca .st-veio.on{background:#2E7D4F;border-color:#2E7D4F}.presenca .st-avisou.on{background:var(--ouro);border-color:var(--ouro);color:var(--navy)}.presenca .st-gravada.on{background:var(--azul);border-color:var(--azul);color:var(--navy)}.presenca .st-faltou.on{background:var(--vinho);border-color:var(--vinho)}
+.efeito{display:block;font-weight:700;font-size:13px;color:#5b6b78;margin-top:4px}
+.card-duvida{background:var(--papel);border-radius:12px;padding:14px 16px;box-shadow:0 8px 20px rgba(2,46,76,.1);margin-bottom:12px}
+.card-duvida small{display:block;font-weight:600;font-size:13px;color:#5b6b78}.card-duvida p{margin:8px 0;font-size:18px}.card-duvida textarea{min-height:60px}
+.card-duvida .botoes,.balao .botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.mes{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0 0;font-size:20px}.mes .mini{font-size:20px;min-width:44px}
+.conta{font-weight:700;color:#5b6b78}
+.data-aula{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;padding:12px 0;border-bottom:2px dashed #EADFCC}
+.data-aula .dt small{font-weight:700;color:#5b6b78}.data-aula input{margin-top:8px}.data-aula.sem{color:#5b6b78}
+@media (max-width:560px){.presenca .mini{padding:10px 9px;font-size:12.5px}.presenca{gap:5px}.card-aula .miolo{padding:12px}.topo button,.topo .marca,.topo button.marca{white-space:nowrap}.topo button{padding:8px 11px}.topo .marca,.topo button.marca{font-size:15px;padding:6px 0}.topo .sec-topo{display:none}}
+@media (max-width:560px){.data-aula{grid-template-columns:1fr}.card-aula .hora{width:74px;font-size:20px}}
+.regras{margin-top:12px;font-size:15px}.regras summary{cursor:pointer;font-weight:800;color:var(--vinho)}.regras p{margin:6px 0 0}
+.form-repo{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.form-repo .campo{margin:0}
+input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(--navy);background:var(--creme);border:2px solid #CDBFA6;border-radius:8px;padding:9px 12px;width:100%}
+#tela-ficha textarea{min-height:0}#fichaLib{margin-top:20px}#relStatus{font-weight:700;color:#5b6b78}
+.grade-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.grade-form .campo{margin:0}.grade-form label{display:block}.grade-form input,.grade-form select{margin-top:5px;font-weight:500;letter-spacing:0}
+.curso{border:2px dashed #CDBFA6;border-radius:10px;padding:12px 14px 14px;margin:14px 0}.curso legend{font-weight:800;font-size:13px;color:var(--vinho);padding:0 6px}.curso .grade-form+.grade-form{margin-top:12px}
+.configurar{margin-top:12px;background:var(--papel);border-top:2px dashed #EADFCC;padding-top:14px}
+.linha-curso{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--creme);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:15px}.linha-curso b{font-size:15px}.linha-curso i{color:var(--vinho);font-weight:700}
+.duvida{margin-top:14px}.duvida-form{margin-top:10px;background:var(--papel);border-radius:10px;padding:14px 16px}.duvida-form label{font-weight:700;display:block;margin-bottom:6px}.duvida-form textarea{min-height:80px}.duvida-form .btn{margin-top:10px}
+.duvida-ok{background:#E3F2E8;border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.abas-admin{flex-wrap:wrap}
+.pag-topo{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.pag-topo span{font-weight:600;font-size:16px}.pag .valor{font:900 30px/1 Fraunces,Georgia,serif;color:var(--vinho);white-space:nowrap}
+.botoes-pag{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.botoes-pag .sim{background:#2E7D4F;border-color:#2E7D4F}
+.pag-aulas{margin-top:12px}.pag-aula{display:grid;grid-template-columns:120px 1fr auto 84px;gap:4px 12px;align-items:center;padding:10px 0;border-top:2px dashed #EADFCC;font-size:16px}.pag-aula small{color:#5b6b78;font-weight:600}.pag-aula.nao .vl{color:#5b6b78;font-weight:600;font-size:14px}
+@media (max-width:560px){.pag-aula{grid-template-columns:1fr auto}.pag-aula span{grid-column:1/-1;grid-row:2}.pag-aula .link{grid-column:1/-1;justify-self:start;padding-left:0}}
+.tutorial{position:fixed;inset:0;z-index:90}
+.tutorial .foco{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(2,32,54,.72);pointer-events:none}
+.balao{position:fixed;left:50%;width:min(380px,calc(100vw - 32px));background:var(--papel);border-radius:14px;padding:20px 22px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.balao small{font-weight:800;font-size:13px;color:var(--vinho)}.balao h3{margin:4px 0 8px}.balao p{margin:0}.balao .botoes{justify-content:space-between}.balao [data-ir]{margin-left:auto}
 
 /* admin */
 .admin-lista{display:grid;gap:10px;margin-top:14px}
@@ -292,11 +362,15 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
   <div class="topo"><button type="button" class="marca" data-home aria-label="Ir pra página inicial">CLACK SCHOOL</button><span style="display:flex;gap:8px"><button type="button" id="btnAdmin" hidden>Gestão</button><button type="button" id="btnProf" hidden>Minhas alunas</button><button type="button" data-sair>Sair</button></span></div>
   <div class="wrap">
     <div class="ola">
-      <p class="script">Oi, <span id="nomeAluna">aluna</span>!</p>
+      <p class="script frase" id="frase"></p>
+    </div>
+    <div id="casa"></div>
+    <div class="ola">
       <h2 id="tituloInicio">Seus <span class="hl">cadernos</span></h2>
       <p id="textoInicio">Toque no caderno pra abrir. Tudo o que você responde fica salvo na sua conta.</p>
     </div>
     <div class="ebooks" id="listaEbooks"></div>
+    <p style="margin-top:24px"><button type="button" class="link" id="btnTutorial">Ver o mini tutorial</button></p>
     <p class="aviso-admin" id="avisoAdmin" hidden>Você entrou com a conta da escola. Pode abrir o caderno pra conferir, mas as respostas só ficam salvas neste aparelho. Pra testar como aluna, libere outro e-mail seu na área <b>Alunas</b>.</p>
     <footer>Clack School | Idiomas</footer>
   </div>
@@ -307,7 +381,7 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
   <div class="topo"><button type="button" id="btnVoltarAdmin">← Início</button><button type="button" class="marca" data-home aria-label="Ir pra página inicial">CLACK SCHOOL</button><span class="sec-topo" id="marcaAdmin">GESTÃO</span></div>
   <div class="wrap">
     <div class="ola"><h2 id="tituloAdmin">Liberar <span class="hl">alunas</span></h2><p id="textoAdmin">Só entra no app quem estiver nesta lista. Quando a aluna sair da escola, é só tirar o acesso.</p>
-      <div class="abas-admin" id="abasAdmin"><button type="button" id="abaAlunas" class="on">Alunas</button><button type="button" id="abaProfs">Professoras</button></div></div>
+      <div class="abas-admin" id="abasAdmin"><button type="button" id="abaAlunas" class="on">Alunas</button><button type="button" id="abaProfs">Professoras</button><button type="button" id="abaPag">Pagamentos</button></div></div>
     <div id="secProfs" hidden>
       <form class="card" id="formProf" novalidate>
         <p class="rot">NOVA PROFESSORA</p>
@@ -321,23 +395,24 @@ input[type=password]:focus{outline:3px solid var(--ouro);border-color:var(--navy
       </form>
       <div class="admin-lista" id="listaProfs"></div>
     </div>
+    <div id="secPag" hidden></div>
     <div id="secAlunas">
     <form class="card" id="formAdd" novalidate>
       <p class="rot">NOVA ALUNA</p>
-      <label class="check" style="margin:0 0 8px"><input type="checkbox" id="addJW"> Aluna JW (recebe o caderno e os slides da versão JW)</label>
-      <div class="form-add">
-        <div class="campo" style="margin:0"><label for="addNome">NOME</label><input type="text" id="addNome" placeholder="Ana Clara"></div>
-        <div class="campo" style="margin:0"><label for="addEmail">E-MAIL DELA</label><input type="text" id="addEmail" inputmode="email" placeholder="ana@gmail.com"></div>
-        <fieldset class="campo idiomas-box" style="margin:0"><legend>IDIOMAS QUE ELA FAZ</legend><label><input type="checkbox" name="addIdi" value="ingles" checked> Inglês</label><label><input type="checkbox" name="addIdi" value="espanhol"> Espanhol</label><label><input type="checkbox" name="addIdi" value="libras"> Libras</label></fieldset>
-        <div class="campo" style="margin:0"><label for="addProf">PROFESSORA</label><select id="addProf"><option value="">sem professora ainda</option></select></div>
-        <button class="btn" type="submit">Liberar</button>
-      </div>
+      <div id="camposAdd"></div>
+      <button class="btn" type="submit">Cadastrar aluna</button>
       <p class="msg" id="msgAdd" hidden></p>
     </form>
     <div class="admin-lista" id="listaAlunas"></div>
     </div>
     <footer>Clack School | Idiomas</footer>
   </div>
+</div>
+
+<!-- FICHA DA ALUNA -->
+<div id="tela-ficha" class="tela" hidden>
+  <div class="topo"><button type="button" id="btnVoltarFicha">← Voltar</button><button type="button" class="marca" data-home aria-label="Ir pra página inicial">CLACK SCHOOL</button><span class="sec-topo">FICHA DA ALUNA</span></div>
+  <div class="wrap" id="fichaHost"></div>
 </div>
 
 <!-- E-BOOK -->
@@ -3579,8 +3654,8 @@ window.initEbook_ola_aula2_jw=function(store,save){
   });
 };
 </script>
-<script src="config.js?v=13"></script>
-<script src="catalogo.js?v=13"></script>
-<script type="module" src="app.js?v=13"></script>
+<script src="config.js?v=14"></script>
+<script src="catalogo.js?v=14"></script>
+<script type="module" src="app.js?v=14"></script>
 </body>
 </html>

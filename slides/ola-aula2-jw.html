@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olá! · Aula 2 · Libras JW — Clack School</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600..900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap">
+<style>
+html,body{margin:0;height:100%;background:#1b2833;overflow:hidden;font-family:Raleway,Arial,sans-serif}
+#palco{position:fixed;inset:0 0 64px 0;display:flex;align-items:center;justify-content:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+#deck > section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none}
+#deck > section.on{display:flex}
+#barra{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:14px;background:#022E4C;color:#F8F3E8}
+#barra button{font-family:inherit;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#F8F3E8;color:#022E4C}
+#barra button:disabled{opacity:.35;cursor:default}
+#barra .fechar{position:absolute;left:12px;background:#E0BC58}
+#barra .cheia{position:absolute;right:12px;background:#669BBC;color:#F8F3E8}
+#barra .extra{position:absolute;right:170px;background:#E0BC58;color:#022E4C}
+@media (max-width:900px){#barra .extra{position:static}}
+@media (max-width:560px){#barra .cheia{display:none}#barra button{padding:9px 12px;font-size:14px}}
+#cont{font-weight:800;min-width:70px;text-align:center}
+#girar{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#E0BC58;color:#022E4C;font-weight:800;font-size:14px;border-radius:999px;padding:8px 14px;display:none;z-index:5}
+@media (orientation:portrait) and (max-width:700px){#girar{display:block}}
+:root{
+  --azure-escuro:#022E4C;
+  --azure:#669BBC;
+  --creme:#F8F3E8;
+  --carmim:#56061D;
+  --laranja:#E0BC58;
+  --papel:#FFFDF8;
+}
+/* base: creme com textura de papel */
+section{
+  padding:96px 120px 128px;
+  box-sizing:border-box;
+  background-color:#F8F3E8;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(224,188,88,0.16), transparent 38%),
+    radial-gradient(circle at 88% 85%, rgba(86,6,29,0.08), transparent 42%),
+    radial-gradient(circle at 70% 10%, rgba(102,155,188,0.10), transparent 35%),
+    radial-gradient(rgba(86,6,29,0.08) 1px, transparent 1.5px),
+    radial-gradient(rgba(2,46,76,0.07) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(120,90,50,0.045) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-63deg, rgba(120,90,50,0.035) 0 1px, transparent 1px 13px);
+  background-size:auto, auto, auto, 7px 7px, 11px 11px, auto, auto;
+  background-position:0 0, 0 0, 0 0, 0 0, 3px 5px, 0 0, 0 0;
+  color:#022E4C;
+  font-family:Raleway, Arial, sans-serif;
+  font-weight:500;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+/* tira de cinema translúcida na diagonal */
+section::before{
+  content:"";
+  position:absolute;
+  left:-240px;
+  bottom:150px;
+  width:2500px;
+  height:120px;
+  transform:rotate(-7deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(248,243,232,0.95) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(248,243,232,0.95) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.08);
+}
+section.azul{
+  background-color:#669BBC;
+  background-image:
+    radial-gradient(rgba(2,46,76,0.10) 1px, transparent 1.5px),
+    radial-gradient(rgba(248,243,232,0.08) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(2,46,76,0.04) 0 2px, transparent 2px 9px);
+  background-size:7px 7px, 11px 11px, auto;
+  background-position:0 0, 3px 5px, 0 0;
+}
+section.azul::before{background:
+    repeating-linear-gradient(90deg, rgba(102,155,188,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(102,155,188,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.16)}
+section.vinho{
+  background-color:#56061D;
+  background-image:
+    radial-gradient(rgba(248,243,232,0.07) 1px, transparent 1.5px),
+    radial-gradient(rgba(224,188,88,0.06) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(248,243,232,0.025) 0 2px, transparent 2px 9px);
+  background-size:7px 7px, 11px 11px, auto;
+  background-position:0 0, 3px 5px, 0 0;
+  color:#F8F3E8;
+}
+section.vinho::before{background:
+    repeating-linear-gradient(90deg, rgba(86,6,29,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(86,6,29,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(248,243,232,0.10)}
+
+
+section.rosa{background-color:#F2DADF}
+section.azul-claro{
+  background-color:#9EC0D6;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(248,243,232,0.30), transparent 40%),
+    radial-gradient(rgba(2,46,76,0.09) 1px, transparent 1.5px),
+    radial-gradient(rgba(248,243,232,0.12) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(2,46,76,0.04) 0 2px, transparent 2px 9px);
+  background-size:auto, 7px 7px, 11px 11px, auto;
+  background-position:0 0, 0 0, 3px 5px, 0 0;
+}
+section.azul-claro::before{background:
+    repeating-linear-gradient(90deg, rgba(158,192,214,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(158,192,214,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.14)}
+section.rosa::before{background:
+    repeating-linear-gradient(90deg, rgba(242,218,223,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(242,218,223,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(86,6,29,0.10)}
+.cine{position:absolute}
+.star{position:absolute;opacity:0.4}
+section.vinho .star, section.azul .star{opacity:0.3}
+.stk{position:absolute;width:64px;height:64px;opacity:1}
+
+/* etiquetas: selo vinho pontilhado + ingresso */
+.tags{display:flex;gap:16px;align-items:center}
+.etapa{margin:0;background:#56061D;color:#F8F3E8;border:3px dashed #F8F3E8;outline:3px solid #56061D;font-weight:800;font-size:24px;letter-spacing:0.1em;padding:8px 22px;border-radius:12px}
+.pilar{margin:0;background:#E0BC58;color:#022E4C;border:3px dashed #022E4C;font-weight:800;font-size:24px;letter-spacing:0.1em;padding:8px 22px;border-radius:6px}
+section.vinho .etapa{background:#F8F3E8;color:#56061D;border-color:#56061D;outline-color:#F8F3E8}
+
+/* tipografia */
+h1{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:210px;line-height:0.95;text-transform:uppercase;color:#F8F3E8}
+h2{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:80px;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;color:#56061D}
+section.azul h2, section.vinho h2{color:#F8F3E8}
+h3{margin:0;font-family:Fraunces, Georgia, serif;font-weight:800;font-size:46px;line-height:1.15;color:#022E4C}
+.hl{display:inline-block;color:#022E4C;background:#E0BC58;padding:0 18px;transform:rotate(-1.5deg)}
+.hl-azul{display:inline-block;color:#F8F3E8;background:#669BBC;padding:0 18px;transform:rotate(1deg)}
+.vinho-t{color:#56061D}
+.ouro-t{color:#E0BC58}
+.lead{margin:0;font-size:42px;line-height:1.45}
+.txt{margin:0;font-size:36px;line-height:1.45}
+.mini{margin:0;font-size:28px;line-height:1.4}
+.script{margin:0;font-family:Caveat, 'Brush Script MT', cursive;font-weight:700;font-size:72px;line-height:1;color:#56061D}
+section.azul .script, section.vinho .script{color:#F8F3E8}
+
+.foot{position:absolute;left:0;bottom:48px;width:1920px;margin:0;text-align:center;font-weight:800;font-size:24px;letter-spacing:0.04em;color:#022E4C}
+section.vinho .foot, section.azul .foot{color:#F8F3E8}
+
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column;gap:28px}
+.grow{flex:1}
+
+/* cards em papel com fita adesiva */
+.card{position:relative;color:#022E4C;background:#FFFDF8;border-radius:10px;padding:48px 48px 44px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 26px rgba(2,46,76,0.14)}
+.card::before{content:"";position:absolute;top:-16px;left:50%;width:150px;height:34px;margin-left:-75px;background:rgba(224,188,88,0.85);transform:rotate(-3deg)}
+.card.fita-azul::before{background:rgba(102,155,188,0.85);transform:rotate(2deg)}
+.card.fita-vinho::before{background:rgba(86,6,29,0.75);transform:rotate(-2deg)}
+.rot{margin:0;font-size:26px;font-weight:800;letter-spacing:0.12em;color:#56061D}
+.num{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:96px;line-height:1;color:#56061D}
+
+.btn{display:inline-block;background:#56061D;color:#F8F3E8;font-weight:800;font-size:36px;padding:26px 48px;border-radius:999px;text-decoration:none;box-shadow:0 8px 0 #2E0310}
+section.vinho .btn{background:#E0BC58;color:#022E4C;box-shadow:0 8px 0 #9A7E2E}
+.btnrow{margin:0}
+
+.polaroid{background:#FFFDF8;padding:24px 24px 28px;box-shadow:0 18px 36px rgba(2,46,76,0.25);display:flex;flex-direction:column;gap:14px;position:relative}
+.polaroid::before{content:"";position:absolute;top:-18px;left:50%;width:170px;height:38px;margin-left:-85px;background:rgba(224,188,88,0.85);transform:rotate(3deg)}
+.foto{background:#669BBC;color:#F8F3E8;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;box-sizing:border-box}
+.foto p{margin:0;font-size:30px;font-weight:700}
+.legenda{margin:0;font-family:Caveat, 'Brush Script MT', cursive;font-weight:700;font-size:52px;text-align:center;color:#56061D}
+
+/* bilhete / selo */
+.nota{background:#FFFDF8;border:4px dashed #56061D;outline:10px solid #FFFDF8;border-radius:6px;padding:32px 36px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 28px rgba(2,46,76,0.16)}
+.nota .tit{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:36px;letter-spacing:0.06em;text-transform:uppercase;color:#56061D}
+
+/* balões de conversa */
+.fala{display:flex;flex-direction:column;gap:4px;max-width:1060px;padding:14px 32px;border-radius:30px;box-shadow:0 6px 14px rgba(2,46,76,0.10)}
+.fala .quem{margin:0;font-size:24px;font-weight:800;letter-spacing:0.12em}
+.fala .frase{margin:0;font-size:40px;line-height:1.3;font-weight:600}
+.fala.a{align-self:flex-start;background:#FFFDF8;color:#022E4C;border:4px solid #022E4C;border-bottom-left-radius:8px}
+.fala.a .quem{color:#669BBC}
+.fala.b{align-self:flex-end;background:#56061D;color:#F8F3E8;border:4px solid #56061D;border-bottom-right-radius:8px}
+.fala.b .quem{color:#E0BC58}
+.narr{margin:0;font-size:32px;font-style:italic;font-weight:600}
+
+table.t{border-collapse:collapse;width:100%;font-size:38px;box-shadow:0 12px 26px rgba(2,46,76,0.12)}
+table.t th{background:#022E4C;color:#F8F3E8;text-align:left;padding:18px 28px;font-size:26px;letter-spacing:0.12em}
+table.t td{padding:16px 28px;border-bottom:3px dashed #E6D9C3;background:#FFFDF8}
+table.t .p{color:#56061D;font-weight:800}
+
+.letras{display:grid;grid-template-columns:repeat(7, 1fr);gap:16px}
+.letra{background:#FFFDF8;border-radius:10px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 14px rgba(2,46,76,0.12)}
+.letra .L{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:64px;line-height:1.05;color:#022E4C}
+.letra .P{margin:0;font-size:28px;font-weight:800;color:#56061D}
+.letra.ok{background:#E0BC58}
+.cuid{grid-column:span 2;background:#56061D;color:#F8F3E8;border-radius:10px;padding:14px 22px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.cuid .tit{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:30px;letter-spacing:0.06em;text-transform:uppercase;color:#E0BC58}
+.cuid .txt2{margin:0;font-size:26px;line-height:1.3;font-weight:600}
+
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.emo{background:#FFFDF8;border-radius:10px;padding:30px 24px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 10px 22px rgba(2,46,76,0.12);border-top:12px solid #E0BC58}
+.emo .w{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:56px;color:#56061D}
+.emo .pr{margin:0;font-size:30px;font-weight:800;color:#022E4C}
+.emo .pt{margin:0;font-size:28px;color:#022E4C}
+.emoji{margin:0;font-size:72px;line-height:1;flex:none}
+
+.check{margin:0;font-size:40px;line-height:1.4;font-weight:700;display:flex;gap:22px;align-items:center}
+.box{display:inline-block;width:44px;height:44px;border:5px solid #E0BC58;border-radius:8px;flex:none;background:#FFFDF8}
+.box.on{background:#E0BC58}
+
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}}
+@keyframes gira{from{opacity:0;transform:rotate(-10deg) scale(0.92)}}
+.anim{animation:sobe .6s ease-out both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+.polaroid.anim{animation:gira .7s ease-out both .2s}
+
+.sinal{display:inline-block;background:#56061D;color:#F8F3E8;font-family:Raleway,Arial,sans-serif;font-weight:800;font-size:24px;padding:6px 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.vinho .sinal,.azul .sinal{background:#E0BC58;color:#022E4C}
+.emo .sinal{margin-top:12px}
+
+/* trecho de mídia: onde começa e onde para */
+.trecho{margin:0;display:inline-flex;align-items:center;gap:14px;background:#FFFDF8;color:#022E4C;border:3px dashed #56061D;border-radius:12px;padding:10px 22px;font-size:28px;font-weight:800;letter-spacing:0.02em}
+.trecho b{color:#56061D}
+section.vinho .trecho, section.azul .trecho{background:#FFFDF8;color:#022E4C}
+.midia{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.btn.sm{font-size:30px;padding:18px 36px}
+
+section.vinho .nota{color:#022E4C}
+section.vinho .nota .txt, section.vinho .nota b{color:#022E4C}
+</style>
+</head>
+<body>
+<div id="girar">Vire o celular de lado pra ver maior ↻</div>
+<div id="palco"><div id="deck">
+<section id="cover" class="azul" style="justify-content:center">
+<svg class="star" style="left:-120px;top:-140px;width:560px;height:560px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="star" style="left:1000px;top:780px;width:240px;height:240px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"></polygon></svg>
+<div class="row" style="align-items:center;gap:96px">
+<div class="col grow" style="gap:24px">
+<p class="script anim d1">libras · módulo 1 · edição JW</p>
+<h1 class="anim d2">Olá!</h1>
+<p class="lead anim d3" style="font-size:50px;font-weight:800"><span class="hl">Aula 2 · EU, VOCÊ, ELA</span></p>
+<p class="txt anim d4" style="font-weight:700">Com a Bia, sua vizinha surda, a Min e a Bíblia no jw.org</p>
+</div>
+<div class="polaroid anim" style="width:620px;transform:rotate(4deg)">
+<img src="img/min-capa2.jpg" alt="A Min com o esquilo na cabeça e o pintinho, ao lado do logo Min e as Mãozinhas" style="width:572px;height:572px;object-fit:cover;object-position:center">
+<p class="legenda">VOCÊ QUEM?</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="recado" class="rosa">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="pilar">ANTES DE COMEÇAR</p></div>
+<h2 class="anim d1">Lembra da Aula 1? <span class="hl">Bora aquecer!</span></h2>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="card grow anim d2" style="gap:16px">
+<p class="rot">AULA 1 EM 1 MINUTO</p>
+<p class="txt"><b>1.</b> Cumprimente a professora com o sinal certo pra hora de agora.</p>
+<p class="txt"><b>2.</b> Responda <b>TUDO BEM?</b> com o rosto junto.</p>
+<p class="txt"><b>3.</b> Soletre seu nome olhando pra ela, não pra sua mão.</p>
+</div>
+<div class="card fita-vinho grow anim d3" style="gap:16px">
+<p class="rot">HOJE VOCÊ VAI</p>
+<p class="txt"><b>1.</b> Dizer quem você é</p>
+<p class="txt"><b>2.</b> Apresentar outra pessoa <span class="hl">apontando</span></p>
+<p class="txt"><b>3.</b> Perguntar e responder com o rosto</p>
+</div>
+<div class="polaroid anim" style="width:340px;transform:rotate(-3deg);align-self:center">
+<img src="img/min-turma.jpg" alt="A Min de pé com o esquilo, o pintinho e o gatinho" style="width:292px;height:370px;object-fit:cover;object-position:center">
+<p class="legenda">a Min voltou!</p>
+</div>
+</div>
+<p class="mini anim d4" style="font-weight:700">Lembra da Bia, sua vizinha surda? Hoje ela te apresenta uma amiga nova. E em Libras, a mão e o rosto fazem tudo.</p>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="cena" class="azul-claro">
+<svg class="star" style="left:-100px;top:700px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">C · CENA REAL</p><p class="pilar">COMPREENSÃO VISUAL</p></div>
+<div class="row grow" style="align-items:center;gap:48px">
+<div class="col grow" style="gap:22px">
+<h2 class="anim d1">Uma nova <span class="hl">amiga</span></h2>
+<p class="lead anim d2">Domingo, na entrada do Salão do Reino. A Bia está com uma irmã que você não conhece. Ela sorri, aponta e sinaliza. A professora faz a Bia, <b class="vinho-t">sem voz</b>: olhe o rosto, a mão e pra onde ela aponta.</p>
+<p class="lead anim d2" style="font-weight:800"><span class="hl">ELA (aponta) J-Ú-L-I-A.</span> <span class="hl">ELA AMIGA EU.</span></p>
+<p class="lead anim d3" style="font-weight:700">E você? Na congregação de Libras, na pregação, numa assembleia… onde vai precisar se apresentar em Libras?</p>
+<div class="midia anim d4">
+<div class="row" style="gap:20px">
+<p class="btnrow"><a target="_blank" rel="noopener" class="btn sm" href="https://www.singlibras.com/dicionario/amigo">▶ Ver: AMIGO</a></p>
+<p class="btnrow"><a target="_blank" rel="noopener" class="btn sm" href="https://www.spreadthesign.com/pt.br/word/531/prazer/">▶ Ver: PRAZER</a></p>
+</div>
+<p class="trecho">Sing Libras e Spread the Sign · <b>vídeo inteiro</b>, é curtinho</p>
+</div>
+</div>
+<div class="polaroid anim" style="width:600px;transform:rotate(-4deg)">
+<img src="img/min-elefante.jpg" alt="A Min e os bichinhos encontrando um elefante" style="width:552px;height:380px;object-fit:cover;object-position:center">
+<p class="legenda">ELA QUEM?</p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="pronomes">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">COMPREENSÃO VISUAL</p></div>
+<h2 class="anim d1">Pronomes: <span class="hl">é só apontar</span></h2>
+<div class="row grow" style="gap:48px;align-items:flex-start">
+<table class="t anim d2" style="font-size:30px;flex:1">
+<tr><th>PRONOME</th><th>COMO SE FAZ</th><th>VER</th></tr>
+<tr><td style="white-space:nowrap"><b>EU</b></td><td>aponte pro seu peito</td><td><a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/eu">▶ ver</a></td></tr>
+<tr><td style="white-space:nowrap"><b>VOCÊ</b></td><td>aponte pra pessoa</td><td><a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/voce">▶ ver</a></td></tr>
+<tr><td style="white-space:nowrap"><b>ELE · ELA</b></td><td>aponte pra pessoa (ou pro lugar dela)</td><td><a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/ele">▶ ver</a></td></tr>
+<tr><td style="white-space:nowrap"><b>NÓS</b></td><td>o dedo vai de você pra quem está junto e volta</td><td><a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/nos">▶ ver</a></td></tr>
+<tr><td style="white-space:nowrap"><b>VOCÊS</b></td><td>o dedo passa pelas pessoas na sua frente</td><td><a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/voces">▶ ver</a></td></tr>
+<tr><td style="white-space:nowrap"><b>ELES · ELAS</b></td><td>o dedo passa pelo grupo de que você fala</td><td><a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/eles">▶ ver</a></td></tr>
+</table>
+<div class="col" style="width:460px;gap:28px">
+<div class="nota anim d4" style="width:460px">
+<p class="tit">Cuidado!</p>
+<p class="txt" style="font-size:30px"><b>ELE</b> e <b>ELA</b> são o mesmo sinal. Libras não marca menino ou menina no pronome.</p>
+<p class="txt" style="font-size:30px">A pessoa não está aqui? Coloque ela num lugar do espaço e aponte sempre pra lá.</p>
+</div>
+<div class="fala b anim d4" style="max-width:none;padding:12px 28px"><p class="quem">PERGUNTA PRA VOCÊ</p><p class="frase" style="font-size:30px">Aponte e sinalize: EU, VOCÊ, ELA, NÓS, ELES!</p></div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="ser">
+<svg class="star" style="left:1620px;top:-80px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">GLOSA + SINALIZAÇÃO</p></div>
+<h2 class="anim d1">E o verbo ser? <span class="hl">Não tem!</span></h2>
+<div class="row grow" style="gap:48px;align-items:flex-start">
+<table class="t anim d2" style="font-size:32px;flex:1">
+<tr><th>EM PORTUGUÊS</th><th>EM LIBRAS (GLOSA)</th></tr>
+<tr><td>Eu sou a Bia.</td><td><b>EU NOME B-I-A.</b></td></tr>
+<tr><td>Ela é minha amiga.</td><td><b>ELA AMIGA EU.</b></td></tr>
+<tr><td>Eu estou cansada.</td><td><b>EU CANSADA.</b></td></tr>
+<tr><td>Nós somos amigas.</td><td><b>NÓS AMIGAS.</b></td></tr>
+<tr><td>Eu sou Jeová. (Isaías 42:8)</td><td><b>EU JEOVÁ.</b></td></tr>
+</table>
+<div class="col" style="width:520px;gap:28px">
+<div class="card fita-vinho anim d3" style="gap:12px">
+<p class="rot">SER OU ESTAR?</p>
+<p class="txt">Sou, é, estou, somos: <b>nada disso vira sinal</b>.</p>
+</div>
+<div class="card anim d4" style="gap:12px">
+<p class="rot">E O NÃO?</p>
+<p class="txt">Balance a cabeça e faça <a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/nao">NÃO</a> no fim: <b>EU SURDA NÃO.</b></p>
+<p class="txt" style="font-size:30px">Ex.: EU PIONEIRA NÃO. EU PUBLICADORA.</p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="perguntas" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">SINALIZAÇÃO</p></div>
+<h2 class="anim d1">Perguntar e <span class="hl">responder</span></h2>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="card grow anim d2" style="gap:18px">
+<p class="rot">PERGUNTA: O ROSTO FAZ</p>
+<p class="txt">Sobrancelhas pra cima, cabeça um pouco pra frente:</p>
+<p class="txt"><b>VOCÊ SURDA?</b> · <b>ELA ESTUDANTE BÍBLIA VOCÊ?</b> · <b>VOCÊ PROFESSORA?</b></p>
+<p class="txt" style="font-size:30px">Com QUEM e QUAL, as sobrancelhas franzem: <b>ELA QUEM?</b></p>
+</div>
+<div class="card fita-azul grow anim d3" style="gap:18px">
+<p class="rot">RESPOSTA: SINAL + CABEÇA</p>
+<p class="txt"><a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/sim">SIM</a> e a cabeça acena: <b>SIM. EU SURDA.</b></p>
+<p class="txt"><a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/nao">NÃO</a> e a cabeça balança: <b>NÃO. EU OUVINTE.</b></p>
+<p class="txt" style="font-size:30px">Só a cabeça já responde. Só a mão, com a cabeça parada, fica estranho.</p>
+</div>
+</div>
+<p class="lead anim d4" style="font-size:40px;font-weight:700">Mesmo sinal, outro rosto: <span class="hl">VOCÊ SURDA</span> (afirmação) vira <span class="hl">VOCÊ SURDA?</span> (pergunta).</p>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="sentimentos">
+<svg class="star" style="left:1620px;top:-80px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">COMPREENSÃO VISUAL + SINALIZAÇÃO</p></div>
+<h2 class="anim d1">EU FELIZ <span class="hl">PORQUE…</span></h2>
+<div class="row grow" style="gap:48px;align-items:center">
+<div class="card grow anim d2" style="gap:10px">
+<p class="rot">SENTIMENTOS · OS 3 PRIMEIROS VOCÊ JÁ VIU NA AULA 1</p>
+<p class="txt" style="font-size:32px"><span class="emoji" style="font-size:38px">😊</span> <b>FELIZ</b> <a target="_blank" rel="noopener" class="sinal" href="https://www.spreadthesign.com/pt.br/word/1479/feliz/">▶ ver</a></p>
+<p class="txt" style="font-size:32px"><span class="emoji" style="font-size:38px">😢</span> <b>TRISTE</b> <a target="_blank" rel="noopener" class="sinal" href="https://www.spreadthesign.com/pt.br/word/1480/triste/">▶ ver</a></p>
+<p class="txt" style="font-size:32px"><span class="emoji" style="font-size:38px">😴</span> <b>CANSADA</b> <a target="_blank" rel="noopener" class="sinal" href="https://www.spreadthesign.com/pt.br/word/560/cansado/">▶ ver</a></p>
+<p class="txt" style="font-size:32px"><span class="emoji" style="font-size:38px">😬</span> <b>NERVOSA</b> <a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/nervoso">▶ ver</a></p>
+<p class="txt" style="font-size:32px"><span class="emoji" style="font-size:38px">😟</span> <b>PREOCUPADA</b> <a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/preocupado">▶ ver</a></p>
+<p class="txt" style="font-size:32px"><span class="emoji" style="font-size:38px">🤩</span> <b>ANIMADA</b> <a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/animado">▶ ver</a></p>
+<p class="txt" style="font-size:32px"><span class="emoji" style="font-size:38px">😌</span> <b>CALMA</b> <a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/calmo">▶ ver</a></p>
+</div>
+<div class="col" style="width:600px;gap:28px">
+<p class="lead anim d3">Em Libras, o rosto faz parte do sinal: <b>FELIZ com cara triste não é FELIZ</b>.</p>
+<div class="nota anim d4" style="width:600px">
+<p class="tit">E você?</p>
+<p class="txt" style="font-size:32px">Sinalize: <b>HOJE EU ___ <a target="_blank" rel="noopener" class="sinal" href="https://www.singlibras.com/dicionario/porque">PORQUE</a> ___.</b></p>
+<p class="txt" style="font-size:30px">Ex.: HOJE EU FELIZ PORQUE REUNIÃO.</p>
+<p class="txt" style="font-size:30px">Depois pergunte pra professora: <b>VOCÊ? FELIZ?</b></p>
+</div>
+</div>
+</div>
+<svg class="cine" style="right:22px;bottom:18px;width:100px;height:120px;transform:rotate(8deg)" viewBox="0 0 100 120" aria-label="adesivo de pipoca"><circle cx="30" cy="34" r="16" fill="#FFF6DD"></circle><circle cx="50" cy="24" r="17" fill="#FFF6DD"></circle><circle cx="70" cy="34" r="16" fill="#FFF6DD"></circle><circle cx="40" cy="44" r="14" fill="#F4E3B0"></circle><circle cx="62" cy="44" r="14" fill="#F4E3B0"></circle><path d="M18 46 h64 l-10 66 h-44 z" fill="#F8F3E8" stroke="#56061D" stroke-width="3"></path><path d="M31 46 l4 66 M50 46 v66 M69 46 l-4 66" stroke="#56061D" stroke-width="8"></path></svg>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="dialogo" class="rosa">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">READING + SINALIZAÇÃO</p></div>
+<h2 class="anim d1">Cena 1: <span class="hl">a Bia apresenta o primo</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:10px">
+<p class="narr anim d1">Domingo, antes da reunião, no Salão do Reino.</p>
+<div class="fala a anim d2"><p class="quem">BIA</p><p class="frase">PEDRO, ELE (aponta) L-É-O. PRIMO EU.</p></div>
+<div class="fala b anim d2"><p class="quem">PEDRO</p><p class="frase">OI, LÉO! EU NOME P-E-D-R-O. BEM-VINDO!</p></div>
+<div class="fala a anim d3"><p class="quem">LÉO</p><p class="frase">OBRIGADO! VOCÊ ANCIÃO? <i>(sobrancelhas pra cima)</i></p></div>
+<div class="fala b anim d3"><p class="quem">PEDRO</p><p class="frase">NÃO <i>(cabeça balança)</i>. EU SERVO MINISTERIAL.</p></div>
+<div class="fala a anim d4"><p class="quem">LÉO</p><p class="frase">LEGAL! NÓS <i>(aponta pra Bia e pra ele)</i> SURDOS.</p></div>
+</div>
+<div class="nota anim d4" style="width:440px">
+<p class="tit">Sinalize em trio</p>
+<p class="txt" style="font-size:30px">Sem voz. Depois troquem de papel.</p>
+<p class="txt" style="font-size:30px"><b>1.</b> Quem é o Léo?</p>
+<p class="txt" style="font-size:30px"><b>2.</b> O Pedro é ancião?</p>
+<p class="txt" style="font-size:30px"><b>3.</b> Onde o rosto faz a pergunta?</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="atuacao" class="vinho">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">A · ATUAÇÃO GUIADA</p><p class="pilar">SINALIZAÇÃO</p></div>
+<h2 class="anim d1">Cena 2: <span class="ouro-t">Léo e Sofia</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:16px">
+<p class="narr anim d1">Primeiro dia da Sofia numa congregação de Libras. O Léo é surdo, a Sofia é ouvinte.</p>
+<div class="fala a anim d2"><p class="quem">LÉO</p><p class="frase">OI! VOCÊ NOVA AQUI? <i>(sobrancelhas pra cima)</i></p></div>
+<div class="fala b anim d2" style="background:#022E4C;border-color:#022E4C"><p class="quem">SOFIA</p><p class="frase">SIM <i>(cabeça acena)</i>. EU NOVA. NOME S-O-F-I-A. EU OUVINTE.</p></div>
+<div class="fala a anim d3"><p class="quem">LÉO</p><p class="frase">PRAZER! EU L-É-O. ELA <i>(aponta)</i> B-I-A. IRMÃ PIONEIRA.</p></div>
+<div class="fala b anim d3" style="background:#022E4C;border-color:#022E4C"><p class="quem">SOFIA</p><p class="frase">OI! REUNIÃO PRIMEIRA EU. EU NERVOSA!</p></div>
+</div>
+<div class="nota anim d4" style="width:520px">
+<p class="tit">Agora a cena é sua</p>
+<p class="txt" style="font-size:30px"><b>1.</b> Faça a cena com a professora, sem voz.</p>
+<p class="txt" style="font-size:30px"><b>2.</b> Troque o lugar e o sentimento.</p>
+<p class="txt" style="font-size:30px"><b>3.</b> Apresente alguém apontando: <i>ELA ___. ___.</i></p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:150px;height:75px;transform:rotate(-8deg)" viewBox="0 0 140 70" aria-label="adesivo de ingresso de cinema"><path d="M8 8 h124 v18 a9 9 0 0 0 0 18 v18 h-124 v-18 a9 9 0 0 0 0 -18 z" fill="#E0BC58"></path><line x1="100" y1="12" x2="100" y2="58" stroke="#56061D" stroke-width="3" stroke-dasharray="5 5"></line><text x="54" y="41" text-anchor="middle" font-family="Raleway, Arial" font-weight="800" font-size="15" fill="#56061D">CINEMA</text><text x="117" y="40" text-anchor="middle" font-family="Arial" font-weight="800" font-size="13" fill="#56061D">02</text></svg>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="elastica" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">A · ATUAÇÃO GUIADA</p><p class="pilar">SINALIZAÇÃO LIVRE</p></div>
+<h2 class="anim d1">Bora <span class="hl">sinalizar!</span></h2>
+<div class="chips grow anim d2" style="gap:28px">
+<div class="card" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">🙋‍♀️</p><p class="txt" style="font-weight:700">VOCÊ QUEM? 3 COISAS.</p></div>
+<div class="card fita-azul" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">🏛️</p><p class="txt" style="font-weight:700">CONGREGAÇÃO VOCÊ, IRMÃOS SURDOS TER?</p></div>
+<div class="card fita-vinho" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">👭</p><p class="txt" style="font-weight:700">IRMÃ ESPECIAL VOCÊ QUEM? PORQUE?</p></div>
+<div class="card" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">😊</p><p class="txt" style="font-weight:700">HOJE VOCÊ COMO? FELIZ? CANSADA? PORQUE?</p></div>
+</div>
+<p class="mini anim d3" style="font-weight:700">Travou? Vale responder curtinho: <span class="hl">SIM, EU…</span> · <span class="hl">NÃO, ELA…</span> E devolver a pergunta apontando: <i>VOCÊ?</i></p>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="cuidado" class="rosa">
+<div class="tags"><p class="etapa">C · CORREÇÃO E CONSOLIDAÇÃO</p><p class="pilar">CUIDADO!</p></div>
+<h2 class="anim d1">Os 3 erros <span class="hl">mais comuns</span></h2>
+<div class="col grow" style="gap:26px;justify-content:center">
+<div class="card anim d2" style="flex-direction:row;align-items:center;gap:40px;padding:32px 48px">
+<p class="txt grow" style="font-size:36px"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">EU SER CANSADA (procurando um sinal pro verbo)</span></p>
+<p class="txt grow" style="font-size:36px;font-weight:800">✓ EU CANSADA</p>
+</div>
+<div class="card fita-azul anim d3" style="flex-direction:row;align-items:center;gap:40px;padding:32px 48px">
+<p class="txt grow" style="font-size:36px"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">VOCÊ SURDA? com o rosto parado</span></p>
+<p class="txt grow" style="font-size:36px;font-weight:800">✓ VOCÊ SURDA? com as sobrancelhas pra cima</p>
+</div>
+<div class="card fita-vinho anim d4" style="flex-direction:row;align-items:center;gap:40px;padding:32px 48px">
+<p class="txt grow" style="font-size:36px"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">Um sinal pra ELE e outro pra ELA</span></p>
+<p class="txt grow" style="font-size:36px;font-weight:800">✓ Apontar pra pessoa ou pro lugar dela</p>
+</div>
+</div>
+<p class="mini anim d4" style="font-weight:700">Em Libras não tem sou, é, estou. A pergunta mora no rosto. E pronome é apontar, sempre pro mesmo lugar.</p>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="correcao">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">C · CORREÇÃO E CONSOLIDAÇÃO</p><p class="pilar">GLOSA + SINALIZAÇÃO</p></div>
+<h2 class="anim d1">E se precisar <span class="hl">improvisar?</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:18px">
+<p class="narr anim d1">Assembleia. Uma irmã surda senta do seu lado e puxa conversa.</p>
+<div class="fala a anim d2"><p class="quem">IRMÃ</p><p class="frase">OI! VOCÊ CONGREGAÇÃO AQUI? <i>(rosto: ______)</i></p></div>
+<div class="fala b anim d2"><p class="quem">VOCÊ</p><p class="frase">______ <i>(cabeça: ______)</i>. EU NOME ____________.</p></div>
+<div class="fala a anim d3"><p class="quem">IRMÃ</p><p class="frase">PRAZER! ELA <i>(aponta)</i> QUEM? <i>(sobrancelhas franzidas)</i></p></div>
+<div class="fala b anim d4"><p class="quem">VOCÊ</p><p class="frase">ELA <i>(______)</i> ____________. IRMÃ EU.</p></div>
+</div>
+<div class="nota anim d4" style="width:480px">
+<p class="tit">Agora é com você</p>
+<p class="txt" style="font-size:30px"><b>1.</b> Complete em glosa, com o rosto e a cabeça.</p>
+<p class="txt" style="font-size:30px"><b>2.</b> Sinalize sem olhar o papel.</p>
+<p class="txt" style="font-size:30px"><b>3.</b> Nova tomada: a professora muda quem você apresenta (sua estudante da Bíblia? sua mãe?).</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="knowhow" class="rosa">
+<svg class="star" style="left:1640px;top:760px;width:340px;height:340px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">K · KNOW-HOW NA PRÁTICA</p><p class="pilar">SINALIZAÇÃO</p></div>
+<h2 class="anim d1">Sua cena: <span class="hl">você escolhe!</span></h2>
+<p class="lead anim d1">Primeiro dia num trabalho novo ou uma irmã surda na assembleia? Sem roteiro, sem colinha e sem voz: a professora é quem você encontra lá.</p>
+<div class="col grow" style="gap:28px;justify-content:center">
+<div class="row anim d2" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Diga quem você é: nome soletrado e se é surda ou ouvinte</b></p></div>
+<div class="row anim d2" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Diga como você está hoje, e por quê: <i>EU ___ PORQUE ___</i></b></p></div>
+<div class="row anim d3" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Apresente alguém apontando: <i>ELA ___. ___.</i></b></p></div>
+<div class="row anim d4" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Responda <i>SIM</i> e <i>NÃO</i> com o sinal e com a cabeça</b></p></div>
+</div>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="fechamento" class="azul">
+<svg class="star" style="left:-120px;top:760px;width:420px;height:420px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="pilar">FECHAMENTO</p></div>
+<h2 class="anim d1">Review: <span class="hl">cena gravada!</span></h2>
+<div class="row grow" style="gap:72px;align-items:center">
+<div class="col grow" style="gap:28px">
+<p class="lead anim d2" style="font-weight:800;font-size:56px">Hoje você:</p>
+<p style="font-size:48px" class="check anim d2"><span class="box on" style="width:56px;height:56px"></span>disse quem você é, sem verbo ser</p>
+<p style="font-size:48px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>apresentou alguém apontando</p>
+<p style="font-size:48px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>perguntou e respondeu com o rosto</p>
+</div>
+<div class="card fita-vinho anim d4" style="width:620px">
+<p class="rot">PRÓXIMA CENA</p>
+<h3 style="font-size:56px">De onde você é?</h3>
+<p class="txt">De onde vêm os irmãos surdos da assembleia? Na próxima aula, cada uma diz de onde é.</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="jogo" class="rosa">
+<svg class="star" style="left:-90px;top:-100px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">BÔNUS</p><p class="pilar">JOGO</p></div>
+<h2 class="anim d1">ELA <span class="hl">QUEM?</span></h2>
+<div class="row grow" style="gap:36px;align-items:stretch">
+<div class="card grow anim d2">
+<p class="num">1</p>
+<h3>Adivinha quem</h3>
+<p class="txt">A professora pensa numa mulher da Bíblia. Você só pergunta com sim ou não, e com o rosto: <b>ELA RAINHA? ELA MÃE?</b></p>
+</div>
+<div class="card fita-vinho grow anim d3">
+<p class="num">2</p>
+<h3>Mentira ou verdade</h3>
+<p class="txt">Sinalize 3 frases sobre você, sem verbo ser. Uma é mentira! A professora pergunta <b>VOCÊ ___?</b> até descobrir.</p>
+</div>
+<div class="card fita-azul grow anim d4">
+<p class="num">3</p>
+<h3>Aponta rápido</h3>
+<p class="txt">A professora soletra o nome de alguém da sala, da tela ou de uma foto. Quem apontar certo primeiro e sinalizar <b>ELA ___</b> ganha o ponto.</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="bonus2" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">BÔNUS</p><p class="pilar">VÍDEO + SINAIS</p></div>
+<h2 class="anim d1">Bônus: <span class="hl">VOCÊS AMIGOS EU</span></h2>
+<div class="row grow" style="gap:72px;align-items:center">
+<div class="col grow" style="gap:22px">
+<p class="lead anim d2">Jesus chamou os discípulos de amigos. Leia João 15:14 e sinalize a ideia: <b>VOCÊS AMIGOS EU</b>.</p>
+<div class="card anim d2" style="gap:10px"><p class="rot">📖 JOÃO 15:14</p><p class="txt"><span class="hl">“Vocês são meus amigos, se fizerem o que lhes mando.”</span></p></div>
+<div class="midia anim d4">
+<p class="btnrow"><a target="_blank" rel="noopener" class="btn sm" href="https://www.jw.org/bzs/biblioteca/biblia/nwt/Nomes-e-ordem-dos-livros-da-B%C3%ADblia/Jo%C3%A3o/15/">▶ Ler João 15 no jw.org</a></p>
+<p class="trecho">Tradução do Novo Mundo · <b>versículo 14</b></p>
+</div>
+<p class="txt anim d3" style="font-size:28px">Revise os sinais de hoje:</p>
+<div class="row anim d3" style="gap:16px"><p class="btnrow"><a target="_blank" rel="noopener" class="btn sm" href="https://www.singlibras.com/dicionario/voces">▶ VOCÊS</a></p><p class="btnrow"><a target="_blank" rel="noopener" class="btn sm" href="https://www.singlibras.com/dicionario/amigo">▶ AMIGO</a></p></div>
+</div>
+<div class="polaroid anim" style="width:520px;transform:rotate(-3deg)">
+<img src="img/min-abraco.jpg" alt="A Min sorrindo, abraçada com o esquilo" style="width:472px;height:319px;object-fit:cover;object-position:center">
+<p class="legenda">AMIGAS!</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+<section id="biblia" style="gap:24px">
+<svg class="star" style="left:1620px;top:-80px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">BÔNUS</p><p class="pilar">LEITURA + SINALIZAÇÃO</p></div>
+<h2 class="anim d1">A Bíblia em Libras: <span class="hl">EU JEOVÁ</span></h2>
+<div class="row grow" style="gap:48px;align-items:center">
+<div class="col grow" style="gap:28px">
+<p class="lead anim d2">Jeová também se apresenta. Em português tem verbo <b>ser</b>; em Libras, nem aqui ele aparece.</p>
+<div class="card anim d2" style="gap:12px">
+<p class="rot">📖 ISAÍAS 42:8</p>
+<p class="txt"><span class="hl">“Eu sou Jeová. Esse é o meu nome.”</span></p>
+<p class="txt">Em glosa: <b>EU JEOVÁ. NOME EU JEOVÁ.</b></p>
+</div>
+<p class="btnrow anim d3"><a target="_blank" rel="noopener" class="btn" style="background:#022E4C;box-shadow:0 8px 0 #01192A" href="https://www.jw.org/bzs/biblioteca/biblia/nwt/Nomes-e-ordem-dos-livros-da-B%C3%ADblia/Isa%C3%ADas/42/">▶ Ler Isaías 42 no jw.org</a></p>
+</div>
+<div class="nota anim d4" style="width:520px">
+<p class="tit">E você?</p>
+<p class="txt" style="font-size:34px">Sinalize, sem voz:</p>
+<p class="txt" style="font-size:34px"><b>EU NOME ___.</b></p>
+<p class="txt" style="font-size:34px"><b>CONGREGAÇÃO EU ___.</b></p>
+<p class="txt" style="font-size:30px">Ex.: EU NOME A-N-A. CONGREGAÇÃO EU C-E-N-T-R-O.</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</p>
+</section>
+
+</div></div>
+<div id="barra">
+  <button type="button" class="fechar" id="fechar">✕ Fechar</button>
+  <button type="button" id="ant" aria-label="Slide anterior">‹ Voltar</button>
+  <span id="cont">1 / 1</span>
+  <button type="button" id="prox" aria-label="Próximo slide">Próximo ›</button>
+  <button type="button" class="extra" id="extra" hidden>📋 Material extra</button>
+  <button type="button" class="cheia" id="cheia">⛶ Tela cheia</button>
+</div>
+<script>
+(function(){
+  try{ if(/[?&]prof=1/.test(location.search)){var ex=document.getElementById('extra');ex.hidden=false;ex.onclick=function(){var id=location.pathname.split('/').pop().replace('.html','');window.open('../extras/'+id+'.html','_blank','noopener')};} }catch(e){}
+  var secs=[].slice.call(document.querySelectorAll('#deck > section'));
+  var deck=document.getElementById('deck'), palco=document.getElementById('palco');
+  var i=0;
+  try{var h=parseInt(location.hash.slice(1),10);if(h>0&&h<=secs.length)i=h-1}catch(e){}
+  function show(n){
+    i=Math.max(0,Math.min(secs.length-1,n));
+    secs.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    document.getElementById('cont').textContent=(i+1)+' / '+secs.length;
+    document.getElementById('ant').disabled=i===0;
+    document.getElementById('prox').disabled=i===secs.length-1;
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  function fit(){
+    var s=Math.min(palco.clientWidth/1920,palco.clientHeight/1080);
+    deck.style.transform='scale('+s+')';
+  }
+  document.getElementById('ant').onclick=function(){show(i-1)};
+  document.getElementById('prox').onclick=function(){show(i+1)};
+  document.getElementById('fechar').onclick=function(){
+    if(window.parent!==window){window.parent.postMessage('fecharSlides','*')}else if(window.opener||history.length<2){window.close()}else{history.back()}
+  };
+  document.getElementById('cheia').onclick=function(){
+    var el=document.documentElement;
+    if(document.fullscreenElement){document.exitFullscreen()}else if(el.requestFullscreen){el.requestFullscreen()}
+  };
+  document.addEventListener('fullscreenchange',function(){setTimeout(fit,50)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '){show(i+1)} else if(e.key==='ArrowLeft'){show(i-1)}
+  });
+  var x0=null;
+  palco.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  palco.addEventListener('touchend',function(e){
+    if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50){show(dx<0?i+1:i-1)}
+  });
+  window.addEventListener('resize',fit);
+  fit(); show(i);
+})();
+</script>
+</body>
+</html>

@@ -23,10 +23,36 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/professoras/$(emailDela()));
     }
 
+    function mesAberto(data) {
+      return !exists(/databases/$(database)/documents/mesesFechados/$(data[0:7] + '_' + emailDela()));
+    }
+
+    // valores e pagamentos: só a Clack vê
+    match /financeiro/{id} {
+      allow read, write: if ehAdmin();
+    }
+    match /exAlunas/{id} {
+      allow read, write: if ehAdmin();
+    }
+    // quais meses estão fechados (sem valor nenhum)
+    match /mesesFechados/{id} {
+      allow write: if ehAdmin();
+      allow read: if ehAdmin() || (ehProfessora() && resource.data.prof == emailDela());
+    }
+
+    // professora de uma aluna (a lista "professoras" tem uma por idioma)
+    function ehProfDa(aluna) {
+      let a = get(/databases/$(database)/documents/alunas/$(aluna)).data;
+      return ehProfessora() && (a.get('professora', '') == emailDela() || emailDela() in a.get('professoras', []));
+    }
+
     // Professoras: só a Clack cadastra; cada professora lê a própria ficha
     match /professoras/{email} {
       allow read: if ehAdmin() || (logada() && verificada() && emailDela() == email);
       allow write: if ehAdmin();
+      // a professora só muda os horários livres dela
+      allow update: if logada() && verificada() && emailDela() == email
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['livres']);
     }
 
     // Alunas liberadas: a Clack mexe em tudo; a aluna lê a própria ficha;
@@ -35,10 +61,57 @@ service cloud.firestore {
       allow read: if ehAdmin()
         || (logada() && verificada() && emailDela() == email)
         || (ehProfessora() && resource.data.professora == emailDela());
+      allow read: if ehProfessora() && emailDela() in resource.data.professoras;
       allow write: if ehAdmin();
       // a aluna só pode registrar o próprio acesso (uid e data)
       allow update: if logada() && verificada() && emailDela() == email
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uid', 'ultimoAcesso']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uid', 'ultimoAcesso', 'primeiroAcesso']);
+      // a professora só mexe no que é da aula, e só das alunas dela
+      allow update: if ehProfDa(email)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['liberadas', 'ultimaAula']);
+
+      // reposição: a professora sugere, a aluna só responde sim ou não
+      match /reposicoes/{id} {
+        allow read: if ehAdmin() || ehProfDa(email) || (ehAluna() && emailDela() == email);
+        allow write: if ehAdmin();
+        allow create: if ehProfDa(email) && request.resource.data.prof == emailDela();
+        allow update: if ehProfDa(email) && resource.data.prof == emailDela() && request.resource.data.prof == emailDela();
+        allow delete: if ehProfDa(email) && resource.data.prof == emailDela();
+        allow update: if ehAluna() && emailDela() == email && resource.data.estado == 'esperando'
+          && request.resource.data.estado in ['sim', 'nao'] && request.resource.data.recado.size() <= 300
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'recado']);
+      }
+
+      // chamada e relatório: a aluna não vê
+      match /chamadas/{id} {
+        allow read: if ehAdmin() || ehProfDa(email);
+        allow write: if ehAdmin();
+        // a professora marca só as aulas dela, e só enquanto a Clack não fechou o mês
+        allow create: if ehProfDa(email) && request.resource.data.prof == emailDela() && mesAberto(request.resource.data.data);
+        allow update: if ehProfDa(email) && resource.data.prof == emailDela() && request.resource.data.prof == emailDela()
+          && request.resource.data.data == resource.data.data && mesAberto(resource.data.data);
+      }
+      match /relatorios/{id} {
+        allow read, write: if ehAdmin() || ehProfDa(email);
+      }
+      // presença: a aluna confirma ou avisa; a hora do aviso é a do servidor
+      match /confirmacoes/{id} {
+        allow read: if ehAdmin() || ehProfDa(email) || (ehAluna() && emailDela() == email);
+        allow write: if ehAdmin();
+        allow create, update: if ehAluna() && emailDela() == email
+          && request.resource.data.keys().hasOnly(['idioma', 'data', 'hora', 'resp', 'recado', 'antes', 'em'])
+          && request.resource.data.resp in ['vou', 'nao'] && request.resource.data.recado.size() <= 300
+          && request.resource.data.em == request.time;
+      }
+      // dúvidas: a aluna manda e lê as dela; a professora lê e responde
+      match /duvidas/{id} {
+        allow read: if ehAdmin() || ehProfDa(email) || (ehAluna() && emailDela() == email);
+        allow create: if ehAluna() && emailDela() == email
+          && request.resource.data.resolvida == false && request.resource.data.resposta == ''
+          && request.resource.data.texto.size() <= 1000;
+        allow update: if (ehAdmin() || ehProfDa(email))
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['resposta', 'resolvida']);
+      }
     }
 
     // Respostas dos cadernos: cada aluna lê e grava só as dela;
@@ -48,8 +121,7 @@ service cloud.firestore {
       allow write: if ehAluna() && request.auth.uid == uid
         && request.resource.data.email == emailDela();
       allow read: if ehAdmin();
-      allow read: if ehProfessora()
-        && get(/databases/$(database)/documents/alunas/$(resource.data.email)).data.professora == emailDela();
+      allow read: if ehProfDa(resource.data.email);
     }
   }
 }

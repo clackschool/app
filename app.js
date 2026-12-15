@@ -48,6 +48,11 @@ function cadernosDa(f) {
 
 // ---------- relatório de respostas (montado a partir do próprio caderno) ----------
 function normR(s) { return (s || '').toLowerCase().replace(/[!?.,¡¿]/g, '').replace(/\s+/g, ' ').trim(); }
+// mesma tolerância do "Conferir" dos cadernos com mais de uma resposta certa (acento, apóstrofo e pontuação)
+function normAlt(s) {
+  return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2019`]/g, "'")
+    .replace(/[!?.,:;()\u00a1\u00bf]/g, '').replace(/\s+/g, ' ').trim();
+}
 function relatorio(id, c) {
   const E = EBOOKS[id];
   const n = contar(c);
@@ -65,7 +70,7 @@ function relatorio(id, c) {
     certos.forEach((i) => {
       const r = c[i.k];
       if (!r) { corpo += '<li>' + esc(i.p) + ' → <span class="vazio">não respondeu</span></li>'; return; }
-      const acertou = normR(r) === normR(i.r);
+      const acertou = i.alt ? i.alt.some((a) => normAlt(a) === normAlt(r)) : normR(r) === normR(i.r);
       if (acertou) ok++;
       corpo += '<li>' + esc(i.p) + ' → <b>' + esc(r) + '</b> ' +
         (acertou ? '<span class="ok">✓</span>' : '<span class="no">✗</span> <small>(certo: ' + esc(i.r) + ')</small>') + '</li>';

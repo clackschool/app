@@ -50,9 +50,6 @@ service cloud.firestore {
     match /professoras/{email} {
       allow read: if ehAdmin() || (logada() && verificada() && emailDela() == email);
       allow write: if ehAdmin();
-      // a professora só muda os horários livres dela
-      allow update: if logada() && verificada() && emailDela() == email
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['livres']);
     }
 
     // Alunas liberadas: a Clack mexe em tudo; a aluna lê a própria ficha;

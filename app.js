@@ -879,6 +879,7 @@ function vagas(prof, a, dias) {
   return l;
 }
 // agenda da semana: livres (dá pra tirar e pôr) e com aluna
+// só a dona muda; a professora só vê
 function editorLivres(box, prof) {
   const livres = livresDe(prof).slice(), fixas = {};
   turma.forEach((t) => idiomasDe(t.a).forEach((i) => { const c = cursoDe(t.a, i); if (c.prof === prof) (c.horarios || []).forEach((h) => { const k = h.dia + '_' + h.hora; (fixas[k] = fixas[k] || []).push(chamar(t.a)); }); }));
@@ -886,15 +887,16 @@ function editorLivres(box, prof) {
     nova.sort((x, y) => x.dia - y.dia || x.hora.localeCompare(y.hora));
     try {
       if (prof === ADMIN) { await setDoc(doc(db, 'financeiro', 'minhaAgenda'), { livres: nova }); livresDona = nova; }
-      else { await updateDoc(doc(db, 'professoras', prof), { livres: nova }); if (ehAdmin) professoras.find((p) => p.email === prof).livres = nova; else fichaProf.livres = nova; }
+      else { await updateDoc(doc(db, 'professoras', prof), { livres: nova }); professoras.find((p) => p.email === prof).livres = nova; }
       editorLivres(box, prof);
     } catch (e) { box.insertAdjacentHTML('beforeend', '<p class="msg erro">Não deu pra salvar. Tenta de novo.</p>'); }
   };
   box.innerHTML = '<div class="semana">' + [1, 2, 3, 4, 5].map((d) => {
-    const it = livres.filter((h) => h.dia === d && !Object.keys(fixas).some((k) => Number(k.split('_')[0]) === d && bate(k.split('_')[1], h.hora))).map((h) => [h.hora, '<span class="hlivre">' + horaBR(h.hora) + '<button type="button" data-tira="' + d + '_' + h.hora + '" aria-label="Tirar ' + DIAS[d] + ' ' + asHoras(h.hora) + '">✕</button></span>'])
+    const it = livres.filter((h) => h.dia === d && !Object.keys(fixas).some((k) => Number(k.split('_')[0]) === d && bate(k.split('_')[1], h.hora))).map((h) => [h.hora, '<span class="hlivre">' + horaBR(h.hora) + (ehAdmin ? '<button type="button" data-tira="' + d + '_' + h.hora + '" aria-label="Tirar ' + DIAS[d] + ' ' + asHoras(h.hora) + '">✕</button>' : '') + '</span>'])
       .concat(Object.keys(fixas).filter((k) => k.startsWith(d + '_')).map((k) => [k.split('_')[1], '<span class="hlivre com">' + horaBR(k.split('_')[1]) + ' · ' + esc(fixas[k].join(' e ')) + '</span>']));
     return '<div><b>' + DIAS[d] + '</b><span>' + (it.sort((x, y) => x[0].localeCompare(y[0])).map((x) => x[1]).join('') || '<small>sem horário</small>') + '</span></div>';
-  }).join('') + '</div><div class="form-repo"><div class="campo"><label>DIA<select data-nd>' + [1, 2, 3, 4, 5].map((d) => '<option value="' + d + '">' + DIAS[d] + '</option>').join('') + '</select></label></div><div class="campo"><label>HORÁRIO<input type="time" data-nh></label></div><button type="button" class="mini on" data-mais>Adicionar horário</button></div>';
+  }).join('') + '</div>' + (!ehAdmin ? '<p style="margin:14px 0 0"><b>Precisa mudar algum horário?</b> Fala com a Lari, que ela arruma pra você.</p>' : '<div class="form-repo"><div class="campo"><label>DIA<select data-nd>' + [1, 2, 3, 4, 5].map((d) => '<option value="' + d + '">' + DIAS[d] + '</option>').join('') + '</select></label></div><div class="campo"><label>HORÁRIO<input type="time" data-nh></label></div><button type="button" class="mini on" data-mais>Adicionar horário</button></div>');
+  if (!ehAdmin) return;
   box.querySelectorAll('[data-tira]').forEach((b) => { b.onclick = () => { const [d, h] = b.dataset.tira.split('_'); guardar(livres.filter((x) => !(x.dia === Number(d) && x.hora === h))); }; });
   box.querySelector('[data-mais]').onclick = () => {
     const dia = Number(box.querySelector('[data-nd]').value), hora = box.querySelector('[data-nh]').value;
@@ -1377,7 +1379,7 @@ const TUTORIAIS = {
     ['#blocoDuv', 'Dúvidas das alunas', 'Quando a aluna toca em “Tenho uma dúvida”, chega aqui. Você responde e ela vê no exercício.'],
     ['#btnProf', 'Minhas alunas', 'Aqui você libera a próxima aula, vê as respostas e abre a ficha de cada aluna.'],
     [null, 'A ficha da aluna', 'Tem todas as datas do mês, a lista de presença e um relatório curtinho: onde vocês pararam e como ela está indo.'],
-    ['#blocoLivres', 'Seus horários livres', 'Confere se estão certos. São eles que aparecem na hora de repor uma aula. A aluna recebe e diz se pode.'],
+    ['#blocoLivres', 'Seus horários livres', 'São eles que aparecem na hora de repor uma aula. A aluna recebe e diz se pode. Se algum mudar, avisa a Lari, que ela arruma pra você.'],
     ['#listaEbooks', 'Materiais', 'Caderno, slides e material extra de cada aula, mais o guia da professora.'],
   ],
   dona: [

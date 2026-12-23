@@ -293,6 +293,22 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 .chip.idi{background:var(--creme);color:var(--navy);border:1px solid #CDBFA6;margin-left:6px}
 .chip.jw{background:var(--ouro);color:var(--navy);margin-left:6px}
 .chip{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;background:var(--rosa);color:var(--vinho);border-radius:999px;padding:3px 10px;margin-top:4px}
+
+/* tocador de áudio */
+.ouvir.tocando{background:var(--navy);color:var(--ouro)}
+#tocador{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.25);font-family:inherit}
+#tocador[hidden]{display:none}
+#tocador .dentro{max-width:720px;margin:0 auto}
+#tocador .txt{font-size:15px;line-height:1.35;margin:0 40px 6px 0;max-height:2.7em;overflow:hidden;color:#fff}
+#tocador .fechar{position:absolute;right:10px;top:6px;width:36px;height:36px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
+#tocador input[type=range]{width:100%;margin:0 0 4px;accent-color:var(--ouro);display:block;height:18px;padding:0;border:0;background:none}
+#tocador .bts{display:flex;justify-content:center;gap:8px}
+#tocador .bts button{font-family:inherit;border:0;background:none;color:#fff;cursor:pointer;min-width:66px;min-height:48px;padding:2px 4px;font-size:12px;font-weight:700;border-radius:12px}
+#tocador .bts svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:currentColor}
+#tocador .bts #tkPlay{background:var(--ouro);color:var(--navy)}
+#tocador button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+#tocador button:disabled{opacity:.35}
+#ebookHost.comtocador{padding-bottom:150px}
 </style>
 </head>
 <body>
@@ -3013,6 +3029,1275 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 <footer>Clack School | Idiomas · Olá! · Libras · Aula 2 · JW</footer>
 </main>
 </template>
+<template id="tpl-hello-aula3">
+<header class="capa">
+  <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
+  <svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+  <p class="script">inglês · módulo 1 · seu caderno</p>
+  <h1>Hello!</h1>
+  <p class="sub"><span class="hl">Aula 3 · países e nacionalidades</span></p>
+  <p class="trilha">Com a Emily, de <i>Emily in Paris</i>, e uma volta ao mundo em inglês.</p>
+  <a class="btn ouro" id="linkSlides" href="slides/hello-aula3.html" target="_blank" rel="noopener">▶ Rever os slides da aula</a>
+  <div class="tira" aria-hidden="true"></div>
+</header>
+
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#cola">Cola da aula</a><a href="#ex1">1 · País ou nacionalidade</a><a href="#ex2">2 · Leitura</a><a href="#ex3">3 · Vocabulário</a><a href="#ex4">4 · Diálogo</a><a href="#ex5">5 · De outro jeito</a><a href="#ex6">6 · Perguntas</a><a href="#ex7">7 · Shadowing</a><a href="#ex8">8 · Writing</a><a href="#ex9">9 · Áudio e vídeo</a><a href="#fim">Checklist</a>
+</nav>
+
+<main class="wrap">
+
+<section class="bloco" id="cola">
+  <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
+  <div class="card ">
+    <p class="rot">PAÍSES E NACIONALIDADES</p>
+    <table><tr><th>PAÍS</th><th>NACIONALIDADE</th></tr><tr><td><b>Brazil</b> <button class="ouvir" data-som="audio/hello-aula3/001.mp3" data-say="Brazil">▶</button><br><span class="p" style="font-size:15px">brâ-ZÍL</span></td><td><b>Brazilian</b> <button class="ouvir" data-som="audio/hello-aula3/002.mp3" data-say="Brazilian">▶</button><br><span class="p" style="font-size:15px">brâ-ZÍ-lian</span></td></tr><tr><td><b>the United States</b> <button class="ouvir" data-som="audio/hello-aula3/003.mp3" data-say="the United States">▶</button><br><span class="p" style="font-size:15px">iu-NÁI-tid STÊITS</span></td><td><b>American</b> <button class="ouvir" data-som="audio/hello-aula3/004.mp3" data-say="American">▶</button><br><span class="p" style="font-size:15px">â-MÉ-ri-cân</span></td></tr><tr><td><b>England</b> <button class="ouvir" data-som="audio/hello-aula3/005.mp3" data-say="England">▶</button><br><span class="p" style="font-size:15px">ÍN-gland</span></td><td><b>English</b> <button class="ouvir" data-som="audio/hello-aula3/006.mp3" data-say="English">▶</button><br><span class="p" style="font-size:15px">ÍN-glish</span></td></tr><tr><td><b>France</b> <button class="ouvir" data-som="audio/hello-aula3/007.mp3" data-say="France">▶</button><br><span class="p" style="font-size:15px">FRÉNS</span></td><td><b>French</b> <button class="ouvir" data-som="audio/hello-aula3/008.mp3" data-say="French">▶</button><br><span class="p" style="font-size:15px">FRÉNTCH</span></td></tr><tr><td><b>Spain</b> <button class="ouvir" data-som="audio/hello-aula3/009.mp3" data-say="Spain">▶</button><br><span class="p" style="font-size:15px">SPÊIN</span></td><td><b>Spanish</b> <button class="ouvir" data-som="audio/hello-aula3/010.mp3" data-say="Spanish">▶</button><br><span class="p" style="font-size:15px">SPÉ-nish</span></td></tr><tr><td><b>Italy</b> <button class="ouvir" data-som="audio/hello-aula3/011.mp3" data-say="Italy">▶</button><br><span class="p" style="font-size:15px">Í-ta-li</span></td><td><b>Italian</b> <button class="ouvir" data-som="audio/hello-aula3/012.mp3" data-say="Italian">▶</button><br><span class="p" style="font-size:15px">i-TÉ-lian</span></td></tr><tr><td><b>Japan</b> <button class="ouvir" data-som="audio/hello-aula3/013.mp3" data-say="Japan">▶</button><br><span class="p" style="font-size:15px">djâ-PÉN</span></td><td><b>Japanese</b> <button class="ouvir" data-som="audio/hello-aula3/014.mp3" data-say="Japanese">▶</button><br><span class="p" style="font-size:15px">djé-pa-NÍZ</span></td></tr><tr><td><b>China</b> <button class="ouvir" data-som="audio/hello-aula3/015.mp3" data-say="China">▶</button><br><span class="p" style="font-size:15px">TCHÁI-na</span></td><td><b>Chinese</b> <button class="ouvir" data-som="audio/hello-aula3/016.mp3" data-say="Chinese">▶</button><br><span class="p" style="font-size:15px">tchai-NÍZ</span></td></tr></table>
+    <p class="dica">Os dois vão sempre com <b>letra maiúscula</b>, até no meio da frase. E nos Estados Unidos, o país leva <b>the</b>.</p>
+  </div>
+  <div class="card az">
+    <p class="rot">PAÍS OU NACIONALIDADE?</p>
+    <p>Depois de <b>from</b> vem o país: <b>I'm from Brazil.</b> <button class="ouvir" data-som="audio/hello-aula3/017.mp3" data-say="I&#x27;m from Brazil.">▶</button></p>
+    <p>Sem o from, vem a nacionalidade: <b>I'm Brazilian.</b> <button class="ouvir" data-som="audio/hello-aula3/018.mp3" data-say="I&#x27;m Brazilian.">▶</button></p>
+    <p>Outra pessoa: <b>She's from Japan. She's Japanese.</b> <button class="ouvir" data-som="audio/hello-aula3/019.mp3" data-say="She&#x27;s from Japan. She&#x27;s Japanese.">▶</button></p>
+    <p style="margin:0"><b>Pra lembrar o final:</b> -an e -ian (American, Italian) · -ish (English, Spanish) · -ese (Japanese, Chinese). O <b>French</b> é do jeito dele.</p>
+  </div>
+  <div class="card vi">
+    <p class="rot">PERGUNTAR E RESPONDER</p>
+    <p><b>Where are you from?</b> <button class="ouvir" data-som="audio/hello-aula3/020.mp3" data-say="Where are you from?">▶</button> <span class="p">UÉR-ar-iu FRÓM?</span></p>
+    <p><b>Where is she from?</b> <button class="ouvir" data-som="audio/hello-aula3/021.mp3" data-say="Where is she from?">▶</button> · <b>Where are they from?</b> <button class="ouvir" data-som="audio/hello-aula3/022.mp3" data-say="Where are they from?">▶</button></p>
+    <p style="margin:0">Respostas: <b>I'm from Brazil.</b> · <b>She's from Italy.</b> · <b>They're from Japan.</b> <button class="ouvir" data-som="audio/hello-aula3/023.mp3" data-say="I&#x27;m from Brazil. She&#x27;s from Italy. They&#x27;re from Japan.">▶</button></p>
+    <p class="dica">O <b>from</b> vai pro fim da pergunta. Pra devolver, é só dizer <b>And you?</b></p>
+  </div>
+  <div class="card ">
+    <p class="rot">CENA DA AULA</p>
+    <p>🎬 <b>A americana chegou</b><br>Temporada 1 · Ep. 1 · de 08:32 até 08:38<br><a class="btn claro" style="margin-top:8px" href="https://clip.cafe/emily-in-paris-2020/the-american-girl-is-here/" target="_blank" rel="noopener">▶ Ver a cena</a></p>
+    <p>🌍 <b>Que lugar é esse?</b> Pra falar de um lugar: <b>It's in France. The food is French.</b> <button class="ouvir" data-som="audio/hello-aula3/024.mp3" data-say="It&#x27;s in France. The food is French.">▶</button></p>
+    <p class="dica">Escolha uma foto de viagem sua, ou de um lugar que você sonha conhecer, e diga: <b>My favorite place is… It's in… The people are…</b></p>
+  </div>
+  <div class="card az">
+    <p class="rot">CUIDADO! OS 3 ERROS MAIS COMUNS</p>
+    <p>✗ <s>I'm from Brazilian.</s> → ✓ <b>I'm from Brazil.</b></p>
+    <p>✗ <s>I'm brazilian.</s> → ✓ <b>I'm Brazilian.</b> (com letra maiúscula)</p>
+    <p style="margin:0">✗ <s>From where are you?</s> → ✓ <b>Where are you from?</b></p>
+  </div>
+
+</section>
+<section class="bloco" id="ex1">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 1</span><span class="tag o">GRAMÁTICA</span></div><h2>País ou <span class="hl">nacionalidade?</span></h2>
+  <p>Escolha a palavra certa. Lembra: depois de <b>from</b> e de <b>in</b> vem o país.</p></div>
+  <div class="card vi" id="sel1">
+<div class="q"><p class="enun">1. Emily is from ___.</p><select data-ans="the United States"><option value="">escolha…</option><option>American</option><option>the United States</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Yuki is ___.</p><select data-ans="Japanese"><option value="">escolha…</option><option>Japan</option><option>Japanese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. We are from ___.</p><select data-ans="Brazil"><option value="">escolha…</option><option>Brazil</option><option>Brazilian</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. My new neighbor is ___.</p><select data-ans="Italian"><option value="">escolha…</option><option>Italy</option><option>Italian</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. Paris is in ___.</p><select data-ans="France"><option value="">escolha…</option><option>French</option><option>France</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. They aren't Spanish. They're ___.</p><select data-ans="English"><option value="">escolha…</option><option>England</option><option>English</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel1">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex2">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>O piquenique <span class="hl">do mundo todo</span></h2>
+  <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda em inglês, com frases completas.</p></div>
+  <div class="card az">
+    <p class="rot">AN INTERNATIONAL PICNIC <button class="ouvir" data-som="audio/hello-aula3/025.mp3" data-say="It&#x27;s Sunday and Amelia is at a picnic in London with her photography class. Yuki is from Osaka. She&#x27;s Japanese and she&#x27;s very funny. Her camera is Japanese too! Luca and Chloe are a couple. Luca is Italian and Chloe is French. They aren&#x27;t tourists. London is their home now. Harry is English, but he isn&#x27;t from London. He&#x27;s from Manchester. Where are you from, Amelia? Yuki asks. I&#x27;m from Brazil! I&#x27;m from Recife. Coffee, anyone?">▶ ouvir</button></p>
+    <div class="citacao"><p>It's Sunday and Amelia is at a picnic in London with her photography class.</p><p>Yuki is from Osaka. She's Japanese and she's very funny. Her camera is Japanese too!</p><p>Luca and Chloe are a couple. Luca is Italian and Chloe is French. They aren't tourists. London is their home now.</p><p>Harry is English, but he isn't from London. He's from Manchester.</p><p style="margin:0">“Where are you from, Amelia?” Yuki asks. “I'm from Brazil! I'm from Recife. Coffee, anyone?”</p></div>
+    <div class="q"><p class="enun">1. Where is Yuki from?</p><input type="text" data-save="ex2_1"></div>
+    <div class="q"><p class="enun">2. Is Luca French?</p><input type="text" data-save="ex2_2"></div>
+    <div class="q"><p class="enun">3. Are Luca and Chloe tourists?</p><input type="text" data-save="ex2_3"></div>
+    <div class="q"><p class="enun">4. Where is Harry from?</p><input type="text" data-save="ex2_4"></div>
+    <div class="q"><p class="enun">5. Em inglês: você conhece alguém de outro país ou de outro estado? Escreva 2 frases sobre essa pessoa, com from.</p><textarea data-save="ex2_5"></textarea></div>
+  </div>
+</section>
+<section class="bloco" id="ex3">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">VOCABULÁRIO</span></div><h2>Volta <span class="hl">ao mundo</span></h2>
+  <p>Olhe o país e escolha a nacionalidade. Depois ouça e repita.</p></div>
+  <div class="card " id="sel3">
+<div class="q"><p class="enun">1. <b>China</b> <button class="ouvir" data-som="audio/hello-aula3/015.mp3" data-say="China">▶</button></p><select data-ans="Chinese"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. <b>France</b> <button class="ouvir" data-som="audio/hello-aula3/007.mp3" data-say="France">▶</button></p><select data-ans="French"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. <b>Portugal</b> <button class="ouvir" data-som="audio/hello-aula3/026.mp3" data-say="Portugal">▶</button></p><select data-ans="Portuguese"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. <b>Spain</b> <button class="ouvir" data-som="audio/hello-aula3/009.mp3" data-say="Spain">▶</button></p><select data-ans="Spanish"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. <b>Japan</b> <button class="ouvir" data-som="audio/hello-aula3/013.mp3" data-say="Japan">▶</button></p><select data-ans="Japanese"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. <b>the United States</b> <button class="ouvir" data-som="audio/hello-aula3/003.mp3" data-say="the United States">▶</button></p><select data-ans="American"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex4">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 4</span><span class="tag o">LISTENING + WRITING</span></div><h2>Na imigração <span class="hl">do aeroporto</span></h2>
+  <p>A Amelia chega em Londres com uma amiga e o agente faz perguntas. Ouça e complete com as palavras da caixa.</p>
+  <p class="dica" style="margin:0">Brazilian · are · from · Where · is · Italy</p></div>
+  <div class="card az" id="dial4">
+    <p><button class="ouvir" data-som="audio/hello-aula3/027.mp3" data-say="Good morning! Where are you from? ... I&#x27;m from Brazil. I&#x27;m Brazilian. ... And your friend? Is she Brazilian too? ... No, she isn&#x27;t. She&#x27;s from Italy. She&#x27;s Italian. ... Are you here on vacation? ... Yes, we are! ... Welcome to London!">▶ ouvir o diálogo</button></p>
+    <div class="fala a"><small>AGENTE</small>Good morning! <input class="inline" type="text" data-ans="where" aria-label="completar"> are you from?</div>
+    <div class="fala b"><small>AMELIA</small>I'm <input class="inline" type="text" data-ans="from" aria-label="completar"> Brazil. I'm <input class="inline" type="text" data-ans="Brazilian" aria-label="completar">. </div>
+    <div class="fala a"><small>AGENTE</small>And your friend? <input class="inline" type="text" data-ans="is" aria-label="completar"> she Brazilian too?</div>
+    <div class="fala b"><small>AMELIA</small>No, she isn't. She's from <input class="inline" type="text" data-ans="Italy" aria-label="completar">. She's Italian.</div>
+    <div class="fala a"><small>AGENTE</small><input class="inline" type="text" data-ans="are" aria-label="completar"> you here on vacation?</div>
+    <div class="fala b"><small>AMELIA</small>Yes, we are!</div>
+    <div class="fala a"><small>AGENTE</small>Welcome to London!</div>
+    <p class="fb gfb"></p>
+    <div class="acoes"><button class="btn" data-check="dial4">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex5">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">GRAMÁTICA</span></div><h2>Diga de <span class="hl">outro jeito</span></h2>
+  <p>Troque o país pela nacionalidade e escreva a frase nova. Exemplo: <b>He is from China.</b> → <b>He is Chinese.</b></p></div>
+  <div class="card vi" id="inp5">
+<div class="q"><p class="enun">1. She is from Italy. <button class="ouvir" data-som="audio/hello-aula3/028.mp3" data-say="She is from Italy.">▶</button></p><input type="text" data-ans="She is Italian|She&#x27;s Italian" data-save="ex5_1"><p class="fb"></p></div>
+<div class="q"><p class="enun">2. They are from Japan. <button class="ouvir" data-som="audio/hello-aula3/029.mp3" data-say="They are from Japan.">▶</button></p><input type="text" data-ans="They are Japanese|They&#x27;re Japanese" data-save="ex5_2"><p class="fb"></p></div>
+<div class="q"><p class="enun">3. I am from Brazil. <button class="ouvir" data-som="audio/hello-aula3/030.mp3" data-say="I am from Brazil.">▶</button></p><input type="text" data-ans="I am Brazilian|I&#x27;m Brazilian" data-save="ex5_3"><p class="fb"></p></div>
+<div class="q"><p class="enun">4. Harry is from England. <button class="ouvir" data-som="audio/hello-aula3/031.mp3" data-say="Harry is from England.">▶</button></p><input type="text" data-ans="Harry is English|Harry&#x27;s English|He is English|He&#x27;s English" data-save="ex5_4"><p class="fb"></p></div>
+<div class="q"><p class="enun">5. We are not from Spain. <button class="ouvir" data-som="audio/hello-aula3/032.mp3" data-say="We are not from Spain.">▶</button></p><input type="text" data-ans="We are not Spanish|We aren&#x27;t Spanish|We&#x27;re not Spanish" data-save="ex5_5"><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="inp5">Conferir</button></div>
+    <p class="dica">Aqui o Conferir aceita letra minúscula, mas dê uma olhada: a nacionalidade está com <b>maiúscula</b>?</p>
+  </div>
+</section>
+<section class="bloco" id="ex6">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">CONVERSA</span></div><h2>Qual foi <span class="hl">a pergunta?</span></h2>
+  <p>Leia a resposta e escolha a pergunta certa. Depois responda as de baixo sobre você, em voz alta ou por escrito.</p></div>
+  <div class="card " id="sel6">
+<div class="q"><p class="enun">1. — I'm from Osaka, in Japan. <button class="ouvir" data-som="audio/hello-aula3/033.mp3" data-say="I&#x27;m from Osaka, in Japan.">▶</button></p><select data-ans="Where are you from?"><option value="">escolha…</option><option>Where are you from?</option><option>From where are you?</option><option>Where you are from?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. — She's from Mexico. <button class="ouvir" data-som="audio/hello-aula3/034.mp3" data-say="She&#x27;s from Mexico.">▶</button></p><select data-ans="Where is she from?"><option value="">escolha…</option><option>Where are she from?</option><option>Where is she from?</option><option>Is she from where?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. — No, they aren't. They're American. <button class="ouvir" data-som="audio/hello-aula3/035.mp3" data-say="No, they aren&#x27;t. They&#x27;re American.">▶</button></p><select data-ans="Are they English?"><option value="">escolha…</option><option>Are they English?</option><option>Is they English?</option><option>Are they England?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. — Yes, I am. I'm from São Paulo. <button class="ouvir" data-som="audio/hello-aula3/036.mp3" data-say="Yes, I am. I&#x27;m from São Paulo.">▶</button></p><select data-ans="Are you Brazilian?"><option value="">escolha…</option><option>Are you Brazil?</option><option>Are you Brazilian?</option><option>Where are you from?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. — They're from France. <button class="ouvir" data-som="audio/hello-aula3/037.mp3" data-say="They&#x27;re from France.">▶</button></p><select data-ans="Where are they from?"><option value="">escolha…</option><option>Where is they from?</option><option>Where are they from?</option><option>Are they from where?</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
+    <p class="rot" style="margin-top:18px">E VOCÊ?</p>
+    <div class="q"><p class="enun">Where are you from? <button class="ouvir" data-som="audio/hello-aula3/020.mp3" data-say="Where are you from?">▶</button></p><input type="text" data-save="ex6_a"></div>
+    <div class="q"><p class="enun">Where is your family from? <button class="ouvir" data-som="audio/hello-aula3/038.mp3" data-say="Where is your family from?">▶</button></p><input type="text" data-save="ex6_b"></div>
+    <div class="q"><p class="enun">What is your dream country? Why? <button class="ouvir" data-som="audio/hello-aula3/039.mp3" data-say="What is your dream country? Why?">▶</button></p><input type="text" data-save="ex6_c"></div>
+  </div>
+</section>
+<section class="bloco" id="ex7">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">SHADOWING</span></div><h2>Fala <span class="hl">junto</span></h2>
+  <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
+  <div class="card az">
+    <p class="rot">CENA 1 · A VIZINHA NOVA</p>
+    <div class="fala a"><small>OLIVIA</small>Harry, this is Yuki. She's my new neighbor. <button class="ouvir" data-som="audio/hello-aula3/040.mp3" data-say="Harry, this is Yuki. She&#x27;s my new neighbor.">▶</button></div>
+    <div class="fala b"><small>HARRY</small>Hi, Yuki! Where are you from? <button class="ouvir" data-som="audio/hello-aula3/041.mp3" data-say="Hi, Yuki! Where are you from?">▶</button></div>
+    <div class="fala a"><small>YUKI</small>I'm from Japan. I'm from Osaka. And you? <button class="ouvir" data-som="audio/hello-aula3/042.mp3" data-say="I&#x27;m from Japan. I&#x27;m from Osaka. And you?">▶</button></div>
+    <div class="fala b"><small>HARRY</small>I'm English. I'm from Manchester. <button class="ouvir" data-som="audio/hello-aula3/043.mp3" data-say="I&#x27;m English. I&#x27;m from Manchester.">▶</button></div>
+    <div class="fala a"><small>OLIVIA</small>And I'm from Brighton. We're all friends now! <button class="ouvir" data-som="audio/hello-aula3/044.mp3" data-say="And I&#x27;m from Brighton. We&#x27;re all friends now!">▶</button></div>
+    <p class="rot" style="margin-top:18px">CENA 2 · A FOTO DA AMELIA</p>
+    <div class="fala a"><small>OLIVER</small>Hi, Amelia! Nice photo! Who are they? <button class="ouvir" data-som="audio/hello-aula3/045.mp3" data-say="Hi, Amelia! Nice photo! Who are they?">▶</button></div>
+    <div class="fala b"><small>AMELIA</small>They're my friends, Luca and Chloe. <button class="ouvir" data-som="audio/hello-aula3/046.mp3" data-say="They&#x27;re my friends, Luca and Chloe.">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>Where are they from? <button class="ouvir" data-som="audio/hello-aula3/047.mp3" data-say="Where are they from?">▶</button></div>
+    <div class="fala b"><small>AMELIA</small>Luca is Italian and Chloe is French. <button class="ouvir" data-som="audio/hello-aula3/048.mp3" data-say="Luca is Italian and Chloe is French.">▶</button></div>
+    <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
+  </div>
+</section>
+<section class="bloco" id="ex8">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 8</span><span class="tag o">WRITING</span></div><h2>Legenda de <span class="hl">uma foto</span></h2>
+  <p>Escolha uma foto sua com alguém e escreva a legenda em inglês, como se fosse postar. De 4 a 5 frases, com:</p></div>
+  <div class="card ">
+    <label class="check"><input type="checkbox" data-save="ex8_c1"> de onde você é (I'm from…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c2"> a sua nacionalidade (I'm…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c3"> de onde é outra pessoa (She's from… ou She's…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c4"> uma pergunta no final</label>
+    <p class="rot" style="margin-top:12px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao">This is my friend Carol. She's from Bahia and I'm from Minas. We're Brazilian, but today we're in Italy! The pizza is amazing. Where are you from?</p>
+    <textarea data-save="ex8_txt" placeholder="Escreva sua legenda aqui…"></textarea>
+    <p class="dica">Depois, leia em voz alta e mande pra professora no WhatsApp (pode ser print ou áudio lendo).</p>
+  </div>
+</section>
+<section class="bloco" id="ex9">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 9</span><span class="tag o">ÁUDIO + VÍDEO</span></div><h2>Sua cena <span class="hl">de viagem</span></h2>
+  <p>Agora é você na tela!</p></div>
+  <div class="card vi">
+    <p class="rot">ÁUDIO · 30 SEGUNDOS</p>
+    <p>Grave um áudio dizendo de onde você é, a sua nacionalidade e de onde é uma pessoa que você conhece: <b>I'm from… I'm… She's from… She's…</b>. Termine perguntando: <b>Where are you from?</b></p>
+    <p class="rot" style="margin-top:18px">VÍDEO · OPCIONAL</p>
+    <p>Grave um vídeo de até 40 segundos mostrando um mapa, um ímã de geladeira ou uma foto de viagem: <b>This is Italy! It's beautiful. My friend is Italian. She's from Rome.</b></p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511963332192?text=Oi!%20Segue%20meu%20%C3%A1udio%20da%20Aula%203%20(Hello!)" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_a"> Mandei o áudio</label>
+    <label class="check"><input type="checkbox" data-save="ex9_v"> Mandei o vídeo (opcional)</label>
+  </div>
+  <div class="card az">
+    <p class="rot">DESAFIO DA VIDA REAL · SE QUISER</p>
+    <p>Até a próxima aula, ache <b>3 coisas de outros países</b> em casa ou na rua (um perfume, uma massa, uma música…) e diga em inglês de onde são. Marque aqui:</p>
+    <label class="check"><input type="checkbox" data-save="ex9_d1"> 1ª coisa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d2"> 2ª coisa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d3"> 3ª coisa</label>
+  </div>
+</section>
+<section class="bloco" id="fim">
+  <div class="cab"><div class="tags"><span class="tag o">AUTOAVALIAÇÃO</span></div><h2>Cena <span class="hl">gravada!</span></h2>
+  <p>Marque o que você já consegue fazer sozinha:</p></div>
+  <div class="card rosa-bg">
+    <label class="check"><input type="checkbox" data-save="fim1"> Dizer de que país e de que cidade eu sou</label>
+    <label class="check"><input type="checkbox" data-save="fim2"> Falar a minha nacionalidade e a de outra pessoa</label>
+    <label class="check"><input type="checkbox" data-save="fim3"> Escolher entre o país e a nacionalidade sem travar</label>
+    <label class="check"><input type="checkbox" data-save="fim4"> Perguntar Where are you from? e devolver a pergunta</label>
+    <p style="margin-top:14px"><b>Próxima cena:</b> os números de 0 a 100. How old are you?</p>
+    <p class="salvo" id="salvo">Suas respostas ficam salvas neste celular ou computador.</p>
+  </div>
+</section>
+
+<footer>Clack School | Idiomas · Hello! · Aula 3</footer>
+</main>
+</template>
+<template id="tpl-hello-aula3-jw">
+<header class="capa">
+  <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
+  <svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+  <p class="script">inglês · módulo 1 · seu caderno · versão JW</p>
+  <h1>Hello!</h1>
+  <p class="sub"><span class="hl">Aula 3 · países e nacionalidades</span></p>
+  <p class="trilha">Com a Emily, de <i>Emily in Paris</i>, e uma volta ao mundo em inglês. E dois textos bíblicos que falam de todas as nações: Atos 10:34 e Apocalipse 7:9.</p>
+  <a class="btn ouro" id="linkSlides" href="slides/hello-aula3-jw.html" target="_blank" rel="noopener">▶ Rever os slides da aula</a>
+  <div class="tira" aria-hidden="true"></div>
+</header>
+
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#cola">Cola da aula</a><a href="#ex1">1 · País ou nacionalidade</a><a href="#ex2">2 · Leitura</a><a href="#ex3">3 · Vocabulário</a><a href="#ex4">4 · Diálogo</a><a href="#ex5">5 · De outro jeito</a><a href="#ex6">6 · Perguntas</a><a href="#ex7">7 · Shadowing</a><a href="#ex8">8 · Writing</a><a href="#ex9">9 · Áudio e vídeo</a><a href="#fim">Checklist</a>
+</nav>
+
+<main class="wrap">
+
+<section class="bloco" id="cola">
+  <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
+  <div class="card ">
+    <p class="rot">PAÍSES E NACIONALIDADES</p>
+    <table><tr><th>PAÍS</th><th>NACIONALIDADE</th></tr><tr><td><b>Brazil</b> <button class="ouvir" data-som="audio/hello-aula3/001.mp3" data-say="Brazil">▶</button><br><span class="p" style="font-size:15px">brâ-ZÍL</span></td><td><b>Brazilian</b> <button class="ouvir" data-som="audio/hello-aula3/002.mp3" data-say="Brazilian">▶</button><br><span class="p" style="font-size:15px">brâ-ZÍ-lian</span></td></tr><tr><td><b>the United States</b> <button class="ouvir" data-som="audio/hello-aula3/003.mp3" data-say="the United States">▶</button><br><span class="p" style="font-size:15px">iu-NÁI-tid STÊITS</span></td><td><b>American</b> <button class="ouvir" data-som="audio/hello-aula3/004.mp3" data-say="American">▶</button><br><span class="p" style="font-size:15px">â-MÉ-ri-cân</span></td></tr><tr><td><b>England</b> <button class="ouvir" data-som="audio/hello-aula3/005.mp3" data-say="England">▶</button><br><span class="p" style="font-size:15px">ÍN-gland</span></td><td><b>English</b> <button class="ouvir" data-som="audio/hello-aula3/006.mp3" data-say="English">▶</button><br><span class="p" style="font-size:15px">ÍN-glish</span></td></tr><tr><td><b>France</b> <button class="ouvir" data-som="audio/hello-aula3/007.mp3" data-say="France">▶</button><br><span class="p" style="font-size:15px">FRÉNS</span></td><td><b>French</b> <button class="ouvir" data-som="audio/hello-aula3/008.mp3" data-say="French">▶</button><br><span class="p" style="font-size:15px">FRÉNTCH</span></td></tr><tr><td><b>Spain</b> <button class="ouvir" data-som="audio/hello-aula3/009.mp3" data-say="Spain">▶</button><br><span class="p" style="font-size:15px">SPÊIN</span></td><td><b>Spanish</b> <button class="ouvir" data-som="audio/hello-aula3/010.mp3" data-say="Spanish">▶</button><br><span class="p" style="font-size:15px">SPÉ-nish</span></td></tr><tr><td><b>Italy</b> <button class="ouvir" data-som="audio/hello-aula3/011.mp3" data-say="Italy">▶</button><br><span class="p" style="font-size:15px">Í-ta-li</span></td><td><b>Italian</b> <button class="ouvir" data-som="audio/hello-aula3/012.mp3" data-say="Italian">▶</button><br><span class="p" style="font-size:15px">i-TÉ-lian</span></td></tr><tr><td><b>Japan</b> <button class="ouvir" data-som="audio/hello-aula3/013.mp3" data-say="Japan">▶</button><br><span class="p" style="font-size:15px">djâ-PÉN</span></td><td><b>Japanese</b> <button class="ouvir" data-som="audio/hello-aula3/014.mp3" data-say="Japanese">▶</button><br><span class="p" style="font-size:15px">djé-pa-NÍZ</span></td></tr><tr><td><b>China</b> <button class="ouvir" data-som="audio/hello-aula3/015.mp3" data-say="China">▶</button><br><span class="p" style="font-size:15px">TCHÁI-na</span></td><td><b>Chinese</b> <button class="ouvir" data-som="audio/hello-aula3/016.mp3" data-say="Chinese">▶</button><br><span class="p" style="font-size:15px">tchai-NÍZ</span></td></tr></table>
+    <p class="dica">Os dois vão sempre com <b>letra maiúscula</b>, até no meio da frase. E nos Estados Unidos, o país leva <b>the</b>.</p>
+  </div>
+  <div class="card az">
+    <p class="rot">PAÍS OU NACIONALIDADE?</p>
+    <p>Depois de <b>from</b> vem o país: <b>I'm from Brazil.</b> <button class="ouvir" data-som="audio/hello-aula3/017.mp3" data-say="I&#x27;m from Brazil.">▶</button></p>
+    <p>Sem o from, vem a nacionalidade: <b>I'm Brazilian.</b> <button class="ouvir" data-som="audio/hello-aula3/018.mp3" data-say="I&#x27;m Brazilian.">▶</button></p>
+    <p>Outra pessoa: <b>She's from Japan. She's Japanese.</b> <button class="ouvir" data-som="audio/hello-aula3/019.mp3" data-say="She&#x27;s from Japan. She&#x27;s Japanese.">▶</button></p>
+    <p style="margin:0"><b>Pra lembrar o final:</b> -an e -ian (American, Italian) · -ish (English, Spanish) · -ese (Japanese, Chinese). O <b>French</b> é do jeito dele.</p>
+  </div>
+  <div class="card vi">
+    <p class="rot">PERGUNTAR E RESPONDER</p>
+    <p><b>Where are you from?</b> <button class="ouvir" data-som="audio/hello-aula3/020.mp3" data-say="Where are you from?">▶</button> <span class="p">UÉR-ar-iu FRÓM?</span></p>
+    <p><b>Where is she from?</b> <button class="ouvir" data-som="audio/hello-aula3/021.mp3" data-say="Where is she from?">▶</button> · <b>Where are they from?</b> <button class="ouvir" data-som="audio/hello-aula3/022.mp3" data-say="Where are they from?">▶</button></p>
+    <p style="margin:0">Respostas: <b>I'm from Brazil.</b> · <b>She's from Portugal.</b> · <b>They're from Japan.</b> <button class="ouvir" data-som="audio/hello-aula3/049.mp3" data-say="I&#x27;m from Brazil. She&#x27;s from Portugal. They&#x27;re from Japan.">▶</button></p>
+    <p class="dica">O <b>from</b> vai pro fim da pergunta. Pra devolver, é só dizer <b>And you?</b></p>
+  </div>
+  <div class="card ">
+    <p class="rot">CENA DA AULA</p>
+    <p>🎬 <b>A americana chegou</b><br>Temporada 1 · Ep. 1 · de 08:32 até 08:38<br><a class="btn claro" style="margin-top:8px" href="https://clip.cafe/emily-in-paris-2020/the-american-girl-is-here/" target="_blank" rel="noopener">▶ Ver a cena</a></p>
+    <p>🌍 <b>Que lugar é esse?</b> Pra falar de um lugar: <b>It's in France. The food is French.</b> <button class="ouvir" data-som="audio/hello-aula3/024.mp3" data-say="It&#x27;s in France. The food is French.">▶</button></p>
+    <p class="dica">Escolha uma foto de viagem sua, ou de um lugar que você sonha conhecer, e diga: <b>My favorite place is… It's in… The people are…</b></p>
+  </div>
+  <div class="card az">
+    <p class="rot">CUIDADO! OS 3 ERROS MAIS COMUNS</p>
+    <p>✗ <s>I'm from Brazilian.</s> → ✓ <b>I'm from Brazil.</b></p>
+    <p>✗ <s>I'm brazilian.</s> → ✓ <b>I'm Brazilian.</b> (com letra maiúscula)</p>
+    <p style="margin:0">✗ <s>From where are you?</s> → ✓ <b>Where are you from?</b></p>
+  </div>
+  <div class="card vi">
+    <p class="rot">TEXTOS BÍBLICOS DA AULA</p>
+    <p class="citacao">“God is not partial.” <b>Acts 10:34</b> <button class="ouvir" data-som="audio/hello-aula3/050.mp3" data-say="God is not partial.">▶</button></p>
+    <p class="citacao">“A great crowd, which no man was able to number.” <b>Revelation 7:9</b> <button class="ouvir" data-som="audio/hello-aula3/051.mp3" data-say="A great crowd, which no man was able to number.">▶</button></p>
+    <p>Abra os dois textos e ache as palavras <b>nation</b> e <b>nations</b>. <i>Partial</i> = parcial, que tem favoritos.</p>
+    <a class="btn claro" style="margin-bottom:8px" href="https://www.jw.org/en/library/bible/study-bible/books/acts/10/" target="_blank" rel="noopener">▶ Ler Atos 10 no jw.org</a>
+    <a class="btn claro" href="https://www.jw.org/en/library/bible/study-bible/books/revelation/7/" target="_blank" rel="noopener">▶ Ler Apocalipse 7 no jw.org</a>
+  </div>
+</section>
+<section class="bloco" id="ex1">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 1</span><span class="tag o">GRAMÁTICA</span></div><h2>País ou <span class="hl">nacionalidade?</span></h2>
+  <p>Escolha a palavra certa. Lembra: depois de <b>from</b> e de <b>in</b> vem o país.</p></div>
+  <div class="card vi" id="sel1">
+<div class="q"><p class="enun">1. Grace is from ___.</p><select data-ans="England"><option value="">escolha…</option><option>English</option><option>England</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Yuki is ___.</p><select data-ans="Japanese"><option value="">escolha…</option><option>Japan</option><option>Japanese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Our friends are from ___.</p><select data-ans="Brazil"><option value="">escolha…</option><option>Brazil</option><option>Brazilian</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. The new sister is ___.</p><select data-ans="Italian"><option value="">escolha…</option><option>Italy</option><option>Italian</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. Lyon is in ___.</p><select data-ans="France"><option value="">escolha…</option><option>French</option><option>France</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. They aren't Spanish. They're ___.</p><select data-ans="English"><option value="">escolha…</option><option>England</option><option>English</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel1">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex2">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>Ana no congresso <span class="hl">internacional</span></h2>
+  <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda em inglês, com frases completas.</p></div>
+  <div class="card az">
+    <p class="rot">AN INTERNATIONAL CONVENTION <button class="ouvir" data-som="audio/hello-aula3/052.mp3" data-say="Ana is at an international convention in London. She is from Brazil and she is very happy! Rosa is next to Ana. She&#x27;s from Lima. She&#x27;s Peruvian and she&#x27;s very kind. Paul and Marie are a couple. Paul is Canadian and Marie is French. They aren&#x27;t new here. London is their home now. Grace is English, but she isn&#x27;t from London. She&#x27;s from Manchester. Where are you from, Ana? Rosa asks. I&#x27;m from Brazil! I&#x27;m from Recife. And you?">▶ ouvir</button></p>
+    <div class="citacao"><p>Ana is at an international convention in London. She is from Brazil and she is very happy!</p><p>Rosa is next to Ana. She's from Lima. She's Peruvian and she's very kind.</p><p>Paul and Marie are a couple. Paul is Canadian and Marie is French. They aren't new here. London is their home now.</p><p>Grace is English, but she isn't from London. She's from Manchester.</p><p style="margin:0">“Where are you from, Ana?” Rosa asks. “I'm from Brazil! I'm from Recife. And you?”</p></div>
+    <div class="q"><p class="enun">1. Where is Rosa from?</p><input type="text" data-save="ex2_1"></div>
+    <div class="q"><p class="enun">2. Is Paul French?</p><input type="text" data-save="ex2_2"></div>
+    <div class="q"><p class="enun">3. Are Paul and Marie new in London?</p><input type="text" data-save="ex2_3"></div>
+    <div class="q"><p class="enun">4. Where is Grace from?</p><input type="text" data-save="ex2_4"></div>
+    <div class="q"><p class="enun">5. Em inglês: você conhece alguém de outro país ou de outro estado? Escreva 2 frases sobre essa pessoa, com from.</p><textarea data-save="ex2_5"></textarea></div>
+  </div>
+</section>
+<section class="bloco" id="ex3">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">VOCABULÁRIO</span></div><h2>Volta <span class="hl">ao mundo</span></h2>
+  <p>Olhe o país e escolha a nacionalidade. Depois ouça e repita.</p></div>
+  <div class="card " id="sel3">
+<div class="q"><p class="enun">1. <b>China</b> <button class="ouvir" data-som="audio/hello-aula3/015.mp3" data-say="China">▶</button></p><select data-ans="Chinese"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. <b>France</b> <button class="ouvir" data-som="audio/hello-aula3/007.mp3" data-say="France">▶</button></p><select data-ans="French"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. <b>Portugal</b> <button class="ouvir" data-som="audio/hello-aula3/026.mp3" data-say="Portugal">▶</button></p><select data-ans="Portuguese"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. <b>Spain</b> <button class="ouvir" data-som="audio/hello-aula3/009.mp3" data-say="Spain">▶</button></p><select data-ans="Spanish"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. <b>Japan</b> <button class="ouvir" data-som="audio/hello-aula3/013.mp3" data-say="Japan">▶</button></p><select data-ans="Japanese"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. <b>the United States</b> <button class="ouvir" data-som="audio/hello-aula3/003.mp3" data-say="the United States">▶</button></p><select data-ans="American"><option value="">escolha…</option><option>Spanish</option><option>Chinese</option><option>Brazilian</option><option>French</option><option>American</option><option>Japanese</option><option>Portuguese</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex4">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 4</span><span class="tag o">LISTENING + WRITING</span></div><h2>Na fila <span class="hl">do congresso</span></h2>
+  <p>A Amelia está na fila do congresso internacional e uma irmã puxa conversa. Ouça e complete com as palavras da caixa.</p>
+  <p class="dica" style="margin:0">Brazilian · are · from · Where · is · Italy</p></div>
+  <div class="card az" id="dial4">
+    <p><button class="ouvir" data-som="audio/hello-aula3/053.mp3" data-say="Hi! I&#x27;m Laura. Where are you from? ... I&#x27;m from Brazil. I&#x27;m Brazilian. And this is my friend Marta. ... Nice to meet you! Is she Brazilian too? ... No, she isn&#x27;t. She&#x27;s from Italy. She&#x27;s Italian. ... Are you here for the convention? ... Yes, we are! ... Welcome to London!">▶ ouvir o diálogo</button></p>
+    <div class="fala a"><small>LAURA</small>Hi! I'm Laura. <input class="inline" type="text" data-ans="where" aria-label="completar"> are you from?</div>
+    <div class="fala b"><small>AMELIA</small>I'm <input class="inline" type="text" data-ans="from" aria-label="completar"> Brazil. I'm <input class="inline" type="text" data-ans="Brazilian" aria-label="completar">. And this is my friend Marta.</div>
+    <div class="fala a"><small>LAURA</small>Nice to meet you! <input class="inline" type="text" data-ans="is" aria-label="completar"> she Brazilian too?</div>
+    <div class="fala b"><small>AMELIA</small>No, she isn't. She's from <input class="inline" type="text" data-ans="Italy" aria-label="completar">. She's Italian.</div>
+    <div class="fala a"><small>LAURA</small><input class="inline" type="text" data-ans="are" aria-label="completar"> you here for the convention?</div>
+    <div class="fala b"><small>AMELIA</small>Yes, we are!</div>
+    <div class="fala a"><small>LAURA</small>Welcome to London!</div>
+    <p class="fb gfb"></p>
+    <div class="acoes"><button class="btn" data-check="dial4">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex5">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">GRAMÁTICA</span></div><h2>Diga de <span class="hl">outro jeito</span></h2>
+  <p>Troque o país pela nacionalidade e escreva a frase nova. Exemplo: <b>He is from China.</b> → <b>He is Chinese.</b></p></div>
+  <div class="card vi" id="inp5">
+<div class="q"><p class="enun">1. My friend is from Italy. <button class="ouvir" data-som="audio/hello-aula3/054.mp3" data-say="My friend is from Italy.">▶</button></p><input type="text" data-ans="My friend is Italian|My friend&#x27;s Italian" data-save="ex5_1"><p class="fb"></p></div>
+<div class="q"><p class="enun">2. They are from Japan. <button class="ouvir" data-som="audio/hello-aula3/029.mp3" data-say="They are from Japan.">▶</button></p><input type="text" data-ans="They are Japanese|They&#x27;re Japanese" data-save="ex5_2"><p class="fb"></p></div>
+<div class="q"><p class="enun">3. I am from Brazil. <button class="ouvir" data-som="audio/hello-aula3/030.mp3" data-say="I am from Brazil.">▶</button></p><input type="text" data-ans="I am Brazilian|I&#x27;m Brazilian" data-save="ex5_3"><p class="fb"></p></div>
+<div class="q"><p class="enun">4. Brother Harry is from England. <button class="ouvir" data-som="audio/hello-aula3/055.mp3" data-say="Brother Harry is from England.">▶</button></p><input type="text" data-ans="Brother Harry is English|Brother Harry&#x27;s English|He is English|He&#x27;s English" data-save="ex5_4"><p class="fb"></p></div>
+<div class="q"><p class="enun">5. We are not from Spain. <button class="ouvir" data-som="audio/hello-aula3/032.mp3" data-say="We are not from Spain.">▶</button></p><input type="text" data-ans="We are not Spanish|We aren&#x27;t Spanish|We&#x27;re not Spanish" data-save="ex5_5"><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="inp5">Conferir</button></div>
+    <p class="dica">Aqui o Conferir aceita letra minúscula, mas dê uma olhada: a nacionalidade está com <b>maiúscula</b>?</p>
+  </div>
+</section>
+<section class="bloco" id="ex6">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">CONVERSA</span></div><h2>Qual foi <span class="hl">a pergunta?</span></h2>
+  <p>Leia a resposta e escolha a pergunta certa. Depois responda as de baixo sobre você, em voz alta ou por escrito.</p></div>
+  <div class="card " id="sel6">
+<div class="q"><p class="enun">1. — I'm from Osaka, in Japan. <button class="ouvir" data-som="audio/hello-aula3/033.mp3" data-say="I&#x27;m from Osaka, in Japan.">▶</button></p><select data-ans="Where are you from?"><option value="">escolha…</option><option>Where are you from?</option><option>From where are you?</option><option>Where you are from?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. — She's from Mexico. <button class="ouvir" data-som="audio/hello-aula3/034.mp3" data-say="She&#x27;s from Mexico.">▶</button></p><select data-ans="Where is she from?"><option value="">escolha…</option><option>Where are she from?</option><option>Where is she from?</option><option>Is she from where?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. — No, they aren't. They're American. <button class="ouvir" data-som="audio/hello-aula3/035.mp3" data-say="No, they aren&#x27;t. They&#x27;re American.">▶</button></p><select data-ans="Are they English?"><option value="">escolha…</option><option>Are they English?</option><option>Is they English?</option><option>Are they England?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. — Yes, I am. I'm from São Paulo. <button class="ouvir" data-som="audio/hello-aula3/036.mp3" data-say="Yes, I am. I&#x27;m from São Paulo.">▶</button></p><select data-ans="Are you Brazilian?"><option value="">escolha…</option><option>Are you Brazil?</option><option>Are you Brazilian?</option><option>Where are you from?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. — They're from France. <button class="ouvir" data-som="audio/hello-aula3/037.mp3" data-say="They&#x27;re from France.">▶</button></p><select data-ans="Where are they from?"><option value="">escolha…</option><option>Where is they from?</option><option>Where are they from?</option><option>Are they from where?</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
+    <p class="rot" style="margin-top:18px">E VOCÊ?</p>
+    <div class="q"><p class="enun">Where are you from? <button class="ouvir" data-som="audio/hello-aula3/020.mp3" data-say="Where are you from?">▶</button></p><input type="text" data-save="ex6_a"></div>
+    <div class="q"><p class="enun">Is your congregation international? <button class="ouvir" data-som="audio/hello-aula3/056.mp3" data-say="Is your congregation international?">▶</button></p><input type="text" data-save="ex6_b"></div>
+    <div class="q"><p class="enun">What is your dream country? Why? <button class="ouvir" data-som="audio/hello-aula3/039.mp3" data-say="What is your dream country? Why?">▶</button></p><input type="text" data-save="ex6_c"></div>
+  </div>
+</section>
+<section class="bloco" id="ex7">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">SHADOWING</span></div><h2>Fala <span class="hl">junto</span></h2>
+  <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
+  <div class="card az">
+    <p class="rot">CENA 1 · NO CONGRESSO</p>
+    <div class="fala a"><small>OLIVIA</small>Harry, this is Yuki. She's a delegate from Japan. <button class="ouvir" data-som="audio/hello-aula3/057.mp3" data-say="Harry, this is Yuki. She&#x27;s a delegate from Japan.">▶</button></div>
+    <div class="fala b"><small>HARRY</small>Welcome, Yuki! Are you from Tokyo? <button class="ouvir" data-som="audio/hello-aula3/058.mp3" data-say="Welcome, Yuki! Are you from Tokyo?">▶</button></div>
+    <div class="fala a"><small>YUKI</small>No, I'm not. I'm from Osaka. And you? <button class="ouvir" data-som="audio/hello-aula3/059.mp3" data-say="No, I&#x27;m not. I&#x27;m from Osaka. And you?">▶</button></div>
+    <div class="fala b"><small>HARRY</small>I'm English. I'm from Manchester. <button class="ouvir" data-som="audio/hello-aula3/043.mp3" data-say="I&#x27;m English. I&#x27;m from Manchester.">▶</button></div>
+    <div class="fala a"><small>OLIVIA</small>And I'm from Brighton. We're one big family! <button class="ouvir" data-som="audio/hello-aula3/060.mp3" data-say="And I&#x27;m from Brighton. We&#x27;re one big family!">▶</button></div>
+    <p class="rot" style="margin-top:18px">CENA 2 · A FOTO DA AMELIA</p>
+    <div class="fala a"><small>OLIVER</small>Hi, Amelia! Nice photo! Who are they? <button class="ouvir" data-som="audio/hello-aula3/045.mp3" data-say="Hi, Amelia! Nice photo! Who are they?">▶</button></div>
+    <div class="fala b"><small>AMELIA</small>They're my friends, Luca and Chloe. <button class="ouvir" data-som="audio/hello-aula3/046.mp3" data-say="They&#x27;re my friends, Luca and Chloe.">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>Where are they from? <button class="ouvir" data-som="audio/hello-aula3/047.mp3" data-say="Where are they from?">▶</button></div>
+    <div class="fala b"><small>AMELIA</small>Luca is Italian and Chloe is French. <button class="ouvir" data-som="audio/hello-aula3/048.mp3" data-say="Luca is Italian and Chloe is French.">▶</button></div>
+    <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
+  </div>
+</section>
+<section class="bloco" id="ex8">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 8</span><span class="tag o">WRITING</span></div><h2>Cartão pra <span class="hl">irmã de outro país</span></h2>
+  <p>No congresso, a gente troca cartõezinhos com irmãs de outros países. Escreva o seu, em inglês. De 4 a 5 frases, com:</p></div>
+  <div class="card ">
+    <label class="check"><input type="checkbox" data-save="ex8_c1"> de onde você é (I'm from…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c2"> a sua nacionalidade (I'm…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c3"> de onde é outra pessoa (She's from… ou She's…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c4"> uma pergunta no final</label>
+    <p class="rot" style="margin-top:12px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao">Hi! I'm Ana. I'm from Recife, in Brazil. This is my friend Bia. She's Brazilian too. We're very happy to be here with you! Where are you from?</p>
+    <textarea data-save="ex8_txt" placeholder="Escreva seu cartão aqui…"></textarea>
+    <p class="dica">Depois, leia em voz alta e mande pra professora no WhatsApp (pode ser print ou áudio lendo).</p>
+  </div>
+</section>
+<section class="bloco" id="ex9">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 9</span><span class="tag o">ÁUDIO + VÍDEO</span></div><h2>Sua cena <span class="hl">internacional</span></h2>
+  <p>Agora é você na tela!</p></div>
+  <div class="card vi">
+    <p class="rot">ÁUDIO · 30 SEGUNDOS</p>
+    <p>Grave um áudio dizendo de onde você é, a sua nacionalidade e de onde é uma pessoa que você conhece: <b>I'm from… I'm… She's from… She's…</b>. Termine perguntando: <b>Where are you from?</b></p>
+    <p class="rot" style="margin-top:18px">VÍDEO · OPCIONAL</p>
+    <p>Grave um vídeo de até 40 segundos mostrando um mapa, um ímã de geladeira ou uma foto de viagem: <b>This is Italy! It's beautiful. My friend is Italian. She's from Rome.</b></p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511963332192?text=Oi!%20Segue%20meu%20%C3%A1udio%20da%20Aula%203%20(Hello!)%20-%20vers%C3%A3o%20JW" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_a"> Mandei o áudio</label>
+    <label class="check"><input type="checkbox" data-save="ex9_v"> Mandei o vídeo (opcional)</label>
+  </div>
+  <div class="card az">
+    <p class="rot">DESAFIO DA VIDA REAL · SE QUISER</p>
+    <p>Até a próxima aula, ache <b>3 coisas de outros países</b> em casa ou na rua (um perfume, uma massa, uma publicação em outro idioma…) e diga em inglês de onde são. Marque aqui:</p>
+    <label class="check"><input type="checkbox" data-save="ex9_d1"> 1ª coisa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d2"> 2ª coisa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d3"> 3ª coisa</label>
+  </div>
+</section>
+<section class="bloco" id="fim">
+  <div class="cab"><div class="tags"><span class="tag o">AUTOAVALIAÇÃO</span></div><h2>Cena <span class="hl">gravada!</span></h2>
+  <p>Marque o que você já consegue fazer sozinha:</p></div>
+  <div class="card rosa-bg">
+    <label class="check"><input type="checkbox" data-save="fim1"> Dizer de que país e de que cidade eu sou</label>
+    <label class="check"><input type="checkbox" data-save="fim2"> Falar a minha nacionalidade e a de outra pessoa</label>
+    <label class="check"><input type="checkbox" data-save="fim3"> Escolher entre o país e a nacionalidade sem travar</label>
+    <label class="check"><input type="checkbox" data-save="fim4"> Perguntar Where are you from? e devolver a pergunta</label>
+    <p style="margin-top:14px"><b>Próxima cena:</b> os números de 0 a 100. How old are you?</p>
+    <p class="salvo" id="salvo">Suas respostas ficam salvas neste celular ou computador.</p>
+  </div>
+</section>
+
+<footer>Clack School | Idiomas · Hello! · Aula 3 · JW</footer>
+</main>
+</template>
+<template id="tpl-hola-aula3">
+<header class="capa">
+  <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
+  <svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+  <p class="script">espanhol · módulo 1 · seu caderno</p>
+  <h1>¡Hola!</h1>
+  <p class="sub"><span class="hl">Aula 3 · países y nacionalidades</span></p>
+  <p class="trilha">Com o Sam, de <i>Extr@ en español</i>, uma passadinha na vila do Chaves e uma volta ao mundo em espanhol.</p>
+  <a class="btn ouro" id="linkSlides" href="slides/hola-aula3.html" target="_blank" rel="noopener">▶ Rever os slides da aula</a>
+  <div class="tira" aria-hidden="true"></div>
+</header>
+
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#cola">Cola da aula</a><a href="#ex1">1 · País ou nacionalidade</a><a href="#ex2">2 · Leitura</a><a href="#ex3">3 · Vocabulário</a><a href="#ex4">4 · Diálogo</a><a href="#ex5">5 · De outro jeito</a><a href="#ex6">6 · Perguntas</a><a href="#ex7">7 · Shadowing</a><a href="#ex8">8 · Writing</a><a href="#ex9">9 · Áudio e vídeo</a><a href="#fim">Checklist</a>
+</nav>
+
+<main class="wrap">
+
+<section class="bloco" id="cola">
+  <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
+  <div class="card ">
+    <p class="rot">PAÍSES E NACIONALIDADES</p>
+    <table><tr><th>PAÍS</th><th>NACIONALIDADE (ELLA)</th></tr><tr><td><b>Brasil</b> <button class="ouvir" data-som="audio/hola-aula3/001.mp3" data-say="Brasil">▶</button><br><span class="p" style="font-size:15px">bra-SÍL</span></td><td><b>brasileña</b> <button class="ouvir" data-som="audio/hola-aula3/002.mp3" data-say="brasileña">▶</button><br><span class="p" style="font-size:15px">bra-si-LÊ-nha</span></td></tr><tr><td><b>México</b> <button class="ouvir" data-som="audio/hola-aula3/003.mp3" data-say="México">▶</button><br><span class="p" style="font-size:15px">MÊ-rri-co</span></td><td><b>mexicana</b> <button class="ouvir" data-som="audio/hola-aula3/004.mp3" data-say="mexicana">▶</button><br><span class="p" style="font-size:15px">me-rri-CÁ-na</span></td></tr><tr><td><b>Colombia</b> <button class="ouvir" data-som="audio/hola-aula3/005.mp3" data-say="Colombia">▶</button><br><span class="p" style="font-size:15px">co-LÔM-bia</span></td><td><b>colombiana</b> <button class="ouvir" data-som="audio/hola-aula3/006.mp3" data-say="colombiana">▶</button><br><span class="p" style="font-size:15px">co-lom-BIÁ-na</span></td></tr><tr><td><b>Argentina</b> <button class="ouvir" data-som="audio/hola-aula3/007.mp3" data-say="Argentina">▶</button><br><span class="p" style="font-size:15px">ar-rren-TÍ-na</span></td><td><b>argentina</b> <button class="ouvir" data-som="audio/hola-aula3/008.mp3" data-say="argentina">▶</button><br><span class="p" style="font-size:15px">ar-rren-TÍ-na</span></td></tr><tr><td><b>España</b> <button class="ouvir" data-som="audio/hola-aula3/009.mp3" data-say="España">▶</button><br><span class="p" style="font-size:15px">es-PÁ-nha</span></td><td><b>española</b> <button class="ouvir" data-som="audio/hola-aula3/010.mp3" data-say="española">▶</button><br><span class="p" style="font-size:15px">es-pa-NHÔ-la</span></td></tr><tr><td><b>Francia</b> <button class="ouvir" data-som="audio/hola-aula3/011.mp3" data-say="Francia">▶</button><br><span class="p" style="font-size:15px">FRÁN-sia</span></td><td><b>francesa</b> <button class="ouvir" data-som="audio/hola-aula3/012.mp3" data-say="francesa">▶</button><br><span class="p" style="font-size:15px">fran-SÊ-sa</span></td></tr><tr><td><b>Japón</b> <button class="ouvir" data-som="audio/hola-aula3/013.mp3" data-say="Japón">▶</button><br><span class="p" style="font-size:15px">rra-PÔN</span></td><td><b>japonesa</b> <button class="ouvir" data-som="audio/hola-aula3/014.mp3" data-say="japonesa">▶</button><br><span class="p" style="font-size:15px">rra-po-NÊ-sa</span></td></tr><tr><td><b>Estados Unidos</b> <button class="ouvir" data-som="audio/hola-aula3/015.mp3" data-say="Estados Unidos">▶</button><br><span class="p" style="font-size:15px">es-TÁ-dos u-NÍ-dos</span></td><td><b>estadounidense</b> <button class="ouvir" data-som="audio/hola-aula3/016.mp3" data-say="estadounidense">▶</button><br><span class="p" style="font-size:15px">es-ta-dou-ni-DÊN-se</span></td></tr></table>
+    <p class="dica">O país vai com <b>maiúscula</b>, a nacionalidade com <b>minúscula</b>: Brasil, brasileña. E o <b>x</b> de México soa como rr.</p>
+  </div>
+  <div class="card az">
+    <p class="rot">ELE, ELA E ELAS</p>
+    <table><tr><th>ÉL · ELLA</th><th>ELLOS · ELLAS</th></tr><tr><td>mexicano<br>mexicana</td><td>mexicanos<br>mexicanas</td></tr><tr><td>español<br>española</td><td>españoles<br>españolas</td></tr><tr><td>francés<br>francesa</td><td>franceses<br>francesas</td></tr><tr><td>estadounidense</td><td>estadounidenses</td></tr></table>
+    <p>Depois de <b>de</b> vem o país: <b>Soy de Brasil.</b> <button class="ouvir" data-som="audio/hola-aula3/017.mp3" data-say="Soy de Brasil.">▶</button></p>
+    <p style="margin:0">Sem o de, vem a nacionalidade: <b>Soy brasileña.</b> <button class="ouvir" data-som="audio/hola-aula3/018.mp3" data-say="Soy brasileña.">▶</button> · <b>Es de Japón. Es japonesa.</b> <button class="ouvir" data-som="audio/hola-aula3/019.mp3" data-say="Es de Japón. Es japonesa.">▶</button></p>
+  </div>
+  <div class="card vi">
+    <p class="rot">PERGUNTAR E RESPONDER</p>
+    <p><b>¿De dónde eres?</b> <button class="ouvir" data-som="audio/hola-aula3/020.mp3" data-say="¿De dónde eres?">▶</button> <span class="p">de DÔN-de É-res?</span></p>
+    <p><b>¿De dónde es ella?</b> <button class="ouvir" data-som="audio/hola-aula3/021.mp3" data-say="¿De dónde es ella?">▶</button> · <b>¿De dónde son ustedes?</b> <button class="ouvir" data-som="audio/hola-aula3/022.mp3" data-say="¿De dónde son ustedes?">▶</button></p>
+    <p style="margin:0">Respostas: <b>Soy de Brasil.</b> · <b>Es de Italia.</b> · <b>Somos de São Paulo.</b> <button class="ouvir" data-som="audio/hola-aula3/023.mp3" data-say="Soy de Brasil. Es de Italia. Somos de São Paulo.">▶</button></p>
+    <p class="dica">A pergunta começa com <b>De</b>, e <b>dónde</b> leva acento. Pra devolver, é só dizer <b>¿Y tú?</b></p>
+  </div>
+  <div class="card ">
+    <p class="rot">CENA DA AULA</p>
+    <p>🎬 <b>Um americano na porta</b><br>Extr@ en español · Ep. 1 · de 8:01 até 8:31<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=2T6_FNm5Kn8&amp;t=481s" target="_blank" rel="noopener">▶ Ver a cena</a></p>
+    <p>🌍 <b>Que lugar é esse?</b> Pra falar de um lugar: <b>Está en México. La comida es mexicana.</b> <button class="ouvir" data-som="audio/hola-aula3/024.mp3" data-say="Está en México. La comida es mexicana.">▶</button></p>
+    <p class="dica">Escolha uma foto de viagem sua, ou de um lugar que você sonha conhecer, e diga: <b>Mi lugar favorito es… Está en… La gente es…</b></p>
+  </div>
+  <div class="card az">
+    <p class="rot">CUIDADO! OS 3 ERROS MAIS COMUNS</p>
+    <p>✗ <s>Soy brasileira.</s> → ✓ <b>Soy brasileña.</b></p>
+    <p>✗ <s>Soy de brasileña.</s> → ✓ <b>Soy de Brasil.</b> (depois de de vem o país)</p>
+    <p style="margin:0">✗ <s>¿Dónde eres?</s> → ✓ <b>¿De dónde eres?</b></p>
+  </div>
+
+</section>
+<section class="bloco" id="ex1">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 1</span><span class="tag o">GRAMÁTICA</span></div><h2>País ou <span class="hl">nacionalidade?</span></h2>
+  <p>Escolha a palavra certa. Depois de <b>de</b> vem o país. Sem o de, vem a nacionalidade, combinando com quem é.</p></div>
+  <div class="card vi" id="sel1">
+<div class="q"><p class="enun">1. Lucía es de ___.</p><select data-ans="España"><option value="">escolha…</option><option>España</option><option>española</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Yuki es ___.</p><select data-ans="japonesa"><option value="">escolha…</option><option>Japón</option><option>japonesa</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Nosotras somos de ___.</p><select data-ans="Brasil"><option value="">escolha…</option><option>Brasil</option><option>brasileñas</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. Mi nueva vecina es ___.</p><select data-ans="italiana"><option value="">escolha…</option><option>Italia</option><option>italiana</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. Diego es ___.</p><select data-ans="español"><option value="">escolha…</option><option>español</option><option>española</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. Lucía y Sofía no son ___.</p><select data-ans="francesas"><option value="">escolha…</option><option>franceses</option><option>francesas</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel1">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex2">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>O piquenique <span class="hl">do mundo todo</span></h2>
+  <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda em espanhol, com frases completas.</p></div>
+  <div class="card az">
+    <p class="rot">UN PÍCNIC INTERNACIONAL <button class="ouvir" data-som="audio/hola-aula3/025.mp3" data-say="Es domingo. Sofía está en un pícnic en Madrid con su clase de cocina. Yuki es de Osaka. Es japonesa y es muy divertida. ¡Su comida es deliciosa! Luca y Chloe son esposos. Luca es italiano y Chloe es francesa. No son turistas. Ahora viven en Madrid. Diego es español, pero no es de Madrid. Es de Sevilla.  ¿De dónde eres, Sofía?  pregunta Yuki.  ¡Soy de Brasil! Soy de Recife. ¿Quién quiere café?">▶ ouvir</button></p>
+    <div class="citacao"><p>Es domingo. Sofía está en un pícnic en Madrid con su clase de cocina.</p><p>Yuki es de Osaka. Es japonesa y es muy divertida. ¡Su comida es deliciosa!</p><p>Luca y Chloe son esposos. Luca es italiano y Chloe es francesa. No son turistas. Ahora viven en Madrid.</p><p>Diego es español, pero no es de Madrid. Es de Sevilla.</p><p style="margin:0">—¿De dónde eres, Sofía? —pregunta Yuki. —¡Soy de Brasil! Soy de Recife. ¿Quién quiere café?</p></div>
+    <div class="q"><p class="enun">1. ¿De dónde es Yuki?</p><input type="text" data-save="ex2_1"></div>
+    <div class="q"><p class="enun">2. ¿Luca es francés?</p><input type="text" data-save="ex2_2"></div>
+    <div class="q"><p class="enun">3. ¿Luca y Chloe son turistas?</p><input type="text" data-save="ex2_3"></div>
+    <div class="q"><p class="enun">4. ¿De dónde es Diego?</p><input type="text" data-save="ex2_4"></div>
+    <div class="q"><p class="enun">5. Em espanhol: você conhece alguém de outro país ou de outro estado? Escreva 2 frases sobre essa pessoa, com es de.</p><textarea data-save="ex2_5"></textarea></div>
+  </div>
+</section>
+<section class="bloco" id="ex3">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">VOCABULÁRIO</span></div><h2>Volta <span class="hl">ao mundo</span></h2>
+  <p>Leia quem é e de onde é, e escolha a nacionalidade que combina. Depois ouça e repita.</p></div>
+  <div class="card " id="sel3">
+<div class="q"><p class="enun">1. <b>Pablo es de Argentina</b> <button class="ouvir" data-som="audio/hola-aula3/026.mp3" data-say="Pablo es de Argentina">▶</button></p><select data-ans="argentino"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. <b>Marie y Chloe son de Francia</b> <button class="ouvir" data-som="audio/hola-aula3/027.mp3" data-say="Marie y Chloe son de Francia">▶</button></p><select data-ans="francesas"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. <b>El Chavo es de México</b> <button class="ouvir" data-som="audio/hola-aula3/028.mp3" data-say="El Chavo es de México">▶</button></p><select data-ans="mexicano"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. <b>Shakira es de Colombia</b> <button class="ouvir" data-som="audio/hola-aula3/029.mp3" data-say="Shakira es de Colombia">▶</button></p><select data-ans="colombiana"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. <b>Sam es de Estados Unidos</b> <button class="ouvir" data-som="audio/hola-aula3/030.mp3" data-say="Sam es de Estados Unidos">▶</button></p><select data-ans="estadounidense"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. <b>Paul y Marie son de Francia</b> <button class="ouvir" data-som="audio/hola-aula3/031.mp3" data-say="Paul y Marie son de Francia">▶</button></p><select data-ans="franceses"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex4">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 4</span><span class="tag o">LISTENING + WRITING</span></div><h2>Na imigração <span class="hl">do aeroporto</span></h2>
+  <p>A Sofía chega em Madri com uma amiga e o agente faz perguntas. Ouça e complete com as palavras da caixa.</p>
+  <p class="dica" style="margin:0">brasileña · es · de · dónde · Italia · somos</p></div>
+  <div class="card az" id="dial4">
+    <p><button class="ouvir" data-som="audio/hola-aula3/032.mp3" data-say="¡Buenos días! ¿De dónde eres? ... Soy de Brasil. Soy brasileña. ... ¿Y tu amiga? ¿Ella es brasileña también? ... No, no es brasileña. Es de Italia. ... ¿Son turistas? ... Sí, somos turistas. ... ¡Bienvenidas a Madrid!">▶ ouvir o diálogo</button></p>
+    <div class="fala a"><small>AGENTE</small>¡Buenos días! ¿De <input class="inline" type="text" data-ans="dónde" aria-label="completar"> eres?</div>
+    <div class="fala b"><small>SOFÍA</small>Soy <input class="inline" type="text" data-ans="de" aria-label="completar"> Brasil. Soy <input class="inline" type="text" data-ans="brasileña" aria-label="completar">. </div>
+    <div class="fala a"><small>AGENTE</small>¿Y tu amiga? ¿Ella <input class="inline" type="text" data-ans="es" aria-label="completar"> brasileña también?</div>
+    <div class="fala b"><small>SOFÍA</small>No, no es brasileña. Es de <input class="inline" type="text" data-ans="Italia" aria-label="completar">.</div>
+    <div class="fala a"><small>AGENTE</small>¿Son turistas?</div>
+    <div class="fala b"><small>SOFÍA</small>Sí, <input class="inline" type="text" data-ans="somos" aria-label="completar"> turistas.</div>
+    <div class="fala a"><small>AGENTE</small>¡Bienvenidas a Madrid!</div>
+    <p class="fb gfb"></p>
+    <div class="acoes"><button class="btn" data-check="dial4">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex5">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">GRAMÁTICA</span></div><h2>Diga de <span class="hl">outro jeito</span></h2>
+  <p>Troque o país pela nacionalidade e escreva a frase nova. Exemplo: <b>Ella es de México.</b> → <b>Ella es mexicana.</b></p></div>
+  <div class="card vi" id="inp5">
+<div class="q"><p class="enun">1. Ella es de Italia. <button class="ouvir" data-som="audio/hola-aula3/033.mp3" data-say="Ella es de Italia.">▶</button></p><input type="text" data-ans="Ella es italiana|Es italiana" data-save="ex5_1"><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Ellos son de Japón. <button class="ouvir" data-som="audio/hola-aula3/034.mp3" data-say="Ellos son de Japón.">▶</button></p><input type="text" data-ans="Ellos son japoneses|Son japoneses" data-save="ex5_2"><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Yo soy de Brasil. <button class="ouvir" data-som="audio/hola-aula3/035.mp3" data-say="Yo soy de Brasil.">▶</button></p><input type="text" data-ans="Yo soy brasileña|Soy brasileña|Yo soy brasileño|Soy brasileño" data-save="ex5_3"><p class="fb"></p></div>
+<div class="q"><p class="enun">4. Diego es de España. <button class="ouvir" data-som="audio/hola-aula3/036.mp3" data-say="Diego es de España.">▶</button></p><input type="text" data-ans="Diego es español|Es español|Él es español" data-save="ex5_4"><p class="fb"></p></div>
+<div class="q"><p class="enun">5. Nosotras no somos de Francia. <button class="ouvir" data-som="audio/hola-aula3/037.mp3" data-say="Nosotras no somos de Francia.">▶</button></p><input type="text" data-ans="Nosotras no somos francesas|No somos francesas" data-save="ex5_5"><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="inp5">Conferir</button></div>
+    <p class="dica">Aqui o Conferir aceita sem acento e sem o til, mas capriche no papel: <b>brasileña</b> tem ñ.</p>
+  </div>
+</section>
+<section class="bloco" id="ex6">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">CONVERSA</span></div><h2>Qual foi <span class="hl">a pergunta?</span></h2>
+  <p>Leia a resposta e escolha a pergunta certa. Depois responda as de baixo sobre você, em voz alta ou por escrito.</p></div>
+  <div class="card " id="sel6">
+<div class="q"><p class="enun">1. — Soy de Osaka, en Japón. <button class="ouvir" data-som="audio/hola-aula3/038.mp3" data-say="Soy de Osaka, en Japón.">▶</button></p><select data-ans="¿De dónde eres?"><option value="">escolha…</option><option>¿De dónde eres?</option><option>¿Dónde eres?</option><option>¿De dónde es?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. — Ella es de México. <button class="ouvir" data-som="audio/hola-aula3/039.mp3" data-say="Ella es de México.">▶</button></p><select data-ans="¿De dónde es ella?"><option value="">escolha…</option><option>¿De dónde eres ella?</option><option>¿De dónde es ella?</option><option>¿Ella es dónde?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. — No, son estadounidenses. <button class="ouvir" data-som="audio/hola-aula3/040.mp3" data-say="No, son estadounidenses.">▶</button></p><select data-ans="¿Ellos son españoles?"><option value="">escolha…</option><option>¿Ellos son españoles?</option><option>¿Ellos es español?</option><option>¿Ellos son España?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. — Sí, soy de São Paulo. <button class="ouvir" data-som="audio/hola-aula3/041.mp3" data-say="Sí, soy de São Paulo.">▶</button></p><select data-ans="¿Eres brasileña?"><option value="">escolha…</option><option>¿Eres Brasil?</option><option>¿Eres brasileña?</option><option>¿De dónde eres?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. — Somos de Francia. <button class="ouvir" data-som="audio/hola-aula3/042.mp3" data-say="Somos de Francia.">▶</button></p><select data-ans="¿De dónde son ustedes?"><option value="">escolha…</option><option>¿De dónde eres ustedes?</option><option>¿De dónde son ustedes?</option><option>¿Dónde son ustedes?</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
+    <p class="rot" style="margin-top:18px">E VOCÊ?</p>
+    <div class="q"><p class="enun">¿De dónde eres? <button class="ouvir" data-som="audio/hola-aula3/020.mp3" data-say="¿De dónde eres?">▶</button></p><input type="text" data-save="ex6_a"></div>
+    <div class="q"><p class="enun">¿De dónde es tu familia? <button class="ouvir" data-som="audio/hola-aula3/043.mp3" data-say="¿De dónde es tu familia?">▶</button></p><input type="text" data-save="ex6_b"></div>
+    <div class="q"><p class="enun">¿Cuál es el país de tus sueños? ¿Por qué? <button class="ouvir" data-som="audio/hola-aula3/044.mp3" data-say="¿Cuál es el país de tus sueños? ¿Por qué?">▶</button></p><input type="text" data-save="ex6_c"></div>
+  </div>
+</section>
+<section class="bloco" id="ex7">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">SHADOWING</span></div><h2>Fala <span class="hl">junto</span></h2>
+  <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
+  <div class="card az">
+    <p class="rot">CENA 1 · A VIZINHA NOVA</p>
+    <div class="fala a"><small>LUCÍA</small>Diego, ella es Yuki. Es mi nueva vecina. <button class="ouvir" data-som="audio/hola-aula3/045.mp3" data-say="Diego, ella es Yuki. Es mi nueva vecina.">▶</button></div>
+    <div class="fala b"><small>DIEGO</small>¡Hola, Yuki! ¿De dónde eres? <button class="ouvir" data-som="audio/hola-aula3/046.mp3" data-say="¡Hola, Yuki! ¿De dónde eres?">▶</button></div>
+    <div class="fala a"><small>YUKI</small>Soy de Japón. Soy de Osaka. ¿Y tú? <button class="ouvir" data-som="audio/hola-aula3/047.mp3" data-say="Soy de Japón. Soy de Osaka. ¿Y tú?">▶</button></div>
+    <div class="fala b"><small>DIEGO</small>Soy español. Soy de Sevilla. <button class="ouvir" data-som="audio/hola-aula3/048.mp3" data-say="Soy español. Soy de Sevilla.">▶</button></div>
+    <div class="fala a"><small>LUCÍA</small>Y yo soy de Valencia. ¡Ya somos amigos! <button class="ouvir" data-som="audio/hola-aula3/049.mp3" data-say="Y yo soy de Valencia. ¡Ya somos amigos!">▶</button></div>
+    <p class="rot" style="margin-top:18px">CENA 2 · A FOTO DA SOFÍA</p>
+    <div class="fala a"><small>MATEO</small>¡Hola, Sofía! ¡Qué foto más bonita! ¿Quiénes son? <button class="ouvir" data-som="audio/hola-aula3/050.mp3" data-say="¡Hola, Sofía! ¡Qué foto más bonita! ¿Quiénes son?">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>Son mis amigos, Luca y Chloe. <button class="ouvir" data-som="audio/hola-aula3/051.mp3" data-say="Son mis amigos, Luca y Chloe.">▶</button></div>
+    <div class="fala a"><small>MATEO</small>¿De dónde son? <button class="ouvir" data-som="audio/hola-aula3/052.mp3" data-say="¿De dónde son?">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>Luca es italiano y Chloe es francesa. <button class="ouvir" data-som="audio/hola-aula3/053.mp3" data-say="Luca es italiano y Chloe es francesa.">▶</button></div>
+    <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
+  </div>
+</section>
+<section class="bloco" id="ex8">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 8</span><span class="tag o">WRITING</span></div><h2>Legenda de <span class="hl">uma foto</span></h2>
+  <p>Escolha uma foto sua com alguém e escreva a legenda em espanhol, como se fosse postar. De 4 a 5 frases, com:</p></div>
+  <div class="card ">
+    <label class="check"><input type="checkbox" data-save="ex8_c1"> de onde você é (Soy de…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c2"> a sua nacionalidade (Soy…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c3"> de onde é outra pessoa (Es de… ou Es…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c4"> uma pergunta no final, com ¿</label>
+    <p class="rot" style="margin-top:12px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao">Ella es mi amiga Carol. Es de Bahía y yo soy de Minas. Somos brasileñas, ¡pero hoy estamos en México! La comida es deliciosa. ¿Y tú? ¿De dónde eres?</p>
+    <textarea data-save="ex8_txt" placeholder="Escreva sua legenda aqui…"></textarea>
+    <p class="dica">Depois, leia em voz alta e mande pra professora no WhatsApp (pode ser print ou áudio lendo).</p>
+  </div>
+</section>
+<section class="bloco" id="ex9">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 9</span><span class="tag o">ÁUDIO + VÍDEO</span></div><h2>Sua cena <span class="hl">de viagem</span></h2>
+  <p>Agora é você na tela!</p></div>
+  <div class="card vi">
+    <p class="rot">ÁUDIO · 30 SEGUNDOS</p>
+    <p>Grave um áudio dizendo de onde você é, a sua nacionalidade e de onde é uma pessoa que você conhece: <b>Soy de… Soy… Ella es de… Es…</b>. Termine perguntando: <b>¿De dónde eres?</b></p>
+    <p class="rot" style="margin-top:18px">VÍDEO · OPCIONAL</p>
+    <p>Grave um vídeo de até 40 segundos mostrando um mapa, um ímã de geladeira ou uma foto de viagem: <b>¡Este es México! Es muy bonito. Mi amiga es mexicana. Es de Guadalajara.</b></p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511963332192?text=Oi!%20Segue%20meu%20%C3%A1udio%20da%20Aula%203%20de%20espanhol%20(%C2%A1Hola!)" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_a"> Mandei o áudio</label>
+    <label class="check"><input type="checkbox" data-save="ex9_v"> Mandei o vídeo (opcional)</label>
+  </div>
+  <div class="card az">
+    <p class="rot">DESAFIO DA VIDA REAL · SE QUISER</p>
+    <p>Até a próxima aula, ache <b>3 coisas de outros países</b> em casa ou na rua (um perfume, uma massa, uma música…) e diga em espanhol de onde são. Marque aqui:</p>
+    <label class="check"><input type="checkbox" data-save="ex9_d1"> 1ª coisa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d2"> 2ª coisa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d3"> 3ª coisa</label>
+  </div>
+</section>
+<section class="bloco" id="fim">
+  <div class="cab"><div class="tags"><span class="tag o">AUTOAVALIAÇÃO</span></div><h2>Cena <span class="hl">gravada!</span></h2>
+  <p>Marque o que você já consegue fazer sozinha:</p></div>
+  <div class="card rosa-bg">
+    <label class="check"><input type="checkbox" data-save="fim1"> Dizer de que país e de que cidade eu sou</label>
+    <label class="check"><input type="checkbox" data-save="fim2"> Falar a minha nacionalidade e a de outra pessoa, combinando ele, ela e elas</label>
+    <label class="check"><input type="checkbox" data-save="fim3"> Escolher entre o país e a nacionalidade sem travar</label>
+    <label class="check"><input type="checkbox" data-save="fim4"> Perguntar ¿De dónde eres? e devolver a pergunta</label>
+    <p style="margin-top:14px"><b>Próxima cena:</b> os números de 0 a 100. ¿Cuántos años tienes?</p>
+    <p class="salvo" id="salvo">Suas respostas ficam salvas neste celular ou computador.</p>
+  </div>
+</section>
+
+<footer>Clack School | Idiomas · ¡Hola! · Aula 3</footer>
+</main>
+</template>
+<template id="tpl-hola-aula3-jw">
+<header class="capa">
+  <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
+  <svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+  <p class="script">espanhol · módulo 1 · seu caderno · versão JW</p>
+  <h1>¡Hola!</h1>
+  <p class="sub"><span class="hl">Aula 3 · países y nacionalidades</span></p>
+  <p class="trilha">Com o Sam, de <i>Extr@ en español</i>, uma passadinha na vila do Chaves e uma volta ao mundo em espanhol. E dois textos bíblicos que falam de todas as nações: Hechos 10:34 e Apocalipsis 7:9.</p>
+  <a class="btn ouro" id="linkSlides" href="slides/hola-aula3-jw.html" target="_blank" rel="noopener">▶ Rever os slides da aula</a>
+  <div class="tira" aria-hidden="true"></div>
+</header>
+
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#cola">Cola da aula</a><a href="#ex1">1 · País ou nacionalidade</a><a href="#ex2">2 · Leitura</a><a href="#ex3">3 · Vocabulário</a><a href="#ex4">4 · Diálogo</a><a href="#ex5">5 · De outro jeito</a><a href="#ex6">6 · Perguntas</a><a href="#ex7">7 · Shadowing</a><a href="#ex8">8 · Writing</a><a href="#ex9">9 · Áudio e vídeo</a><a href="#fim">Checklist</a>
+</nav>
+
+<main class="wrap">
+
+<section class="bloco" id="cola">
+  <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
+  <div class="card ">
+    <p class="rot">PAÍSES E NACIONALIDADES</p>
+    <table><tr><th>PAÍS</th><th>NACIONALIDADE (ELLA)</th></tr><tr><td><b>Brasil</b> <button class="ouvir" data-som="audio/hola-aula3/001.mp3" data-say="Brasil">▶</button><br><span class="p" style="font-size:15px">bra-SÍL</span></td><td><b>brasileña</b> <button class="ouvir" data-som="audio/hola-aula3/002.mp3" data-say="brasileña">▶</button><br><span class="p" style="font-size:15px">bra-si-LÊ-nha</span></td></tr><tr><td><b>México</b> <button class="ouvir" data-som="audio/hola-aula3/003.mp3" data-say="México">▶</button><br><span class="p" style="font-size:15px">MÊ-rri-co</span></td><td><b>mexicana</b> <button class="ouvir" data-som="audio/hola-aula3/004.mp3" data-say="mexicana">▶</button><br><span class="p" style="font-size:15px">me-rri-CÁ-na</span></td></tr><tr><td><b>Colombia</b> <button class="ouvir" data-som="audio/hola-aula3/005.mp3" data-say="Colombia">▶</button><br><span class="p" style="font-size:15px">co-LÔM-bia</span></td><td><b>colombiana</b> <button class="ouvir" data-som="audio/hola-aula3/006.mp3" data-say="colombiana">▶</button><br><span class="p" style="font-size:15px">co-lom-BIÁ-na</span></td></tr><tr><td><b>Argentina</b> <button class="ouvir" data-som="audio/hola-aula3/007.mp3" data-say="Argentina">▶</button><br><span class="p" style="font-size:15px">ar-rren-TÍ-na</span></td><td><b>argentina</b> <button class="ouvir" data-som="audio/hola-aula3/008.mp3" data-say="argentina">▶</button><br><span class="p" style="font-size:15px">ar-rren-TÍ-na</span></td></tr><tr><td><b>España</b> <button class="ouvir" data-som="audio/hola-aula3/009.mp3" data-say="España">▶</button><br><span class="p" style="font-size:15px">es-PÁ-nha</span></td><td><b>española</b> <button class="ouvir" data-som="audio/hola-aula3/010.mp3" data-say="española">▶</button><br><span class="p" style="font-size:15px">es-pa-NHÔ-la</span></td></tr><tr><td><b>Francia</b> <button class="ouvir" data-som="audio/hola-aula3/011.mp3" data-say="Francia">▶</button><br><span class="p" style="font-size:15px">FRÁN-sia</span></td><td><b>francesa</b> <button class="ouvir" data-som="audio/hola-aula3/012.mp3" data-say="francesa">▶</button><br><span class="p" style="font-size:15px">fran-SÊ-sa</span></td></tr><tr><td><b>Japón</b> <button class="ouvir" data-som="audio/hola-aula3/013.mp3" data-say="Japón">▶</button><br><span class="p" style="font-size:15px">rra-PÔN</span></td><td><b>japonesa</b> <button class="ouvir" data-som="audio/hola-aula3/014.mp3" data-say="japonesa">▶</button><br><span class="p" style="font-size:15px">rra-po-NÊ-sa</span></td></tr><tr><td><b>Estados Unidos</b> <button class="ouvir" data-som="audio/hola-aula3/015.mp3" data-say="Estados Unidos">▶</button><br><span class="p" style="font-size:15px">es-TÁ-dos u-NÍ-dos</span></td><td><b>estadounidense</b> <button class="ouvir" data-som="audio/hola-aula3/016.mp3" data-say="estadounidense">▶</button><br><span class="p" style="font-size:15px">es-ta-dou-ni-DÊN-se</span></td></tr></table>
+    <p class="dica">O país vai com <b>maiúscula</b>, a nacionalidade com <b>minúscula</b>: Brasil, brasileña. E o <b>x</b> de México soa como rr.</p>
+  </div>
+  <div class="card az">
+    <p class="rot">ELE, ELA E ELAS</p>
+    <table><tr><th>ÉL · ELLA</th><th>ELLOS · ELLAS</th></tr><tr><td>mexicano<br>mexicana</td><td>mexicanos<br>mexicanas</td></tr><tr><td>español<br>española</td><td>españoles<br>españolas</td></tr><tr><td>francés<br>francesa</td><td>franceses<br>francesas</td></tr><tr><td>estadounidense</td><td>estadounidenses</td></tr></table>
+    <p>Depois de <b>de</b> vem o país: <b>Soy de Brasil.</b> <button class="ouvir" data-som="audio/hola-aula3/017.mp3" data-say="Soy de Brasil.">▶</button></p>
+    <p style="margin:0">Sem o de, vem a nacionalidade: <b>Soy brasileña.</b> <button class="ouvir" data-som="audio/hola-aula3/018.mp3" data-say="Soy brasileña.">▶</button> · <b>Es de Japón. Es japonesa.</b> <button class="ouvir" data-som="audio/hola-aula3/019.mp3" data-say="Es de Japón. Es japonesa.">▶</button></p>
+  </div>
+  <div class="card vi">
+    <p class="rot">PERGUNTAR E RESPONDER</p>
+    <p><b>¿De dónde eres?</b> <button class="ouvir" data-som="audio/hola-aula3/020.mp3" data-say="¿De dónde eres?">▶</button> <span class="p">de DÔN-de É-res?</span></p>
+    <p><b>¿De dónde es ella?</b> <button class="ouvir" data-som="audio/hola-aula3/021.mp3" data-say="¿De dónde es ella?">▶</button> · <b>¿De dónde son ustedes?</b> <button class="ouvir" data-som="audio/hola-aula3/022.mp3" data-say="¿De dónde son ustedes?">▶</button></p>
+    <p style="margin:0">Respostas: <b>Soy de Brasil.</b> · <b>Es de Portugal.</b> · <b>Somos de São Paulo.</b> <button class="ouvir" data-som="audio/hola-aula3/054.mp3" data-say="Soy de Brasil. Es de Portugal. Somos de São Paulo.">▶</button></p>
+    <p class="dica">A pergunta começa com <b>De</b>, e <b>dónde</b> leva acento. Pra devolver, é só dizer <b>¿Y tú?</b></p>
+  </div>
+  <div class="card ">
+    <p class="rot">CENA DA AULA</p>
+    <p>🎬 <b>Um americano na porta</b><br>Extr@ en español · Ep. 1 · de 8:01 até 8:31<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=2T6_FNm5Kn8&amp;t=481s" target="_blank" rel="noopener">▶ Ver a cena</a></p>
+    <p>🌍 <b>Que lugar é esse?</b> Pra falar de um lugar: <b>Está en México. La comida es mexicana.</b> <button class="ouvir" data-som="audio/hola-aula3/024.mp3" data-say="Está en México. La comida es mexicana.">▶</button></p>
+    <p class="dica">Escolha uma foto de viagem sua, ou de um lugar que você sonha conhecer, e diga: <b>Mi lugar favorito es… Está en… La gente es…</b></p>
+  </div>
+  <div class="card az">
+    <p class="rot">CUIDADO! OS 3 ERROS MAIS COMUNS</p>
+    <p>✗ <s>Soy brasileira.</s> → ✓ <b>Soy brasileña.</b></p>
+    <p>✗ <s>Soy de brasileña.</s> → ✓ <b>Soy de Brasil.</b> (depois de de vem o país)</p>
+    <p style="margin:0">✗ <s>¿Dónde eres?</s> → ✓ <b>¿De dónde eres?</b></p>
+  </div>
+  <div class="card vi">
+    <p class="rot">TEXTOS BÍBLICOS DA AULA</p>
+    <p class="citacao">“Dios no es parcial.” <b>Hechos 10:34</b> <button class="ouvir" data-som="audio/hola-aula3/055.mp3" data-say="Dios no es parcial.">▶</button></p>
+    <p class="citacao">“Una gran muchedumbre que ningún hombre podía contar.” <b>Apocalipsis 7:9</b> <button class="ouvir" data-som="audio/hola-aula3/056.mp3" data-say="Una gran muchedumbre que ningún hombre podía contar.">▶</button></p>
+    <p>Abra os dois textos e ache as palavras <b>nación</b> e <b>naciones</b>. <i>Muchedumbre</i> = multidão.</p>
+    <a class="btn claro" style="margin-bottom:8px" href="https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/hechos/10/" target="_blank" rel="noopener">▶ Ler Hechos 10 no jw.org</a>
+    <a class="btn claro" href="https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/apocalipsis/7/" target="_blank" rel="noopener">▶ Ler Apocalipsis 7 no jw.org</a>
+  </div>
+</section>
+<section class="bloco" id="ex1">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 1</span><span class="tag o">GRAMÁTICA</span></div><h2>País ou <span class="hl">nacionalidade?</span></h2>
+  <p>Escolha a palavra certa. Depois de <b>de</b> vem o país. Sem o de, vem a nacionalidade, combinando com quem é.</p></div>
+  <div class="card vi" id="sel1">
+<div class="q"><p class="enun">1. Carmen es de ___.</p><select data-ans="España"><option value="">escolha…</option><option>España</option><option>española</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Yuki es ___.</p><select data-ans="japonesa"><option value="">escolha…</option><option>Japón</option><option>japonesa</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Nuestras amigas son de ___.</p><select data-ans="Brasil"><option value="">escolha…</option><option>Brasil</option><option>brasileñas</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. La hermana nueva es ___.</p><select data-ans="italiana"><option value="">escolha…</option><option>Italia</option><option>italiana</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. El hermano Diego es ___.</p><select data-ans="español"><option value="">escolha…</option><option>español</option><option>española</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. Las hermanas no son ___.</p><select data-ans="francesas"><option value="">escolha…</option><option>franceses</option><option>francesas</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel1">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex2">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>Ana na asamblea <span class="hl">internacional</span></h2>
+  <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda em espanhol, com frases completas.</p></div>
+  <div class="card az">
+    <p class="rot">UNA ASAMBLEA INTERNACIONAL <button class="ouvir" data-som="audio/hola-aula3/057.mp3" data-say="Ana está en una asamblea internacional en Madrid. Es de Brasil ¡y está muy feliz! Rosa está al lado de Ana. Es de Lima. Es peruana y es muy amable. Paul y Marie son esposos. Paul es canadiense y Marie es francesa. No son nuevos aquí. Ahora viven en Madrid. Carmen es española, pero no es de Madrid. Es de Sevilla.  ¿De dónde eres, Ana?  pregunta Rosa.  ¡Soy de Brasil! Soy de Recife. ¿Y tú?">▶ ouvir</button></p>
+    <div class="citacao"><p>Ana está en una asamblea internacional en Madrid. Es de Brasil ¡y está muy feliz!</p><p>Rosa está al lado de Ana. Es de Lima. Es peruana y es muy amable.</p><p>Paul y Marie son esposos. Paul es canadiense y Marie es francesa. No son nuevos aquí. Ahora viven en Madrid.</p><p>Carmen es española, pero no es de Madrid. Es de Sevilla.</p><p style="margin:0">—¿De dónde eres, Ana? —pregunta Rosa. —¡Soy de Brasil! Soy de Recife. ¿Y tú?</p></div>
+    <div class="q"><p class="enun">1. ¿De dónde es Rosa?</p><input type="text" data-save="ex2_1"></div>
+    <div class="q"><p class="enun">2. ¿Paul es francés?</p><input type="text" data-save="ex2_2"></div>
+    <div class="q"><p class="enun">3. ¿Paul y Marie son nuevos en Madrid?</p><input type="text" data-save="ex2_3"></div>
+    <div class="q"><p class="enun">4. ¿De dónde es Carmen?</p><input type="text" data-save="ex2_4"></div>
+    <div class="q"><p class="enun">5. Em espanhol: você conhece alguém de outro país ou de outro estado? Escreva 2 frases sobre essa pessoa, com es de.</p><textarea data-save="ex2_5"></textarea></div>
+  </div>
+</section>
+<section class="bloco" id="ex3">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">VOCABULÁRIO</span></div><h2>Volta <span class="hl">ao mundo</span></h2>
+  <p>Leia quem é e de onde é, e escolha a nacionalidade que combina. Depois ouça e repita.</p></div>
+  <div class="card " id="sel3">
+<div class="q"><p class="enun">1. <b>Pablo es de Argentina</b> <button class="ouvir" data-som="audio/hola-aula3/026.mp3" data-say="Pablo es de Argentina">▶</button></p><select data-ans="argentino"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. <b>Marie y Chloe son de Francia</b> <button class="ouvir" data-som="audio/hola-aula3/027.mp3" data-say="Marie y Chloe son de Francia">▶</button></p><select data-ans="francesas"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. <b>El Chavo es de México</b> <button class="ouvir" data-som="audio/hola-aula3/028.mp3" data-say="El Chavo es de México">▶</button></p><select data-ans="mexicano"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. <b>La hermana Luz es de Colombia</b> <button class="ouvir" data-som="audio/hola-aula3/058.mp3" data-say="La hermana Luz es de Colombia">▶</button></p><select data-ans="colombiana"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. <b>Sam es de Estados Unidos</b> <button class="ouvir" data-som="audio/hola-aula3/030.mp3" data-say="Sam es de Estados Unidos">▶</button></p><select data-ans="estadounidense"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. <b>Paul y Marie son de Francia</b> <button class="ouvir" data-som="audio/hola-aula3/031.mp3" data-say="Paul y Marie son de Francia">▶</button></p><select data-ans="franceses"><option value="">escolha…</option><option>argentino</option><option>argentina</option><option>franceses</option><option>francesas</option><option>mexicano</option><option>colombiana</option><option>estadounidense</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex4">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 4</span><span class="tag o">LISTENING + WRITING</span></div><h2>Na fila <span class="hl">da asamblea</span></h2>
+  <p>A Sofía está na fila da asamblea internacional e uma irmã puxa conversa. Ouça e complete com as palavras da caixa.</p>
+  <p class="dica" style="margin:0">brasileña · es · de · dónde · Italia · somos</p></div>
+  <div class="card az" id="dial4">
+    <p><button class="ouvir" data-som="audio/hola-aula3/059.mp3" data-say="¡Hola! Soy Laura. ¿De dónde eres? ... Soy de Brasil. Soy brasileña. Ella es mi amiga Marta. ... ¡Mucho gusto! ¿Ella es brasileña también? ... No, no es brasileña. Es de Italia. ... ¿Son delegadas? ... Sí, somos delegadas. ... ¡Bienvenidas a Madrid!">▶ ouvir o diálogo</button></p>
+    <div class="fala a"><small>LAURA</small>¡Hola! Soy Laura. ¿De <input class="inline" type="text" data-ans="dónde" aria-label="completar"> eres?</div>
+    <div class="fala b"><small>SOFÍA</small>Soy <input class="inline" type="text" data-ans="de" aria-label="completar"> Brasil. Soy <input class="inline" type="text" data-ans="brasileña" aria-label="completar">. Ella es mi amiga Marta.</div>
+    <div class="fala a"><small>LAURA</small>¡Mucho gusto! ¿Ella <input class="inline" type="text" data-ans="es" aria-label="completar"> brasileña también?</div>
+    <div class="fala b"><small>SOFÍA</small>No, no es brasileña. Es de <input class="inline" type="text" data-ans="Italia" aria-label="completar">.</div>
+    <div class="fala a"><small>LAURA</small>¿Son delegadas?</div>
+    <div class="fala b"><small>SOFÍA</small>Sí, <input class="inline" type="text" data-ans="somos" aria-label="completar"> delegadas.</div>
+    <div class="fala a"><small>LAURA</small>¡Bienvenidas a Madrid!</div>
+    <p class="fb gfb"></p>
+    <div class="acoes"><button class="btn" data-check="dial4">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex5">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">GRAMÁTICA</span></div><h2>Diga de <span class="hl">outro jeito</span></h2>
+  <p>Troque o país pela nacionalidade e escreva a frase nova. Exemplo: <b>Ella es de México.</b> → <b>Ella es mexicana.</b></p></div>
+  <div class="card vi" id="inp5">
+<div class="q"><p class="enun">1. Mi amiga es de Italia. <button class="ouvir" data-som="audio/hola-aula3/060.mp3" data-say="Mi amiga es de Italia.">▶</button></p><input type="text" data-ans="Mi amiga es italiana|Es italiana" data-save="ex5_1"><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Ellos son de Japón. <button class="ouvir" data-som="audio/hola-aula3/034.mp3" data-say="Ellos son de Japón.">▶</button></p><input type="text" data-ans="Ellos son japoneses|Son japoneses" data-save="ex5_2"><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Yo soy de Brasil. <button class="ouvir" data-som="audio/hola-aula3/035.mp3" data-say="Yo soy de Brasil.">▶</button></p><input type="text" data-ans="Yo soy brasileña|Soy brasileña|Yo soy brasileño|Soy brasileño" data-save="ex5_3"><p class="fb"></p></div>
+<div class="q"><p class="enun">4. El hermano Diego es de España. <button class="ouvir" data-som="audio/hola-aula3/061.mp3" data-say="El hermano Diego es de España.">▶</button></p><input type="text" data-ans="El hermano Diego es español|Es español|Él es español" data-save="ex5_4"><p class="fb"></p></div>
+<div class="q"><p class="enun">5. Nosotras no somos de Francia. <button class="ouvir" data-som="audio/hola-aula3/037.mp3" data-say="Nosotras no somos de Francia.">▶</button></p><input type="text" data-ans="Nosotras no somos francesas|No somos francesas" data-save="ex5_5"><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="inp5">Conferir</button></div>
+    <p class="dica">Aqui o Conferir aceita sem acento e sem o til, mas capriche no papel: <b>brasileña</b> tem ñ.</p>
+  </div>
+</section>
+<section class="bloco" id="ex6">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">CONVERSA</span></div><h2>Qual foi <span class="hl">a pergunta?</span></h2>
+  <p>Leia a resposta e escolha a pergunta certa. Depois responda as de baixo sobre você, em voz alta ou por escrito.</p></div>
+  <div class="card " id="sel6">
+<div class="q"><p class="enun">1. — Soy de Osaka, en Japón. <button class="ouvir" data-som="audio/hola-aula3/038.mp3" data-say="Soy de Osaka, en Japón.">▶</button></p><select data-ans="¿De dónde eres?"><option value="">escolha…</option><option>¿De dónde eres?</option><option>¿Dónde eres?</option><option>¿De dónde es?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. — Ella es de México. <button class="ouvir" data-som="audio/hola-aula3/039.mp3" data-say="Ella es de México.">▶</button></p><select data-ans="¿De dónde es ella?"><option value="">escolha…</option><option>¿De dónde eres ella?</option><option>¿De dónde es ella?</option><option>¿Ella es dónde?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. — No, son estadounidenses. <button class="ouvir" data-som="audio/hola-aula3/040.mp3" data-say="No, son estadounidenses.">▶</button></p><select data-ans="¿Ellos son españoles?"><option value="">escolha…</option><option>¿Ellos son españoles?</option><option>¿Ellos es español?</option><option>¿Ellos son España?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. — Sí, soy de São Paulo. <button class="ouvir" data-som="audio/hola-aula3/041.mp3" data-say="Sí, soy de São Paulo.">▶</button></p><select data-ans="¿Eres brasileña?"><option value="">escolha…</option><option>¿Eres Brasil?</option><option>¿Eres brasileña?</option><option>¿De dónde eres?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. — Somos de Francia. <button class="ouvir" data-som="audio/hola-aula3/042.mp3" data-say="Somos de Francia.">▶</button></p><select data-ans="¿De dónde son ustedes?"><option value="">escolha…</option><option>¿De dónde eres ustedes?</option><option>¿De dónde son ustedes?</option><option>¿Dónde son ustedes?</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
+    <p class="rot" style="margin-top:18px">E VOCÊ?</p>
+    <div class="q"><p class="enun">¿De dónde eres? <button class="ouvir" data-som="audio/hola-aula3/020.mp3" data-say="¿De dónde eres?">▶</button></p><input type="text" data-save="ex6_a"></div>
+    <div class="q"><p class="enun">¿De dónde son los hermanos de tu congregación? <button class="ouvir" data-som="audio/hola-aula3/062.mp3" data-say="¿De dónde son los hermanos de tu congregación?">▶</button></p><input type="text" data-save="ex6_b"></div>
+    <div class="q"><p class="enun">¿Cuál es el país de tus sueños? ¿Por qué? <button class="ouvir" data-som="audio/hola-aula3/044.mp3" data-say="¿Cuál es el país de tus sueños? ¿Por qué?">▶</button></p><input type="text" data-save="ex6_c"></div>
+  </div>
+</section>
+<section class="bloco" id="ex7">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">SHADOWING</span></div><h2>Fala <span class="hl">junto</span></h2>
+  <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
+  <div class="card az">
+    <p class="rot">CENA 1 · NA ASAMBLEA</p>
+    <div class="fala a"><small>LUCÍA</small>Diego, ella es Yuki. Es una delegada de Japón. <button class="ouvir" data-som="audio/hola-aula3/063.mp3" data-say="Diego, ella es Yuki. Es una delegada de Japón.">▶</button></div>
+    <div class="fala b"><small>DIEGO</small>¡Bienvenida, Yuki! ¿Eres de Tokio? <button class="ouvir" data-som="audio/hola-aula3/064.mp3" data-say="¡Bienvenida, Yuki! ¿Eres de Tokio?">▶</button></div>
+    <div class="fala a"><small>YUKI</small>No, no soy de Tokio. Soy de Osaka. ¿Y tú? <button class="ouvir" data-som="audio/hola-aula3/065.mp3" data-say="No, no soy de Tokio. Soy de Osaka. ¿Y tú?">▶</button></div>
+    <div class="fala b"><small>DIEGO</small>Soy español. Soy de Sevilla. <button class="ouvir" data-som="audio/hola-aula3/048.mp3" data-say="Soy español. Soy de Sevilla.">▶</button></div>
+    <div class="fala a"><small>LUCÍA</small>Y yo soy de Valencia. ¡Somos una gran familia! <button class="ouvir" data-som="audio/hola-aula3/066.mp3" data-say="Y yo soy de Valencia. ¡Somos una gran familia!">▶</button></div>
+    <p class="rot" style="margin-top:18px">CENA 2 · A FOTO DA SOFÍA</p>
+    <div class="fala a"><small>MATEO</small>¡Hola, Sofía! ¡Qué foto más bonita! ¿Quiénes son? <button class="ouvir" data-som="audio/hola-aula3/050.mp3" data-say="¡Hola, Sofía! ¡Qué foto más bonita! ¿Quiénes son?">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>Son mis amigos, Luca y Chloe. <button class="ouvir" data-som="audio/hola-aula3/051.mp3" data-say="Son mis amigos, Luca y Chloe.">▶</button></div>
+    <div class="fala a"><small>MATEO</small>¿De dónde son? <button class="ouvir" data-som="audio/hola-aula3/052.mp3" data-say="¿De dónde son?">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>Luca es italiano y Chloe es francesa. <button class="ouvir" data-som="audio/hola-aula3/053.mp3" data-say="Luca es italiano y Chloe es francesa.">▶</button></div>
+    <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
+  </div>
+</section>
+<section class="bloco" id="ex8">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 8</span><span class="tag o">WRITING</span></div><h2>Cartão pra <span class="hl">irmã de outro país</span></h2>
+  <p>Na asamblea, a gente troca cartõezinhos com irmãs de outros países. Escreva o seu, em espanhol. De 4 a 5 frases, com:</p></div>
+  <div class="card ">
+    <label class="check"><input type="checkbox" data-save="ex8_c1"> de onde você é (Soy de…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c2"> a sua nacionalidade (Soy…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c3"> de onde é outra pessoa (Es de… ou Es…)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c4"> uma pergunta no final, com ¿</label>
+    <p class="rot" style="margin-top:12px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao">¡Hola! Soy Ana. Soy de Recife, en Brasil. Ella es mi amiga Bia. Es brasileña también. ¡Estamos muy felices de estar aquí! ¿Y tú? ¿De dónde eres?</p>
+    <textarea data-save="ex8_txt" placeholder="Escreva seu cartão aqui…"></textarea>
+    <p class="dica">Depois, leia em voz alta e mande pra professora no WhatsApp (pode ser print ou áudio lendo).</p>
+  </div>
+</section>
+<section class="bloco" id="ex9">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 9</span><span class="tag o">ÁUDIO + VÍDEO</span></div><h2>Sua cena <span class="hl">internacional</span></h2>
+  <p>Agora é você na tela!</p></div>
+  <div class="card vi">
+    <p class="rot">ÁUDIO · 30 SEGUNDOS</p>
+    <p>Grave um áudio dizendo de onde você é, a sua nacionalidade e de onde é uma pessoa que você conhece: <b>Soy de… Soy… Ella es de… Es…</b>. Termine perguntando: <b>¿De dónde eres?</b></p>
+    <p class="rot" style="margin-top:18px">VÍDEO · OPCIONAL</p>
+    <p>Grave um vídeo de até 40 segundos mostrando um mapa, um ímã de geladeira ou uma foto de viagem: <b>¡Este es México! Es muy bonito. Mi amiga es mexicana. Es de Guadalajara.</b></p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511963332192?text=Oi!%20Segue%20meu%20%C3%A1udio%20da%20Aula%203%20de%20espanhol%20(%C2%A1Hola!)%20-%20vers%C3%A3o%20JW" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_a"> Mandei o áudio</label>
+    <label class="check"><input type="checkbox" data-save="ex9_v"> Mandei o vídeo (opcional)</label>
+  </div>
+  <div class="card az">
+    <p class="rot">DESAFIO DA VIDA REAL · SE QUISER</p>
+    <p>Até a próxima aula, ache <b>3 coisas de outros países</b> em casa ou na rua (um perfume, uma massa, uma publicação em outro idioma…) e diga em espanhol de onde são. Marque aqui:</p>
+    <label class="check"><input type="checkbox" data-save="ex9_d1"> 1ª coisa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d2"> 2ª coisa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d3"> 3ª coisa</label>
+  </div>
+</section>
+<section class="bloco" id="fim">
+  <div class="cab"><div class="tags"><span class="tag o">AUTOAVALIAÇÃO</span></div><h2>Cena <span class="hl">gravada!</span></h2>
+  <p>Marque o que você já consegue fazer sozinha:</p></div>
+  <div class="card rosa-bg">
+    <label class="check"><input type="checkbox" data-save="fim1"> Dizer de que país e de que cidade eu sou</label>
+    <label class="check"><input type="checkbox" data-save="fim2"> Falar a minha nacionalidade e a de outra pessoa, combinando ele, ela e elas</label>
+    <label class="check"><input type="checkbox" data-save="fim3"> Escolher entre o país e a nacionalidade sem travar</label>
+    <label class="check"><input type="checkbox" data-save="fim4"> Perguntar ¿De dónde eres? e devolver a pergunta</label>
+    <p style="margin-top:14px"><b>Próxima cena:</b> os números de 0 a 100. ¿Cuántos años tienes?</p>
+    <p class="salvo" id="salvo">Suas respostas ficam salvas neste celular ou computador.</p>
+  </div>
+</section>
+
+<footer>Clack School | Idiomas · ¡Hola! · Aula 3 · JW</footer>
+</main>
+</template>
+<template id="tpl-ola-aula3">
+<header class="capa">
+  <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
+  <svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+  <p class="script">libras · módulo 1 · seu caderno</p>
+  <h1>Olá!</h1>
+  <p class="sub"><span class="hl">Aula 3 · VOCÊ ONDE?</span></p>
+  <p class="trilha">Com a Bia, sua vizinha surda, a Júlia, que veio da Bahia, e a Yuki, que veio do Japão.</p>
+  <a class="btn ouro" id="linkSlides" href="slides/ola-aula3.html" target="_blank" rel="noopener">▶ Rever os slides da aula</a>
+  <div class="tira" aria-hidden="true"></div>
+</header>
+
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#cola">Cola da aula</a><a href="#ex1">1 · Que pergunta?</a><a href="#ex2">2 · Leitura</a><a href="#ex3">3 · Sem ser e sem de</a><a href="#ex4">4 · Diálogo</a><a href="#ex5">5 · O rosto pergunta</a><a href="#ex6">6 · Mapa</a><a href="#ex7">7 · Sinalize junto</a><a href="#ex8">8 · Glosa</a><a href="#ex9">9 · Vídeo</a><a href="#fim">Checklist</a>
+</nav>
+
+<main class="wrap">
+
+<section class="bloco" id="cola">
+  <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶ ver</b> pra assistir ao sinal num dicionário de Libras.</p>
+  <p class="dica" style="margin:0">Este caderno acompanha a aula. O sinal você aprende com a professora, ao vivo; aqui você revisa, escreve e grava.</p></div>
+  <div class="card ">
+    <p class="rot">CADA PAÍS TEM UM SINAL</p>
+    <div class="sinais"><a href="https://www.singlibras.com/dicionario/brasil" target="_blank" rel="noopener">BRASIL<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/9452/mexico/" target="_blank" rel="noopener">MÉXICO<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/5875/estados-unidos/" target="_blank" rel="noopener">ESTADOS UNIDOS<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/7644/argentina/" target="_blank" rel="noopener">ARGENTINA<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1698/portugal/" target="_blank" rel="noopener">PORTUGAL<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1627/italia/" target="_blank" rel="noopener">ITÁLIA<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1732/espanha/" target="_blank" rel="noopener">ESPANHA<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1609/franca/" target="_blank" rel="noopener">FRANÇA<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/4064/japao/" target="_blank" rel="noopener">JAPÃO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/pais" target="_blank" rel="noopener">PAÍS<span>▶ ver o sinal</span></a></div>
+    <p class="dica">Não sabe o sinal de um país? Soletre o nome e pergunte o sinal pra uma pessoa surda.</p>
+  </div>
+  <div class="card az">
+    <p class="rot">PAÍS E NACIONALIDADE: O MESMO SINAL</p>
+    <table><tr><th>EM PORTUGUÊS</th><th>EM GLOSA</th></tr><tr><td>Eu sou do Brasil.</td><td class="glosa">EU BRASIL.</td></tr><tr><td>Eu sou brasileira.</td><td class="glosa">EU BRASIL.</td></tr><tr><td>Ela é italiana.</td><td class="glosa">ELA ITÁLIA.</td></tr><tr><td>Ele não é de Portugal.</td><td class="glosa">ELE PORTUGAL NÃO.</td></tr><tr><td>Nós somos da Bahia.</td><td class="glosa">NÓS BAHIA.</td></tr></table>
+    <p style="margin:0">E cada país tem a <b>sua</b> língua de sinais: no Brasil é a Libras, em Portugal é a LGP, nos Estados Unidos é a ASL.</p>
+  </div>
+  <div class="card vi">
+    <p class="rot">PERGUNTAR E RESPONDER: O ROSTO PERGUNTA</p>
+    <p>Pergunta com <span class="glosa">ONDE</span> <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/1739/onde/" target="_blank" rel="noopener">▶ ver</a> ou <span class="glosa">QUAL</span> <a class="ouvir" href="https://www.singlibras.com/dicionario/qual" target="_blank" rel="noopener">▶ ver</a>: <b>testa franzida</b>. <span class="glosa">VOCÊ ONDE?</span> · <span class="glosa">PAÍS ELA QUAL?</span> · <span class="glosa">CIDADE VOCÊ QUAL?</span></p>
+    <p>Pra confirmar, sim ou não: <b>sobrancelhas pra cima</b>. <span class="glosa">VOCÊ BAHIA?</span></p>
+    <p style="margin:0">Respostas: <span class="glosa">EU BRASIL. CIDADE S-A-N-T-O-S.</span> · <span class="glosa">EU BAHIA.</span> · <span class="glosa">ELA JAPÃO.</span> <i>(apontando pro lugar dela)</i></p>
+  </div>
+  <div class="card az">
+    <p class="rot">O MAPA DO BRASIL</p>
+    <div class="sinais"><a href="https://www.singlibras.com/dicionario/sao-paulo" target="_blank" rel="noopener">🏙️ SÃO PAULO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/rio-de-janeiro" target="_blank" rel="noopener">🏖️ RIO DE JANEIRO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/minas-gerais" target="_blank" rel="noopener">⛰️ MINAS GERAIS<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/bahia" target="_blank" rel="noopener">🌴 BAHIA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/paraiba" target="_blank" rel="noopener">☀️ PARAÍBA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/santa-catarina" target="_blank" rel="noopener">🌊 SANTA CATARINA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/rio-grande-do-sul" target="_blank" rel="noopener">🧉 RIO GRANDE DO SUL<span>▶ ver o sinal</span></a></div>
+    <p class="dica">Sinal de lugar pode mudar de uma região pra outra. Se a sua professora ou uma amiga surda usar outro, os dois valem.</p>
+  </div>
+  <div class="card ">
+    <p class="rot">CENA DA AULA</p>
+    <p>🤝 <b>De onde a Júlia veio?</b><br>No portão de casa, a Júlia, amiga da Bia, conta de onde é e quer saber de você: <span class="glosa">EU BAHIA. VOCÊ ONDE?</span> <i>(testa franzida)</i></p>
+    <p><a class="btn claro" href="https://www.spreadthesign.com/pt.br/word/1739/onde/" target="_blank" rel="noopener">▶ Ver: ONDE</a> <a class="btn claro" href="https://www.singlibras.com/dicionario/bahia" target="_blank" rel="noopener">▶ Ver: BAHIA</a></p>
+    <p class="dica" style="margin:0">Agora conte a cena em Libras, sem voz: <span class="glosa">ELA J-Ú-L-I-A. ELA BAHIA.</span></p>
+  </div>
+
+  <div class="card az">
+    <p class="rot">CUIDADO! OS 3 ERROS MAIS COMUNS</p>
+    <p>✗ <s>EU SER DE BRASIL</s> → ✓ <b>EU BRASIL</b> (nem ser nem de viram sinal)</p>
+    <p>✗ <span class="glosa">VOCÊ ONDE?</span> com o rosto parado → ✓ <b>Testa franzida</b></p>
+    <p style="margin:0">✗ “Libras é igual no mundo todo” → ✓ <b>Cada país tem a sua língua de sinais</b></p>
+  </div>
+</section>
+<section class="bloco" id="ex1">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 1</span><span class="tag o">PERGUNTAS</span></div><h2>Que pergunta <span class="hl">você faz?</span></h2>
+  <p>Escolha a pergunta certa pra cada situação. Depois, sinalize com o rosto certo.</p></div>
+  <div class="card vi" id="sel1">
+<div class="q"><p class="enun">1. Você quer saber de onde é a moça que acabou de conhecer.</p><select data-ans="VOCÊ ONDE?"><option value="">escolha…</option><option>VOCÊ ONDE?</option><option>CIDADE VOCÊ QUAL?</option><option>PAÍS ELA QUAL?</option><option>ELES QUEM?</option><option>VOCÊ BAHIA?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Ela já disse que é do Brasil, e você quer saber a cidade.</p><select data-ans="CIDADE VOCÊ QUAL?"><option value="">escolha…</option><option>VOCÊ ONDE?</option><option>CIDADE VOCÊ QUAL?</option><option>PAÍS ELA QUAL?</option><option>ELES QUEM?</option><option>VOCÊ BAHIA?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Você acha que ela é baiana e quer confirmar.</p><select data-ans="VOCÊ BAHIA?"><option value="">escolha…</option><option>VOCÊ ONDE?</option><option>CIDADE VOCÊ QUAL?</option><option>PAÍS ELA QUAL?</option><option>ELES QUEM?</option><option>VOCÊ BAHIA?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. Você vê uma foto com duas pessoas e quer saber quem são.</p><select data-ans="ELES QUEM?"><option value="">escolha…</option><option>VOCÊ ONDE?</option><option>CIDADE VOCÊ QUAL?</option><option>PAÍS ELA QUAL?</option><option>ELES QUEM?</option><option>VOCÊ BAHIA?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. A Bia apresenta a Yuki e você pergunta pra Bia de que país ela é.</p><select data-ans="PAÍS ELA QUAL?"><option value="">escolha…</option><option>VOCÊ ONDE?</option><option>CIDADE VOCÊ QUAL?</option><option>PAÍS ELA QUAL?</option><option>ELES QUEM?</option><option>VOCÊ BAHIA?</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel1">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex2">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>O piquenique <span class="hl">do mundo todo</span></h2>
+  <p>Leia o texto. As palavras em MAIÚSCULAS são os sinais (a <b>glosa</b>). Depois responda.</p></div>
+  <div class="card az">
+    <p class="rot">UM PIQUENIQUE DE MUITOS LUGARES</p>
+    <div class="citacao"><p>No domingo, a Bia me chamou pra um piquenique no parque. Tinha gente surda e ouvinte de vários lugares.</p><p>Uma moça sorriu pra mim e sinalizou, com a testa franzida: <span class="glosa">VOCÊ ONDE?</span> Eu respondi: <span class="glosa">EU MINAS GERAIS. CIDADE U-B-Á. VOCÊ?</span></p><p>Ela apontou pra ela mesma: <span class="glosa">EU R-O-S-A. EU PARAÍBA.</span> Do lado dela estava o marido. <span class="glosa">ELE ITÁLIA.</span></p><p>Eu fiquei curiosa e perguntei pra ele: <span class="glosa">LIBRAS VOCÊ?</span> Ele sorriu e balançou a cabeça. Na Itália, a língua de sinais é outra! <span class="glosa">ELE LIBRAS APRENDER.</span> Igual a mim.</p><p style="margin:0">No fim da tarde, a Bia perguntou se eu estava cansada. <span class="glosa">NÃO. EU FELIZ PORQUE AMIGOS NOVOS.</span></p></div>
+    <div class="q"><p class="enun">1. De onde é a Rosa?</p><input type="text" data-save="ex2_1"></div>
+    <div class="q"><p class="enun">2. E o marido dela?</p><input type="text" data-save="ex2_2"></div>
+    <div class="q"><p class="enun">3. Como o rosto da Rosa mostrou a pergunta VOCÊ ONDE?</p><input type="text" data-save="ex2_3"></div>
+    <div class="q"><p class="enun">4. Por que ele ainda está aprendendo Libras?</p><input type="text" data-save="ex2_4"></div>
+    <div class="q"><p class="enun">5. E você? Conhece alguém de outro estado ou país? Conte em glosa, apontando.</p><textarea data-save="ex2_5"></textarea></div>
+  </div>
+</section>
+<section class="bloco" id="ex3">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">GLOSA</span></div><h2>Sem ser <span class="hl">e sem de</span></h2>
+  <p>Passe cada frase pra glosa (MAIÚSCULAS). Lembra: sou, é e somos não viram sinal, e “de” também não.</p></div>
+  <div class="card " id="inp3">
+<div class="q"><p class="enun">1. Eu sou brasileira.</p><input type="text" data-ans="EU BRASIL" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Ela é da França.</p><input type="text" data-ans="ELA FRANÇA" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Nós somos de São Paulo.</p><input type="text" data-ans="NÓS SÃO PAULO" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+<div class="q"><p class="enun">4. Ele não é do México.</p><input type="text" data-ans="ELE MÉXICO NÃO" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+<div class="q"><p class="enun">5. De onde você é?</p><input type="text" data-ans="VOCÊ ONDE|ONDE VOCÊ|VOCÊ PAÍS QUAL|PAÍS VOCÊ QUAL" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+<div class="q"><p class="enun">6. Eles são americanos.</p><input type="text" data-ans="ELES ESTADOS UNIDOS|AMIGOS ESTADOS UNIDOS" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="inp3">Conferir</button></div>
+    <p class="dica">Desafio: agora sinalize cada frase. Na pergunta, testa franzida; no NÃO, cabeça balançando.</p>
+  </div>
+</section>
+<section class="bloco" id="ex4">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 4</span><span class="tag o">GLOSA + SINALIZAÇÃO</span></div><h2>Na fila <span class="hl">do aeroporto</span></h2>
+  <p>Na fila do aeroporto, a Bia apresenta a Marta, que é surda, veio de outro país e já aprendeu Libras. Complete com os sinais da caixa.</p>
+  <p class="dica" style="margin:0">ONDE · ELA · NÃO · BRASIL · ARGENTINA · CIDADE</p></div>
+  <div class="card az" id="dial4">
+    <div class="fala a"><small>BIA</small><input class="inline" type="text" data-ans="ELA" aria-label="completar"> <i>(aponta)</i> M-A-R-T-A. AMIGA NOVA.</div>
+    <div class="fala b"><small>VOCÊ</small>OI, MARTA! PRAZER! VOCÊ <input class="inline" type="text" data-ans="ONDE" aria-label="completar">? <i>(testa franzida)</i></div>
+    <div class="fala a"><small>MARTA</small>EU <input class="inline" type="text" data-ans="ARGENTINA" aria-label="completar">. <i>(sinal do país)</i> VOCÊ?</div>
+    <div class="fala b"><small>VOCÊ</small>EU <input class="inline" type="text" data-ans="BRASIL" aria-label="completar">. <input class="inline" type="text" data-ans="CIDADE" aria-label="completar"> ___ <i>(soletre a sua)</i>.</div>
+    <div class="fala a"><small>MARTA</small>BIA, VOCÊ BAHIA? <i>(sobrancelhas pra cima)</i></div>
+    <div class="fala b"><small>BIA</small>BAHIA <input class="inline" type="text" data-ans="NÃO" aria-label="completar"> <i>(cabeça balança)</i>. EU SÃO PAULO.</div>
+    <p class="fb gfb"></p>
+    <div class="acoes"><button class="btn" data-check="dial4">Conferir</button></div>
+    <p class="dica">Agora sinalize o diálogo inteiro, sem voz, fazendo as falas. Lembre do rosto e de apontar sempre pro mesmo lugar!</p>
+  </div>
+</section>
+<section class="bloco" id="ex5">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">EXPRESSÃO FACIAL</span></div><h2>O rosto <span class="hl">pergunta</span></h2>
+  <p>Leia a glosa e escolha o que o seu rosto faz.</p></div>
+  <div class="card " id="sel5">
+<div class="q"><p class="enun">1. VOCÊ ONDE?</p><select data-ans="Testa franzida"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. VOCÊ JAPÃO? (pra confirmar)</p><select data-ans="Sobrancelhas pra cima"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. EU BRASIL.</p><select data-ans="Rosto neutro, sem pergunta"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. PAÍS ELE QUAL?</p><select data-ans="Testa franzida"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. ELA ESPANHA? (pra confirmar)</p><select data-ans="Sobrancelhas pra cima"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. ELES QUEM?</p><select data-ans="Testa franzida"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel5">Conferir</button></div>
+    <p class="dica">Desafio do espelho: faça <span class="glosa">VOCÊ BAHIA?</span> e <span class="glosa">VOCÊ ONDE?</span>, uma depois da outra. O rosto mudou de verdade?</p>
+  </div>
+</section>
+<section class="bloco" id="ex6">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">MAPA</span></div><h2>O mapa <span class="hl">da minha vida</span></h2>
+  <p>Assista aos sinais, copie a mão e complete as frases sobre você. Se faltar um sinal, soletre com hífens.</p></div>
+  <div class="card az">
+    <div class="sinais"><a href="https://www.singlibras.com/dicionario/sao-paulo" target="_blank" rel="noopener">🏙️ SÃO PAULO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/rio-de-janeiro" target="_blank" rel="noopener">🏖️ RIO DE JANEIRO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/minas-gerais" target="_blank" rel="noopener">⛰️ MINAS GERAIS<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/bahia" target="_blank" rel="noopener">🌴 BAHIA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/paraiba" target="_blank" rel="noopener">☀️ PARAÍBA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/santa-catarina" target="_blank" rel="noopener">🌊 SANTA CATARINA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/rio-grande-do-sul" target="_blank" rel="noopener">🧉 RIO GRANDE DO SUL<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/cidade" target="_blank" rel="noopener">CIDADE<span>▶ ver o sinal</span></a></div>
+    <p class="rot" style="margin-top:16px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao glosa">EU MINAS GERAIS. CIDADE U-B-Á. AMIGA EU, ELA PARAÍBA.</p>
+    <div class="q"><p class="enun">1. EU ___. CIDADE ___.</p><input type="text" data-save="ex6_a" placeholder="em glosa"></div>
+    <div class="q"><p class="enun">2. FAMÍLIA EU, ELES ___.</p><input type="text" data-save="ex6_b" placeholder="em glosa"></div>
+    <div class="q"><p class="enun">3. VIAJAR, PAÍS EU GOSTAR: ___.</p><input type="text" data-save="ex6_c" placeholder="em glosa"></div>
+    <label class="check"><input type="checkbox" data-save="ex6_ok"> Sinalizei as 3 frases, cada lugar num ponto do espaço</label>
+  </div>
+</section>
+<section class="bloco" id="ex7">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">SINALIZE JUNTO</span></div><h2>Copie <span class="hl">o sinal</span></h2>
+  <p>É o shadowing do Libras: assista aos sinais, pause e faça junto, copiando a mão, o movimento e o rosto. Sinalize cada cena 3 vezes, sem voz.</p></div>
+  <div class="card ">
+    <p class="rot">CENA 1 · A VIZINHA NOVA</p>
+    <div class="fala a"><small>BIA</small>PEDRO, ELA <i>(aponta)</i> Y-U-K-I. VIZINHA NOVA.</div>
+    <div class="fala b"><small>PEDRO</small>OI, YUKI! PAÍS VOCÊ QUAL? <i>(testa franzida)</i></div>
+    <div class="fala a"><small>YUKI</small>EU JAPÃO. CIDADE O-S-A-K-A. VOCÊ ONDE?</div>
+    <div class="fala b"><small>PEDRO</small>EU BRASIL. CIDADE S-A-N-T-O-S.</div>
+    <div class="fala a"><small>BIA</small>EU SÃO PAULO. NÓS AMIGOS!</div>
+    <p class="rot" style="margin-top:18px">CENA 2 · A FOTO DA SOFIA</p>
+    <div class="fala a"><small>LÉO</small>OI, SOFIA! ELES <i>(aponta pra foto)</i> QUEM?</div>
+    <div class="fala b"><small>SOFIA</small>AMIGOS EU. L-U-C-A, C-H-L-O-E.</div>
+    <div class="fala a"><small>LÉO</small>ELES PAÍS QUAL? <i>(testa franzida)</i></div>
+    <div class="fala b"><small>SOFIA</small>ELE ITÁLIA. ELA FRANÇA.</div>
+    <p class="dica">Coloque cada personagem num lado do espaço e aponte sempre pro mesmo lado.</p>
+  </div>
+  <div class="card az">
+    <div class="sinais"><a href="https://www.spreadthesign.com/pt.br/word/1739/onde/" target="_blank" rel="noopener">ONDE<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/qual" target="_blank" rel="noopener">QUAL<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/quem" target="_blank" rel="noopener">QUEM<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/pais" target="_blank" rel="noopener">PAÍS<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/cidade" target="_blank" rel="noopener">CIDADE<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/amigo" target="_blank" rel="noopener">AMIGO<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/4064/japao/" target="_blank" rel="noopener">JAPÃO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/brasil" target="_blank" rel="noopener">BRASIL<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/sao-paulo" target="_blank" rel="noopener">SÃO PAULO<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1627/italia/" target="_blank" rel="noopener">ITÁLIA<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1609/franca/" target="_blank" rel="noopener">FRANÇA<span>▶ ver o sinal</span></a></div>
+    <label class="check" style="margin-top:12px"><input type="checkbox" data-save="ex7_ok"> Sinalizei as 2 cenas, 3 vezes cada</label>
+  </div>
+</section>
+<section class="bloco" id="ex8">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 8</span><span class="tag o">REGISTRO EM GLOSA</span></div><h2>Bilhete <span class="hl">pra Yuki</span></h2>
+  <p>A Yuki quer conhecer você melhor. Escreva em glosa (MAIÚSCULAS) um bilhete pra ela. Precisa ter:</p></div>
+  <div class="card ">
+    <label class="check"><input type="checkbox" data-save="ex8_c1"> de onde você é: estado ou país</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c2"> a sua cidade soletrada (com hífens: S-A-N-T-O-S)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c3"> de onde é outra pessoa que você conhece (ELA ___)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c4"> uma pergunta com ONDE ou QUAL</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c5"> nenhum “ser” e nenhum “de”!</label>
+    <p class="rot" style="margin-top:12px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao glosa">OI, YUKI! EU NOME A-N-A. EU MINAS GERAIS. CIDADE U-B-Á. AMIGA EU C-A-R-L-A, ELA BAHIA. VOCÊ CIDADE QUAL? TCHAU!</p>
+    <textarea data-save="ex8_txt" placeholder="Escreva seu bilhete em glosa aqui…"></textarea>
+    <p class="dica">Depois, sinalize o bilhete sem olhar o papel, com a testa franzida na pergunta.</p>
+  </div>
+</section>
+<section class="bloco" id="ex9">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 9</span><span class="tag o">VÍDEO</span></div><h2>Sua cena <span class="hl">no mapa</span></h2>
+  <p>Agora é você na tela! Em Libras, a prática é sempre em vídeo.</p></div>
+  <div class="card vi">
+    <p class="rot">VÍDEO · 20 A 30 SEGUNDOS</p>
+    <p>Grave um vídeo contando de onde você é e de onde é uma pessoa que você conhece: <span class="glosa">EU ___</span>, <span class="glosa">CIDADE ___</span> soletrada, <span class="glosa">ELA ___</span> apontando pro lugar dela. Termine com <span class="glosa">VOCÊ ONDE?</span> e a testa franzida.</p>
+    <p class="dica">Enquadre do peito pra cima, com luz no rosto. A mão precisa aparecer inteira!</p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511963332192?text=Oi!%20Segue%20meu%20v%C3%ADdeo%20da%20Aula%203%20de%20Libras%20(Ol%C3%A1!)" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_v"> Mandei o vídeo</label>
+  </div>
+  <div class="card az">
+    <p class="rot">DESAFIO DA VIDA REAL · SE QUISER</p>
+    <p>Até a próxima aula, pense em <b>3 pessoas</b> que você conhece e sinalize de onde cada uma é, no espelho (vale família, vizinha, personagem famosa…). Marque aqui:</p>
+    <label class="check"><input type="checkbox" data-save="ex9_d1"> 1ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d2"> 2ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d3"> 3ª pessoa</label>
+  </div>
+</section>
+<section class="bloco" id="fim">
+  <div class="cab"><div class="tags"><span class="tag o">AUTOAVALIAÇÃO</span></div><h2>Cena <span class="hl">gravada!</span></h2>
+  <p>Marque o que você já consegue fazer sozinha:</p></div>
+  <div class="card rosa-bg">
+    <label class="check"><input type="checkbox" data-save="fim1"> Sinalizar o meu país, o meu estado e soletrar a minha cidade</label>
+    <label class="check"><input type="checkbox" data-save="fim2"> Dizer de onde é outra pessoa, apontando pro lugar dela</label>
+    <label class="check"><input type="checkbox" data-save="fim3"> Perguntar VOCÊ ONDE? com a testa franzida</label>
+    <label class="check"><input type="checkbox" data-save="fim4"> Confirmar VOCÊ BAHIA? com as sobrancelhas pra cima</label>
+    <label class="check"><input type="checkbox" data-save="fim5"> Explicar que cada país tem a sua língua de sinais</label>
+    <p style="margin-top:14px"><b>Próxima cena:</b> os números de 0 a 100. Idade, telefone e muito mais.</p>
+    <p class="salvo" id="salvo">Suas respostas ficam salvas neste celular ou computador.</p>
+  </div>
+</section>
+
+<footer>Clack School | Idiomas · Olá! · Libras · Aula 3</footer>
+</main>
+</template>
+<template id="tpl-ola-aula3-jw">
+<header class="capa">
+  <svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg>
+  <svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+  <p class="script">libras · módulo 1 · seu caderno · versão JW</p>
+  <h1>Olá!</h1>
+  <p class="sub"><span class="hl">Aula 3 · VOCÊ ONDE?</span></p>
+  <p class="trilha">Com a Bia, sua vizinha surda, a Júlia, que veio da Bahia, e a Yuki, que veio do Japão. E dois textos bíblicos: Atos 10:34 e Apocalipse 7:9.</p>
+  <a class="btn ouro" id="linkSlides" href="slides/ola-aula3-jw.html" target="_blank" rel="noopener">▶ Rever os slides da aula</a>
+  <div class="tira" aria-hidden="true"></div>
+</header>
+
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#cola">Cola da aula</a><a href="#ex1">1 · Que pergunta?</a><a href="#ex2">2 · Leitura</a><a href="#ex3">3 · Sem ser e sem de</a><a href="#ex4">4 · Diálogo</a><a href="#ex5">5 · O rosto pergunta</a><a href="#ex6">6 · Mapa</a><a href="#ex7">7 · Sinalize junto</a><a href="#ex8">8 · Glosa</a><a href="#ex9">9 · Vídeo</a><a href="#fim">Checklist</a>
+</nav>
+
+<main class="wrap">
+
+<section class="bloco" id="cola">
+  <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶ ver</b> pra assistir ao sinal num dicionário de Libras.</p>
+  <p class="dica" style="margin:0">Este caderno acompanha a aula. O sinal você aprende com a professora, ao vivo; aqui você revisa, escreve e grava.</p></div>
+  <div class="card ">
+    <p class="rot">CADA PAÍS TEM UM SINAL</p>
+    <div class="sinais"><a href="https://www.singlibras.com/dicionario/brasil" target="_blank" rel="noopener">BRASIL<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/9452/mexico/" target="_blank" rel="noopener">MÉXICO<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/5875/estados-unidos/" target="_blank" rel="noopener">ESTADOS UNIDOS<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/7644/argentina/" target="_blank" rel="noopener">ARGENTINA<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1698/portugal/" target="_blank" rel="noopener">PORTUGAL<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1627/italia/" target="_blank" rel="noopener">ITÁLIA<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1732/espanha/" target="_blank" rel="noopener">ESPANHA<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1609/franca/" target="_blank" rel="noopener">FRANÇA<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/4064/japao/" target="_blank" rel="noopener">JAPÃO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/pais" target="_blank" rel="noopener">PAÍS<span>▶ ver o sinal</span></a></div>
+    <p class="dica">Não sabe o sinal de um país? Soletre o nome e pergunte o sinal pra uma pessoa surda.</p>
+  </div>
+  <div class="card az">
+    <p class="rot">PAÍS E NACIONALIDADE: O MESMO SINAL</p>
+    <table><tr><th>EM PORTUGUÊS</th><th>EM GLOSA</th></tr><tr><td>Eu sou do Brasil.</td><td class="glosa">EU BRASIL.</td></tr><tr><td>Eu sou brasileira.</td><td class="glosa">EU BRASIL.</td></tr><tr><td>Ela é italiana.</td><td class="glosa">ELA ITÁLIA.</td></tr><tr><td>Ele não é de Portugal.</td><td class="glosa">ELE PORTUGAL NÃO.</td></tr><tr><td>Nós somos da Bahia.</td><td class="glosa">NÓS BAHIA.</td></tr></table>
+    <p style="margin:0">E cada país tem a <b>sua</b> língua de sinais: no Brasil é a Libras, em Portugal é a LGP, nos Estados Unidos é a ASL.</p>
+  </div>
+  <div class="card vi">
+    <p class="rot">PERGUNTAR E RESPONDER: O ROSTO PERGUNTA</p>
+    <p>Pergunta com <span class="glosa">ONDE</span> <a class="ouvir" href="https://www.spreadthesign.com/pt.br/word/1739/onde/" target="_blank" rel="noopener">▶ ver</a> ou <span class="glosa">QUAL</span> <a class="ouvir" href="https://www.singlibras.com/dicionario/qual" target="_blank" rel="noopener">▶ ver</a>: <b>testa franzida</b>. <span class="glosa">VOCÊ ONDE?</span> · <span class="glosa">PAÍS ELA QUAL?</span> · <span class="glosa">CIDADE VOCÊ QUAL?</span></p>
+    <p>Pra confirmar, sim ou não: <b>sobrancelhas pra cima</b>. <span class="glosa">VOCÊ BAHIA?</span></p>
+    <p style="margin:0">Respostas: <span class="glosa">EU BRASIL. CIDADE S-A-N-T-O-S.</span> · <span class="glosa">EU BAHIA.</span> · <span class="glosa">ELA JAPÃO.</span> <i>(apontando pro lugar dela)</i></p>
+  </div>
+  <div class="card az">
+    <p class="rot">O MAPA DO BRASIL</p>
+    <div class="sinais"><a href="https://www.singlibras.com/dicionario/sao-paulo" target="_blank" rel="noopener">🏙️ SÃO PAULO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/rio-de-janeiro" target="_blank" rel="noopener">🏖️ RIO DE JANEIRO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/minas-gerais" target="_blank" rel="noopener">⛰️ MINAS GERAIS<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/bahia" target="_blank" rel="noopener">🌴 BAHIA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/paraiba" target="_blank" rel="noopener">☀️ PARAÍBA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/santa-catarina" target="_blank" rel="noopener">🌊 SANTA CATARINA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/rio-grande-do-sul" target="_blank" rel="noopener">🧉 RIO GRANDE DO SUL<span>▶ ver o sinal</span></a></div>
+    <p class="dica">Sinal de lugar pode mudar de uma região pra outra. Se a sua professora ou uma amiga surda usar outro, os dois valem.</p>
+  </div>
+  <div class="card ">
+    <p class="rot">CENA DA AULA</p>
+    <p>🤝 <b>De onde a Júlia veio?</b><br>Na entrada do Salão do Reino, a Júlia, amiga da Bia, conta de onde é e quer saber de você: <span class="glosa">EU BAHIA. VOCÊ ONDE?</span> <i>(testa franzida)</i></p>
+    <p><a class="btn claro" href="https://www.spreadthesign.com/pt.br/word/1739/onde/" target="_blank" rel="noopener">▶ Ver: ONDE</a> <a class="btn claro" href="https://www.singlibras.com/dicionario/bahia" target="_blank" rel="noopener">▶ Ver: BAHIA</a></p>
+    <p class="dica" style="margin:0">Agora conte a cena em Libras, sem voz: <span class="glosa">ELA J-Ú-L-I-A. ELA BAHIA.</span></p>
+  </div>
+  <div class="card vi">
+    <p class="rot">TEXTOS BÍBLICOS DA AULA</p>
+    <p class="citacao">“Deus não é parcial.” <b>Atos 10:34</b><br><span class="glosa">JEOVÁ FAVORITO NÃO. TODOS PAÍSES IGUAL.</span></p>
+    <p class="citacao">“De todas as nações, tribos, povos e línguas.” <b>Apocalipse 7:9</b><br><span class="glosa">PAÍS, PAÍS, PAÍS, TODOS JUNTOS.</span></p>
+    <p>No <span class="glosa">PAÍS, PAÍS, PAÍS</span>, cada um vai num lugar diferente do espaço, pra mostrar que são muitos.</p>
+    <a class="btn claro" href="https://www.jw.org/bzs/biblioteca/biblia/nwt/Nomes-e-ordem-dos-livros-da-B%C3%ADblia/Atos/10/" target="_blank" rel="noopener">▶ Ler Atos 10 no jw.org</a>
+    <a class="btn claro" style="margin-top:8px" href="https://www.jw.org/bzs/biblioteca/biblia/nwt/Nomes-e-ordem-dos-livros-da-B%C3%ADblia/Apocalipse/7/" target="_blank" rel="noopener">▶ Ler Apocalipse 7 no jw.org</a>
+  </div>
+  <div class="card az">
+    <p class="rot">CUIDADO! OS 3 ERROS MAIS COMUNS</p>
+    <p>✗ <s>EU SER DE BRASIL</s> → ✓ <b>EU BRASIL</b> (nem ser nem de viram sinal)</p>
+    <p>✗ <span class="glosa">VOCÊ ONDE?</span> com o rosto parado → ✓ <b>Testa franzida</b></p>
+    <p style="margin:0">✗ “Libras é igual no mundo todo” → ✓ <b>Cada país tem a sua língua de sinais</b></p>
+  </div>
+</section>
+<section class="bloco" id="ex1">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 1</span><span class="tag o">PERGUNTAS</span></div><h2>Que pergunta <span class="hl">você faz?</span></h2>
+  <p>Escolha a pergunta certa pra cada situação. Depois, sinalize com o rosto certo.</p></div>
+  <div class="card vi" id="sel1">
+<div class="q"><p class="enun">1. Você quer saber de onde é a moça que acabou de conhecer.</p><select data-ans="VOCÊ ONDE?"><option value="">escolha…</option><option>VOCÊ ONDE?</option><option>CIDADE VOCÊ QUAL?</option><option>PAÍS ELA QUAL?</option><option>ELES QUEM?</option><option>VOCÊ BAHIA?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Ela já disse que é do Brasil, e você quer saber a cidade.</p><select data-ans="CIDADE VOCÊ QUAL?"><option value="">escolha…</option><option>VOCÊ ONDE?</option><option>CIDADE VOCÊ QUAL?</option><option>PAÍS ELA QUAL?</option><option>ELES QUEM?</option><option>VOCÊ BAHIA?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Você acha que ela é baiana e quer confirmar.</p><select data-ans="VOCÊ BAHIA?"><option value="">escolha…</option><option>VOCÊ ONDE?</option><option>CIDADE VOCÊ QUAL?</option><option>PAÍS ELA QUAL?</option><option>ELES QUEM?</option><option>VOCÊ BAHIA?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. Você vê uma foto com duas pessoas e quer saber quem são.</p><select data-ans="ELES QUEM?"><option value="">escolha…</option><option>VOCÊ ONDE?</option><option>CIDADE VOCÊ QUAL?</option><option>PAÍS ELA QUAL?</option><option>ELES QUEM?</option><option>VOCÊ BAHIA?</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. A Bia apresenta a Yuki e você pergunta pra Bia de que país ela é.</p><select data-ans="PAÍS ELA QUAL?"><option value="">escolha…</option><option>VOCÊ ONDE?</option><option>CIDADE VOCÊ QUAL?</option><option>PAÍS ELA QUAL?</option><option>ELES QUEM?</option><option>VOCÊ BAHIA?</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel1">Conferir</button></div>
+  </div>
+</section>
+<section class="bloco" id="ex2">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>A Bia no congresso <span class="hl">internacional</span></h2>
+  <p>Leia o texto. As palavras em MAIÚSCULAS são os sinais (a <b>glosa</b>). Depois responda.</p></div>
+  <div class="card az">
+    <p class="rot">UM CONGRESSO DE MUITOS PAÍSES</p>
+    <div class="citacao"><p>No sábado, fui com a Bia no congresso internacional. Tinha irmãos surdos e ouvintes de vários lugares.</p><p>Uma moça sorriu pra mim e sinalizou, com a testa franzida: <span class="glosa">VOCÊ ONDE?</span> Eu respondi: <span class="glosa">EU MINAS GERAIS. CIDADE U-B-Á. VOCÊ?</span></p><p>Ela apontou pra ela mesma: <span class="glosa">EU R-O-S-A. EU PARAÍBA.</span> Do lado dela estava o marido. <span class="glosa">ELE ITÁLIA.</span></p><p>Eu fiquei curiosa e perguntei pra ele: <span class="glosa">LIBRAS VOCÊ?</span> Ele sorriu e balançou a cabeça. Na Itália, a língua de sinais é outra! <span class="glosa">ELE LIBRAS APRENDER.</span> Igual a mim.</p><p style="margin:0">Na saída, a Bia perguntou se eu estava cansada. <span class="glosa">NÃO. EU FELIZ PORQUE IRMÃOS, PAÍS, PAÍS, PAÍS.</span></p></div>
+    <div class="q"><p class="enun">1. De onde é a Rosa?</p><input type="text" data-save="ex2_1"></div>
+    <div class="q"><p class="enun">2. E o marido dela?</p><input type="text" data-save="ex2_2"></div>
+    <div class="q"><p class="enun">3. Como o rosto da Rosa mostrou a pergunta VOCÊ ONDE?</p><input type="text" data-save="ex2_3"></div>
+    <div class="q"><p class="enun">4. Por que ele ainda está aprendendo Libras?</p><input type="text" data-save="ex2_4"></div>
+    <div class="q"><p class="enun">5. E você? Conhece alguém de outro estado ou país? Conte em glosa, apontando.</p><textarea data-save="ex2_5"></textarea></div>
+  </div>
+</section>
+<section class="bloco" id="ex3">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">GLOSA</span></div><h2>Sem ser <span class="hl">e sem de</span></h2>
+  <p>Passe cada frase pra glosa (MAIÚSCULAS). Lembra: sou, é e somos não viram sinal, e “de” também não.</p></div>
+  <div class="card " id="inp3">
+<div class="q"><p class="enun">1. Eu sou brasileira.</p><input type="text" data-ans="EU BRASIL" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Ela é da França.</p><input type="text" data-ans="ELA FRANÇA" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Nós somos de São Paulo.</p><input type="text" data-ans="NÓS SÃO PAULO" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+<div class="q"><p class="enun">4. Ele não é do México.</p><input type="text" data-ans="ELE MÉXICO NÃO" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+<div class="q"><p class="enun">5. De onde você é?</p><input type="text" data-ans="VOCÊ ONDE|ONDE VOCÊ|VOCÊ PAÍS QUAL|PAÍS VOCÊ QUAL" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+<div class="q"><p class="enun">6. Os irmãos são americanos.</p><input type="text" data-ans="ELES ESTADOS UNIDOS|IRMÃOS ESTADOS UNIDOS" placeholder="em glosa, MAIÚSCULAS"><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="inp3">Conferir</button></div>
+    <p class="dica">Desafio: agora sinalize cada frase. Na pergunta, testa franzida; no NÃO, cabeça balançando.</p>
+  </div>
+</section>
+<section class="bloco" id="ex4">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 4</span><span class="tag o">GLOSA + SINALIZAÇÃO</span></div><h2>Na fila <span class="hl">do congresso</span></h2>
+  <p>Na fila do congresso internacional, a Bia apresenta a Marta, que é surda, veio de outro país e já aprendeu Libras. Complete com os sinais da caixa.</p>
+  <p class="dica" style="margin:0">ONDE · ELA · NÃO · BRASIL · ARGENTINA · CIDADE</p></div>
+  <div class="card az" id="dial4">
+    <div class="fala a"><small>BIA</small><input class="inline" type="text" data-ans="ELA" aria-label="completar"> <i>(aponta)</i> M-A-R-T-A. IRMÃ NOVA.</div>
+    <div class="fala b"><small>VOCÊ</small>OI, MARTA! PRAZER! VOCÊ <input class="inline" type="text" data-ans="ONDE" aria-label="completar">? <i>(testa franzida)</i></div>
+    <div class="fala a"><small>MARTA</small>EU <input class="inline" type="text" data-ans="ARGENTINA" aria-label="completar">. <i>(sinal do país)</i> VOCÊ?</div>
+    <div class="fala b"><small>VOCÊ</small>EU <input class="inline" type="text" data-ans="BRASIL" aria-label="completar">. <input class="inline" type="text" data-ans="CIDADE" aria-label="completar"> ___ <i>(soletre a sua)</i>.</div>
+    <div class="fala a"><small>MARTA</small>BIA, VOCÊ BAHIA? <i>(sobrancelhas pra cima)</i></div>
+    <div class="fala b"><small>BIA</small>BAHIA <input class="inline" type="text" data-ans="NÃO" aria-label="completar"> <i>(cabeça balança)</i>. EU SÃO PAULO.</div>
+    <p class="fb gfb"></p>
+    <div class="acoes"><button class="btn" data-check="dial4">Conferir</button></div>
+    <p class="dica">Agora sinalize o diálogo inteiro, sem voz, fazendo as falas. Lembre do rosto e de apontar sempre pro mesmo lugar!</p>
+  </div>
+</section>
+<section class="bloco" id="ex5">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">EXPRESSÃO FACIAL</span></div><h2>O rosto <span class="hl">pergunta</span></h2>
+  <p>Leia a glosa e escolha o que o seu rosto faz.</p></div>
+  <div class="card " id="sel5">
+<div class="q"><p class="enun">1. VOCÊ ONDE?</p><select data-ans="Testa franzida"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. VOCÊ JAPÃO? (pra confirmar)</p><select data-ans="Sobrancelhas pra cima"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. EU BRASIL.</p><select data-ans="Rosto neutro, sem pergunta"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. PAÍS ELE QUAL?</p><select data-ans="Testa franzida"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. ELA ESPANHA? (pra confirmar)</p><select data-ans="Sobrancelhas pra cima"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. ELES QUEM?</p><select data-ans="Testa franzida"><option value="">escolha…</option><option>Testa franzida</option><option>Sobrancelhas pra cima</option><option>Rosto neutro, sem pergunta</option></select><p class="fb"></p></div>
+    <div class="acoes"><button class="btn" data-check="sel5">Conferir</button></div>
+    <p class="dica">Desafio do espelho: faça <span class="glosa">VOCÊ BAHIA?</span> e <span class="glosa">VOCÊ ONDE?</span>, uma depois da outra. O rosto mudou de verdade?</p>
+  </div>
+</section>
+<section class="bloco" id="ex6">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">MAPA</span></div><h2>O mapa <span class="hl">da minha vida</span></h2>
+  <p>Assista aos sinais, copie a mão e complete as frases sobre você. Se faltar um sinal, soletre com hífens.</p></div>
+  <div class="card az">
+    <div class="sinais"><a href="https://www.singlibras.com/dicionario/sao-paulo" target="_blank" rel="noopener">🏙️ SÃO PAULO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/rio-de-janeiro" target="_blank" rel="noopener">🏖️ RIO DE JANEIRO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/minas-gerais" target="_blank" rel="noopener">⛰️ MINAS GERAIS<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/bahia" target="_blank" rel="noopener">🌴 BAHIA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/paraiba" target="_blank" rel="noopener">☀️ PARAÍBA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/santa-catarina" target="_blank" rel="noopener">🌊 SANTA CATARINA<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/rio-grande-do-sul" target="_blank" rel="noopener">🧉 RIO GRANDE DO SUL<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/cidade" target="_blank" rel="noopener">CIDADE<span>▶ ver o sinal</span></a></div>
+    <p class="rot" style="margin-top:16px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao glosa">EU MINAS GERAIS. CIDADE U-B-Á. IRMÃ CONGREGAÇÃO EU, ELA PARAÍBA.</p>
+    <div class="q"><p class="enun">1. EU ___. CIDADE ___.</p><input type="text" data-save="ex6_a" placeholder="em glosa"></div>
+    <div class="q"><p class="enun">2. IRMÃOS CONGREGAÇÃO EU, ELES ___.</p><input type="text" data-save="ex6_b" placeholder="em glosa"></div>
+    <div class="q"><p class="enun">3. VIAJAR, PAÍS EU GOSTAR: ___.</p><input type="text" data-save="ex6_c" placeholder="em glosa"></div>
+    <label class="check"><input type="checkbox" data-save="ex6_ok"> Sinalizei as 3 frases, cada lugar num ponto do espaço</label>
+  </div>
+</section>
+<section class="bloco" id="ex7">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">SINALIZE JUNTO</span></div><h2>Copie <span class="hl">o sinal</span></h2>
+  <p>É o shadowing do Libras: assista aos sinais, pause e faça junto, copiando a mão, o movimento e o rosto. Sinalize cada cena 3 vezes, sem voz.</p></div>
+  <div class="card ">
+    <p class="rot">CENA 1 · NO CONGRESSO</p>
+    <div class="fala a"><small>BIA</small>PEDRO, ELA <i>(aponta)</i> Y-U-K-I. IRMÃ JAPÃO.</div>
+    <div class="fala b"><small>PEDRO</small>OI, YUKI! BEM-VINDA! PAÍS VOCÊ QUAL? <i>(testa franzida)</i></div>
+    <div class="fala a"><small>YUKI</small>EU JAPÃO. CIDADE O-S-A-K-A. VOCÊ ONDE?</div>
+    <div class="fala b"><small>PEDRO</small>EU BRASIL. CIDADE S-A-N-T-O-S.</div>
+    <div class="fala a"><small>BIA</small>EU SÃO PAULO. NÓS FAMÍLIA!</div>
+    <p class="rot" style="margin-top:18px">CENA 2 · A FOTO DA SOFIA</p>
+    <div class="fala a"><small>LÉO</small>OI, SOFIA! ELES <i>(aponta pra foto)</i> QUEM?</div>
+    <div class="fala b"><small>SOFIA</small>AMIGOS EU. L-U-C-A, C-H-L-O-E.</div>
+    <div class="fala a"><small>LÉO</small>ELES PAÍS QUAL? <i>(testa franzida)</i></div>
+    <div class="fala b"><small>SOFIA</small>ELE ITÁLIA. ELA FRANÇA.</div>
+    <p class="dica">Coloque cada personagem num lado do espaço e aponte sempre pro mesmo lado.</p>
+  </div>
+  <div class="card az">
+    <div class="sinais"><a href="https://www.spreadthesign.com/pt.br/word/1739/onde/" target="_blank" rel="noopener">ONDE<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/qual" target="_blank" rel="noopener">QUAL<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/quem" target="_blank" rel="noopener">QUEM<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/pais" target="_blank" rel="noopener">PAÍS<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/cidade" target="_blank" rel="noopener">CIDADE<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/amigo" target="_blank" rel="noopener">AMIGO<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/4064/japao/" target="_blank" rel="noopener">JAPÃO<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/brasil" target="_blank" rel="noopener">BRASIL<span>▶ ver o sinal</span></a><a href="https://www.singlibras.com/dicionario/sao-paulo" target="_blank" rel="noopener">SÃO PAULO<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1627/italia/" target="_blank" rel="noopener">ITÁLIA<span>▶ ver o sinal</span></a><a href="https://www.spreadthesign.com/pt.br/word/1609/franca/" target="_blank" rel="noopener">FRANÇA<span>▶ ver o sinal</span></a></div>
+    <label class="check" style="margin-top:12px"><input type="checkbox" data-save="ex7_ok"> Sinalizei as 2 cenas, 3 vezes cada</label>
+  </div>
+</section>
+<section class="bloco" id="ex8">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 8</span><span class="tag o">REGISTRO EM GLOSA</span></div><h2>Bilhete <span class="hl">pra Yuki</span></h2>
+  <p>A Yuki quer conhecer você melhor. Escreva em glosa (MAIÚSCULAS) um bilhete pra ela. Precisa ter:</p></div>
+  <div class="card ">
+    <label class="check"><input type="checkbox" data-save="ex8_c1"> de onde você é: estado ou país</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c2"> a sua cidade soletrada (com hífens: S-A-N-T-O-S)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c3"> de onde é outra pessoa que você conhece (ELA ___)</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c4"> uma pergunta com ONDE ou QUAL</label>
+    <label class="check"><input type="checkbox" data-save="ex8_c5"> nenhum “ser” e nenhum “de”!</label>
+    <p class="rot" style="margin-top:12px">EXEMPLO PRA DAR IDEIA</p>
+    <p class="citacao glosa">OI, YUKI! EU NOME A-N-A. EU MINAS GERAIS. CIDADE U-B-Á. IRMÃ CONGREGAÇÃO EU C-A-R-L-A, ELA BAHIA. VOCÊ CIDADE QUAL? TCHAU!</p>
+    <textarea data-save="ex8_txt" placeholder="Escreva seu bilhete em glosa aqui…"></textarea>
+    <p class="dica">Depois, sinalize o bilhete sem olhar o papel, com a testa franzida na pergunta.</p>
+  </div>
+</section>
+<section class="bloco" id="ex9">
+  <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 9</span><span class="tag o">VÍDEO</span></div><h2>Sua cena <span class="hl">no mapa</span></h2>
+  <p>Agora é você na tela! Em Libras, a prática é sempre em vídeo.</p></div>
+  <div class="card vi">
+    <p class="rot">VÍDEO · 20 A 30 SEGUNDOS</p>
+    <p>Grave um vídeo contando de onde você é e de onde é uma pessoa que você conhece: <span class="glosa">EU ___</span>, <span class="glosa">CIDADE ___</span> soletrada, <span class="glosa">ELA ___</span> apontando pro lugar dela. Termine com <span class="glosa">VOCÊ ONDE?</span> e a testa franzida.</p>
+    <p class="dica">Enquadre do peito pra cima, com luz no rosto. A mão precisa aparecer inteira!</p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511963332192?text=Oi!%20Segue%20meu%20v%C3%ADdeo%20da%20Aula%203%20de%20Libras%20(Ol%C3%A1!)%20-%20vers%C3%A3o%20JW" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <label class="check"><input type="checkbox" data-save="ex9_v"> Mandei o vídeo</label>
+  </div>
+  <div class="card az">
+    <p class="rot">DESAFIO DA VIDA REAL · SE QUISER</p>
+    <p>Até a próxima aula, pense em <b>3 pessoas</b> que você conhece e sinalize de onde cada uma é, no espelho (vale família, uma irmã da congregação, uma personagem da Bíblia…). Marque aqui:</p>
+    <label class="check"><input type="checkbox" data-save="ex9_d1"> 1ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d2"> 2ª pessoa</label>
+    <label class="check"><input type="checkbox" data-save="ex9_d3"> 3ª pessoa</label>
+  </div>
+</section>
+<section class="bloco" id="fim">
+  <div class="cab"><div class="tags"><span class="tag o">AUTOAVALIAÇÃO</span></div><h2>Cena <span class="hl">gravada!</span></h2>
+  <p>Marque o que você já consegue fazer sozinha:</p></div>
+  <div class="card rosa-bg">
+    <label class="check"><input type="checkbox" data-save="fim1"> Sinalizar o meu país, o meu estado e soletrar a minha cidade</label>
+    <label class="check"><input type="checkbox" data-save="fim2"> Dizer de onde é outra pessoa, apontando pro lugar dela</label>
+    <label class="check"><input type="checkbox" data-save="fim3"> Perguntar VOCÊ ONDE? com a testa franzida</label>
+    <label class="check"><input type="checkbox" data-save="fim4"> Confirmar VOCÊ BAHIA? com as sobrancelhas pra cima</label>
+    <label class="check"><input type="checkbox" data-save="fim5"> Explicar que cada país tem a sua língua de sinais</label>
+    <p style="margin-top:14px"><b>Próxima cena:</b> os números de 0 a 100. Idade, telefone e muito mais.</p>
+    <p class="salvo" id="salvo">Suas respostas ficam salvas neste celular ou computador.</p>
+  </div>
+</section>
+
+<footer>Clack School | Idiomas · Olá! · Libras · Aula 3 · JW</footer>
+</main>
+</template>
 
 <script>
 
@@ -3653,9 +4938,219 @@ window.initEbook_ola_aula2_jw=function(store,save){
     });
   });
 };
+
+// tocador de áudio dos cadernos
+window.clackTocador=function(host){
+  host.classList.remove('comtocador');
+  host.insertAdjacentHTML('beforeend',"<div id=\"tocador\" role=\"region\" aria-label=\"Tocador de áudio\" hidden><div class=\"dentro\"><p class=\"txt\" id=\"tkTxt\"></p><button class=\"fechar\" id=\"tkX\" aria-label=\"Fechar o tocador\">✕</button>\n<input type=\"range\" id=\"tkBar\" min=\"0\" max=\"1000\" value=\"0\" aria-label=\"Posição do áudio\">\n<div class=\"bts\"><button id=\"tkAnt\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 5h2.5v14H6zM20 5v14L9.5 12z\"/></svg>Voltar</button><button id=\"tkPlay\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 4h4v16H6zM14 4h4v16h-4z\"/></svg><span>Pausar</span></button><button id=\"tkRep\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5V1L6.5 6 12 11V7.5a5 5 0 1 1-5 5H4.5A7.5 7.5 0 1 0 12 5z\"/></svg>Repetir</button><button id=\"tkPro\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15.5 5H18v14h-2.5zM4 5v14l10.500-7z\"/></svg>Avançar</button></div></div></div>");
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  var tk={a:new Audio(),i:-1,b:[].slice.call(host.querySelectorAll('.ouvir[data-som]')),arr:false};
+  function $(i){return document.getElementById(i)}
+  function pinta(){var p=!tk.a.paused&&!tk.a.ended;$('tkPlay').querySelector('path').setAttribute('d',p?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');$('tkPlay').querySelector('span').textContent=p?'Pausar':'Tocar'}
+  function toca(i){
+    if(i<0||i>=tk.b.length)return;
+    if(tk.i>=0)tk.b[tk.i].classList.remove('tocando');
+    tk.i=i;var b=tk.b[i];b.classList.add('tocando');
+    $('tocador').hidden=false;host.classList.add('comtocador');
+    $('tkTxt').textContent=b.closest('#dial4')?'Diálogo do exercício 4':b.getAttribute('data-say');
+    $('tkAnt').disabled=i===0;$('tkPro').disabled=i===tk.b.length-1;$('tkBar').value=0;
+    tk.a.src=b.getAttribute('data-som');
+    var p=tk.a.play();if(p&&p.catch)p.catch(function(){pinta()});
+  }
+  function anda(d){toca(tk.i+d);var r=tk.b[tk.i].getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-170)tk.b[tk.i].scrollIntoView({block:'center'})}
+  ['play','pause','ended'].forEach(function(n){tk.a.addEventListener(n,pinta)});
+  tk.a.addEventListener('timeupdate',function(){if(!tk.arr&&tk.a.duration)$('tkBar').value=Math.round(1000*tk.a.currentTime/tk.a.duration)});
+  tk.a.addEventListener('ended',function(){$('tkBar').value=1000});
+  $('tkBar').addEventListener('input',function(){tk.arr=true;if(tk.a.duration)tk.a.currentTime=Math.min(tk.a.duration-.05,this.value/1000*tk.a.duration)});
+  $('tkBar').addEventListener('change',function(){tk.arr=false});
+  $('tkPlay').addEventListener('click',function(){if(tk.a.paused)tk.a.play();else tk.a.pause()});
+  $('tkRep').addEventListener('click',function(){tk.a.currentTime=0;tk.a.play()});
+  $('tkAnt').addEventListener('click',function(){anda(-1)});
+  $('tkPro').addEventListener('click',function(){anda(1)});
+  $('tkX').addEventListener('click',function(){tk.a.pause();$('tocador').hidden=true;host.classList.remove('comtocador');if(tk.i>=0)tk.b[tk.i].classList.remove('tocando')});
+  tk.b.forEach(function(b,i){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+    if(i===tk.i&&!tk.a.paused&&!$('tocador').hidden)tk.a.pause();
+    else if(i===tk.i&&!tk.a.ended&&tk.a.currentTime>0&&!$('tocador').hidden)tk.a.play();
+    else toca(i)})});
+  // saiu do caderno ou abriu os slides: o som para
+  tk.a.addEventListener('timeupdate',function(){if(!host.isConnected||!host.getClientRects().length)tk.a.pause()});
+  var ls=host.querySelector('#linkSlides');if(ls)ls.addEventListener('click',function(){tk.a.pause()});
+};
+
+window.initEbook_hello_aula3=function(store,save){
+  clackTocador(document.getElementById('ebookHost'));
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){store[k]=el.type==='checkbox'?el.checked:el.value;save()});
+  });
+  document.querySelectorAll('select[data-ans], input[data-ans]:not([data-save])').forEach(function(el,i){
+    var k='ans_'+i; if(store[k])el.value=store[k];
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){store[k]=el.value;save()});
+  });
+  function norm(s){return (s||'').toLowerCase().replace(/[\u2019`]/g,"'").replace(/[!?.,]/g,'').replace(/\s+/g,' ').trim()}
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=document.getElementById(btn.getAttribute('data-check'));var ok=0,tot=0;
+      box.querySelectorAll('[data-ans]').forEach(function(el){tot++;
+        var v=norm(el.value);
+        var right=el.getAttribute('data-ans').split('|').some(function(a){return norm(a)===v});
+        if(right)ok++;
+        el.style.borderColor=right?'#2E7D4F':'#56061D';el.style.background=right?'#E3F2E8':'#F7E1E5';
+        var fb=el.parentNode.querySelector('.fb');
+        if(fb&&!el.classList.contains('inline')){fb.className='fb '+(right?'ok':'no');fb.textContent=right?'Certinho!':'Tenta de novo 😉'}
+      });
+      var g=box.querySelector('.gfb');if(g){g.className='fb gfb '+(ok===tot?'ok':'no');g.textContent=ok+' de '+tot+' certas'+(ok===tot?'! Arrasou!':'. Ouve de novo e tenta!')}
+    });
+  });
+};
+
+window.initEbook_hello_aula3_jw=function(store,save){
+  clackTocador(document.getElementById('ebookHost'));
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){store[k]=el.type==='checkbox'?el.checked:el.value;save()});
+  });
+  document.querySelectorAll('select[data-ans], input[data-ans]:not([data-save])').forEach(function(el,i){
+    var k='ans_'+i; if(store[k])el.value=store[k];
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){store[k]=el.value;save()});
+  });
+  function norm(s){return (s||'').toLowerCase().replace(/[\u2019`]/g,"'").replace(/[!?.,]/g,'').replace(/\s+/g,' ').trim()}
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=document.getElementById(btn.getAttribute('data-check'));var ok=0,tot=0;
+      box.querySelectorAll('[data-ans]').forEach(function(el){tot++;
+        var v=norm(el.value);
+        var right=el.getAttribute('data-ans').split('|').some(function(a){return norm(a)===v});
+        if(right)ok++;
+        el.style.borderColor=right?'#2E7D4F':'#56061D';el.style.background=right?'#E3F2E8':'#F7E1E5';
+        var fb=el.parentNode.querySelector('.fb');
+        if(fb&&!el.classList.contains('inline')){fb.className='fb '+(right?'ok':'no');fb.textContent=right?'Certinho!':'Tenta de novo 😉'}
+      });
+      var g=box.querySelector('.gfb');if(g){g.className='fb gfb '+(ok===tot?'ok':'no');g.textContent=ok+' de '+tot+' certas'+(ok===tot?'! Arrasou!':'. Ouve de novo e tenta!')}
+    });
+  });
+};
+
+window.initEbook_hola_aula3=function(store,save){
+  clackTocador(document.getElementById('ebookHost'));
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){store[k]=el.type==='checkbox'?el.checked:el.value;save()});
+  });
+  document.querySelectorAll('select[data-ans], input[data-ans]:not([data-save])').forEach(function(el,i){
+    var k='ans_'+i; if(store[k])el.value=store[k];
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){store[k]=el.value;save()});
+  });
+  function norm(s){s=(s||'').toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}catch(e){}return s.replace(/[!?.,\u00a1\u00bf]/g,'').replace(/\s+/g,' ').trim()}
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=document.getElementById(btn.getAttribute('data-check'));var ok=0,tot=0;
+      box.querySelectorAll('[data-ans]').forEach(function(el){tot++;
+        var v=norm(el.value);
+        var right=el.getAttribute('data-ans').split('|').some(function(a){return norm(a)===v});
+        if(right)ok++;
+        el.style.borderColor=right?'#2E7D4F':'#56061D';el.style.background=right?'#E3F2E8':'#F7E1E5';
+        var fb=el.parentNode.querySelector('.fb');
+        if(fb&&!el.classList.contains('inline')){fb.className='fb '+(right?'ok':'no');fb.textContent=right?'¡Muy bien!':'Tenta de novo 😉'}
+      });
+      var g=box.querySelector('.gfb');if(g){g.className='fb gfb '+(ok===tot?'ok':'no');g.textContent=ok+' de '+tot+' certas'+(ok===tot?'! Arrasou!':'. Ouve de novo e tenta!')}
+    });
+  });
+};
+
+window.initEbook_hola_aula3_jw=function(store,save){
+  clackTocador(document.getElementById('ebookHost'));
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){store[k]=el.type==='checkbox'?el.checked:el.value;save()});
+  });
+  document.querySelectorAll('select[data-ans], input[data-ans]:not([data-save])').forEach(function(el,i){
+    var k='ans_'+i; if(store[k])el.value=store[k];
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){store[k]=el.value;save()});
+  });
+  function norm(s){s=(s||'').toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}catch(e){}return s.replace(/[!?.,\u00a1\u00bf]/g,'').replace(/\s+/g,' ').trim()}
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=document.getElementById(btn.getAttribute('data-check'));var ok=0,tot=0;
+      box.querySelectorAll('[data-ans]').forEach(function(el){tot++;
+        var v=norm(el.value);
+        var right=el.getAttribute('data-ans').split('|').some(function(a){return norm(a)===v});
+        if(right)ok++;
+        el.style.borderColor=right?'#2E7D4F':'#56061D';el.style.background=right?'#E3F2E8':'#F7E1E5';
+        var fb=el.parentNode.querySelector('.fb');
+        if(fb&&!el.classList.contains('inline')){fb.className='fb '+(right?'ok':'no');fb.textContent=right?'¡Muy bien!':'Tenta de novo 😉'}
+      });
+      var g=box.querySelector('.gfb');if(g){g.className='fb gfb '+(ok===tot?'ok':'no');g.textContent=ok+' de '+tot+' certas'+(ok===tot?'! Arrasou!':'. Ouve de novo e tenta!')}
+    });
+  });
+};
+
+window.initEbook_ola_aula3=function(store,save){
+  document.querySelectorAll('#ebookHost .ouvir').forEach(function(b){
+    b.addEventListener('click',function(e){e.stopPropagation();})
+  });
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){store[k]=el.type==='checkbox'?el.checked:el.value;save()});
+  });
+  document.querySelectorAll('select[data-ans], input[data-ans]').forEach(function(el,i){
+    var k='ans_'+i; if(store[k])el.value=store[k];
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){store[k]=el.value;save()});
+  });
+  function norm(s){s=(s||'').toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}catch(e){}return s.replace(/[!?.,:;()\-\u00a1\u00bf]/g,'').replace(/\s+/g,' ').trim()}
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=document.getElementById(btn.getAttribute('data-check'));var ok=0,tot=0;
+      box.querySelectorAll('[data-ans]').forEach(function(el){tot++;
+        var v=norm(el.value);
+        var right=el.getAttribute('data-ans').split('|').some(function(a){return norm(a)===v});
+        if(right)ok++;
+        el.style.borderColor=right?'#2E7D4F':'#56061D';el.style.background=right?'#E3F2E8':'#F7E1E5';
+        var fb=el.parentNode.querySelector('.fb');
+        if(fb&&!el.classList.contains('inline')){fb.className='fb '+(right?'ok':'no');fb.textContent=right?'Certinho!':'Tenta de novo 😉'}
+      });
+      var g=box.querySelector('.gfb');if(g){g.className='fb gfb '+(ok===tot?'ok':'no');g.textContent=ok+' de '+tot+' certas'+(ok===tot?'! Arrasou!':'. Confere a caixa e tenta de novo!')}
+    });
+  });
+};
+
+window.initEbook_ola_aula3_jw=function(store,save){
+  document.querySelectorAll('#ebookHost .ouvir').forEach(function(b){
+    b.addEventListener('click',function(e){e.stopPropagation();})
+  });
+  document.querySelectorAll('[data-save]').forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){store[k]=el.type==='checkbox'?el.checked:el.value;save()});
+  });
+  document.querySelectorAll('select[data-ans], input[data-ans]').forEach(function(el,i){
+    var k='ans_'+i; if(store[k])el.value=store[k];
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){store[k]=el.value;save()});
+  });
+  function norm(s){s=(s||'').toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}catch(e){}return s.replace(/[!?.,:;()\-\u00a1\u00bf]/g,'').replace(/\s+/g,' ').trim()}
+  document.querySelectorAll('[data-check]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=document.getElementById(btn.getAttribute('data-check'));var ok=0,tot=0;
+      box.querySelectorAll('[data-ans]').forEach(function(el){tot++;
+        var v=norm(el.value);
+        var right=el.getAttribute('data-ans').split('|').some(function(a){return norm(a)===v});
+        if(right)ok++;
+        el.style.borderColor=right?'#2E7D4F':'#56061D';el.style.background=right?'#E3F2E8':'#F7E1E5';
+        var fb=el.parentNode.querySelector('.fb');
+        if(fb&&!el.classList.contains('inline')){fb.className='fb '+(right?'ok':'no');fb.textContent=right?'Certinho!':'Tenta de novo 😉'}
+      });
+      var g=box.querySelector('.gfb');if(g){g.className='fb gfb '+(ok===tot?'ok':'no');g.textContent=ok+' de '+tot+' certas'+(ok===tot?'! Arrasou!':'. Confere a caixa e tenta de novo!')}
+    });
+  });
+};
 </script>
-<script src="config.js?v=15"></script>
-<script src="catalogo.js?v=15"></script>
-<script type="module" src="app.js?v=15"></script>
+<script src="config.js?v=16"></script>
+<script src="catalogo.js?v=16"></script>
+<script type="module" src="app.js?v=16"></script>
 </body>
 </html>

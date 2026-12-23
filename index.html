@@ -265,6 +265,22 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 
 /* admin */
 .admin-lista{display:grid;gap:10px;margin-top:14px}
+.conta-alunas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.conta-alunas div{background:var(--navy);color:var(--creme);border-radius:12px;padding:14px 10px;text-align:center}.conta-alunas div:nth-child(2){background:var(--vinho)}.conta-alunas div:nth-child(3){background:#5b6b78}.conta-alunas b{display:block;font:900 34px/1.05 Fraunces,Georgia,serif}.conta-alunas span{font-size:13px;font-weight:700}
+.vagas-resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.vagas-resumo .vr{font-family:inherit;text-align:left;border:3px solid transparent;border-radius:12px;padding:12px;background:var(--papel);color:var(--navy);cursor:pointer;box-shadow:0 6px 16px rgba(2,46,76,.08)}.vagas-resumo .vr.on{border-color:var(--vinho);background:var(--vinho);color:var(--creme)}.vr span{display:block;font-weight:800;font-size:15px}.vr b{display:block;font:900 26px/1.1 Fraunces,Georgia,serif}.vr small{font-size:12px;font-weight:700}
+.vaga .vaga-conta{display:flex;align-items:center;gap:12px;margin-top:10px}.pontos{display:flex;gap:6px}.pontos i{width:22px;height:22px;border-radius:50%;border:3px solid #0F6E56;background:#fff}.pontos i.on{background:#0F6E56}.vaga-conta b{font-size:16px}.vaga.cheia{box-shadow:inset 0 0 0 3px var(--vinho)}.vaga.cheia .pontos i{border-color:var(--vinho)}.vaga.cheia .pontos i.on{background:var(--vinho)}.vaga.pausada{opacity:.6}
+.lotou{border-radius:14px;padding:16px 18px;margin-top:14px;background:#0B5A46;color:#fff;border:3px solid #0B5A46}.lotou.nao{background:#56061D;color:#F8F3E8;border-color:#56061D}.lotou.tem{background:#E0BC58;color:#022E4C;border-color:#022E4C}
+.lotou small{display:block;font-weight:800;font-size:14px}.lotou .tit{display:block;font:900 25px/1.15 Fraunces,Georgia,serif;margin:4px 0 6px}.lotou p{margin:0;font-size:17px}.lotou .sub{margin-top:8px;font-weight:700}.lotou ul{margin:6px 0 0;padding-left:20px;font-size:16px}.lotou li{margin:4px 0}
+.lotou .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.lotou .acoes button{font:800 16px/1.2 Raleway,Arial,sans-serif;border-radius:999px;padding:13px 20px;cursor:pointer;min-height:46px}.lotou .abre-turma{background:#fff;color:#0B5A46;border:2px solid #fff}.lotou .deixa{background:transparent;color:inherit;border:2px solid currentColor}.lotou button:disabled{opacity:.5}
+.vr em{display:table;margin-top:6px;background:#E0BC58;color:#022E4C;font-style:normal;font-weight:800;font-size:13px;border-radius:99px;padding:3px 10px}
+.troca{margin-top:14px;border-top:2px dashed #C9B98F;padding-top:12px;display:grid;gap:8px}.troca .mini{text-align:left;white-space:normal;padding:11px 16px;font-size:15px}.troca .rot{margin:0}.troca .btn{margin-top:6px}
+.dica-vagas{background:#E6F0F6;border-radius:10px;padding:12px 14px;margin:14px 0 0;font-size:15px}
+.filtros-int{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.inter.nova{box-shadow:inset 5px 0 0 var(--vinho),0 6px 16px rgba(2,46,76,.08)}.inter.sinal{box-shadow:inset 5px 0 0 #2E7D4F,0 6px 16px rgba(2,46,76,.08)}.inter.desistiu{opacity:.6}
+.dados-int{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:15px}.dados-int dt{font-weight:800;color:var(--vinho)}.dados-int dd{margin:0;overflow-wrap:anywhere}
+.aviso-espera{background:var(--rosa);border-radius:8px;padding:8px 12px;margin:10px 0 0;font-weight:700;font-size:14px}
+.inter .acoes a.mini{text-decoration:none;display:inline-block}
+@media (max-width:560px){.conta-alunas b{font-size:28px}.vagas-resumo{grid-template-columns:1fr}}
+
 .aluna{background:var(--papel);border-radius:10px;padding:14px 16px;box-shadow:0 6px 16px rgba(2,46,76,.08)}
 .aluna .linha1{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .aluna b{font-size:17px}
@@ -496,7 +512,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="topo"><button type="button" id="btnVoltarAdmin">← Início</button><button type="button" class="marca" data-home aria-label="Ir pra página inicial">CLACK SCHOOL</button><span class="sec-topo" id="marcaAdmin">GESTÃO</span></div>
   <div class="wrap">
     <div class="ola"><h2 id="tituloAdmin">Liberar <span class="hl">alunas</span></h2><p id="textoAdmin">Só entra no app quem estiver nesta lista. Quando a aluna sair da escola, é só tirar o acesso.</p>
-      <div class="abas-admin" id="abasAdmin"><button type="button" id="abaAlunas" class="on">Alunas</button><button type="button" id="abaProfs">Professoras</button><button type="button" id="abaPag">Pagamentos</button></div></div>
+      <div class="abas-admin" id="abasAdmin"><button type="button" id="abaAlunas" class="on">Alunas</button><button type="button" id="abaInter">Interessadas</button><button type="button" id="abaVagas">Vagas</button><button type="button" id="abaProfs">Professoras</button><button type="button" id="abaPag">Pagamentos</button></div></div>
     <div id="secProfs" hidden>
       <form class="card" id="formProf" novalidate>
         <p class="rot">NOVA PROFESSORA</p>
@@ -511,7 +527,10 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
       <div class="admin-lista" id="listaProfs"></div>
     </div>
     <div id="secPag" hidden></div>
+    <div id="secInter" hidden></div>
+    <div id="secVagas" hidden></div>
     <div id="secAlunas">
+    <div class="conta-alunas" id="contaAlunas" hidden></div>
     <form class="card" id="formAdd" novalidate>
       <p class="rot">NOVA ALUNA</p>
       <div id="camposAdd"></div>
@@ -5234,8 +5253,8 @@ window.initEbook_ola_aula3_jw=function(store,save){
   });
 };
 </script>
-<script src="config.js?v=19"></script>
-<script src="catalogo.js?v=19"></script>
-<script type="module" src="app.js?v=19"></script>
+<script src="config.js?v=20"></script>
+<script src="catalogo.js?v=20"></script>
+<script type="module" src="app.js?v=20"></script>
 </body>
 </html>

@@ -34,6 +34,32 @@ service cloud.firestore {
     match /exAlunas/{id} {
       allow read, write: if ehAdmin();
     }
+    // horários do "Quero estudar": o site lê; só a Clack muda
+    match /turmas/{id} {
+      allow read: if true;
+      allow write: if ehAdmin();
+    }
+    // quem preenche o "Quero estudar": o site só cria; só a Clack lê e muda
+    match /interessadas/{id} {
+      allow read, update, delete: if ehAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['nome', 'whatsapp', 'email', 'formato', 'idiomas', 'frequencia', 'valor', 'nivel', 'horario', 'turmaIds', 'listaEspera', 'par', 'mensagem', 'criadoEm', 'sinal', 'status'])
+        && request.resource.data.keys().hasAll(['nome', 'whatsapp', 'criadoEm', 'sinal', 'status'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 120
+        && request.resource.data.whatsapp is string && request.resource.data.whatsapp.size() <= 30
+        && request.resource.data.get('email', '') is string && request.resource.data.get('email', '').size() <= 120
+        && request.resource.data.get('formato', '') is string && request.resource.data.get('formato', '').size() <= 40
+        && request.resource.data.get('idiomas', '') is string && request.resource.data.get('idiomas', '').size() <= 60
+        && request.resource.data.get('frequencia', '') is string && request.resource.data.get('frequencia', '').size() <= 60
+        && request.resource.data.get('valor', '') is string && request.resource.data.get('valor', '').size() <= 120
+        && request.resource.data.get('nivel', '') is string && request.resource.data.get('nivel', '').size() <= 120
+        && request.resource.data.get('horario', '') is string && request.resource.data.get('horario', '').size() <= 600
+        && request.resource.data.get('par', '') is string && request.resource.data.get('par', '').size() <= 200
+        && request.resource.data.get('mensagem', '') is string && request.resource.data.get('mensagem', '').size() <= 3000
+        && request.resource.data.get('turmaIds', []) is list && request.resource.data.get('turmaIds', []).size() <= 4
+        && request.resource.data.get('listaEspera', false) is bool
+        && request.resource.data.sinal == false && request.resource.data.status == 'nova'
+        && request.resource.data.criadoEm == request.time;
+    }
     // quais meses estão fechados (sem valor nenhum)
     match /mesesFechados/{id} {
       allow write: if ehAdmin();

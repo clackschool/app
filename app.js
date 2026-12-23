@@ -503,9 +503,12 @@ let abaGestao = 'alunas';
 function trocarAba(aba) {
   abaGestao = aba;
   if (painel === 'admin') {
-    $('tituloAdmin').innerHTML = aba === 'pag' ? 'Pagamento das <span class="hl">professoras</span>' : aba === 'alunas' ? 'Gestão das <span class="hl">alunas</span>' : 'Cadastrar <span class="hl">professoras</span>';
+    $('tituloAdmin').innerHTML = aba === 'pag' ? 'Pagamento das <span class="hl">professoras</span>' : aba === 'alunas' ? 'Gestão das <span class="hl">alunas</span>'
+      : aba === 'inter' ? 'Alunas <span class="hl">interessadas</span>' : aba === 'vagas' ? 'Vagas dos <span class="hl">horários</span>' : 'Cadastrar <span class="hl">professoras</span>';
     $('textoAdmin').textContent = aba === 'pag' ? 'A conta sai da chamada que cada professora marca. Só você vê esta página.' : aba === 'alunas'
       ? 'Cadastre a aluna com o idioma, a professora, o dia e o horário. Só entra no app quem estiver nesta lista.'
+      : aba === 'inter' ? 'Todo mundo que preenche o "Quero estudar" do site cai aqui. Quando ela pagar o sinal, marque aqui: a vaga do horário dela é ocupada sozinha.'
+      : aba === 'vagas' ? 'Os horários que aparecem no "Quero estudar" do site. Quando um horário lota, ele sai do site sozinho.'
       : 'A professora entra no app com o e-mail cadastrado aqui e vê só as alunas que você colocar com ela.';
   }
   $('abaAlunas').classList.toggle('on', aba === 'alunas');
@@ -514,13 +517,21 @@ function trocarAba(aba) {
   $('secProfs').hidden = aba !== 'profs';
   $('abaPag').classList.toggle('on', aba === 'pag');
   $('secPag').hidden = aba !== 'pag';
-  if (aba === 'pag') carregarProfs().then(desenharPagamentos);
+  $('abaInter').classList.toggle('on', aba === 'inter');
+  $('secInter').hidden = aba !== 'inter';
+  $('abaVagas').classList.toggle('on', aba === 'vagas');
+  $('secVagas').hidden = aba !== 'vagas';
+  if (aba === 'inter') listarInteressadas();
+  else if (aba === 'vagas') carregarProfs().then(listarVagas);
+  else if (aba === 'pag') carregarProfs().then(desenharPagamentos);
   else if (aba === 'alunas') carregarProfs().then(listarAlunas);
   else carregarProfs().then(listarProfs);
 }
 $('abaAlunas').onclick = () => trocarAba('alunas');
 $('abaProfs').onclick = () => trocarAba('profs');
 $('abaPag').onclick = () => trocarAba('pag');
+$('abaInter').onclick = () => trocarAba('inter');
+$('abaVagas').onclick = () => trocarAba('vagas');
 
 async function carregarProfs() {
   if (painel !== 'admin') return;
@@ -645,6 +656,7 @@ async function listarAlunas() {
   let itens;
   try { itens = await buscarAlunas(); } catch (e) { box.innerHTML = '<p class="msg erro">Não deu pra carregar a lista.</p>'; return; }
   box.innerHTML = '';
+  contarAlunas(itens.length);
   if (!itens.length) {
     box.innerHTML = painel === 'admin' ? '<p>Nenhuma aluna cadastrada ainda.</p>' : '<p>Ainda não tem aluna com você. A Clack vai colocar logo, logo!</p>';
     return;
@@ -699,6 +711,349 @@ async function listarAlunas() {
     }
     box.appendChild(el);
   }
+}
+
+
+// ---------- interessadas (vêm do "Quero estudar" do site) e vagas dos horários do site ----------
+const LANGV = { en: 'Inglês', es: 'Espanhol', lb: 'Libras' };
+const TIPOV = { individual: 'Individual', dupla: 'Dupla', grupo: 'Grupo', clube: 'Clube de conversação' };
+const DSITE = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
+const VAGAS_PADRAO = { individual: 1, dupla: 2, grupo: 4, clube: 4 };
+const STATUS_INT = { nova: 'Nova', conversando: 'Conversando', sinal: 'Pagou o sinal', desistiu: 'Desistiu' };
+// horários que estavam no site em 21/12/2026 (entram uma vez só, no botão "Trazer os horários do site")
+const HORARIOS_INICIAIS = [
+  ['en','grupo','Iniciante',[[1,'19h']],'Ana'],['en','grupo','Iniciante',[[4,'18h']],'Ana'],['en','grupo','Iniciante',[[2,'19h']],'Beatriz'],
+  ['en','grupo','Iniciante',[[0,'16h'],[2,'16h']],'Beatriz'],['en','grupo','Intermediário',[[0,'19h30']],'Ana'],['en','grupo','Iniciante',[[0,'20h30']],'Ana'],
+  ['en','dupla','',[[3,'15h']],'Beatriz'],['en','dupla','',[[4,'19h']],'Ana'],['en','dupla','',[[1,'20h'],[2,'20h']],'Ana'],
+  ['en','individual','',[[2,'18h']],'Beatriz'],['en','individual','',[[4,'19h30']],'Beatriz'],
+  ['es','grupo','Iniciante',[[2,'19h']],'Melanie'],['es','grupo','Iniciante',[[1,'15h']],'Melanie'],['es','grupo','Intermediário',[[3,'19h']],'Melanie'],
+  ['es','grupo','Iniciante',[[3,'20h']],'Melanie'],['es','grupo','Iniciante',[[2,'9h'],[3,'9h']],'Melanie'],['es','grupo','Iniciante',[[0,'20h']],'Melanie'],
+  ['es','grupo','Iniciante',[[2,'20h']],'Melanie'],
+  ['es','dupla','',[[1,'14h']],'Melanie'],['es','dupla','',[[2,'14h']],'Melanie'],['es','dupla','',[[2,'17h']],'Melanie'],['es','dupla','',[[1,'16h'],[2,'16h']],'Melanie'],
+  ['es','dupla','',[[3,'18h']],'Melanie'],
+  ['es','individual','',[[2,'11h']],'Melanie'],['es','individual','',[[3,'11h']],'Melanie'],['es','individual','',[[4,'20h']],'Melanie'],['es','individual','',[[1,'8h']],'Melanie'],
+  ['lb','grupo','Iniciante',[[0,'19h']],'Eduarda'],['lb','grupo','Iniciante',[[2,'20h']],'Eduarda'],['lb','grupo','Iniciante',[[3,'19h']],'Eduarda'],
+  ['lb','grupo','Iniciante',[[4,'19h']],'Eduarda'],['lb','grupo','Iniciante',[[3,'10h'],[4,'10h']],'Eduarda'],['lb','grupo','Iniciante',[[3,'20h'],[4,'20h']],'Eduarda'],
+  ['lb','dupla','',[[3,'9h']],'Eduarda'],['lb','dupla','',[[3,'17h']],'Eduarda'],['lb','dupla','',[[4,'17h']],'Eduarda'],['lb','dupla','',[[3,'18h'],[4,'18h']],'Eduarda'],
+  ['lb','individual','',[[0,'20h']],'Eduarda'],['lb','individual','',[[3,'11h']],'Eduarda'],['lb','individual','',[[4,'9h']],'Eduarda'],
+];
+function hNumSite(h) { return parseFloat(String(h).replace('h30', '.5').replace('h', '')); }
+function horasTurma(t) {
+  const hs = t.horarios || [];
+  if (hs.length === 2 && hs[0].h === hs[1].h) return DSITE[hs[0].d] + ' e ' + DSITE[hs[1].d].toLowerCase() + ' ' + hs[0].h;
+  return hs.map((x) => DSITE[x.d] + ' ' + x.h).join(' e ');
+}
+function nomeTurma(t) {
+  return TIPOV[t.tipo] + (t.tipo === 'grupo' && t.nivel ? ' ' + t.nivel.toLowerCase() : '') + ((t.horarios || []).length === 2 ? ' 2x' : '');
+}
+function dataHoraTs(ts) {
+  if (!ts || !ts.toDate) return '';
+  const d = ts.toDate();
+  return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+
+// ===== aba Vagas =====
+let filtroVagas = 'en';
+async function buscarTurmas() {
+  const l = [];
+  (await getDocs(collection(db, 'turmas'))).forEach((s) => l.push({ id: s.id, ...s.data() }));
+  l.sort((a, b) => (a.idioma || '').localeCompare(b.idioma || '') || (a.horarios[0].d - b.horarios[0].d) || (hNumSite(a.horarios[0].h) - hNumSite(b.horarios[0].h)));
+  return l;
+}
+async function listarVagas() {
+  const box = $('secVagas');
+  box.innerHTML = '<p>Carregando…</p>';
+  let turmas;
+  try { turmas = await buscarTurmas(); } catch (e) { box.innerHTML = '<p class="msg erro">Não deu pra carregar os horários. Confere a internet e tenta de novo.</p>'; return; }
+  box.innerHTML = '';
+  if (!turmas.length) {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = '<p class="rot">PRIMEIRO PASSO</p><p>Os horários do site ainda não estão aqui. Toque no botão pra trazer os ' + HORARIOS_INICIAIS.length + ' horários que estão hoje no "Quero estudar". Depois disso, é aqui que você mexe nos horários e o site muda sozinho.</p><button class="btn" type="button">Trazer os horários do site</button><p class="msg" hidden></p>';
+    c.querySelector('.btn').onclick = async (ev) => {
+      ev.target.disabled = true; ev.target.textContent = 'Trazendo…';
+      try {
+        for (const [idioma, tipo, nivel, hs, prof] of HORARIOS_INICIAIS) {
+          await setDoc(doc(collection(db, 'turmas')), { idioma, tipo, nivel, horarios: hs.map(([d, h]) => ({ d, h })), prof, vagas: VAGAS_PADRAO[tipo], ocupadas: 0, ativo: true, criadoEm: serverTimestamp() });
+        }
+        listarVagas();
+      } catch (e) { ev.target.disabled = false; ev.target.textContent = 'Trazer os horários do site'; aviso(c.querySelector('.msg'), 'Não deu pra salvar. Tenta de novo.'); }
+    };
+    box.appendChild(c);
+    return;
+  }
+  // resumo por idioma
+  const res = document.createElement('div'); res.className = 'vagas-resumo';
+  ['en', 'es', 'lb'].forEach((l) => {
+    const ts = turmas.filter((t) => t.idioma === l && t.ativo !== false);
+    const tot = ts.reduce((s, t) => s + (t.vagas || 0), 0), oc = ts.reduce((s, t) => s + Math.min(t.ocupadas || 0, t.vagas || 0), 0);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'vr' + (filtroVagas === l ? ' on' : '');
+    b.innerHTML = '<span>' + LANGV[l] + '</span><b>' + oc + ' de ' + tot + '</b><small>vagas ocupadas · ' + ts.filter((t) => (t.ocupadas || 0) < t.vagas).length + ' horários no site</small>';
+    b.onclick = () => { filtroVagas = l; listarVagas(); };
+    res.appendChild(b);
+  });
+  box.appendChild(res);
+  let lot = []; try { lot = await olharLotados(turmas); } catch (e) {}
+  const conta = {}; lot.filter((a) => !a.t.avisoVisto && !a.juntas.length).forEach((a) => { conta[a.t.idioma] = (conta[a.t.idioma] || 0) + 1; });
+  [...res.children].forEach((b, i) => { const n = conta[['en', 'es', 'lb'][i]]; if (n) b.insertAdjacentHTML('beforeend', '<em>' + n + (n === 1 ? ' aviso' : ' avisos') + '</em>'); });
+  lot.filter((a) => a.t.idioma === filtroVagas && !a.t.avisoVisto).sort((a, b) => (b.livres.length && !b.juntas.length ? 1 : 0) - (a.livres.length && !a.juntas.length ? 1 : 0)).forEach((a) => box.appendChild(cardLotou(a, listarVagas)));
+  const dica = document.createElement('p'); dica.className = 'dica-vagas';
+  dica.innerHTML = '<b>No dia a dia você não precisa mexer aqui.</b> Quando você marca "pagou o sinal" na aba Interessadas, a vaga é ocupada sozinha. Use "Ocupar 1 vaga à mão" só pra aluna que fechou sem passar pelo site, e "Liberar 1 vaga" quando alguém desistir.';
+  box.appendChild(dica);
+  const lista = document.createElement('div'); lista.className = 'admin-lista';
+  const doIdioma = turmas.filter((t) => t.idioma === filtroVagas);
+  ['grupo', 'dupla', 'individual', 'clube'].forEach((tipo) => {
+    const ts = doIdioma.filter((t) => t.tipo === tipo);
+    if (!ts.length) return;
+    const h = document.createElement('p'); h.className = 'rot'; h.style.marginTop = '14px';
+    h.textContent = (tipo === 'grupo' ? 'GRUPOS' : tipo === 'dupla' ? 'DUPLAS' : tipo === 'individual' ? 'INDIVIDUAIS' : 'CLUBE') + ' · ' + ts.length;
+    lista.appendChild(h);
+    ts.forEach((t) => lista.appendChild(cardTurma(t)));
+  });
+  box.appendChild(lista);
+  box.appendChild(formTurma());
+}
+function cardTurma(t) {
+  const el = document.createElement('div');
+  const oc = t.ocupadas || 0, cheia = oc >= t.vagas, pausada = t.ativo === false;
+  el.className = 'aluna vaga' + (cheia ? ' cheia' : '') + (pausada ? ' pausada' : '');
+  const pontos = Array.from({ length: t.vagas }, (_, i) => '<i class="' + (i < oc ? 'on' : '') + '"></i>').join('');
+  el.innerHTML = '<div class="linha1"><div><b>' + esc(horasTurma(t)) + '</b><small>' + esc(LANGV[t.idioma] + ' · ' + nomeTurma(t) + ' · prof. ' + (t.prof || '?')) + '</small></div>' +
+    '<span class="etq ' + (pausada ? '' : cheia ? 'repo' : 'sim') + '">' + (cheia ? 'Lotado · saiu do site' : pausada ? 'Fora do site' : 'No site') + '</span></div>' +
+    '<div class="vaga-conta"><span class="pontos">' + pontos + '</span><b>' + oc + ' de ' + t.vagas + (t.vagas === 1 ? ' vaga ocupada' : ' vagas ocupadas') + '</b></div>' +
+    '<div class="acoes">' + (cheia ? '' : '<button type="button" class="mini" data-p>Ocupar 1 vaga à mão</button>') + (oc > 0 ? '<button type="button" class="mini" data-m>Liberar 1 vaga</button>' : '') +
+    (cheia ? '' : '<button type="button" class="mini" data-at>' + (pausada ? 'Voltar pro site' : 'Tirar do site') + '</button>') + '<button type="button" class="mini perigo" data-del>Apagar</button></div><p class="msg" hidden></p>';
+  const msg = el.querySelector('.msg');
+  const muda = async (dados) => { try { await updateDoc(doc(db, 'turmas', t.id), dados); listarVagas(); } catch (e) { aviso(msg, 'Não deu pra salvar. Tenta de novo.'); } };
+  if (el.querySelector('[data-m]')) el.querySelector('[data-m]').onclick = () => { if (oc > 0) muda({ ocupadas: oc - 1, avisoVisto: false }); };
+  if (el.querySelector('[data-p]')) el.querySelector('[data-p]').onclick = () => { if (oc < t.vagas) muda({ ocupadas: oc + 1 }); };
+  if (el.querySelector('[data-at]')) el.querySelector('[data-at]').onclick = () => muda({ ativo: pausada });
+  botaoTirar(el.querySelector('[data-del]'), 'apagar o horário ' + horasTurma(t), async () => { await deleteDoc(doc(db, 'turmas', t.id)); listarVagas(); });
+  return el;
+}
+function formTurma() {
+  const f = document.createElement('form'); f.className = 'card'; f.noValidate = true;
+  const profs = ['Lari'].concat(professoras.map((p) => p.nome || p.email));
+  const opDias = (vazio) => (vazio ? '<option value="">—</option>' : '') + DSITE.map((d, i) => '<option value="' + i + '">' + d + '</option>').join('');
+  f.innerHTML = '<p class="rot">NOVO HORÁRIO NO SITE</p><div class="form-add dois">' +
+    '<div class="campo" style="margin:0"><label>IDIOMA</label><select data-k="idioma"><option value="en">Inglês</option><option value="es">Espanhol</option><option value="lb">Libras</option></select></div>' +
+    '<div class="campo" style="margin:0"><label>TIPO</label><select data-k="tipo"><option value="grupo">Grupo</option><option value="dupla">Dupla</option><option value="individual">Individual</option></select></div>' +
+    '<div class="campo" style="margin:0"><label>NÍVEL (GRUPO)</label><select data-k="nivel"><option>Iniciante</option><option>Intermediário</option></select></div>' +
+    '<div class="campo" style="margin:0"><label>PROFESSORA</label><select data-k="prof">' + profs.map((p) => '<option>' + esc(p) + '</option>').join('') + '</select></div>' +
+    '<div class="campo" style="margin:0"><label>DIA</label><select data-k="d1">' + opDias(false) + '</select></div>' +
+    '<div class="campo" style="margin:0"><label>2º DIA (SE FOR 2X)</label><select data-k="d2">' + opDias(true) + '</select></div>' +
+    '<div class="campo" style="margin:0"><label>HORA</label><input type="text" data-k="h" placeholder="19h ou 19h30"></div>' +
+    '<div class="campo" style="margin:0"><label>VAGAS</label><input type="number" data-k="vagas" min="1" max="8" value="4"></div>' +
+    '</div><button class="btn" type="submit">Colocar no site</button><p class="msg" hidden></p>';
+  const v = (k) => f.querySelector('[data-k="' + k + '"]');
+  v('idioma').value = filtroVagas;
+  v('tipo').onchange = () => { v('vagas').value = VAGAS_PADRAO[v('tipo').value]; v('nivel').disabled = v('tipo').value !== 'grupo'; };
+  f.onsubmit = async (ev) => {
+    ev.preventDefault();
+    let h = v('h').value.trim().toLowerCase().replace(/\s/g, '').replace(':00', 'h').replace(':30', 'h30');
+    if (/^\d{1,2}$/.test(h)) h += 'h';
+    if (!/^\d{1,2}h(30)?$/.test(h)) { aviso(f.querySelector('.msg'), 'Escreve a hora assim: 19h ou 19h30.'); return; }
+    const d1 = Number(v('d1').value), d2 = v('d2').value;
+    const horarios = [{ d: d1, h }];
+    if (d2 !== '' && Number(d2) !== d1) horarios.push({ d: Number(d2), h });
+    horarios.sort((a, b) => a.d - b.d);
+    const tipo = v('tipo').value;
+    try {
+      await setDoc(doc(collection(db, 'turmas')), { idioma: v('idioma').value, tipo, nivel: tipo === 'grupo' ? v('nivel').value : '', horarios, prof: v('prof').value, vagas: Math.max(1, Number(v('vagas').value) || VAGAS_PADRAO[tipo]), ocupadas: 0, ativo: true, criadoEm: serverTimestamp() });
+      filtroVagas = v('idioma').value; listarVagas();
+    } catch (e) { aviso(f.querySelector('.msg'), 'Não deu pra salvar. Tenta de novo.'); }
+  };
+  return f;
+}
+
+// ===== aviso: o horário lotou, dá pra abrir outra turma? (inglês, espanhol e Libras) =====
+const LANGID = { en: 'ingles', es: 'espanhol', lb: 'libras' };
+const DSITEL = ['segunda', 'terça', 'quarta', 'quinta', 'sexta'];
+let acabouDeLotar = [];
+function horaApp(h) { const [a, b] = String(h).split('h'); return a.padStart(2, '0') + ':' + (b || '00'); }
+function horasLongas(t) {
+  const hs = t.horarios || [], h1 = (x) => (x.h === '1h' ? 'à ' : 'às ') + x.h;
+  if (hs.length === 2 && hs[0].h === hs[1].h) return DSITEL[hs[0].d] + ' e ' + DSITEL[hs[1].d] + ', ' + h1(hs[0]);
+  return hs.map((x) => DSITEL[x.d] + ', ' + h1(x)).join(' e ');
+}
+function lotada(t) { return (t.ocupadas || 0) >= t.vagas; }
+function mesmoTipo(a, b) { return a.idioma === b.idioma && a.tipo === b.tipo && (a.nivel || '') === (b.nivel || '') && a.horarios.length === b.horarios.length; }
+function cruza(t, dia, hora) { return (t.horarios || []).some((x) => x.d + 1 === dia && bate(horaApp(x.h), hora)); }
+// horários das alunas que já têm aula fixa com cada professora
+async function fixasPorProf() {
+  const f = {};
+  (await getDocs(collection(db, 'alunas'))).forEach((s) => Object.values(s.data().cursos || {}).forEach((c) => {
+    if (c && c.prof) (c.horarios || []).forEach((h) => { if (h.hora) (f[c.prof] = f[c.prof] || []).push(h); });
+  }));
+  return f;
+}
+// a professora está livre se: tem esse horário na agenda dela, não dá outra turma e não tem aluna fixa na hora
+function profLivrePara(p, t, turmas, fixas) {
+  return t.horarios.every((x) => {
+    const dia = x.d + 1, hora = horaApp(x.h);
+    return (p.livres || []).some((h) => h.dia === dia && h.hora === hora)
+      && !turmas.some((o) => o.ativo !== false && normR(o.prof) === normR(p.nome) && cruza(o, dia, hora))
+      && !(fixas[p.email] || []).some((h) => h.dia === dia && bate(h.hora, hora));
+  });
+}
+async function olharLotados(turmas) {
+  const cheias = turmas.filter((t) => t.ativo !== false && t.tipo !== 'clube' && lotada(t));
+  if (!cheias.length) return [];
+  const fixas = await fixasPorProf();
+  let minha = []; try { const m = await getDoc(doc(db, 'financeiro', 'minhaAgenda')); minha = (m.exists() && m.data().livres) || []; } catch (e) {}
+  const eu = { nome: 'Lari', email: ADMIN, livres: minha, eu: true };
+  return cheias.map((t) => {
+    const comVaga = turmas.filter((o) => o.id !== t.id && o.ativo !== false && !lotada(o) && mesmoTipo(o, t));
+    const juntas = comVaga.filter((o) => o.horarios.every((x, i) => x.d === t.horarios[i].d && x.h === t.horarios[i].h));
+    let livres = professoras.filter((p) => p.idioma === LANGID[t.idioma] && profLivrePara(p, t, turmas, fixas));
+    if (!livres.length && t.idioma === 'en' && profLivrePara(eu, t, turmas, fixas)) livres = [eu]; // a Lari só em último caso
+    const dist = (o) => Math.abs(o.horarios[0].d - t.horarios[0].d) * 3 + Math.abs(hNumSite(o.horarios[0].h) - hNumSite(t.horarios[0].h));
+    return { t, juntas, livres, perto: comVaga.filter((o) => !juntas.includes(o)).sort((a, b) => dist(a) - dist(b)).slice(0, 3) };
+  });
+}
+function vagasTxt(o) { const n = o.vagas - (o.ocupadas || 0); return n + (n === 1 ? ' vaga' : ' vagas'); }
+function cardLotou(a, depois) {
+  const { t, juntas, livres, perto } = a, el = document.createElement('div');
+  const tipo = juntas.length ? 'tem' : livres.length ? 'pode' : 'nao';
+  el.className = 'lotou ' + tipo;
+  const q = horasLongas(t), nomes = livres.map((p) => p.eu ? 'você' : 'a ' + p.nome);
+  const juntos = nomes.length > 1 ? nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1] : nomes[0];
+  let h = '<small>' + esc(LANGV[t.idioma] + ' · ' + nomeTurma(t) + ' · prof. ' + t.prof) + '</small><b class="tit">' + esc(q.charAt(0).toUpperCase() + q.slice(1)) + ' lotou!</b>';
+  if (juntas.length) h += '<p>Ainda tem lugar nesse mesmo horário com ' + juntas.map((o) => '<b>' + (o.prof === 'Lari' ? 'você' : 'a ' + esc(o.prof)) + '</b> (' + vagasTxt(o) + ')').join(' e ') + '.</p>';
+  else if (livres.length) h += '<p>' + (livres[0].eu ? 'Nenhuma professora está livre nesse horário, <b>só você</b>.' : '<b>' + esc(juntos.charAt(0).toUpperCase() + juntos.slice(1)) + '</b> também ' + (livres.length > 1 ? 'estão livres' : 'está livre') + ' nesse horário. Dá pra abrir outra turma igual.') + '</p>';
+  else h += '<p>Nenhuma outra professora está livre nesse horário.</p>' + (perto.length ? '<p class="sub">Os mais próximos com vaga, pra você oferecer:</p><ul>' + perto.map((o) => '<li><b>' + esc(horasTurma(o)) + '</b> · prof. ' + esc(o.prof) + ' · ' + vagasTxt(o) + '</li>').join('') + '</ul>' : '<p class="sub">E não tem outro horário parecido com vaga agora.</p>');
+  el.innerHTML = h + '<div class="acoes"></div><p class="msg" hidden></p>';
+  const ac = el.querySelector('.acoes'), msg = el.querySelector('.msg');
+  if (tipo === 'pode') livres.forEach((p) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'abre-turma'; b.textContent = p.eu ? 'Abrir comigo' : 'Abrir outra turma com a ' + p.nome;
+    b.onclick = async () => {
+      ac.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+      try {
+        await setDoc(doc(collection(db, 'turmas')), { idioma: t.idioma, tipo: t.tipo, nivel: t.nivel || '', horarios: t.horarios.map((x) => ({ d: x.d, h: x.h })), prof: p.nome, vagas: VAGAS_PADRAO[t.tipo] || t.vagas, ocupadas: 0, ativo: true, criadoEm: serverTimestamp() });
+        depois();
+      } catch (e) { ac.querySelectorAll('button').forEach((x) => { x.disabled = false; }); aviso(msg, 'Não deu pra abrir a turma. Tenta de novo.'); }
+    };
+    ac.appendChild(b);
+  });
+  const o = document.createElement('button'); o.type = 'button'; o.className = 'deixa'; o.textContent = tipo === 'pode' ? 'Agora não' : 'Entendi';
+  o.onclick = async () => { try { await updateDoc(doc(db, 'turmas', t.id), { avisoVisto: true }); depois(); } catch (e) { aviso(msg, 'Não deu pra salvar. Tenta de novo.'); } };
+  ac.appendChild(o);
+  return el;
+}
+
+// ===== aba Interessadas =====
+let filtroInt = 'todas';
+async function listarInteressadas() {
+  const box = $('secInter');
+  box.innerHTML = '<p>Carregando…</p>';
+  let l = [];
+  try { (await getDocs(collection(db, 'interessadas'))).forEach((s) => l.push({ id: s.id, ...s.data() })); }
+  catch (e) { box.innerHTML = '<p class="msg erro">Não deu pra carregar a lista. Confere a internet e tenta de novo.</p>'; return; }
+  l.sort((a, b) => ((b.criadoEm && b.criadoEm.seconds) || 0) - ((a.criadoEm && a.criadoEm.seconds) || 0));
+  box.innerHTML = '';
+  const cont = (s) => l.filter((x) => (x.status || 'nova') === s).length;
+  const filtros = document.createElement('div'); filtros.className = 'filtros-int';
+  [['todas', 'Todas', l.length], ['nova', 'Novas', cont('nova')], ['conversando', 'Conversando', cont('conversando')], ['sinal', 'Pagaram o sinal', cont('sinal')], ['desistiu', 'Desistiram', cont('desistiu')]].forEach(([k, n, c]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mini' + (filtroInt === k ? ' on' : '');
+    b.textContent = n + ' · ' + c; b.onclick = () => { filtroInt = k; listarInteressadas(); };
+    filtros.appendChild(b);
+  });
+  if (acabouDeLotar.length) {
+    const ids = acabouDeLotar; acabouDeLotar = [];
+    try { await carregarProfs(); (await olharLotados(await buscarTurmas())).filter((a) => ids.includes(a.t.id)).forEach((a) => box.appendChild(cardLotou(a, () => trocarAba('vagas')))); } catch (e) {}
+  }
+  box.appendChild(filtros);
+  const lista = document.createElement('div'); lista.className = 'admin-lista';
+  const mostra = l.filter((x) => filtroInt === 'todas' || (x.status || 'nova') === filtroInt);
+  if (!mostra.length) lista.innerHTML = '<p>' + (l.length ? 'Ninguém aqui por enquanto.' : 'Ainda não chegou ninguém pelo "Quero estudar". Quando alguém preencher, aparece aqui na hora.') + '</p>';
+  mostra.forEach((x) => lista.appendChild(cardInteressada(x)));
+  box.appendChild(lista);
+}
+function cardInteressada(x) {
+  const el = document.createElement('div');
+  const st = x.status || 'nova';
+  el.className = 'aluna inter ' + st;
+  const zap = String(x.whatsapp || '').replace(/\D/g, '');
+  const zapLink = 'https://wa.me/' + (zap.length <= 11 ? '55' + zap : zap) + '?text=' + encodeURIComponent('Oi, ' + String(x.nome || '').split(' ')[0] + '! Aqui é a Lari, da Clack School. Vi que você quer estudar com a gente!');
+  const linhas = [
+    ['Plano', [x.formato, x.idiomas, x.frequencia].filter(Boolean).join(' · ')],
+    ['Valor', x.valor], ['Nível', x.nivel],
+    [x.listaEspera ? 'Pode ter aula' : 'Horário escolhido', x.horario],
+    ['WhatsApp', x.whatsapp], ['E-mail', x.email], ['Estuda junto com', x.par],
+  ].filter((r) => r[1]);
+  el.innerHTML = '<div class="linha1"><div><b>' + esc(x.nome || 'Sem nome') + '</b><small>chegou em ' + esc(dataHoraTs(x.criadoEm) || '—') + '</small></div>' +
+    '<span class="etq ' + (st === 'sinal' ? 'sim' : st === 'nova' ? 'repo' : '') + '">' + STATUS_INT[st] + '</span></div>' +
+    (x.listaEspera ? '<p class="aviso-espera">Lista de espera: nenhum horário do site serviu pra ela.</p>' : '') +
+    '<dl class="dados-int">' + linhas.map((r) => '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>' +
+    '<div class="acoes"><a class="mini extra" target="_blank" rel="noopener" href="' + zapLink + '">Chamar no WhatsApp</a>' +
+    '<button type="button" class="mini' + (x.sinal ? ' on' : '') + '" data-sinal aria-pressed="' + !!x.sinal + '">' + (x.sinal ? '✓ Pagou o sinal' : 'Marcar: pagou o sinal') + '</button>' +
+    '<button type="button" class="mini" data-hora>' + (x.listaEspera ? 'Escolher um horário' : 'Trocar o horário') + '</button>' +
+    '<select class="mini" data-st aria-label="Mudar a situação"><option value="">mudar situação…</option><option value="nova">Nova</option><option value="conversando">Conversando</option><option value="desistiu">Desistiu</option></select>' +
+    '<button type="button" class="mini perigo" data-del>Apagar</button></div><div class="troca" hidden></div><p class="msg" hidden></p>';
+  const msg = el.querySelector('.msg');
+  // horário: escolhe entre os que ainda têm vaga
+  el.querySelector('[data-hora]').onclick = async () => {
+    const cx = el.querySelector('.troca');
+    if (!cx.hidden) { cx.hidden = true; return; }
+    if (x.sinal) { aviso(msg, 'Ela já pagou o sinal. Pra trocar o horário, desmarque o sinal primeiro.'); return; }
+    let ts; try { ts = await buscarTurmas(); } catch (e) { aviso(msg, 'Não deu pra carregar os horários. Tenta de novo.'); return; }
+    const ls = Object.keys(LANGV).filter((k) => String(x.idiomas || '').includes(LANGV[k])), tipo = Object.keys(TIPOV).find((k) => TIPOV[k] === x.formato), esc2 = new Set(x.turmaIds || []);
+    ts = ts.filter((t) => ls.includes(t.idioma) && t.ativo !== false && (!lotada(t) || esc2.has(t.id))).sort((a, b) => (b.tipo === tipo) - (a.tipo === tipo));
+    cx.hidden = false; cx.innerHTML = '<p class="rot">HORÁRIOS COM VAGA</p>' + (ts.length ? '' : '<p>Nenhum horário com vaga nesse idioma.</p>');
+    ts.forEach((t) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mini' + (esc2.has(t.id) ? ' on' : ''); b.setAttribute('aria-pressed', esc2.has(t.id));
+      b.textContent = (ls.length > 1 ? LANGV[t.idioma] + ': ' : '') + horasTurma(t) + ' · ' + nomeTurma(t) + ' · ' + t.prof + ' · ' + vagasTxt(t);
+      b.onclick = () => { if (esc2.has(t.id)) esc2.delete(t.id); else esc2.add(t.id); b.classList.toggle('on', esc2.has(t.id)); b.setAttribute('aria-pressed', esc2.has(t.id)); };
+      cx.appendChild(b);
+    });
+    if (!ts.length) return;
+    const s = document.createElement('button'); s.type = 'button'; s.className = 'btn'; s.textContent = 'Salvar horário';
+    s.onclick = async () => {
+      const l = ts.filter((t) => esc2.has(t.id)); if (!l.length) { aviso(msg, 'Toque em pelo menos um horário.'); return; }
+      try { await updateDoc(doc(db, 'interessadas', x.id), { turmaIds: l.map((t) => t.id), horario: l.map((t) => (ls.length > 1 ? LANGV[t.idioma] + ': ' : '') + horasTurma(t)).join(' | '), listaEspera: false }); listarInteressadas(); }
+      catch (e) { aviso(msg, 'Não deu pra salvar. Tenta de novo.'); }
+    };
+    cx.appendChild(s);
+  };
+  // sinal: ocupa (ou devolve) a vaga dos horários que ela escolheu
+  el.querySelector('[data-sinal]').onclick = async (ev) => {
+    ev.target.disabled = true;
+    const vai = !x.sinal, d = vai ? 1 : -1;
+    try {
+      await updateDoc(doc(db, 'interessadas', x.id), { sinal: vai, status: vai ? 'sinal' : 'conversando', sinalEm: vai ? serverTimestamp() : null });
+      let faltou = 0;
+      for (const id of (x.turmaIds || [])) {
+        try {
+          const s = await getDoc(doc(db, 'turmas', id));
+          if (!s.exists()) { faltou++; continue; }
+          const oc = Math.max(0, (s.data().ocupadas || 0) + d);
+          await updateDoc(doc(db, 'turmas', id), vai ? { ocupadas: oc } : { ocupadas: oc, avisoVisto: false });
+          if (vai && oc >= (s.data().vagas || 1)) { acabouDeLotar.push(id); filtroVagas = s.data().idioma; }
+        } catch (e) { faltou++; }
+      }
+      listarInteressadas();
+      if (faltou) alert('Salvei o sinal, mas o horário dela não existe mais na aba Vagas. Ajuste a vaga lá à mão.');
+    } catch (e) { ev.target.disabled = false; aviso(msg, 'Não deu pra salvar. Tenta de novo.'); }
+  };
+  el.querySelector('[data-st]').onchange = async (ev) => {
+    const v = ev.target.value; if (!v) return;
+    if (x.sinal) { ev.target.value = ''; aviso(msg, 'Ela já pagou o sinal. Pra mudar, desmarque o sinal primeiro.'); return; }
+    try { await updateDoc(doc(db, 'interessadas', x.id), { status: v }); listarInteressadas(); } catch (e) { aviso(msg, 'Não deu pra salvar. Tenta de novo.'); }
+  };
+  botaoTirar(el.querySelector('[data-del]'), 'apagar ' + (x.nome || 'essa pessoa') + ' da lista', async () => {
+    if (x.sinal) for (const id of (x.turmaIds || [])) { try { const s = await getDoc(doc(db, 'turmas', id)); if (s.exists()) await updateDoc(doc(db, 'turmas', id), { ocupadas: Math.max(0, (s.data().ocupadas || 0) - 1) }); } catch (e) {} }
+    await deleteDoc(doc(db, 'interessadas', x.id)); listarInteressadas();
+  });
+  return el;
+}
+
+// ===== quantas alunas a Clack tem e já teve =====
+async function contarAlunas(agoraN) {
+  const box = $('contaAlunas');
+  if (!box || painel !== 'admin') { if (box) box.hidden = true; return; }
+  box.hidden = false;
+  let ex = 0;
+  try { ex = (await getDocs(collection(db, 'exAlunas'))).size; } catch (e) {}
+  box.innerHTML = '<div><b>' + agoraN + '</b><span>alunas agora</span></div><div><b>' + (agoraN + ex) + '</b><span>já passaram pela Clack</span></div><div><b>' + ex + '</b><span>já saíram</span></div>';
 }
 
 // ---------- calendário da escola (2027) ----------
@@ -1389,6 +1744,9 @@ async function casaEquipe(quieto) {
   if (!quieto) { porFrase('Oi, ' + (ehAdmin ? 'Lari' : chamar(fichaProf)) + '!'); casa.innerHTML = '<p class="n-vazio">Carregando as aulas…</p>'; }
   if (ehAdmin) { painel = 'admin'; await carregarProfs(); }
   try { await carregarTurma(quieto); } catch (e) { casa.innerHTML = '<p class="msg erro">Não deu pra carregar as aulas. Confere a internet e atualiza a página.</p>'; return; }
+  let lotou = [], novasInt = [];
+  if (ehAdmin) { try { (await getDocs(query(collection(db, 'interessadas'), where('status', '==', 'nova')))).forEach((s) => novasInt.push(s.data())); novasInt.sort((a, b) => ((b.criadoEm && b.criadoEm.seconds) || 0) - ((a.criadoEm && a.criadoEm.seconds) || 0)); } catch (e) {} }
+  if (ehAdmin) { try { lotou = (await olharLotados(await buscarTurmas())).filter((x) => !x.t.avisoVisto && !x.juntas.length && x.livres.length); } catch (e) {} }
   if (verMat || !usuaria) return;
   const hj = iso(agora()), hoje = aulasDoDia(hj), pend = pendentes(), minhas = ehAdmin ? hoje.filter((x) => x.prof === ADMIN) : hoje;
   porFrase(ehAdmin ? fraseDona(valem(hoje)) : fraseProf(valem(hoje), pend));
@@ -1414,6 +1772,8 @@ async function casaEquipe(quieto) {
       else if (!(c.horarios || []).some((h) => h.hora)) co('#BFD3DF', 'rp', esc(a.nome || a.email) + ' está sem dia e horário de ' + nomeIdioma(i), () => abrirPainel('admin'));
     }));
   }
+  if (ehAdmin && novasInt.length) co('#F2DADF', 'gente', (novasInt.length === 1 ? '<b>' + esc(String(novasInt[0].nome || 'Uma pessoa').split(' ')[0]) + '</b> quer estudar na Clack!' : '<b>' + novasInt.length + ' pessoas novas</b> querem estudar na Clack!') + '<small>' + (novasInt.length === 1 ? esc([novasInt[0].formato, novasInt[0].idiomas].filter(Boolean).join(' de ')) + (novasInt[0].listaEspera ? ' · lista de espera' : ' · ' + esc(novasInt[0].horario || '')) : esc(novasInt.slice(0, 3).map((x) => String(x.nome || '').split(' ')[0]).join(', ')) + (novasInt.length > 3 ? ' e mais ' + (novasInt.length - 3) : '')) + '</small>', () => { filtroInt = 'nova'; abrirPainel('admin'); trocarAba('inter'); });
+  if (ehAdmin) lotou.forEach((a) => co('#E0BC58', 'rp', esc(LANGV[a.t.idioma] + ': ' + horasLongas(a.t)) + ' lotou<small>' + (a.livres[0].eu ? 'só você está livre nesse horário' : 'a ' + esc(a.livres.map((p) => p.nome).join(' e a ')) + (a.livres.length > 1 ? ' também estão livres' : ' também está livre') + ', dá pra abrir outra turma') + '</small>', () => { filtroVagas = a.t.idioma; abrirPainel('admin'); trocarAba('vagas'); }));
   // avisos de quem não vem
   const avisos = [];
   turma.forEach((t) => Object.values(t.a.conf || {}).forEach((c) => { if (c.resp === 'nao' && idiomasMeus(t.a).includes(c.idioma) && !jaPassou(c.data, c.hora) && (!ehAdmin || cursoDe(t.a, c.idioma).prof === ADMIN || c.data === hj)) avisos.push([t, c]); }));

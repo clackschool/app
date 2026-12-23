@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¡Hola! · Aula 3 · Espanhol — Clack School</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600..900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap">
+<style>
+html,body{margin:0;height:100%;background:#1b2833;overflow:hidden;font-family:Raleway,Arial,sans-serif}
+#palco{position:fixed;inset:0 0 64px 0;display:flex;align-items:center;justify-content:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+#deck > section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none}
+#deck > section.on{display:flex}
+#barra{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:14px;background:#022E4C;color:#F8F3E8}
+#barra button{font-family:inherit;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#F8F3E8;color:#022E4C}
+#barra button:disabled{opacity:.35;cursor:default}
+#barra .fechar{position:absolute;left:12px;background:#E0BC58}
+#barra .cheia{position:absolute;right:12px;background:#669BBC;color:#F8F3E8}
+#barra .extra{position:absolute;right:170px;background:#E0BC58;color:#022E4C}
+@media (max-width:900px){#barra .extra{position:static}}
+@media (max-width:560px){#barra .cheia{display:none}#barra button{padding:9px 12px;font-size:14px}}
+#cont{font-weight:800;min-width:70px;text-align:center}
+#girar{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#E0BC58;color:#022E4C;font-weight:800;font-size:14px;border-radius:999px;padding:8px 14px;display:none;z-index:5}
+@media (orientation:portrait) and (max-width:700px){#girar{display:block}}
+:root{
+  --azure-escuro:#022E4C;
+  --azure:#669BBC;
+  --creme:#F8F3E8;
+  --carmim:#56061D;
+  --laranja:#E0BC58;
+  --papel:#FFFDF8;
+}
+/* base: creme com textura de papel */
+section{
+  padding:96px 120px 128px;
+  box-sizing:border-box;
+  background-color:#F8F3E8;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(224,188,88,0.16), transparent 38%),
+    radial-gradient(circle at 88% 85%, rgba(86,6,29,0.08), transparent 42%),
+    radial-gradient(circle at 70% 10%, rgba(102,155,188,0.10), transparent 35%),
+    radial-gradient(rgba(86,6,29,0.08) 1px, transparent 1.5px),
+    radial-gradient(rgba(2,46,76,0.07) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(120,90,50,0.045) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-63deg, rgba(120,90,50,0.035) 0 1px, transparent 1px 13px);
+  background-size:auto, auto, auto, 7px 7px, 11px 11px, auto, auto;
+  background-position:0 0, 0 0, 0 0, 0 0, 3px 5px, 0 0, 0 0;
+  color:#022E4C;
+  font-family:Raleway, Arial, sans-serif;
+  font-weight:500;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+/* tira de cinema translúcida na diagonal */
+section::before{
+  content:"";
+  position:absolute;
+  left:-240px;
+  bottom:150px;
+  width:2500px;
+  height:120px;
+  transform:rotate(-7deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(248,243,232,0.95) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(248,243,232,0.95) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.08);
+}
+section.azul{
+  background-color:#669BBC;
+  background-image:
+    radial-gradient(rgba(2,46,76,0.10) 1px, transparent 1.5px),
+    radial-gradient(rgba(248,243,232,0.08) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(2,46,76,0.04) 0 2px, transparent 2px 9px);
+  background-size:7px 7px, 11px 11px, auto;
+  background-position:0 0, 3px 5px, 0 0;
+}
+section.azul::before{background:
+    repeating-linear-gradient(90deg, rgba(102,155,188,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(102,155,188,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.16)}
+section.vinho{
+  background-color:#56061D;
+  background-image:
+    radial-gradient(rgba(248,243,232,0.07) 1px, transparent 1.5px),
+    radial-gradient(rgba(224,188,88,0.06) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(248,243,232,0.025) 0 2px, transparent 2px 9px);
+  background-size:7px 7px, 11px 11px, auto;
+  background-position:0 0, 3px 5px, 0 0;
+  color:#F8F3E8;
+}
+section.vinho::before{background:
+    repeating-linear-gradient(90deg, rgba(86,6,29,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(86,6,29,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(248,243,232,0.10)}
+
+
+section.rosa{background-color:#F2DADF}
+section.azul-claro{
+  background-color:#9EC0D6;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(248,243,232,0.30), transparent 40%),
+    radial-gradient(rgba(2,46,76,0.09) 1px, transparent 1.5px),
+    radial-gradient(rgba(248,243,232,0.12) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(2,46,76,0.04) 0 2px, transparent 2px 9px);
+  background-size:auto, 7px 7px, 11px 11px, auto;
+  background-position:0 0, 0 0, 3px 5px, 0 0;
+}
+section.azul-claro::before{background:
+    repeating-linear-gradient(90deg, rgba(158,192,214,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(158,192,214,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.14)}
+section.rosa::before{background:
+    repeating-linear-gradient(90deg, rgba(242,218,223,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(242,218,223,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(86,6,29,0.10)}
+.cine{position:absolute}
+.star{position:absolute;opacity:0.4}
+section.vinho .star, section.azul .star{opacity:0.3}
+.stk{position:absolute;width:64px;height:64px;opacity:1}
+
+/* etiquetas: selo vinho pontilhado + ingresso */
+.tags{display:flex;gap:16px;align-items:center}
+.etapa{margin:0;background:#56061D;color:#F8F3E8;border:3px dashed #F8F3E8;outline:3px solid #56061D;font-weight:800;font-size:24px;letter-spacing:0.1em;padding:8px 22px;border-radius:12px}
+.pilar{margin:0;background:#E0BC58;color:#022E4C;border:3px dashed #022E4C;font-weight:800;font-size:24px;letter-spacing:0.1em;padding:8px 22px;border-radius:6px}
+section.vinho .etapa{background:#F8F3E8;color:#56061D;border-color:#56061D;outline-color:#F8F3E8}
+
+/* tipografia */
+h1{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:210px;line-height:0.95;text-transform:uppercase;color:#F8F3E8}
+h2{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:80px;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;color:#56061D}
+section.azul h2, section.vinho h2{color:#F8F3E8}
+h3{margin:0;font-family:Fraunces, Georgia, serif;font-weight:800;font-size:46px;line-height:1.15;color:#022E4C}
+.hl{display:inline-block;color:#022E4C;background:#E0BC58;padding:0 18px;transform:rotate(-1.5deg)}
+.hl-azul{display:inline-block;color:#F8F3E8;background:#669BBC;padding:0 18px;transform:rotate(1deg)}
+.vinho-t{color:#56061D}
+.ouro-t{color:#E0BC58}
+.lead{margin:0;font-size:42px;line-height:1.45}
+.txt{margin:0;font-size:36px;line-height:1.45}
+.mini{margin:0;font-size:28px;line-height:1.4}
+.script{margin:0;font-family:Caveat, 'Brush Script MT', cursive;font-weight:700;font-size:72px;line-height:1;color:#56061D}
+section.azul .script, section.vinho .script{color:#F8F3E8}
+
+.foot{position:absolute;left:0;bottom:48px;width:1920px;margin:0;text-align:center;font-weight:800;font-size:24px;letter-spacing:0.04em;color:#022E4C}
+section.vinho .foot, section.azul .foot{color:#F8F3E8}
+
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column;gap:28px}
+.grow{flex:1}
+
+/* cards em papel com fita adesiva */
+.card{position:relative;color:#022E4C;background:#FFFDF8;border-radius:10px;padding:48px 48px 44px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 26px rgba(2,46,76,0.14)}
+.card::before{content:"";position:absolute;top:-16px;left:50%;width:150px;height:34px;margin-left:-75px;background:rgba(224,188,88,0.85);transform:rotate(-3deg)}
+.card.fita-azul::before{background:rgba(102,155,188,0.85);transform:rotate(2deg)}
+.card.fita-vinho::before{background:rgba(86,6,29,0.75);transform:rotate(-2deg)}
+.rot{margin:0;font-size:26px;font-weight:800;letter-spacing:0.12em;color:#56061D}
+.num{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:96px;line-height:1;color:#56061D}
+
+.btn{display:inline-block;background:#56061D;color:#F8F3E8;font-weight:800;font-size:36px;padding:26px 48px;border-radius:999px;text-decoration:none;box-shadow:0 8px 0 #2E0310}
+section.vinho .btn{background:#E0BC58;color:#022E4C;box-shadow:0 8px 0 #9A7E2E}
+.btnrow{margin:0}
+
+.polaroid{background:#FFFDF8;padding:24px 24px 28px;box-shadow:0 18px 36px rgba(2,46,76,0.25);display:flex;flex-direction:column;gap:14px;position:relative}
+.polaroid::before{content:"";position:absolute;top:-18px;left:50%;width:170px;height:38px;margin-left:-85px;background:rgba(224,188,88,0.85);transform:rotate(3deg)}
+.foto{background:#669BBC;color:#F8F3E8;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;box-sizing:border-box}
+.foto p{margin:0;font-size:30px;font-weight:700}
+.legenda{margin:0;font-family:Caveat, 'Brush Script MT', cursive;font-weight:700;font-size:52px;text-align:center;color:#56061D}
+
+/* bilhete / selo */
+.nota{background:#FFFDF8;border:4px dashed #56061D;outline:10px solid #FFFDF8;border-radius:6px;padding:32px 36px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 28px rgba(2,46,76,0.16)}
+.nota .tit{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:36px;letter-spacing:0.06em;text-transform:uppercase;color:#56061D}
+
+/* balões de conversa */
+.fala{display:flex;flex-direction:column;gap:4px;max-width:1060px;padding:14px 32px;border-radius:30px;box-shadow:0 6px 14px rgba(2,46,76,0.10)}
+.fala .quem{margin:0;font-size:24px;font-weight:800;letter-spacing:0.12em}
+.fala .frase{margin:0;font-size:40px;line-height:1.3;font-weight:600}
+.fala.a{align-self:flex-start;background:#FFFDF8;color:#022E4C;border:4px solid #022E4C;border-bottom-left-radius:8px}
+.fala.a .quem{color:#669BBC}
+.fala.b{align-self:flex-end;background:#56061D;color:#F8F3E8;border:4px solid #56061D;border-bottom-right-radius:8px}
+.fala.b .quem{color:#E0BC58}
+.narr{margin:0;font-size:32px;font-style:italic;font-weight:600}
+
+table.t{border-collapse:collapse;width:100%;font-size:38px;box-shadow:0 12px 26px rgba(2,46,76,0.12)}
+table.t th{background:#022E4C;color:#F8F3E8;text-align:left;padding:18px 28px;font-size:26px;letter-spacing:0.12em}
+table.t td{padding:16px 28px;border-bottom:3px dashed #E6D9C3;background:#FFFDF8}
+table.t .p{color:#56061D;font-weight:800}
+
+.letras{display:grid;grid-template-columns:repeat(7, 1fr);gap:16px}
+.letra{background:#FFFDF8;border-radius:10px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 14px rgba(2,46,76,0.12)}
+.letra .L{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:64px;line-height:1.05;color:#022E4C}
+.letra .P{margin:0;font-size:28px;font-weight:800;color:#56061D}
+.letra.ok{background:#E0BC58}
+.cuid{grid-column:span 2;background:#56061D;color:#F8F3E8;border-radius:10px;padding:14px 22px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.cuid .tit{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:30px;letter-spacing:0.06em;text-transform:uppercase;color:#E0BC58}
+.cuid .txt2{margin:0;font-size:26px;line-height:1.3;font-weight:600}
+
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.emo{background:#FFFDF8;border-radius:10px;padding:30px 24px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 10px 22px rgba(2,46,76,0.12);border-top:12px solid #E0BC58}
+.emo .w{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:56px;color:#56061D}
+.emo .pr{margin:0;font-size:30px;font-weight:800;color:#022E4C}
+.emo .pt{margin:0;font-size:28px;color:#022E4C}
+.emoji{margin:0;font-size:72px;line-height:1;flex:none}
+
+.check{margin:0;font-size:40px;line-height:1.4;font-weight:700;display:flex;gap:22px;align-items:center}
+.box{display:inline-block;width:44px;height:44px;border:5px solid #E0BC58;border-radius:8px;flex:none;background:#FFFDF8}
+.box.on{background:#E0BC58}
+
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}}
+@keyframes gira{from{opacity:0;transform:rotate(-10deg) scale(0.92)}}
+.anim{animation:sobe .6s ease-out both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+.polaroid.anim{animation:gira .7s ease-out both .2s}
+
+/* trecho de mídia: onde começa e onde para */
+.trecho{margin:0;display:inline-flex;align-items:center;gap:14px;background:#FFFDF8;color:#022E4C;border:3px dashed #56061D;border-radius:12px;padding:10px 22px;font-size:28px;font-weight:800;letter-spacing:0.02em}
+.trecho b{color:#56061D}
+section.vinho .trecho, section.azul .trecho{background:#FFFDF8;color:#022E4C}
+.midia{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.btn.sm{font-size:30px;padding:18px 36px}
+
+section.vinho .nota{color:#022E4C}
+section.vinho .nota .txt, section.vinho .nota b{color:#022E4C}
+
+/* tabela com mais linhas (Aula 3) */
+table.t.comp th{padding:14px 20px;font-size:24px}
+table.t.comp td{padding:12px 20px}
+</style>
+</head>
+<body>
+<div id="girar">Vire o celular de lado pra ver maior ↻</div>
+<div id="palco"><div id="deck">
+<section id="cover" class="azul" style="justify-content:center">
+<svg class="star" style="left:-120px;top:-140px;width:560px;height:560px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="star" style="left:1000px;top:780px;width:240px;height:240px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"></polygon></svg>
+<div class="row" style="align-items:center;gap:96px">
+<div class="col grow" style="gap:24px">
+<p class="script anim d1">espanhol · módulo 1</p>
+<h1 class="anim d2">¡Hola!</h1>
+<p class="lead anim d3" style="font-size:50px;font-weight:800"><span class="hl">Aula 3 · países y nacionalidades</span></p>
+<p class="txt anim d4" style="font-weight:700">Com a turma do Chaves e uma volta ao mundo em espanhol</p>
+</div>
+<div class="polaroid anim" style="width:688px;transform:rotate(4deg)">
+<img src="img/aula3-05.jpg" alt="Chiquinha de óculos, olhando pra câmera" style="width:640px;height:540px;object-fit:cover;object-position:left center">
+<p class="legenda">¿de dónde son?</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="recado" class="rosa">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="pilar">ANTES DE COMEÇAR</p></div><h2 class="anim d1">Lembra da Aula 2? <span class="hl">Bora aquecer!</span></h2>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="card  grow anim d2" style="gap:16px">
+<p class="rot">AULA 2 EM 1 MINUTO</p>
+<p class="txt"><b>1.</b> Diga quem você é: <i>Soy…</i></p>
+<p class="txt"><b>2.</b> Mostre uma foto e apresente: <i>Ella es… Es…</i></p>
+<p class="txt"><b>3.</b> Responda: <i>¿Eres de São Paulo?</i></p>
+</div>
+<div class="card fita-vinho grow anim d3" style="gap:16px">
+<p class="rot">HOJE VOCÊ VAI</p>
+<p class="txt"><b>1.</b> Dizer de que país você é</p>
+<p class="txt"><b>2.</b> Falar a nacionalidade de outras pessoas</p>
+<p class="txt"><b>3.</b> Perguntar <span class="hl">¿De dónde eres?</span></p>
+</div>
+<div class="polaroid anim" style="align-self:center;width:340px;transform:rotate(-3deg)">
+<img src="img/aula3-06.jpg" alt="Chaves na cozinha, segurando uma panela" style="width:292px;height:370px;object-fit:cover;object-position:40% center">
+<p class="legenda">¡soy mexicano!</p>
+</div>
+</div>
+<p class="mini anim d4" style="font-weight:700">Lembrete da vila: o seriado é <b>mexicano</b>. O Chavo, a Chilindrina e o Quico moram numa vila na Cidade do México.</p>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="cena" class="azul-claro">
+<svg class="star" style="left:-100px;top:700px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">C · CENA REAL</p><p class="pilar">CONVERSA</p></div>
+<div class="row grow" style="align-items:center;gap:88px">
+<div class="col grow" style="gap:32px">
+<h2 class="anim d1">Um americano <span class="hl">na porta</span></h2>
+<p class="lead anim d2">Em <i>Extr@ en español</i>, o Sam chega na casa da Lola e da Ana, na Espanha, e se enrola todo pra se apresentar. De onde ele é?</p>
+<p class="lead anim d3" style="font-weight:700">E você? Numa viagem, num curso, num trabalho novo… onde vão te perguntar de onde você é?</p>
+<div class="anim d4"><div class="midia"><p class="btnrow"><a target="_blank" rel="noopener" class="btn" href="https://www.youtube.com/watch?v=2T6_FNm5Kn8&amp;t=481s">▶ Ver a cena</a></p>
+<p class="trecho">Extr@ en español · Ep. 1 · <b>de 8:01 até 8:31</b></p></div></div>
+</div>
+<div class="polaroid anim" style="width:560px;transform:rotate(-4deg)">
+<img src="img/aula3-13.jpg" alt="Prédio colorido com varandas, na Espanha" style="width:512px;height:500px;object-fit:cover;object-position:center">
+<p class="legenda">¡hola, España!</p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="paises">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">LISTENING</p></div><h2 class="anim d1">De que país <span class="hl">você é?</span></h2>
+<div class="row grow" style="gap:40px;align-items:flex-start">
+<table class="t comp anim d2" style="font-size:27px;flex:1">
+<tr><th>PAÍS</th><th>COMO SE FALA</th><th>NACIONALIDADE</th><th>COMO SE FALA</th></tr>
+<tr><td><b>Brasil</b></td><td class="p">bra-SÍL</td><td><b>brasileña</b></td><td class="p">bra-si-LÊ-nha</td></tr>
+<tr><td><b>México</b></td><td class="p">MÊ-rri-co</td><td><b>mexicana</b></td><td class="p">me-rri-CÁ-na</td></tr>
+<tr><td><b>Colombia</b></td><td class="p">co-LÔM-bia</td><td><b>colombiana</b></td><td class="p">co-lom-BIÁ-na</td></tr>
+<tr><td><b>Argentina</b></td><td class="p">ar-rren-TÍ-na</td><td><b>argentina</b></td><td class="p">ar-rren-TÍ-na</td></tr>
+<tr><td><b>España</b></td><td class="p">es-PÁ-nha</td><td><b>española</b></td><td class="p">es-pa-NHÔ-la</td></tr>
+<tr><td><b>Francia</b></td><td class="p">FRÁN-sia</td><td><b>francesa</b></td><td class="p">fran-SÊ-sa</td></tr>
+<tr><td><b>Japón</b></td><td class="p">rra-PÔN</td><td><b>japonesa</b></td><td class="p">rra-po-NÊ-sa</td></tr>
+<tr><td><b>Estados Unidos</b></td><td class="p">es-TÁ-dos u-NÍ-dos</td><td><b>estadounidense</b></td><td class="p">es-ta-dou-ni-DÊN-se</td></tr>
+</table>
+<div class="col" style="width:420px;gap:30px">
+<div class="polaroid anim" style="width:420px;transform:rotate(2deg)">
+<img src="img/aula3-07.jpg" alt="Mapa-múndi com passaporte e câmera" style="width:372px;height:105px;object-fit:cover;object-position:center">
+<p class="legenda">¡Di 3 países que te gustan!</p>
+</div>
+<div class="nota anim d4" style="width:420px">
+<p class="tit">Cuidado!</p>
+<p class="txt" style="font-size:30px">País com <b>maiúscula</b>, nacionalidade com <b>minúscula</b>: Brasil, brasileña.</p>
+<p class="txt" style="font-size:30px">O <b>x</b> de México soa como <b>rr</b>: MÊ-rri-co.</p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="nacionalidades">
+<svg class="star" style="left:1620px;top:-80px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">READING</p></div><h2 class="anim d1">Ele, ela <span class="hl">e elas</span></h2>
+<div class="row grow" style="gap:48px;align-items:flex-start">
+<table class="t anim d2" style="font-size:32px;flex:1">
+<tr><th>ÉL</th><th>ELLA</th><th>ELLOS · ELLAS</th></tr>
+<tr><td>mexican<b>o</b></td><td>mexican<b>a</b></td><td>mexican<b>os</b> · mexican<b>as</b></td></tr>
+<tr><td>español</td><td>español<b>a</b></td><td>español<b>es</b> · español<b>as</b></td></tr>
+<tr><td>franc<b>és</b></td><td>frances<b>a</b></td><td>frances<b>es</b> · frances<b>as</b></td></tr>
+<tr><td>estadounidense</td><td>estadounidense</td><td>estadounidense<b>s</b></td></tr>
+</table>
+<div class="col" style="width:640px;gap:28px">
+<div class="card fita-vinho anim d3" style="gap:12px">
+<p class="rot">PAÍS OU NACIONALIDADE</p>
+<p class="txt" style="font-size:32px">Soy <b>de Brasil</b>. = sou do Brasil</p>
+<p class="txt" style="font-size:32px">Soy <b>brasileña</b>. = sou brasileira</p>
+</div>
+<div class="card anim d4" style="gap:12px">
+<p class="rot">E OUTRA PESSOA?</p>
+<p class="txt" style="font-size:32px">Es <b>de Japón</b>. Es <b>japonesa</b>.</p>
+<p class="txt" style="font-size:32px">No son <b>franceses</b>. ¡Son italianos!</p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="preguntas" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">¿De dónde <span class="hl">eres?</span></h2>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="card  grow anim d2" style="gap:30px">
+<p class="rot">PERGUNTAR DE ONDE</p>
+<p class="txt" style="font-size:40px"><b>¿De dónde eres?</b></p>
+<p class="txt" style="font-size:40px"><b>¿De dónde es ella?</b></p>
+<p class="txt" style="font-size:40px"><b>¿De dónde son ustedes?</b></p>
+</div>
+<div class="card fita-azul grow anim d3" style="gap:30px">
+<p class="rot">RESPONDER</p>
+<p class="txt" style="font-size:40px">Soy de Brasil. <b>Soy brasileña.</b></p>
+<p class="txt" style="font-size:40px">Es de Italia. <b>Es italiana.</b></p>
+<p class="txt" style="font-size:40px">Somos de São Paulo. <b>Somos brasileñas.</b></p>
+</div>
+</div>
+<p class="lead anim d4" style="font-size:40px;font-weight:700">O <b>de</b> vem na frente, e <i>dónde</i> leva acento: <span class="hl">de DÔN-de É-res?</span></p>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="lugares" style="gap:24px">
+<svg class="star" style="left:1620px;top:-80px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Que lugar <span class="hl">é esse?</span></h2>
+<div class="row" style="gap:36px;justify-content:space-between">
+<div class="polaroid anim" style="width:408px;transform:rotate(-2deg)">
+<img src="img/aula3-14.jpg" alt="Guanajuato, no México" style="width:360px;height:190px;object-fit:cover;object-position:center">
+<p class="legenda">foto 1</p>
+</div>
+<div class="polaroid anim" style="width:408px;transform:rotate(1.5deg)">
+<img src="img/aula3-08.jpg" alt="Torre Eiffel, em Paris" style="width:360px;height:190px;object-fit:cover;object-position:center">
+<p class="legenda">foto 2</p>
+</div>
+<div class="polaroid anim" style="width:408px;transform:rotate(-1.5deg)">
+<img src="img/aula3-10.jpg" alt="Monte Fuji visto de um pagode, no Japão" style="width:360px;height:190px;object-fit:cover;object-position:center">
+<p class="legenda">foto 3</p>
+</div>
+<div class="polaroid anim" style="width:408px;transform:rotate(2deg)">
+<img src="img/aula3-11.jpg" alt="Pão de Açúcar, no Rio de Janeiro" style="width:360px;height:190px;object-fit:cover;object-position:center">
+<p class="legenda">foto 4</p>
+</div>
+</div>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="card  grow anim d3" style="gap:12px">
+<p class="rot">OLHE AS FOTOS E RESPONDA</p>
+<p class="txt" style="font-size:32px"><b>¿Dónde está este lugar?</b> Está en <b>México</b>.</p>
+<p class="txt" style="font-size:32px">Agora dê uma nacionalidade a cada foto: <b>La comida es mexicana.</b></p>
+<p class="txt" style="font-size:32px">Qual visitar primeiro? <b>¡La foto ___!</b></p>
+</div>
+<div class="card fita-azul grow anim d4" style="gap:12px">
+<p class="rot">E O SEU LUGAR PREFERIDO?</p>
+<p class="txt" style="font-size:32px"><b>Mi lugar favorito es ___.</b></p>
+<p class="txt" style="font-size:32px"><b>Está en ___. La gente es ___.</b></p>
+<p class="txt" style="font-size:32px">Ej.: Mi lugar favorito es Bahía. Está en Brasil. La gente es muy simpática.</p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="dialogo" class="rosa" style="gap:22px">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">READING + LISTENING</p></div><h2 class="anim d1">Cena 1: <span class="hl">a vizinha nova</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:10px">
+<p class="narr anim d1">Domingo à tarde, num piquenique no parque, em Madri.</p>
+<div class="fala a anim d2"><p class="quem">LUCÍA</p><p class="frase">Diego, ella es Yuki. Es mi nueva vecina.</p></div>
+<div class="fala b anim d2"><p class="quem">DIEGO</p><p class="frase">¡Hola, Yuki! ¿De dónde eres?</p></div>
+<div class="fala a anim d3"><p class="quem">YUKI</p><p class="frase">Soy de Japón. Soy de Osaka. ¿Y tú?</p></div>
+<div class="fala b anim d3"><p class="quem">DIEGO</p><p class="frase">Soy español. Soy de Sevilla.</p></div>
+<div class="fala a anim d4"><p class="quem">LUCÍA</p><p class="frase">Y yo soy de Valencia. ¡Ya somos amigos!</p></div>
+</div>
+<div class="nota anim d4" style="width:460px">
+<p class="tit">Leia em trio</p>
+<p class="txt" style="font-size:34px">Depois troque de papel.</p>
+<p class="txt" style="font-size:34px"><b>1.</b> ¿De dónde es Yuki?</p>
+<p class="txt" style="font-size:34px"><b>2.</b> ¿Diego es japonés?</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="atuacao" class="vinho">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">A · ATUAÇÃO GUIADA</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Cena 2: <span class="ouro-t">a foto da Sofía</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:18px">
+<p class="narr anim d1">Segunda aula do curso de culinária. O Mateo vê uma foto no celular da Sofía.</p>
+<div class="fala a anim d2"><p class="quem">MATEO</p><p class="frase">¡Hola, Sofía! ¡Qué foto más bonita! ¿Quiénes son?</p></div>
+<div class="fala b anim d2" style="background:#022E4C;border-color:#022E4C"><p class="quem">SOFÍA</p><p class="frase">Son mis amigos, Luca y Chloe.</p></div>
+<div class="fala a anim d3"><p class="quem">MATEO</p><p class="frase">¿De dónde son?</p></div>
+<div class="fala b anim d3" style="background:#022E4C;border-color:#022E4C"><p class="quem">SOFÍA</p><p class="frase">Luca es italiano y Chloe es francesa.</p></div>
+</div>
+<div class="nota anim d4" style="width:520px">
+<p class="tit">Agora a cena é sua</p>
+<p class="txt" style="font-size:32px"><b>1.</b> Faça a cena com a professora.</p>
+<p class="txt" style="font-size:32px"><b>2.</b> Troque os nomes e os países.</p>
+<p class="txt" style="font-size:32px"><b>3.</b> Mostre uma foto sua: <i>Es de ___. Es ___.</i></p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:150px;height:75px;transform:rotate(-8deg)" viewBox="0 0 140 70" aria-label="adesivo de ingresso de cinema"><path d="M8 8 h124 v18 a9 9 0 0 0 0 18 v18 h-124 v-18 a9 9 0 0 0 0 -18 z" fill="#E0BC58"></path><line x1="100" y1="12" x2="100" y2="58" stroke="#56061D" stroke-width="3" stroke-dasharray="5 5"></line><text x="54" y="41" text-anchor="middle" font-family="Raleway, Arial" font-weight="800" font-size="15" fill="#56061D">CINEMA</text><text x="117" y="40" text-anchor="middle" font-family="Arial" font-weight="800" font-size="13" fill="#56061D">03</text></svg>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="elastica" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">A · ATUAÇÃO GUIADA</p><p class="pilar">CONVERSA LIVRE</p></div><h2 class="anim d1">¡A <span class="hl">conversar!</span></h2>
+<div class="chips grow anim d2" style="gap:28px">
+<div class="card " style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">🌎</p><p class="txt" style="font-weight:700">¿De dónde eres? ¿Tu ciudad es grande o pequeña?</p></div>
+<div class="card fita-azul" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">👵</p><p class="txt" style="font-weight:700">¿De dónde es tu familia?</p></div>
+<div class="card fita-vinho" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">✈️</p><p class="txt" style="font-weight:700">¿Cuál es el país de tus sueños? ¿Por qué?</p></div>
+<div class="card " style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">🎬</p><p class="txt" style="font-weight:700">¿El Chavo es brasileño? ¿De dónde es?</p></div>
+</div>
+<p class="mini anim d3" style="font-weight:700">Travou? Comece com <span class="hl">Soy de…</span> ou <span class="hl">Es bonito porque…</span> E pergunte de volta: <i>¿Y tú?</i></p>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="cuidado" class="rosa">
+<div class="tags"><p class="etapa">C · CORREÇÃO E CONSOLIDAÇÃO</p><p class="pilar">CUIDADO!</p></div><h2 class="anim d1">Os 3 erros <span class="hl">mais comuns</span></h2>
+<div class="col grow" style="gap:28px;justify-content:center">
+<div class="card  anim d2" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:40px"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">Soy brasileira.</span></p>
+<p class="txt grow" style="font-size:40px;font-weight:800">✓ Soy brasileña.</p>
+</div>
+<div class="card fita-azul anim d3" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:40px"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">Soy de brasileña.</span></p>
+<p class="txt grow" style="font-size:40px;font-weight:800">✓ Soy de Brasil.</p>
+</div>
+<div class="card fita-vinho anim d4" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:40px"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">¿Dónde eres?</span></p>
+<p class="txt grow" style="font-size:40px;font-weight:800">✓ ¿De dónde eres?</p>
+</div>
+</div>
+<p class="mini anim d4" style="font-weight:700">Depois de <b>soy de</b> vem o país. A nacionalidade é com <b>ñ</b> e minúscula, e a pergunta começa com <b>de</b>.</p>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="correcao">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">C · CORREÇÃO E CONSOLIDAÇÃO</p><p class="pilar">WRITING</p></div><h2 class="anim d1">E se precisar <span class="hl">improvisar?</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:20px">
+<p class="narr anim d1">Fila do aeroporto. A moça do lado puxa conversa.</p>
+<div class="fala a anim d2"><p class="quem">PASSAGEIRA</p><p class="frase">¡Hola! ¿De ________ eres?</p></div>
+<div class="fala b anim d2"><p class="quem">VOCÊ</p><p class="frase">Soy de ________. Soy __________.</p></div>
+<div class="fala a anim d3"><p class="quem">PASSAGEIRA</p><p class="frase">¡Qué bien! Soy portuguesa. ¿Y tu amiga?</p></div>
+<div class="fala b anim d3"><p class="quem">VOCÊ</p><p class="frase">______ de ________. Es __________.</p></div>
+</div>
+<div class="col" style="gap:28px;align-items:center">
+<div class="polaroid anim" style="width:480px;transform:rotate(2deg)">
+<img src="img/aula3-15.jpg" alt="Saguão de aeroporto com viajantes" style="width:432px;height:165px;object-fit:cover;object-position:center">
+<p class="legenda">boa viagem!</p>
+</div>
+<div class="nota anim d4" style="width:480px">
+<p class="tit">Agora é com você</p>
+<p class="txt" style="font-size:34px"><b>1.</b> Escreva as respostas.</p>
+<p class="txt" style="font-size:34px"><b>2.</b> Leia em voz alta.</p>
+<p class="txt" style="font-size:34px"><b>3.</b> Nova tomada: a professora muda o país da sua amiga.</p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="knowhow" class="rosa">
+<svg class="star" style="left:1640px;top:760px;width:340px;height:340px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">K · KNOW-HOW NA PRÁTICA</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Sua cena: <span class="hl">fiesta internacional</span></h2>
+<p class="lead anim d1">Festa no trabalho novo, com gente do mundo todo. A professora é uma convidada de outro país. Sem roteiro e sem colinha.</p>
+<div class="col grow" style="gap:30px;justify-content:center">
+<div class="row anim d2" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Diga de onde você é: país e cidade</b></p></div>
+<div class="row anim d2" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Diga a sua nacionalidade</b></p></div>
+<div class="row anim d3" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Pergunte: <i>¿De dónde eres?</i></b></p></div>
+<div class="row anim d4" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Apresente alguém de outro país: <i>Es de…, es…</i></b></p></div>
+</div>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="fechamento" class="azul">
+<svg class="star" style="left:-120px;top:760px;width:420px;height:420px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="pilar">FECHAMENTO</p></div><h2 class="anim d1">Review: <span class="hl">cena gravada!</span></h2>
+<div class="row grow" style="gap:72px;align-items:center">
+<div class="col grow" style="gap:30px">
+<p class="lead anim d2" style="font-weight:800;font-size:56px">Hoje você:</p>
+<p style="font-size:50px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>disse de onde você é</p>
+<p style="font-size:50px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>falou a nacionalidade de alguém</p>
+<p style="font-size:50px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>perguntou ¿De dónde eres?</p>
+</div>
+<div class="card fita-vinho anim d4" style="width:620px">
+<p class="rot">PRÓXIMA CENA</p>
+<h3 style="font-size:56px">Números de 0 a 100</h3>
+<p class="txt">Idade, telefone, preço… na próxima aula, os números entram em cena.</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="jogo" class="rosa">
+<svg class="star" style="left:-90px;top:-100px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">BÔNUS</p><p class="pilar">JOGO</p></div><h2 class="anim d1">Volta ao <span class="hl">mundo</span></h2>
+<div class="row grow" style="gap:36px;align-items:stretch">
+<div class="card  grow anim d2" style="flex:1">
+<p class="num">1</p>
+<h3>¿De dónde es?</h3>
+<p class="txt">A professora fala um nome (<b>Shakira</b>, <b>el Chavo</b>, <b>Taylor Swift</b>). Você responde: <i>Es de Colombia. ¡Es colombiana!</i></p>
+</div>
+<div class="card fita-vinho grow anim d3" style="flex:1">
+<p class="num">2</p>
+<h3>Maleta misteriosa</h3>
+<p class="txt">A professora dá 3 pistas de um país: comida, cidade e idioma. Você pergunta: <i>¿Es Italia? ¿Es Japón?</i></p>
+</div>
+<div class="card fita-azul grow anim d4" style="flex:1">
+<p class="num">3</p>
+<h3>Ping-pong</h3>
+<p class="txt">A professora fala o país, você devolve a nacionalidade: <b>¡España!</b> <i>¡Española!</i> Depois troca. Quem travar perde o ponto.</p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+<section id="bonus2" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrelinha dourada"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">BÔNUS</p><p class="pilar">VÍDEO + CONVERSA</p></div><h2 class="anim d1">Bônus: <span class="hl">vuelta al mundo</span></h2>
+<div class="row grow" style="gap:72px;align-items:center">
+<div class="col grow" style="gap:28px">
+<p class="lead anim d2">O vídeo começa em outro país. Assista ao primeiro minuto e responda: <b>¿En qué país están?</b> Depois diga a nacionalidade.</p>
+<div class="anim d2"><div class="midia"><p class="btnrow"><a target="_blank" rel="noopener" class="btn sm" href="https://www.youtube.com/watch?v=Y9GdBSsllWA">▶ Ver o vídeo</a></p>
+<p class="trecho">Dreaming Spanish, viagens · <b>de 0:00 até 1:00</b></p></div></div>
+<p class="lead anim d3">E se fosse você no vídeo? Escolha um país: <b>¡Hola! Estoy en ___. La gente es ___ y la comida es ___.</b></p>
+</div>
+<div class="polaroid anim" style="width:520px;transform:rotate(-3deg)">
+<img src="img/aula3-09.jpg" alt="Coliseu, em Roma" style="width:472px;height:480px;object-fit:cover;object-position:center">
+<p class="legenda">¡vuelta al mundo!</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · ¡Hola! · Aula 3</p>
+</section>
+
+</div></div>
+<div id="barra">
+  <button type="button" class="fechar" id="fechar">✕ Fechar</button>
+  <button type="button" id="ant" aria-label="Slide anterior">‹ Voltar</button>
+  <span id="cont">1 / 1</span>
+  <button type="button" id="prox" aria-label="Próximo slide">Próximo ›</button>
+  <button type="button" class="extra" id="extra" hidden>📋 Material extra</button>
+  <button type="button" class="cheia" id="cheia">⛶ Tela cheia</button>
+</div>
+<script>
+(function(){
+  try{ if(/[?&]prof=1/.test(location.search)){var ex=document.getElementById('extra');ex.hidden=false;ex.onclick=function(){var id=location.pathname.split('/').pop().replace('.html','');window.open('../extras/'+id+'.html','_blank','noopener')};} }catch(e){}
+  var secs=[].slice.call(document.querySelectorAll('#deck > section'));
+  var deck=document.getElementById('deck'), palco=document.getElementById('palco');
+  var i=0;
+  try{var h=parseInt(location.hash.slice(1),10);if(h>0&&h<=secs.length)i=h-1}catch(e){}
+  function show(n){
+    i=Math.max(0,Math.min(secs.length-1,n));
+    secs.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    document.getElementById('cont').textContent=(i+1)+' / '+secs.length;
+    document.getElementById('ant').disabled=i===0;
+    document.getElementById('prox').disabled=i===secs.length-1;
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  function fit(){
+    var s=Math.min(palco.clientWidth/1920,palco.clientHeight/1080);
+    deck.style.transform='scale('+s+')';
+  }
+  document.getElementById('ant').onclick=function(){show(i-1)};
+  document.getElementById('prox').onclick=function(){show(i+1)};
+  document.getElementById('fechar').onclick=function(){
+    if(window.parent!==window){window.parent.postMessage('fecharSlides','*')}else if(window.opener||history.length<2){window.close()}else{history.back()}
+  };
+  document.getElementById('cheia').onclick=function(){
+    var el=document.documentElement;
+    if(document.fullscreenElement){document.exitFullscreen()}else if(el.requestFullscreen){el.requestFullscreen()}
+  };
+  document.addEventListener('fullscreenchange',function(){setTimeout(fit,50)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '){show(i+1)} else if(e.key==='ArrowLeft'){show(i-1)}
+  });
+  var x0=null;
+  palco.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  palco.addEventListener('touchend',function(e){
+    if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50){show(dx<0?i+1:i-1)}
+  });
+  window.addEventListener('resize',fit);
+  fit(); show(i);
+})();
+</script>
+</body>
+</html>

@@ -994,6 +994,9 @@ function cardInteressada(x) {
     '<select class="mini" data-st aria-label="Mudar a situação"><option value="">mudar situação…</option><option value="nova">Nova</option><option value="conversando">Conversando</option><option value="desistiu">Desistiu</option></select>' +
     '<button type="button" class="mini perigo" data-del>Apagar</button></div><div class="troca" hidden></div><p class="msg" hidden></p>';
   const msg = el.querySelector('.msg');
+  el.querySelector('.acoes a').addEventListener('click', () => {
+    if (st === 'nova') updateDoc(doc(db, 'interessadas', x.id), { status: 'conversando' }).then(() => setTimeout(listarInteressadas, 600)).catch(() => {});
+  });
   // horário: escolhe entre os que ainda têm vaga
   el.querySelector('[data-hora]').onclick = async () => {
     const cx = el.querySelector('.troca');
@@ -1655,6 +1658,53 @@ function porFrase(s) {
 $('btnEu').onclick = () => { const m = $('menuEu'); m.hidden = !m.hidden; $('btnEu').setAttribute('aria-expanded', !m.hidden); };
 document.addEventListener('click', (e) => { if (!e.target.closest('#menuEu,#btnEu')) { $('menuEu').hidden = true; $('btnEu').setAttribute('aria-expanded', false); } });
 
+// ---------- notificações no celular ----------
+const CHAVE_AVISOS = 'BAT6zRSvz6MPf-THcL7BIoDQ2m26lKf5GN_sQXYH9h5-dBqad65goiY5jhsUZ5B0koQZEpxGdeZlZYgAd2vhqts';
+const PREVIA = !!window.__previaZerar, IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const NA_TELA = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function chaveAvisos() { return 'clack_avisos_' + usuaria.uid; }
+function avisosLigados() { try { return localStorage.getItem(chaveAvisos()) || ''; } catch (e) { return ''; } }
+async function ligarAvisos() {
+  if (PREVIA) return;
+  if (await Notification.requestPermission() !== 'granted') throw new Error('negou');
+  const sw = await navigator.serviceWorker.register('firebase-messaging-sw.js');
+  for (let i = 0; i < 40 && !(sw.active && sw.active.state === 'activated'); i++) await new Promise((r) => setTimeout(r, 250));
+  const { getMessaging, getToken } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
+  const token = await getToken(getMessaging(app), { vapidKey: CHAVE_AVISOS, serviceWorkerRegistration: sw });
+  if (!token) throw new Error('sem token');
+  const id = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)))].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
+  await setDoc(doc(db, 'avisos', id), { token, email: meuEmail(), perfil: quemSou(), aparelho: IPHONE ? 'iPhone' : 'Android', em: serverTimestamp() });
+}
+// por enquanto só a gestão; professoras e alunas entram depois do teste
+function cartaoAvisos(onde) {
+  if (!ehAdmin || (!PREVIA && !/Android|iPhone|iPad|iPod/.test(navigator.userAgent) && !IPHONE)) return;
+  const pode = PREVIA || ('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window);
+  if (pode && !PREVIA && avisosLigados() && Notification.permission === 'granted') return;
+  if (PREVIA && avisosLigados()) return;
+  const s = document.createElement('section'); s.className = 'n-pri'; s.id = 'cartaoAvisos'; onde.appendChild(s);
+  if (!NA_TELA && !PREVIA) {
+    s.innerHTML = '<h2>Quer que eu te avise no celular?</h2><p>Primeiro, coloca o app da Clack na tela inicial:</p><ol>' + (IPHONE ? '<li>Abre esta página no <b>Safari</b> e toca em <b>Compartilhar</b> (o quadradinho com a seta).</li><li>Escolhe <b>Adicionar à Tela de Início</b>.</li>' : '<li>Toca nos <b>três pontinhos</b> do Chrome, lá em cima.</li><li>Escolhe <b>Adicionar à tela inicial</b> e depois <b>Instalar</b>.</li>') + '<li>Abre o app pelo desenho da Clack que apareceu na tela. O botão de ligar as notificações vai estar aqui.</li></ol>';
+    return;
+  }
+  s.innerHTML = '<h2>Quer que eu te avise no celular?</h2><p>Quando alguém quiser estudar na Clack ou um horário lotar, seu celular apita.</p><button type="button" class="n-btn v">Ativar notificações</button><p class="msg" hidden></p>';
+  const b = s.querySelector('.n-btn'), m = s.querySelector('.msg');
+  if (!pode) { b.hidden = true; aviso(m, 'Esse celular ainda não aceita notificação do app. Atualiza o sistema e tenta de novo.'); return; }
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = 'Ligando…';
+    try { await ligarAvisos(); try { localStorage.setItem(chaveAvisos(), '1'); } catch (e) {} s.innerHTML = '<h2>Prontinho! 🎬</h2><p>As notificações estão ligadas neste celular.</p>'; }
+    catch (e) {
+      b.disabled = false; b.textContent = 'Tentar de novo';
+      aviso(m, Notification.permission === 'denied' ? 'As notificações da Clack estão bloqueadas no celular. Abre as configurações do app, toca em Notificações, permite e volta aqui.' : 'Não deu pra ligar agora. Confere a internet e tenta de novo.');
+    }
+  };
+}
+// quem toca na notificação cai direto no lugar certo
+function irPara(l) {
+  if (!ehAdmin || !['interessadas', 'vagas'].includes(l)) return;
+  abrirPainel('admin'); trocarAba(l === 'vagas' ? 'vagas' : 'inter');
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (usuaria && e.data && e.data.ir) irPara(e.data.ir); });
+
 // ---------- páginas iniciais ----------
 let verMat = false; // false = página inicial; true = pastas de aulas e materiais
 function irMat(sim) {
@@ -1763,7 +1813,8 @@ async function casaEquipe(quieto) {
     const v = valem(hoje), nums = document.createElement('div'); nums.className = 'n-nums'; nums.id = 'nums';
     let volta = ''; if (semAula(hj)) for (let k = 1; k < 90 && !volta; k++) { const d = somaDias(hj, k), s = deIso(d).getDay(); if (!semAula(d) && s && s < 6) volta = Number(d.slice(8)) + '/' + Number(d.slice(5, 7)); }
     nums.innerHTML = [[v.length, v.length === 1 ? 'aula hoje' : 'aulas hoje'], volta ? [volta, 'a Clack volta'] : [v.filter((x) => x.prof === ADMIN).length, v.filter((x) => x.prof === ADMIN).length === 1 ? 'é sua' : 'são suas'], [turma.length, turma.length === 1 ? 'aluna na Clack' : 'alunas na Clack']].map(([a, b]) => '<div><b>' + a + '</b><span>' + b + '</span></div>').join('');
-    colA.appendChild(nums);
+    colA.appendChild(nums); cartaoAvisos(colA);
+    const alvo = location.hash.slice(1); if (['interessadas', 'vagas'].includes(alvo)) { history.replaceState(null, '', location.pathname); fimAbertura.then(() => irPara(alvo)); }
     const d1 = deIso(hj), ant = iso(new Date(d1.getFullYear(), d1.getMonth() - 1, 1)).slice(0, 7);
     if (d1.getDate() <= 10) {
       const falta = new Set(); turma.forEach((t) => Object.values(t.chamadas).forEach((x) => { if (x.s && x.prof !== ADMIN && x.data.startsWith(ant) && !fechados[ant + '_' + x.prof]) falta.add(x.prof); }));

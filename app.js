@@ -10,7 +10,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const $ = (id) => document.getElementById(id);
-const TELAS = ['carregando', 'config', 'login', 'verificar', 'bloqueada', 'inicio', 'admin', 'ebook', 'ficha'];
+const TELAS = ['carregando', 'config', 'login', 'verificar', 'bloqueada', 'inicio', 'admin', 'ebook', 'ficha', 'gostos'];
 function mostrar(nome) {
   TELAS.forEach((t) => { $('tela-' + t).hidden = t !== nome; });
   window.scrollTo(0, 0);
@@ -124,6 +124,8 @@ const cadernos = {};    // ebookId -> { store, iniciado }
 
 $('linkZap').href = 'https://wa.me/' + (window.CLACK_WHATSAPP || '') + '?text=' +
   encodeURIComponent('Oi! Quero acesso ao app da Clack.');
+$('linkZapLogin').href = $('linkZap').href;
+$('btnMostraEmail').onclick = () => { const c = $('caixaEmail'); c.hidden = !c.hidden; $('btnMostraEmail').setAttribute('aria-expanded', !c.hidden); if (!c.hidden) $('email').focus(); };
 
 // ---------- mensagens em português ----------
 function erroPT(e) {
@@ -233,7 +235,7 @@ $('btnTentarDeNovo').onclick = () => { if (auth.currentUser) entrar(auth.current
 // ---------- estado de login ----------
 onAuthStateChanged(auth, (u) => {
   usuaria = u;
-  pastaAluna = [];
+  pastaAluna = []; pasta = []; verMat = false; if (pulaAbertura) pulaAbertura(); $('menuEu').hidden = true; $('gostosHost').innerHTML = '';
   if (pararFicha) { pararFicha(); pararFicha = null; }
   Object.keys(cadernos).forEach((k) => delete cadernos[k]);
   ebookAberto = null;
@@ -280,8 +282,8 @@ async function entrar(u) {
       if (!s.exists()) return;
       const resumo = (f) => JSON.stringify([f.liberadas, f.cursos, f.idiomas, f.ultimaAula]);
       const antes = resumo(ficha);
-      ficha = { ...s.data(), reposicoes: ficha.reposicoes || [] };
-      if (antes !== resumo(ficha) && !$('tela-inicio').hidden) desenharPastasAluna();
+      ficha = { ...s.data(), reposicoes: ficha.reposicoes || [], conf: ficha.conf, gostos: ficha.gostos };
+      if (antes !== resumo(ficha) && !$('tela-inicio').hidden) { if (verMat) desenharPastasAluna(); else casaAluna(); }
     }, () => {});
   }
   abrirInicio();
@@ -290,36 +292,41 @@ async function entrar(u) {
 // ---------- início ----------
 async function abrirInicio() {
   const equipe = (ehAdmin || ehProf) && !ficha;
-  $('tituloInicio').innerHTML = equipe ? 'Materiais <span class="hl">das aulas</span>' : 'Suas <span class="hl">aulas</span>';
+  $('tituloInicio').textContent = equipe ? 'Materiais das aulas' : 'Todas as aulas';
   $('textoInicio').textContent = equipe
     ? 'Tudo organizado por idioma, nível e módulo.'
-    : 'Escolha o idioma e o módulo pra ver as suas aulas. Tudo o que você responde fica salvo na sua conta.';
-  $('frase').textContent = '';
-  $('btnAdmin').hidden = !ehAdmin;
-  $('btnProf').hidden = !ehProf;
+    : 'Escolha o módulo pra ver as suas aulas. Tudo o que você responde fica salvo na sua conta.';
+  $('tela-inicio').dataset.quem = quemSou();
+  $('btnEu').textContent = (equipe ? (ehAdmin ? 'Lari' : chamar(fichaProf)) : chamar(ficha)).charAt(0).toUpperCase();
+  $('emailEu').textContent = usuaria.email || '';
+  $('btnAdmin').hidden = !(ehAdmin && ficha);
+  $('btnProf').hidden = !(ehProf && ficha);
   $('avisoAdmin').hidden = !ehAdmin;
-  $('avisoAdmin').innerHTML = 'No caderno aberto pela conta da escola, as respostas ficam só neste aparelho.';
-  if ((ehAdmin || ehProf) && !ficha) { mostrar('inicio'); desenharPastas(); casaEquipe(); return; }
+  $('avisoAdmin').textContent = 'No caderno aberto pela conta da escola, as respostas ficam só neste aparelho.';
+  irMat(verMat);
   mostrar('inicio');
-  desenharPastasAluna();
+  abertura();
+  if (equipe) { if (verMat) desenharPastas(); else casaEquipe(); return; }
+  if (verMat) desenharPastasAluna(); else casaAluna();
 }
 
 // ---------- pastas da aluna: idioma › módulo › aulas ----------
 function desenharPastasAluna() {
   const lista = $('listaEbooks');
   lista.innerHTML = '';
-  casaAluna();
   const meus = cadernosDa(ficha);
   const idiomas = IDIOMAS.filter((I) => idiomasDe(ficha).includes(I.id));
   if (pastaAluna[0] && !idiomas.some((I) => I.id === pastaAluna[0])) pastaAluna = [];
   const [idi, niv, mod] = pastaAluna;
   const abrir = (p) => { pastaAluna = p; desenharPastasAluna(); window.scrollTo(0, 0); };
 
-  if (idi) {
+  {
     const trilha = document.createElement('nav');
     trilha.className = 'trilha-pastas';
     trilha.setAttribute('aria-label', 'Onde você está');
-    const partes = [['Início', []], [nomeIdioma(idi), [idi]]];
+    trilhaInicio(trilha);
+    const partes = idiomas.length > 1 ? [['Idiomas', []]] : [];
+    if (idi) partes.push([nomeIdioma(idi), [idi]]);
     if (mod) partes.push(['Módulo ' + mod, pastaAluna]);
     partes.forEach(([txt, p], n) => {
       if (n) trilha.appendChild(document.createTextNode(' › '));
@@ -464,7 +471,7 @@ async function abrirEbook(id) {
 $('btnVoltarEbook').onclick = () => abrirInicio();
 let voltaFicha = 'inicio';
 $('btnVoltarFicha').onclick = () => { if (voltaFicha === 'admin') { mostrar('admin'); trocarAba(abaGestao); } else abrirInicio(); };
-document.addEventListener('visibilitychange', () => { if (!document.hidden && usuaria && !ficha && (ehAdmin || ehProf) && !$('tela-inicio').hidden && !document.activeElement.matches('textarea,input')) casaEquipe(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && usuaria && !ficha && (ehAdmin || ehProf) && !$('tela-inicio').hidden && !verMat && !document.querySelector('.tutorial, .n-exp:not([hidden])') && !document.activeElement.matches('textarea,input')) casaEquipe(true); });
 window.addEventListener('beforeunload', () => {
   Object.keys(cadernos).forEach((id) => {
     try { localStorage.setItem(chaveLocal(id), JSON.stringify(cadernos[id].store)); } catch (e) {}
@@ -570,8 +577,9 @@ function botaoTirar(btn, rotulo, acao) {
 
 async function listarProfs() {
   const box = $('listaProfs');
-  box.innerHTML = '';
-  if (!professoras.length) { box.innerHTML = '<p>Nenhuma professora cadastrada ainda.</p>'; return; }
+  box.innerHTML = '<div class="aluna"><div class="linha1"><div><b>Lari (você)</b><small>Os seus horários livres, pra reposição das suas alunas</small></div></div><div class="acoes"><button type="button" class="mini">Meus horários livres</button></div><div class="liberar" hidden></div></div>';
+  { const x = box.querySelector('.liberar'); box.querySelector('.mini').onclick = () => { x.hidden = !x.hidden; if (!x.hidden) editorLivres(x, ADMIN); }; }
+  if (!professoras.length) { box.insertAdjacentHTML('beforeend', '<p>Nenhuma professora cadastrada ainda.</p>'); return; }
   for (const p of professoras) {
     const el = document.createElement('div');
     el.className = 'aluna';
@@ -782,14 +790,17 @@ async function buscarAlunas() {
   }
   return Object.values(por).filter((a) => ehAdmin || idiomasMeus(a).length).sort((x, y) => (x.nome || '').localeCompare(y.nome || '', 'pt-BR'));
 }
-async function carregarTurma() {
+async function carregarTurma(quieto) {
+  const ja = {}; if (quieto) turma.forEach((t) => { ja[t.a.email] = t.a; });
   await carregarFechados();
   if (ehAdmin) { try { const m = await getDoc(doc(db, 'financeiro', 'minhaAgenda')); livresDona = (m.exists() && m.data().livres) || []; } catch (e) {} }
   const alunas = await buscarAlunas();
   const de = somaDias(iso(agora()), -35);
   turma = await Promise.all(alunas.map(async (a) => {
     const t = { a, chamadas: {}, duvidas: [] };
-    await buscarRepos(a); await buscarConf(a);
+    await Promise.all([buscarRepos(a), buscarConf(a)]);
+    if (ja[a.email]) { a.onde = ja[a.email].onde; a.gostos = ja[a.email].gostos; }
+    await Promise.all([a.onde ? 0 : carregarOnde(a), temGostos(a) || !a.uid ? 0 : carregarGostos(a, a.uid)]);
     try { (await getDocs(query(collection(db, 'alunas', a.email, 'chamadas'), where('data', '>=', de)))).forEach((s) => { t.chamadas[s.id] = s.data(); }); } catch (e) {}
     try { (await getDocs(query(collection(db, 'alunas', a.email, 'duvidas'), where('resolvida', '==', false)))).forEach((s) => { t.duvidas.push({ id: s.id, ...s.data() }); }); } catch (e) {}
     t.duvidas = t.duvidas.filter((d) => idiomasMeus(a).includes(d.idioma));
@@ -971,16 +982,18 @@ function cardAula(x, mostraData) {
 
 // ---------- ficha da aluna: datas do mês, chamada, reposição e relatório ----------
 let fichaAberta = null; // { t, idi, mes }
-async function abrirFicha(a, idi, mes) {
-  voltaFicha = $('tela-admin').hidden ? 'inicio' : 'admin';
+async function abrirFicha(a, idi, mes, vista) {
+  if ($('tela-ficha').hidden) voltaFicha = $('tela-admin').hidden ? 'inicio' : 'admin';
   const t = { a, chamadas: {}, duvidas: [] };
-  fichaAberta = { t, idi, mes: mes || iso(agora()).slice(0, 7) };
+  const esta = fichaAberta = { t, idi, mes: mes || iso(agora()).slice(0, 7), vista: vista || '' };
   mostrar('ficha');
   $('fichaHost').innerHTML = '<p>Carregando…</p>';
   await carregarFechados();
   try { (await getDocs(collection(db, 'alunas', a.email, 'chamadas'))).forEach((s) => { t.chamadas[s.id] = s.data(); }); } catch (e) {}
   await buscarRepos(a); await buscarConf(a);
   if (!turma.length) { try { await carregarTurma(); } catch (e) {} }
+  await Promise.all([carregarOnde(a), a.uid ? carregarGostos(a, a.uid) : 0]);
+  if (fichaAberta !== esta || $('tela-ficha').hidden) return;
   desenharFicha();
 }
 async function desenharFicha() {
@@ -996,14 +1009,16 @@ async function desenharFicha() {
   host.innerHTML =
     '<div class="ola"><p class="script">' + esc(nomeIdioma(idi)) + ' · ' + TIPOS[c.tipo] + (c.tipo === 'dupla' && c.dupla ? ' com ' + esc(c.dupla) : '') + '</p><h2>' + esc(a.nome || a.email) + '</h2>' +
     '<p>' + (hor ? 'Aula de <b>' + hor + '</b>' : 'Sem dia e horário ainda. A Clack coloca na Gestão.') + (ehAdmin && c.prof ? ' · prof. ' + esc(c.prof === ADMIN ? 'Lari' : c.profNome || nomeProf(c.prof)) : '') + '</p></div>' +
+    '<div id="caixaAula"></div>' +
     '<div class="mes"><button type="button" class="mini" data-mes="-1" aria-label="Mês anterior">‹</button><b>' + MESES[m - 1] + ' de ' + ano + '</b><button type="button" class="mini" data-mes="1" aria-label="Próximo mês">›</button></div>' +
     '<div class="card"><p class="rot">LISTA DE PRESENÇA</p><p class="conta" id="contaMes"></p><div id="datasMes"></div>' +
     '<details class="regras"><summary>Quando marcar cada um?</summary>' + (c.tipo === 'individual' ? '<p><b>Veio:</b> a aula aconteceu.</p><p><b>Avisou antes:</b> avisou com 1 hora ou mais. Tem reposição.</p><p><b>Faltou:</b> não apareceu ou avisou com menos de 1 hora. Não tem reposição.</p>' : '<p><b>Veio:</b> ela participou da aula ao vivo.</p><p><b>Não veio:</b> ela recebe a gravação. Não tem reposição.</p><p><b>Aula gravada:</b> não deu pra fazer ao vivo e você gravou a aula pra turma.</p>') + '</details></div>' +
     (c.tipo === 'individual' ? '<div class="card az" id="cardRepo"><p class="rot">REPOSIÇÃO</p><div id="propostas"></div><p id="saldoRepo"></p><div id="formRepo" hidden><div class="campo"><label for="repoDe">QUAL AULA VOCÊ VAI REPOR?</label><select id="repoDe"></select></div><p class="rot" style="margin-top:16px">ESCOLHE UM HORÁRIO LIVRE SEU</p><div id="vagas"></div><details class="regras"><summary>Outro dia ou horário, ou uma reposição que você já deu</summary><div class="form-repo" style="margin-top:10px"><div class="campo"><label for="repoData">DIA</label><input type="date" id="repoData"></div><div class="campo"><label for="repoHora">HORÁRIO</label><input type="time" id="repoHora"></div></div></details><button type="button" class="btn" id="btnRepo" style="margin-top:16px">Mandar pra ' + esc(chamar(a)) + '</button></div><p class="msg" id="msgRepo" hidden></p></div>' : '') +
     '<div class="card vi"><p class="rot">RELATÓRIO DE ' + MESES[m - 1].toUpperCase() + '</p><p>Só as professoras dela e a Clack veem.</p>' +
-    '<div class="campo"><label for="relParou">ONDE A GENTE PAROU</label><textarea id="relParou" rows="2" placeholder="Ex.: Aula 2, slide 9. Falta o diálogo."></textarea></div>' +
-    '<div class="campo"><label for="relObs">COMO ELA ESTÁ INDO</label><textarea id="relObs" rows="4" placeholder="Ex.: entende bem, mas trava na hora de falar. Adora séries."></textarea></div><small id="relStatus"></small></div>' +
+    '<div class="campo"><label for="relParou">RECADO PRA PRÓXIMA AULA</label><textarea id="relParou" rows="2" placeholder="Ex.: falta fazer o diálogo do slide 10."></textarea></div>' +
+    '<div class="campo"><label for="relObs">COMO ELA ESTÁ INDO</label><textarea id="relObs" rows="4" placeholder="Ex.: entende bem, mas trava na hora de falar."></textarea></div><small id="relStatus"></small></div>' +
     '<button type="button" class="mini extra" id="fichaLib">Liberar aulas</button><div class="liberar" id="fichaLibBox" hidden></div>';
+  caixaAula($('caixaAula'), juntas(a, idi), idi, fichaAberta.vista); fichaAberta.vista = '';
   host.querySelectorAll('[data-mes]').forEach((b) => { b.onclick = () => { const d = new Date(ano, m - 1 + Number(b.dataset.mes), 1); fichaAberta.mes = iso(d).slice(0, 7); desenharFicha(); }; });
   const contar2 = () => {
     const l = datas.map((x) => statusDe(t, idi, x));
@@ -1157,7 +1172,7 @@ function viuTutorial() { try { return localStorage.getItem('clack_tutorial_' + u
 let acessoAnterior = null; // { primeiro, dias }
 function fraseAluna(cont) {
   const n = chamar(ficha), hj = iso(agora());
-  if (acessoAnterior && acessoAnterior.primeiro) return 'Bem-vinda, ' + n + '! Que alegria ter você aqui. Deixa eu te mostrar tudo rapidinho?';
+  if (acessoAnterior && acessoAnterior.primeiro) return 'Bem-vinda, ' + n + '! Que alegria ter você aqui.' + (temGostos(ficha) || deixouPraDepois() ? ' Deixa eu te mostrar tudo rapidinho?' : '');
   if (acessoAnterior && acessoAnterior.dias >= 7) return sorteia([n + ', que saudade! Vem, a gente continua de onde você parou.', 'Que alegria te ver, ' + n + '! Tá tudo aqui, do jeitinho que você deixou.', 'Oi, ' + n + '! A semana foi corrida, né? Sem pressa, a gente recomeça devagarinho.']);
   const px = proximaAula(ficha, idiomasDe(ficha));
   if (px && px.data === hj) {
@@ -1191,99 +1206,295 @@ function fraseDona(hoje) {
   return oi + ', Lari! Hoje a Clack tem ' + n + (n === 1 ? ' aula, e é sua.' : ' aulas, e ' + (meu === n ? 'todas são suas.' : meu + (meu === 1 ? ' é sua.' : ' são suas.')));
 }
 
+// ---------- desenhos ----------
+const SV = {
+  toca: '<svg viewBox="0 0 20 20" fill="#022E4C"><path d="M3 1l16 9-16 9z"/></svg>',
+  ok: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M3 11l5 5 9-11"/></svg>',
+  cad: '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 9V6a5 5 0 0110 0v3h1v9H4V9zm2.4 0h5.2V6a2.6 2.6 0 00-5.2 0z"/></svg>',
+  dv: '<svg viewBox="0 0 24 24" fill="#022E4C"><path d="M3 4h18v13h-9l-5 4v-4H3z"/></svg>',
+  ch: '<svg viewBox="0 0 24 24" fill="none" stroke="#022E4C" stroke-width="3"><path d="M4 13l5 5L20 6"/></svg>',
+  nv: '<svg viewBox="0 0 24 24" fill="none" stroke="#56061D" stroke-width="3.4"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+  rp: '<svg viewBox="0 0 24 24" fill="none" stroke="#022E4C" stroke-width="2.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>',
+  st: '<svg viewBox="0 0 100 100"><path d="M50 4l11 33h35L68 58l11 34-29-20-29 20 11-34L4 37h35z" fill="#56061D"/></svg>',
+  dn: '<svg viewBox="0 0 24 24" fill="none" stroke="#022E4C" stroke-width="2.6"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>',
+  gente: '<svg viewBox="0 0 40 40" fill="#022E4C"><circle cx="14" cy="13" r="7"/><circle cx="28" cy="15" r="5.5"/><path d="M2 34c0-9 5-12 12-12s12 3 12 12zM28 23c6 0 10 3 10 11h-9c0-5-1-8-3-10z"/></svg>',
+  pasta: '<svg viewBox="0 0 40 40" fill="#022E4C"><path d="M3 9h13l4 5h17v20H3z"/></svg>',
+  hora: '<svg viewBox="0 0 40 40" fill="none" stroke="#022E4C" stroke-width="4"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l7 4"/></svg>',
+  livro: '<svg viewBox="0 0 40 40" fill="#022E4C"><path d="M19 9C14 5 8 5 3 7v25c5-2 11-2 16 2zM21 9c5-4 11-4 16-2v25c-5-2-11-2-16 2z"/></svg>',
+  nota: '<svg viewBox="0 0 40 40" fill="none" stroke="#022E4C" stroke-width="4"><rect x="3" y="9" width="34" height="22" rx="3"/><circle cx="20" cy="20" r="5"/></svg>',
+  astro: '<svg viewBox="0 0 40 40"><path d="M20 3l5 12h13L28 23l4 13-12-8-12 8 4-13L2 15h13z" fill="#022E4C"/></svg>',
+  amor: '<svg viewBox="0 0 40 40" fill="#56061D"><path d="M20 35C4 24 3 16 6 11c4-6 11-5 14 1 3-6 10-7 14-1 3 5 2 13-14 24z"/></svg>',
+};
+function claquete(l1, l2, l3, id) {
+  const ri = [0, 1, 2, 3, 4, 5], tam = (s, max, larg) => Math.min(max, Math.floor(larg / (s.length * 0.68)));
+  return '<svg viewBox="0 0 320 270" aria-hidden="true"><defs><clipPath id="h' + id + '"><rect x="10" y="58" width="300" height="40" rx="6"/></clipPath><clipPath id="g' + id + '"><rect x="10" y="98" width="300" height="38"/></clipPath></defs>' +
+    '<g ' + (id === 'a' ? 'class="haste"' : 'transform="rotate(-15 22 96)"') + '><rect x="10" y="58" width="300" height="40" rx="6" fill="#022E4C"/><g clip-path="url(#h' + id + ')" fill="#F8F3E8">' + ri.map((i) => '<path d="M' + (22 + i * 58) + ' 58h28l-20 40h-28z"/>').join('') + '</g></g>' +
+    '<rect x="10" y="98" width="300" height="166" rx="10" fill="#022E4C"/><g clip-path="url(#g' + id + ')" fill="#F8F3E8">' + ri.map((i) => '<path d="M' + (2 + i * 58) + ' 98h28l20 38h-28z"/>').join('') + '</g><circle cx="22" cy="97" r="7" fill="#E0BC58"/>' +
+    '<g font-family="Fraunces,Georgia,serif" font-weight="900"><text x="28" y="186" font-size="' + tam(l1, 41, 264) + '" fill="#E0BC58">' + esc(l1) + '</text><path d="M28 202H292M160 202V252" stroke="#F8F3E8" stroke-opacity=".45" stroke-width="2"/><text x="28" y="237" font-size="' + tam(l2, 22, 126) + '" fill="#F8F3E8">' + esc(l2) + '</text><text x="174" y="237" font-size="' + tam(l3, 22, 116) + '" fill="#F8F3E8">' + esc(l3) + '</text></g></svg>';
+}
+$('posterEntrar').innerHTML = '<i class="n-raios"></i>' + claquete('CLACK', 'Luz, câmera', 'ação!', 'p');
+
+// ---------- abertura: a claquete bate e a tela abre (uma vez por dia) ----------
+let fimAbertura = Promise.resolve(), pulaAbertura = null;
+function quemSou() { return ficha && !ehAdmin ? 'aluna' : ehAdmin ? 'gestao' : 'prof'; }
+function abertura(pediu) {
+  const chave = 'clack_abertura_' + usuaria.uid, hj = iso(agora());
+  if (!pediu) {
+    try { if (localStorage.getItem(chave) === hj) return; localStorage.setItem(chave, hj); } catch (e) { return; }
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  }
+  if (!document.body.animate || pulaAbertura) return;
+  const q0 = quemSou();
+  let l;
+  if (q0 === 'aluna') {
+    const libs = cadernosDa(ficha).filter((k) => estaLiberada(ficha, k)), ult = libs[libs.length - 1];
+    l = [chamar(ficha).toUpperCase(), 'Cena ' + (ult ? EBOOKS[ult].aula : 1), nomeIdioma(ult ? EBOOKS[ult].idioma : idiomasDe(ficha)[0])];
+  } else l = q0 === 'gestao' ? ['LARI', 'Produção', 'Clack'] : [chamar(fichaProf).toUpperCase(), 'Direção', fichaProf.idioma ? nomeIdioma(fichaProf.idioma) : 'Clack'];
+  const A = document.createElement('button');
+  A.type = 'button'; A.id = 'abre'; A.dataset.quem = q0; A.setAttribute('aria-label', 'Pular a abertura');
+  const meia = (c) => '<span class="meia ' + c + ' n-ceu"><i class="n-raios"></i><span class="fil"><i></i></span></span>';
+  A.innerHTML = meia('cima') + meia('baixo') + '<span class="cena">' + claquete(l[0], l[1], l[2], 'a') + '</span><span class="marca"><b>CLACK</b><span>SCHOOL</span></span><span class="clarao"></span><span class="pular">Toque pra pular</span>';
+  document.body.appendChild(A);
+  fimAbertura = new Promise((pronto) => {
+    let vivo = true;
+    const fim = () => { if (!vivo) return; vivo = false; pulaAbertura = null; A.remove(); pronto(); };
+    pulaAbertura = fim; A.onclick = fim;
+    const q = (s) => A.querySelector(s), an = (el, k, o) => el.animate(k, Object.assign({ fill: 'both', easing: 'ease-out' }, o)), dorme = (ms) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      A.querySelectorAll('.n-raios').forEach((r) => an(r, [{ transform: 'rotate(0)' }, { transform: 'rotate(24deg)' }], { duration: 4000, easing: 'linear' }));
+      A.querySelectorAll('.fil i').forEach((r, i) => an(r, [{ transform: 'translateX(0)' }, { transform: 'translateX(' + (i ? -46 : 46) + 'px)' }], { duration: 500, iterations: 9, easing: 'linear' }));
+      an(q('.haste'), [{ transform: 'rotate(-26deg)' }, { transform: 'rotate(-26deg)' }], { duration: 1 });
+      an(q('.cena'), [{ transform: 'translateY(-110%) rotate(-14deg)' }, { transform: 'translateY(3%) rotate(3deg)', offset: 0.75 }, { transform: 'none' }], { duration: 650 });
+      await dorme(1250); if (!vivo) return;
+      an(q('.haste'), [{ transform: 'rotate(-26deg)' }, { transform: 'rotate(-34deg)', offset: 0.55 }, { transform: 'rotate(0)' }], { duration: 330, easing: 'ease-in' });
+      await dorme(320); if (!vivo) return;
+      an(q('.clarao'), [{ opacity: 0.9 }, { opacity: 0 }], { duration: 300 });
+      an(q('.cena'), [{ transform: 'none', opacity: 1 }, { transform: 'scale(1.06) rotate(-2deg)', opacity: 1, offset: 0.25 }, { transform: 'none', opacity: 1, offset: 0.6 }, { transform: 'scale(.7)', opacity: 0 }], { duration: 620 });
+      await dorme(430); if (!vivo) return;
+      an(q('.marca'), [{ opacity: 0, transform: 'scale(.4) rotate(-8deg)' }, { opacity: 1, transform: 'scale(1.12) rotate(2deg)', offset: 0.65 }, { opacity: 1, transform: 'none' }], { duration: 420 });
+      await dorme(1050); if (!vivo) return;
+      q('.pular').hidden = true;
+      an(q('.marca'), [{ opacity: 1 }, { opacity: 0, transform: 'scale(1.25)' }], { duration: 260 });
+      an(q('.cima'), [{ transform: 'none' }, { transform: 'translateY(-30%) rotate(-32deg)', offset: 0.75 }, { transform: 'translateY(-130%) rotate(-38deg)' }], { duration: 720, easing: 'ease-in' });
+      an(q('.baixo'), [{ transform: 'none' }, { transform: 'translateY(125%)' }], { duration: 640, easing: 'ease-in' });
+      await dorme(740); fim();
+    })().catch(fim);
+  });
+}
+
+// ---------- capa: a frase, com o final marcado ----------
+function porFrase(s) {
+  let c = -1;
+  for (let i = 1; i < s.length - 6; i++) if (/[.!?:]/.test(s[i]) && s[i + 1] === ' ' && !/prof\.$/.test(s.slice(0, i + 1))) c = i + 1;
+  if (c < 0) { const m = s.lastIndexOf(', '); if (m > 8) c = m + 1; }
+  const a = c < 0 ? s : s.slice(0, c), b = c < 0 ? '' : s.slice(c + 1);
+  const h = esc(a) + (b ? ' <mark' + (b.length < 19 ? ' class="cur"' : '') + '>' + esc(b) + '</mark>' : '');
+  if ($('frase').innerHTML !== h) $('frase').innerHTML = h;
+}
+$('btnEu').onclick = () => { const m = $('menuEu'); m.hidden = !m.hidden; $('btnEu').setAttribute('aria-expanded', !m.hidden); };
+document.addEventListener('click', (e) => { if (!e.target.closest('#menuEu,#btnEu')) { $('menuEu').hidden = true; $('btnEu').setAttribute('aria-expanded', false); } });
+
 // ---------- páginas iniciais ----------
-function bloco(titulo, id) { const s = document.createElement('section'); s.className = 'inicio-bloco'; if (id) s.id = id; s.innerHTML = titulo ? '<h3>' + titulo + '</h3>' : ''; $('casa').appendChild(s); return s; }
+let verMat = false; // false = página inicial; true = pastas de aulas e materiais
+function irMat(sim) {
+  verMat = sim;
+  $('tela-inicio').classList.toggle('mat', sim);
+  $('casa').hidden = sim; $('secMat').hidden = !sim; $('peInicio').hidden = sim;
+}
+function abrirMateriais() {
+  irMat(true); pasta = [];
+  if (ficha && !ehAdmin) { const l = idiomasDe(ficha); pastaAluna = l.length === 1 ? [l[0]] : []; desenharPastasAluna(); } else desenharPastas();
+  window.scrollTo(0, 0);
+}
+function irInicio() { pasta = []; pastaAluna = []; irMat(false); abrirInicio(); }
+function trilhaInicio(trilha) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '← Início'; b.onclick = irInicio; trilha.appendChild(b); trilha.appendChild(document.createTextNode(' › ')); }
+let colA = null, colB = null, colF = null;
+function montaCasa() {
+  $('casa').innerHTML = '<div class="n-cols"><div class="n-col" id="colA"></div><div class="n-col" id="colB"></div></div><div id="colF"></div>';
+  colA = $('colA'); colB = $('colB'); colF = $('colF');
+}
+function sec(onde, titulo, id) { const s = document.createElement('section'); if (id) s.id = id; if (titulo) s.innerHTML = '<h2>' + titulo + '</h2>'; onde.appendChild(s); return s; }
+// linha com bolinha colorida; "abre" pode ser uma ação ou um conteúdo que aparece embaixo
+function coisa(onde, cor, ic, txt, acao, dentro) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'n-co';
+  b.innerHTML = '<i style="background:' + cor + '">' + SV[ic] + '</i><span>' + txt + '</span><b class="set" aria-hidden="true">›</b>';
+  onde.appendChild(b);
+  if (dentro) {
+    const d = document.createElement('div'); d.className = 'n-exp'; d.hidden = true; onde.appendChild(d);
+    b.setAttribute('aria-expanded', 'false');
+    b.onclick = () => { d.hidden = !d.hidden; b.setAttribute('aria-expanded', !d.hidden); if (!d.hidden && !d.firstChild) dentro(d); };
+  } else b.onclick = acao;
+  return b;
+}
+function atalhos(titulo, lista) {
+  const s = sec(colF, titulo), g = document.createElement('div'); g.className = 'n-dois' + (lista.length > 2 ? ' q4' : ''); s.appendChild(g);
+  lista.forEach(([cor, ic, txt, id, acao]) => { const b = document.createElement('button'); b.type = 'button'; b.style.background = cor; b.id = id; b.innerHTML = SV[ic] + txt; b.onclick = acao; g.appendChild(b); });
+}
+function telaSolta(titulo, texto) {
+  voltaFicha = 'inicio'; fichaAberta = null; mostrar('ficha');
+  $('fichaHost').innerHTML = '<div class="ola"><h2>' + titulo + '</h2><p>' + texto + '</p></div><div id="soltaBox"></div>';
+  return $('soltaBox');
+}
+
+// uma aula de hoje (ou a próxima): onde parou, confirmação, slides, personalizar e chamada
+function blocoAula(x, destaque) {
+  const hj = iso(agora()), el = document.createElement('div'), grupo = x.itens.map((i) => i.t.a);
+  const passou = jaPassou(x.data, x.hora), nomes = grupo.length > 1 ? grupo.map(chamar) : [grupo[0].nome || grupo[0].email];
+  const nome = nomes.length > 1 ? nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1] : nomes[0];
+  const conf = x.itens.map((i) => confDe(i.t.a, x.idioma, x.data, x.hora)), n = grupo.length, vou = conf.filter((c) => c && c.resp === 'vou').length, nao = conf.filter((c) => c && c.resp === 'nao').length;
+  const et = nao && n === 1 ? ['n', 'Não vem · avisou ' + tempoBR(antecedencia(conf[0]))] : nao ? ['n', plural(nao, 'avisou que não vem', 'avisaram que não vêm')] : vou === n ? ['', n > 1 ? 'Vão estar lá' : 'Vai estar lá'] : passou ? null : vou ? ['e', vou + ' de ' + n + ' confirmaram'] : ['e', n > 1 ? 'Ainda não confirmaram' : 'Ainda não confirmou'];
+  el.className = 'n-bl' + (destaque ? ' ja' : '');
+  el.innerHTML = '<button type="button" class="n-au"><span class="h">' + horaBR(x.hora) + '</span><span><b>' + esc(nome) + '</b><span>' + (x.tipo === 'individual' ? '' : TIPOS[x.tipo] + ' · ') + (ehAdmin || !fichaProf || !fichaProf.idioma ? nomeIdioma(x.idioma) + ' · ' : '') + (x.itens[0].aula.tipo === 'reposicao' ? 'reposição · ' : '') + esc(frasePonto(grupo[0], x.idioma, x.data === hj)) + '</span>' + (et ? '<span class="n-et ' + et[0] + '">' + et[1] + '</span>' : '') + (horaAqui(x.hora) ? '<span>' + horaAqui(x.hora) + '</span>' : '') + '</span></button>';
+  el.querySelector('.n-au').onclick = () => abrirAula(grupo, x.idioma);
+  const minha = !ehAdmin || x.prof === ADMIN;
+  if (destaque) {
+    const p = pontoDe(grupo[0], x.idioma), b = document.createElement('div'); b.className = 'n-bs';
+    b.innerHTML = (p.id && EBOOKS[p.id].slides ? '<a class="n-btn v" target="_blank" rel="noopener" href="' + linkSlides(p) + '">Abrir os slides</a>' : '') + (p.id ? '<button type="button" class="n-btn" data-per>Personalizar</button>' : '');
+    if (p.id) b.querySelector('[data-per]').onclick = () => abrirAula(grupo, x.idioma, 'texto');
+    if (b.children.length) el.appendChild(b);
+  }
+  if (passou) {
+    const c = document.createElement('div'); c.className = 'n-cham'; el.appendChild(c);
+    const refaz = [];
+    x.itens.forEach(({ t, aula }) => {
+      const d = document.createElement('div'); if (n > 1) d.innerHTML = '<b>' + esc(chamar(t.a)) + '</b>';
+      const on = document.createElement('div'); d.appendChild(on); c.appendChild(d);
+      const pinta = () => botoesChamada(on, t, x.idioma, aula, async () => {
+        if (x.tipo === 'individual' || statusDe(t, x.idioma, aula) !== 'gravada') return;
+        for (const o of x.itens) if (o.t !== t && statusDe(o.t, x.idioma, o.aula) !== 'gravada') await salvarChamada(o.t, x.idioma, o.aula, { s: 'gravada' }).catch(() => {});
+        refaz.forEach((f) => f());
+      });
+      refaz.push(pinta); pinta();
+    });
+    if (minha && x.data === hj && pontoDe(grupo[0], x.idioma).id) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'n-btn l'; b.textContent = ((grupo[0].onde || {})[x.idioma] || {}).em === hj ? 'Mudar onde paramos' : 'Marcar onde paramos';
+      b.onclick = () => abrirAula(grupo, x.idioma, 'marcar'); c.appendChild(b);
+    }
+  }
+  return el;
+}
+function cartaoDia(onde, titulo, lado, aulas) {
+  const d = document.createElement('div'); d.className = 'n-dia'; d.innerHTML = '<div class="cab"><span>' + titulo + '</span><small>' + lado + '</small></div>';
+  const h = horaAgora(60), hj = iso(agora());
+  const prox = aulas.find((x) => (x.data > hj || x.hora >= h) && !x.itens.every((i) => (confDe(i.t.a, x.idioma, x.data, x.hora) || {}).resp === 'nao'));
+  aulas.forEach((x) => d.appendChild(blocoAula(x, x === prox)));
+  onde.appendChild(d);
+}
+
 async function casaEquipe(quieto) {
   const casa = $('casa');
-  if (!quieto) { $('frase').textContent = 'Oi, ' + (ehAdmin ? 'Lari' : chamar(fichaProf)) + '!'; casa.innerHTML = '<p>Carregando as aulas…</p>'; }
+  if (!quieto) { porFrase('Oi, ' + (ehAdmin ? 'Lari' : chamar(fichaProf)) + '!'); casa.innerHTML = '<p class="n-vazio">Carregando as aulas…</p>'; }
   if (ehAdmin) { painel = 'admin'; await carregarProfs(); }
-  try { await carregarTurma(); } catch (e) { casa.innerHTML = '<p class="msg erro">Não deu pra carregar as aulas. Confere a internet e atualiza a página.</p>'; return; }
-  const hj = iso(agora()), hoje = aulasDoDia(hj), pend = pendentes();
-  $('frase').textContent = ehAdmin ? fraseDona(valem(hoje)) : fraseProf(valem(hoje), pend);
-  casa.innerHTML = '';
-  const duv = []; turma.forEach((t) => t.duvidas.forEach((d) => duv.push([t, d])));
+  try { await carregarTurma(quieto); } catch (e) { casa.innerHTML = '<p class="msg erro">Não deu pra carregar as aulas. Confere a internet e atualiza a página.</p>'; return; }
+  if (verMat || !usuaria) return;
+  const hj = iso(agora()), hoje = aulasDoDia(hj), pend = pendentes(), minhas = ehAdmin ? hoje.filter((x) => x.prof === ADMIN) : hoje;
+  porFrase(ehAdmin ? fraseDona(valem(hoje)) : fraseProf(valem(hoje), pend));
+  montaCasa();
+  const pre = document.createElement('section'); pre.id = 'blocoPrec'; let n = 0;
+  const co = (...a) => { n++; return coisa(pre, ...a); };
+
+  // o que só a dona vê
   if (ehAdmin) {
-    const itens = [];
-    turma.forEach(({ a }) => idiomasDe(a).forEach((i) => {
-      const c = cursoDe(a, i);
-      if (!c.prof) itens.push([esc(a.nome || a.email) + ' está sem professora de ' + nomeIdioma(i), () => abrirPainel('admin')]);
-      else if (!(c.horarios || []).some((h) => h.hora)) itens.push([esc(a.nome || a.email) + ' está sem dia e horário de ' + nomeIdioma(i), () => abrirPainel('admin')]);
-    }));
-    const outras = pend.filter((x) => x.prof !== ADMIN && x.data < hj).length;
-    if (outras) itens.push([outras + (outras === 1 ? ' chamada de professora ficou sem fazer' : ' chamadas de professoras ficaram sem fazer'), () => $('blocoPend') && $('blocoPend').scrollIntoView()]);
+    const v = valem(hoje), nums = document.createElement('div'); nums.className = 'n-nums'; nums.id = 'nums';
+    let volta = ''; if (semAula(hj)) for (let k = 1; k < 90 && !volta; k++) { const d = somaDias(hj, k), s = deIso(d).getDay(); if (!semAula(d) && s && s < 6) volta = Number(d.slice(8)) + '/' + Number(d.slice(5, 7)); }
+    nums.innerHTML = [[v.length, v.length === 1 ? 'aula hoje' : 'aulas hoje'], volta ? [volta, 'a Clack volta'] : [v.filter((x) => x.prof === ADMIN).length, v.filter((x) => x.prof === ADMIN).length === 1 ? 'é sua' : 'são suas'], [turma.length, turma.length === 1 ? 'aluna na Clack' : 'alunas na Clack']].map(([a, b]) => '<div><b>' + a + '</b><span>' + b + '</span></div>').join('');
+    colA.appendChild(nums);
     const d1 = deIso(hj), ant = iso(new Date(d1.getFullYear(), d1.getMonth() - 1, 1)).slice(0, 7);
     if (d1.getDate() <= 10) {
       const falta = new Set(); turma.forEach((t) => Object.values(t.chamadas).forEach((x) => { if (x.s && x.prof !== ADMIN && x.data.startsWith(ant) && !fechados[ant + '_' + x.prof]) falta.add(x.prof); }));
-      if (falta.size) itens.unshift(['O mês de ' + MESES[d1.getMonth() ? d1.getMonth() - 1 : 11] + ' fechou! Vem conferir os pagamentos', () => { mesPag = ant; abrirPainel('admin'); trocarAba('pag'); }]);
+      if (falta.size) co('#E0BC58', 'dn', 'O mês de ' + MESES[d1.getMonth() ? d1.getMonth() - 1 : 11] + ' fechou! Vem conferir os pagamentos', () => { mesPag = ant; abrirPainel('admin'); trocarAba('pag'); });
     }
-    if (duv.length) itens.push([duv.length + (duv.length === 1 ? ' dúvida de aluna esperando resposta' : ' dúvidas de alunas esperando resposta'), () => $('blocoDuv').scrollIntoView()]);
-    const novas = turma.filter(({ a }) => a.primeiroAcesso && a.primeiroAcesso >= somaDias(hj, -2));
-    if (novas.length) bloco('').insertAdjacentHTML('beforeend', novas.map(({ a }) => '<p class="novidade">🎬 Tem aluna nova na Clack! A ' + esc(chamar(a)) + ' acabou de entrar.</p>').join(''));
-    if (itens.length) {
-      const s = bloco('Lari, ' + itens.length + (itens.length === 1 ? ' coisinha precisa' : ' coisinhas precisam') + ' de você hoje', 'blocoCoisas');
-      itens.forEach(([txt, ir]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'coisa'; b.innerHTML = txt + ' <span aria-hidden="true">›</span>'; b.onclick = ir; s.appendChild(b); });
-    }
+    turma.filter(({ a }) => a.primeiroAcesso && a.primeiroAcesso >= somaDias(hj, -2)).forEach(({ a }) => co('#F2DADF', 'st', 'A ' + esc(chamar(a)) + ' acabou de entrar na Clack' + (temGostos(a) ? ' e já respondeu a ficha' : ''), () => abrirFicha(a, idiomasDe(a)[0])));
+    turma.forEach(({ a }) => idiomasDe(a).forEach((i) => {
+      const c = cursoDe(a, i);
+      if (!c.prof) co('#BFD3DF', 'gente', esc(a.nome || a.email) + ' está sem professora de ' + nomeIdioma(i), () => abrirPainel('admin'));
+      else if (!(c.horarios || []).some((h) => h.hora)) co('#BFD3DF', 'rp', esc(a.nome || a.email) + ' está sem dia e horário de ' + nomeIdioma(i), () => abrirPainel('admin'));
+    }));
   }
+  // avisos de quem não vem
   const avisos = [];
   turma.forEach((t) => Object.values(t.a.conf || {}).forEach((c) => { if (c.resp === 'nao' && idiomasMeus(t.a).includes(c.idioma) && !jaPassou(c.data, c.hora) && (!ehAdmin || cursoDe(t.a, c.idioma).prof === ADMIN || c.data === hj)) avisos.push([t, c]); }));
-  if (avisos.length) {
-    const s = bloco('Avisos das alunas <span class="bolinha">' + avisos.length + '</span>', 'blocoAvisos');
-    avisos.sort((x, y) => (x[1].data + x[1].hora).localeCompare(y[1].data + y[1].hora)).forEach(([t, c]) => {
-      const cu = cursoDe(t.a, c.idioma), ind = cu.tipo === 'individual', b = document.createElement('button'); b.type = 'button'; b.className = 'coisa aviso';
-      b.innerHTML = '<span>' + esc(t.a.nome || t.a.email) + ' não vai conseguir vir ' + (c.data === hj ? 'hoje' : quando(c.data)) + ', ' + asHoras(c.hora) + '.' + (c.recado ? ' “' + esc(c.recado) + '”' : '') + '<small>' + nomeIdioma(c.idioma) + ' · ' + TIPOS[cu.tipo] + (ehAdmin ? ' · prof. ' + esc(cu.profNome) : '') + ' · avisou ' + tempoBR(antecedencia(c)) + ' · ' + (ind ? (antecedencia(c) >= 60 ? 'tem reposição' : 'sem reposição') : 'recebe a gravação') + '</small></span><span aria-hidden="true">›</span>';
-      b.onclick = () => abrirFicha(t.a, c.idioma); s.appendChild(b);
-    });
-  }
-  const sd = bloco((ehAdmin ? 'Aulas da Clack hoje' : 'Suas aulas de hoje') + ' <small>' + dataCurta(hj) + '</small>', 'blocoHoje');
-  if (hoje.length) hoje.forEach((x) => sd.appendChild(cardAula(x)));
-  else sd.insertAdjacentHTML('beforeend', '<p>' + (semAula(hj) ? 'A escola não tem aula hoje (' + semAula(hj) + ').' : 'Nenhuma aula hoje.') + '</p>');
-  const antes = pend.filter((x) => x.data < hj);
-  if (antes.length) { const s = bloco('Chamadas que faltam <small>' + antes.length + '</small>', 'blocoPend'); antes.forEach((x) => s.appendChild(cardAula(x, true))); }
-  const rep = [];
+  const comRepo = new Set();
+  avisos.sort((x, y) => (x[1].data + x[1].hora).localeCompare(y[1].data + y[1].hora)).forEach(([t, c]) => {
+    const cu = cursoDe(t.a, c.idioma), ind = cu.tipo === 'individual', tem = ind && antecedencia(c) >= 60, rp = repoDe(t.a, c.idioma, c.data, c.hora), meu = !ehAdmin || cu.prof === ADMIN;
+    if (tem && meu && rp) return; // já tem reposição: aparece logo abaixo
+    if (tem && meu) comRepo.add(t.a.email + idAula(c.idioma, c.data, c.hora));
+    co('#F2DADF', 'nv', esc(t.a.nome || t.a.email) + ' não vai conseguir vir ' + (c.data === hj ? 'hoje' : quando(c.data)) + ', ' + asHoras(c.hora) + '.' + (tem && !rp && meu ? ' Escolha um horário pra repor.' : '') + (c.recado ? '<small>“' + esc(c.recado) + '”</small>' : '') + '<small>' + nomeIdioma(c.idioma) + (ehAdmin && cu.prof !== ADMIN ? ' · prof. ' + esc(cu.profNome) : '') + ' · avisou ' + tempoBR(antecedencia(c)) + ' · ' + (!ind ? 'recebe a gravação' : tem ? 'tem reposição' : 'sem reposição') + '</small>',
+      async () => { await abrirFicha(t.a, c.idioma); if (tem && $('cardRepo')) $('cardRepo').scrollIntoView({ block: 'center' }); });
+  });
+  // dúvidas
+  const duv = []; turma.forEach((t) => t.duvidas.forEach((d) => duv.push([t, d])));
+  duv.sort((x, y) => x[1].em.localeCompare(y[1].em)).forEach(([t, d]) => co('#E0BC58', 'dv', 'A ' + esc(chamar(t.a)) + ' tem uma dúvida no ' + esc(d.ex.replace('ex', 'exercício ')) + ' da Aula ' + ((EBOOKS[d.ebook] || {}).aula || '') + (ehAdmin && cursoDe(t.a, d.idioma).prof !== ADMIN ? '<small>aluna da prof. ' + esc(cursoDe(t.a, d.idioma).profNome) + '</small>' : ''), null, (x) => x.appendChild(cardDuvida(t, d, () => casaEquipe(true)))));
+  // reposições
   turma.forEach((t) => idiomasMeus(t.a).forEach((i) => {
-    const c = cursoDe(t.a, i), n = esc(t.a.nome || t.a.email); if (c.tipo !== 'individual' || (ehAdmin && c.prof !== ADMIN)) return;
-    const rs = (t.a.reposicoes || []).filter((r) => r.idioma === i);
+    const c = cursoDe(t.a, i), nm = esc(t.a.nome || t.a.email); if (c.tipo !== 'individual' || (ehAdmin && c.prof !== ADMIN)) return;
+    const rs = (t.a.reposicoes || []).filter((r) => r.idioma === i), ir = async () => { await abrirFicha(t.a, i); if ($('cardRepo')) $('cardRepo').scrollIntoView({ block: 'center' }); };
     aRepor(t, i).forEach((x) => {
       const nao = rs.filter((r) => r.estado === 'nao' && r.de === x.data && r.deHora === x.hora).pop();
-      rep.push([t, i, nao ? n + ' não consegue ' + quandoRepo(nao) + (nao.recado ? ': “' + esc(nao.recado) + '”' : '') : n + ' avisou que não vinha em ' + dataCurta(x.data), '<span class="etq repo">' + (nao ? 'Escolher outro horário' : 'Escolher horário') + '</span>']);
+      if (!nao && comRepo.has(t.a.email + idAula(i, x.data, x.hora))) return;
+      co('#F2DADF', 'rp', nao ? nm + ' não consegue ' + quandoRepo(nao) + '. Escolha outro horário.' + (nao.recado ? '<small>“' + esc(nao.recado) + '”</small>' : '') : 'Falta escolher a reposição de ' + nm + '<small>da aula de ' + dataCurta(x.data) + '</small>', ir);
     });
-    rs.filter((r) => r.estado === 'esperando').forEach((r) => rep.push([t, i, n + ': ' + quandoRepo(r), '<span class="etq">' + (jaPassou(r.data, r.hora) ? 'Não respondeu' : 'Esperando resposta') + '</span>']));
-    rs.filter((r) => r.estado === 'sim' && !jaPassou(r.data, r.hora)).forEach((r) => rep.push([t, i, n + ' vai fazer a reposição ' + quandoRepo(r), '<span class="etq sim">Combinado ✓</span>']));
+    rs.filter((r) => r.estado === 'esperando').forEach((r) => co('#BFD3DF', 'rp', (jaPassou(r.data, r.hora) ? nm + ' não respondeu a reposição' : 'Esperando ' + nm + ' responder a reposição') + '<small>' + quandoRepo(r) + '</small>', ir));
+    rs.filter((r) => r.estado === 'sim' && r.data > hj).forEach((r) => co('#D5EBDD', 'ch', 'Reposição combinada com ' + nm + '<small>' + quandoRepo(r) + '</small>', ir));
   }));
-  if (rep.length) {
-    const s = bloco('Reposições', 'blocoRepo');
-    rep.forEach(([t, i, txt, et]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'coisa'; b.innerHTML = '<span>' + txt + '</span>' + et; b.onclick = async () => { await abrirFicha(t.a, i); if ($('cardRepo')) $('cardRepo').scrollIntoView({ block: 'center' }); }; s.appendChild(b); });
-  }
-  const desenhaDuv = () => {
-    const velho = $('blocoDuv'); const l = []; turma.forEach((t) => t.duvidas.forEach((d) => l.push([t, d])));
-    const s = velho || bloco('', 'blocoDuv');
-    s.innerHTML = '<h3>Dúvidas das alunas' + (l.length ? ' <span class="bolinha">' + l.length + '</span>' : '') + '</h3>';
-    if (!l.length) s.insertAdjacentHTML('beforeend', '<p>Nenhuma dúvida esperando você.</p>');
-    l.sort((x, y) => x[1].em.localeCompare(y[1].em)).forEach(([t, d]) => s.appendChild(cardDuvida(t, d, desenhaDuv)));
-    const tot = l.length + avisos.length; document.title = (tot ? '(' + tot + ') ' : '') + TITULO;
+  // chamadas de outros dias
+  const antes = pend.filter((x) => x.data < hj), minhasP = ehAdmin ? antes.filter((x) => x.prof === ADMIN) : antes, outrasP = ehAdmin ? antes.filter((x) => x.prof !== ADMIN) : [];
+  const nomesCh = (x) => nomesDe(x).replace(/^o /, 'do ').replace(/(^|, | e )a /g, '$1da ');
+  minhasP.forEach((x) => co('#BFD3DF', 'ch', 'Ficou faltando a chamada ' + esc(nomesCh(x)) + ', de ' + dataCurta(x.data), null, (d) => d.appendChild(cardAula(x, true))));
+  if (outrasP.length) co('#BFD3DF', 'ch', plural(outrasP.length, 'chamada de professora ficou sem fazer', 'chamadas de professoras ficaram sem fazer'), null, (d) => outrasP.forEach((x) => d.appendChild(cardAula(x, true))));
+
+  const poeDia = (onde) => {
+    if (minhas.length) cartaoDia(onde, ehAdmin ? 'Suas aulas de hoje' : 'Aulas de hoje', plural(minhas.length, 'aula', 'aulas'), minhas);
+    else {
+      let px = null;
+      for (let k = 1; k < 60 && !px; k++) { const l = aulasDoDia(somaDias(hj, k)).filter((x) => !ehAdmin || x.prof === ADMIN); if (l.length) px = l; }
+      if (px) cartaoDia(onde, ehAdmin ? 'Suas próximas aulas' : px.length > 1 ? 'Suas próximas aulas' : 'Sua próxima aula', quando(px[0].data), px);
+      else if (!ehAdmin) onde.insertAdjacentHTML('beforeend', '<p class="n-vazio">Nenhuma aula marcada por enquanto. Quando a Clack colocar uma aluna com você, ela aparece aqui.</p>');
+    }
   };
-  desenhaDuv();
-  const sl = bloco('', 'blocoLivres');
-  sl.innerHTML = '<details class="card regras"><summary>Seus horários livres</summary><p>É daqui que saem as opções de reposição. O que tem aluna já fica marcado sozinho.</p><div class="ed"></div></details>';
-  editorLivres(sl.querySelector('.ed'), ehAdmin ? ADMIN : meuEmail());
-  if (!viuTutorial()) abrirTutorial(ehAdmin ? 'dona' : 'prof', true);
+  if (n) pre.insertAdjacentHTML('afterbegin', '<h2>' + (ehAdmin ? plural(n, 'coisinha precisa', 'coisinhas precisam') + ' de você' : 'Precisam de você') + '</h2>');
+  else pre.innerHTML = '<h2>Tudo em dia</h2><p>' + (ehAdmin ? 'Nenhuma coisinha precisando de você hoje.' : 'Nenhuma dúvida, chamada ou reposição esperando você.') + '</p>';
+  if (ehAdmin) {
+    colA.appendChild(pre);
+    const s = document.createElement('section'); s.id = 'blocoHoje'; poeDia(s); if (s.firstChild) colB.appendChild(s);
+    const outras = {}; hoje.filter((x) => x.prof !== ADMIN).forEach((x) => { (outras[x.prof || ''] = outras[x.prof || ''] || []).push(x); });
+    if (Object.keys(outras).length) {
+      const o = sec(colB, 'As outras aulas da Clack', 'blocoOutras'), d = document.createElement('div'); d.className = 'n-dia'; o.appendChild(d);
+      Object.values(outras).sort((a, b) => a[0].hora.localeCompare(b[0].hora)).forEach((l) => {
+        const b = document.createElement('div'); b.className = 'n-bl';
+        b.innerHTML = '<button type="button" class="n-au" aria-expanded="false"><span class="h">' + horaBR(l[0].hora) + '</span><span><b>' + (l[0].prof ? 'Prof. ' + esc(l[0].profNome || nomeProf(l[0].prof)) : 'Sem professora') + '</b><span>' + nomeIdioma(l[0].idioma) + ': ' + esc(l.map((x) => x.tipo === 'grupo' ? 'grupo' : x.itens.map((i) => chamar(i.t.a)).join(' e ')).join(', ')) + '</span><span class="n-et e">' + plural(l.length, 'aula', 'aulas') + '</span></span></button><div class="n-exp" hidden style="margin-top:12px"></div>';
+        const e = b.querySelector('.n-exp'), k = b.firstChild;
+        k.onclick = () => { e.hidden = !e.hidden; k.setAttribute('aria-expanded', !e.hidden); if (!e.firstChild) l.forEach((x) => e.appendChild(cardAula(x))); };
+        d.appendChild(b);
+      });
+    }
+    atalhos('Bastidores', [['#669BBC', 'gente', 'Alunas', 'atAlunas', () => abrirPainel('admin')], ['#F2DADF', 'astro', 'Professoras', 'atProfs', () => { abrirPainel('admin'); trocarAba('profs'); }], ['#E0BC58', 'nota', 'Pagamentos', 'atPag', () => { abrirPainel('admin'); trocarAba('pag'); }], ['#BFD3DF', 'pasta', 'Todo o material', 'atMat', abrirMateriais]]);
+  } else {
+    const s = document.createElement('section'); s.id = 'blocoHoje'; colA.appendChild(s); poeDia(s);
+    colB.appendChild(pre);
+    atalhos('Seu camarim', [['#669BBC', 'gente', 'Minhas alunas', 'atAlunas', () => abrirPainel('prof')], ['#F2DADF', 'pasta', 'Slides e material extra', 'atMat', abrirMateriais], ['#E0BC58', 'hora', 'Meus horários livres', 'atLivres', () => editorLivres(telaSolta('Meus horários livres', 'É daqui que saem as opções de reposição. O que tem aluna já fica marcado sozinho.'), meuEmail())], ['#BFD3DF', 'livro', 'Guia da professora', 'atGuia', () => abrirSlides('extras/guia.html')]]);
+  }
+  const tot = duv.length + avisos.length; document.title = (tot ? '(' + tot + ') ' : '') + TITULO;
+  if (!viuTutorial()) fimAbertura.then(() => { if (!$('tela-inicio').hidden && !verMat) abrirTutorial(ehAdmin ? 'dona' : 'prof', true); });
 }
+
 const TITULO = document.title;
 // com a página aberta, a frase e a próxima aula acompanham o relógio
 setInterval(() => {
-  if (!usuaria || document.hidden || $('tela-inicio').hidden || document.querySelector('.tutorial')) return;
-  if (ficha && !ehAdmin) { if (!document.activeElement.matches('textarea')) casaAluna(); }
-  else if (turma.length) { const h = valem(aulasDoDia(iso(agora()))); $('frase').textContent = ehAdmin ? fraseDona(h) : fraseProf(h, pendentes()); }
+  if (!usuaria || document.hidden || $('tela-inicio').hidden || verMat || document.querySelector('.tutorial,#abre')) return;
+  if (ficha && !ehAdmin) { if (!document.activeElement.matches('textarea') && !document.querySelector('#casa .recusa:not([hidden]),#casa .confirma textarea')) casaAluna(); }
+  else if (turma.length) { const h = valem(aulasDoDia(iso(agora()))); porFrase(ehAdmin ? fraseDona(h) : fraseProf(h, pendentes())); }
 }, 60000);
 // a página da professora busca novidades sozinha (avisos, dúvidas, respostas)
 setInterval(() => {
-  if (!usuaria || ficha || !(ehAdmin || ehProf) || document.hidden || $('tela-inicio').hidden || document.querySelector('.tutorial, #casa details[open]') || document.activeElement.matches('textarea,input,select') || [...document.querySelectorAll('#casa textarea')].some((x) => x.value)) return;
+  if (!usuaria || ficha || !(ehAdmin || ehProf) || document.hidden || $('tela-inicio').hidden || verMat || document.querySelector('.tutorial, #abre, .n-exp:not([hidden]), #casa details[open]') || document.activeElement.matches('textarea,input,select') || [...document.querySelectorAll('#casa textarea')].some((x) => x.value)) return;
   casaEquipe(true);
 }, 120000);
 // o prazo da reposição vira sozinho na tela da aluna
 setInterval(() => {
-  if (!usuaria || !ficha || document.hidden || $('tela-inicio').hidden || pastaAluna.length) return;
-  document.querySelectorAll('.ingresso .prazo').forEach((p) => { if (p.parentNode.prazo) { const n = p.parentNode.prazo(); if (n !== p.outerHTML) p.outerHTML = n; } });
+  if (!usuaria || !ficha || document.hidden || $('tela-inicio').hidden || verMat) return;
+  document.querySelectorAll('.n-cor .prazo').forEach((p) => { if (p.parentNode.prazo) { const n = p.parentNode.prazo(); if (n !== p.outerHTML) p.outerHTML = n; } });
 }, 30000);
 async function confirmar(x, resp, recado, el) {
   el.querySelectorAll('button').forEach((b) => { b.disabled = true; });
@@ -1307,57 +1518,302 @@ function prazoRepo(x, c) {
 }
 async function casaAluna() {
   const casa = $('casa');
-  if (pastaAluna.length) { casa.innerHTML = ''; return; }
+  if (verMat) return;
   const eu = { email: meuEmail() }; await buscarRepos(eu); await buscarConf(eu); if (!ficha) return; ficha.reposicoes = eu.reposicoes; ficha.conf = eu.conf;
+  if (ficha.gostos === undefined) await carregarGostos(ficha, usuaria.uid);
   const abertas = cadernosDa(ficha).filter((k) => estaLiberada(ficha, k));
-  const st = await Promise.all(abertas.map(async (id) => ({ id, pct: Math.round((contar(await carregarCaderno(id)) / EBOOKS[id].total) * 100) })));
-  if (pastaAluna.length || $('tela-inicio').hidden) return;
+  const st = await Promise.all(abertas.map(async (id) => ({ id, pct: Math.min(100, Math.round((contar(await carregarCaderno(id)) / EBOOKS[id].total) * 100)) })));
+  if (!ficha || verMat || $('tela-inicio').hidden) return;
   const cont = st.find((x) => x.pct > 0 && x.pct < 100) || st.find((x) => x.pct === 0);
-  $('frase').textContent = fraseAluna(cont);
-  casa.innerHTML = '';
-  const px = proximaAula(ficha, idiomasDe(ficha));
+  porFrase(fraseAluna(cont));
+  montaCasa();
+  const responder = !temGostos(ficha), depois = responder && deixouPraDepois();
+  if (responder && !depois) {
+    const s = document.createElement('section'); s.className = 'n-pri'; s.id = 'cartaoGostos';
+    s.innerHTML = '<h2>Primeiro, me conta do que você gosta</h2><p>São ' + perguntasGostos().length + ' perguntas rapidinhas. A sua professora usa as respostas nos exemplos das aulas.</p><button type="button" class="n-btn v">Bora!</button><button type="button" class="n-lk">Responder depois</button>';
+    s.querySelector('.n-btn').onclick = abrirGostos;
+    s.querySelector('.n-lk').onclick = () => { try { localStorage.setItem(chaveDepois(), '1'); } catch (e) {} casaAluna(); };
+    colA.appendChild(s);
+  }
   (ficha.reposicoes || []).filter((r) => r.estado === 'esperando' && !jaPassou(r.data, r.hora)).forEach((r) => {
-    const el = document.createElement('div'); el.className = 'convite';
+    const el = document.createElement('div'); el.className = 'convite'; el.style.margin = '0 0 16px';
     const p = r.profNome ? 'A prof. ' + esc(r.profNome) : 'A sua professora';
     el.innerHTML = '<small>REPOSIÇÃO DE ' + nomeIdioma(r.idioma).toUpperCase() + '</small><b>Pode ser ' + quandoRepo(r) + '?</b><p>' + p + ' quer repor a sua aula de ' + dataCurta(r.de) + (horaAqui(r.hora) ? ' (' + horaAqui(r.hora) + ')' : '') + '.</p><div class="botoes-pag"><button type="button" class="btn" data-sim>Pode ser!</button><button type="button" class="mini" data-nao>Não consigo</button></div><div class="recusa" hidden><label>Quais dias são melhores pra você? (se quiser)<textarea rows="2" maxlength="300"></textarea></label><button type="button" class="mini on" data-manda>Mandar resposta</button></div>';
     const responde = async (estado, recado) => {
       el.querySelectorAll('button').forEach((b) => { b.disabled = true; });
-      try { await updateDoc(doc(db, 'alunas', meuEmail(), 'reposicoes', r.id), { estado, recado }); await casaAluna(); $('casa').insertAdjacentHTML('afterbegin', '<p class="msg ok" style="font-size:16px">' + (estado === 'sim' ? 'Combinado! A sua reposição é ' + quandoRepo(r) + '.' : 'Tudo bem! A sua professora vai ver e te mandar outro horário.') + '</p>'); }
+      try { await updateDoc(doc(db, 'alunas', meuEmail(), 'reposicoes', r.id), { estado, recado }); await casaAluna(); colA.insertAdjacentHTML('afterbegin', '<p class="n-ok" style="margin-top:0">' + (estado === 'sim' ? 'Combinado! A sua reposição é ' + quandoRepo(r) + '.' : 'Tudo bem! A sua professora vai ver e te mandar outro horário.') + '</p>'); }
       catch (e) { el.querySelectorAll('button').forEach((b) => { b.disabled = false; }); if (!el.querySelector('.msg')) el.insertAdjacentHTML('beforeend', '<p class="msg erro">Não deu pra mandar. Confere a internet e tenta de novo.</p>'); }
     };
     el.querySelector('[data-sim]').onclick = () => responde('sim', '');
     el.querySelector('[data-nao]').onclick = () => { el.querySelector('.recusa').hidden = false; el.querySelector('textarea').focus(); };
     el.querySelector('[data-manda]').onclick = () => responde('nao', el.querySelector('textarea').value.trim().slice(0, 300));
-    casa.appendChild(el);
+    colA.appendChild(el);
   });
-  const g = document.createElement('div'); g.className = 'duo'; casa.appendChild(g);
-  // primeiro, em vermelho: aulas que ela avisou que não vem (com proposta esperando resposta, o convite acima já fala dela)
+  // em vermelho: aulas que ela avisou que não vem (com proposta esperando resposta, o convite acima já fala dela)
   idiomasDe(ficha).forEach((i) => Object.values(ficha.conf || {}).filter((c) => c.idioma === i && c.resp === 'nao' && !jaPassou(c.data, c.hora)).forEach((c) => {
     const el = document.createElement('div'), ind = cursoDe(ficha, i).tipo === 'individual', rp = repoDe(ficha, i, c.data, c.hora);
     if (rp && rp.estado === 'esperando' && !jaPassou(rp.data, rp.hora)) return;
-    el.className = 'ingresso avisei';
+    el.className = 'ingresso avisei'; el.style.marginBottom = '16px';
     el.innerHTML = '<small>VOCÊ AVISOU QUE NÃO VEM</small><b>' + quando(c.data) + ', ' + asHoras(c.hora) + '</b><span>' + nomeIdioma(i) + '. ' + (!ind ? 'A aula vai ficar gravada pra você.' : antecedencia(c) < 60 ? 'Como faltava menos de 1 hora, essa aula não tem reposição.' : rp && rp.estado === 'sim' ? 'Reposição: ' + quandoRepo(rp) + '.' : rp && rp.estado === 'nao' ? 'A sua professora vai te mandar outro horário pra repor.' : 'A sua professora vai te mandar um horário pra repor.') + '</span>' + (rp ? '' : '<div class="confirma"><button type="button" class="nvou">Mudei de ideia, vou sim!</button></div>');
     const b = el.querySelector('.nvou'); if (b) b.onclick = () => confirmar(c, 'vou', '', el);
-    g.appendChild(el);
+    colA.appendChild(el);
   }));
-  // uma próxima aula por idioma, cada uma com a confirmação
-  idiomasDe(ficha).map((i) => proximaAula(ficha, [i])).filter(Boolean).sort((x, y) => (x.data + x.hora).localeCompare(y.data + y.hora)).forEach((x, n) => {
-    const c = cursoDe(ficha, x.idioma), cf = confDe(ficha, x.idioma, x.data, x.hora), el = document.createElement('div');
-    el.className = 'ingresso'; if (!n) el.id = 'cartaoAula';
-    el.innerHTML = '<small>SUA PRÓXIMA AULA</small><b>' + quando(x.data) + ', ' + asHoras(x.hora) + '</b><span>' + nomeIdioma(x.idioma) + (c.profNome ? ' com a prof. ' + esc(c.profNome) : '') + (x.tipo === 'reposicao' ? ' · reposição' : '') + (horaAqui(x.hora) ? ' · ' + horaAqui(x.hora) : '') + '</span>' +
-      (jaPassou(x.data, x.hora) ? '' : '<div class="confirma">' + (cf ? '<strong>Presença confirmada ✓</strong>' : '<button type="button" class="mini vou">Vou estar lá!</button>') + '<button type="button" class="nvou">Não vou conseguir</button></div>' + prazoRepo(x, c));
-    el.prazo = () => prazoRepo(x, c);
+  // o ingresso: uma próxima aula por idioma, cada uma com a confirmação
+  const ings = idiomasDe(ficha).map((i) => proximaAula(ficha, [i])).filter(Boolean).sort((x, y) => (x.data + x.hora).localeCompare(y.data + y.hora));
+  const poeIng = (onde) => ings.forEach((x, n) => {
+    const c = cursoDe(ficha, x.idioma), cf = confDe(ficha, x.idioma, x.data, x.hora), el = document.createElement('div'), q = quando(x.data).split(', ')[0], hb = horaBR(x.hora);
+    el.className = 'n-ing'; if (!n) el.id = 'cartaoAula';
+    el.innerHTML = '<div class="n-can"><small>' + q + '</small><b' + (hb.length > 3 ? ' class="gr"' : '') + '>' + hb + '</b></div><div class="n-cor"><b>' + nomeIdioma(x.idioma) + (c.profNome ? ' com a prof. ' + esc(c.profNome) : '') + '</b>' +
+      (x.data !== iso(agora()) || x.tipo === 'reposicao' || horaAqui(x.hora) ? '<p class="peq">' + [x.data === iso(agora()) ? '' : Number(x.data.slice(8)) + ' de ' + MESES[Number(x.data.slice(5, 7)) - 1], x.tipo === 'reposicao' ? 'reposição' : '', horaAqui(x.hora)].filter(Boolean).join(' · ') + '</p>' : '') +
+      (jaPassou(x.data, x.hora) ? '<p class="peq">A sua aula já começou!</p>' : prazoRepo(x, c) + '<div class="confirma">' + (cf ? '<strong>Presença confirmada ✓</strong>' : '<button type="button" class="vou">Vou estar lá!</button>') + '<button type="button" class="nvou">Não vou conseguir</button></div>') + '</div>';
+    el.querySelector('.n-cor').prazo = () => prazoRepo(x, c);
     const v = el.querySelector('.vou'), nv = el.querySelector('.nvou');
     if (v) v.onclick = () => confirmar(x, 'vou', '', el);
     if (nv) nv.onclick = () => naoVou(x, el);
-    g.appendChild(el);
+    onde.appendChild(el);
   });
-  if (cont) {
-    const e = EBOOKS[cont.id];
-    g.insertAdjacentHTML('beforeend', '<button type="button" class="ingresso claro" id="cartaoCont"><small>' + (cont.pct ? 'CONTINUAR' : 'COMEÇAR') + '</small><b>' + esc(e.titulo) + '</b><span>' + esc(e.aulaNome) + '</span><span class="barra"><i style="width:' + cont.pct + '%"></i></span></button>');
-    $('cartaoCont').onclick = () => abrirEbook(cont.id);
+  const poeCont = (onde, titulo) => {
+    if (!cont) return;
+    const e = EBOOKS[cont.id], s = sec(onde, titulo);
+    s.insertAdjacentHTML('beforeend', '<button type="button" class="n-cont" id="cartaoCont"><span class="n-furo"></span><span class="m"><span class="n-play">' + SV.toca + '</span><span><b>' + esc(e.titulo) + '</b>' + esc(e.aulaNome) + '<span class="n-pg"><i style="width:' + cont.pct + '%"></i></span><small>' + (cont.pct ? cont.pct + '% do caderno feito' : 'Ainda não começou. Bora?') + '</small></span></span><span class="n-furo"></span></button>');
+    s.querySelector('.n-cont').onclick = () => abrirEbook(cont.id);
+  };
+  const hojeTem = ings.some((x) => x.data === iso(agora())), tCont = cont && cont.pct ? 'Continue de onde parou' : 'Comece por aqui';
+  if (hojeTem || !cont || (responder && !depois)) { const s = document.createElement('section'); if (responder && !depois && ings.length) s.innerHTML = '<h2>' + (ficha.ultimaAula ? 'Sua próxima aula' : 'Sua primeira aula') + '</h2>'; poeIng(s); if (s.firstChild) colA.appendChild(s); poeCont(colB, tCont); }
+  else { poeCont(colA, colA.firstChild ? tCont : ''); if (ings.length) { const s = sec(colB, 'Sua próxima aula'); poeIng(s); } }
+  if (depois) coisa(sec(colB, ''), '#F2DADF', 'st', 'Me conta do que você gosta<small>A sua professora usa nos exemplos das aulas</small>', abrirGostos);
+  if (!colA.firstChild) colA.innerHTML = '<p class="n-vazio">A sua primeira aula aparece aqui assim que a Clack marcar o dia e o horário.</p>';
+  // o filme: as aulas do módulo em que ela está, em cada idioma
+  const cores = ['#669BBC', '#E0BC58', '#F2DADF', '#BFD3DF', '#E9A45B', '#A9C7A0'], idis = idiomasDe(ficha);
+  idis.forEach((idi) => {
+    const tr = trilhaDe(idi, !!ficha.jw); if (!tr.length) return;
+    const lib = tr.filter((k) => estaLiberada(ficha, k)), ult = lib[lib.length - 1] || tr[0], E = EBOOKS[ult], doMod = tr.filter((k) => EBOOKS[k].nivel === E.nivel && EBOOKS[k].modulo === E.modulo);
+    const s = sec(colF, (lib.length ? 'Seu filme até aqui' : 'Seu filme vai começar') + (idis.length > 1 ? ' · ' + nomeIdioma(idi) : '')), q = [];
+    for (let n = 0; n < Math.max(6, doMod.length); n++) {
+      const k = doMod[n], ab = k && estaLiberada(ficha, k), pr = ab && ((st.find((x) => x.id === k) || {}).pct === 100 || doMod.slice(n + 1).some((y) => estaLiberada(ficha, y)));
+      q.push('<button type="button" class="n-q' + (ab ? '' : ' f') + '"' + (ab ? ' style="background:' + cores[n % cores.length] + '" data-k="' + k + '"' : ' disabled') + '><b>' + (k ? EBOOKS[k].aula : n + 1) + '</b><span>' + (k ? esc(EBOOKS[k].aulaNome) : 'Em breve') + '</span><i>' + (ab ? (pr ? SV.ok : SV.toca) : SV.cad) + '</i></button>');
+    }
+    s.insertAdjacentHTML('beforeend', '<div class="n-filme" tabindex="0" role="group" aria-label="Aulas do módulo ' + E.modulo + '"><div class="n-fita">' + q.join('') + '</div></div>');
+    s.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { irMat(true); pastaAluna = [idi, E.nivel, E.modulo]; desenharPastasAluna(); window.scrollTo(0, 0); }; });
+    const f = s.querySelector('.n-filme'), at = [...s.querySelectorAll('[data-k]')].pop(); if (at) f.scrollLeft = Math.max(0, at.offsetLeft - f.clientWidth / 2 + at.offsetWidth / 2);
+  });
+  atalhos('Tudo seu', [['#669BBC', 'pasta', 'Todas as aulas', 'atMat', abrirMateriais], ['#F2DADF', 'amor', 'Do que eu gosto', 'atGosto', abrirGostos]]);
+  // na primeira vez, a ficha vem antes do mini tutorial
+  if (!viuTutorial() && (!responder || depois)) fimAbertura.then(() => { if (!$('tela-inicio').hidden && !verMat) abrirTutorial('aluna', true); });
+}
+
+// ---------- "do que eu gosto": a ficha que a aluna responde ----------
+// fica junto das respostas dela: só ela escreve; a professora dela e a Clack leem
+const ROT_GOSTOS = { pq: 'Pra que ela quer o idioma', serie: 'Série ou filme', perso: 'Personagem', musica: 'Música', come: 'Ama comer', naocome: 'Não come', lugar: 'Lugar', livre: 'Dia livre', sorrir: 'O que faz ela sorrir', biblia: 'Personagem da Bíblia' };
+function temGostos(a) { return !!(a.gostos && Object.keys(ROT_GOSTOS).some((k) => a.gostos[k])); }
+function linhasGostos(a) {
+  const d = a.gostos || {};
+  return Object.keys(ROT_GOSTOS).filter((k) => d[k] && (k !== 'biblia' || a.jw) && !(k === 'pq' && d[k] === 'Pregação' && !a.jw)).map((k) => [ROT_GOSTOS[k], k === 'pq' && d.pq === 'Viagem' && d.onde ? 'Viagem: ' + d.onde : d[k]]);
+}
+async function carregarGostos(a, uid) {
+  try { const s = await getDoc(doc(db, 'usuarias', uid, 'ebooks', 'gostos')); a.gostos = s.exists() ? s.data().campos || {} : null; } catch (e) { if (a.gostos === undefined) a.gostos = null; }
+}
+const oIdioma = { ingles: 'o inglês', espanhol: 'o espanhol', libras: 'a Libras' };
+function perguntasGostos() {
+  const l = idiomasDe(ficha).map((i) => oIdioma[i]);
+  return [
+    { ops: ['Viagem', 'Trabalho', 'Dia a dia', 'Família e amigos'].concat(ficha.jw ? ['Pregação'] : []), q: 'Pra que você quer usar ' + l.join(' e ') + '?' },
+    { c: [['serie', 'Qual série ou filme você assistiria de novo hoje?'], ['perso', 'E qual personagem você ama?']] },
+    { c: [['musica', 'Que música ou cantora não sai da sua playlist?']] },
+    { c: [['come', 'O que você ama comer?'], ['naocome', 'E o que não come de jeito nenhum?']] },
+    { c: [['lugar', 'Que lugar você ama, ou sonha em conhecer?']] },
+    { c: [['livre', 'O que você faz quando tem um dia livre?']] },
+    { c: [['sorrir', 'Quem ou o que te faz sorrir: uma amiga, a família, um bichinho? Como se chama?']] },
+  ].concat(ficha.jw ? [{ c: [['biblia', 'Qual personagem da Bíblia você mais gosta, e por quê?']] }] : []);
+}
+function chaveDepois() { return 'clack_gostos_depois_' + usuaria.uid; }
+function deixouPraDepois() { try { return localStorage.getItem(chaveDepois()) === '1'; } catch (e) { return false; } }
+function abrirGostos() {
+  const R = Object.assign({}, ficha.gostos || {}), P = perguntasGostos(), T = $('gostosHost'), nova = !temGostos(ficha);
+  let passo = nova ? 1 : 0;
+  mostrar('gostos');
+  const sair = () => { irMat(false); abrirInicio(); };
+  $('btnVoltarGostos').onclick = async () => { await guarda(); sair(); };
+  const guarda = async () => {
+    const campos = {}; Object.keys(R).forEach((k) => { campos[k] = String(R[k] || '').slice(0, 300); });
+    if (JSON.stringify(campos) === JSON.stringify(ficha.gostos || {})) return true;
+    try { await setDoc(doc(db, 'usuarias', usuaria.uid, 'ebooks', 'gostos'), { campos, email: meuEmail(), atualizadoEm: serverTimestamp() }); ficha.gostos = campos; return true; } catch (e) { return false; }
+  };
+  const lista = () => {
+    const l = linhasGostos({ gostos: R, jw: ficha.jw });
+    return l.length ? '<div class="card"><dl class="n-dl">' + l.map((x) => '<dt>' + esc(x[0].replace('Pra que ela quer', 'Pra que você quer').replace('faz ela sorrir', 'te faz sorrir')) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl></div>' : '<p>Você pulou todas. Quando quiser, é só voltar aqui.</p>';
+  };
+  const desenha = async () => {
+    window.scrollTo(0, 0);
+    if (!passo) {
+      T.innerHTML = '<h1>Do que eu gosto</h1><p>A sua professora usa as respostas nos exemplos das aulas. Só ela e a Clack veem.</p>' + lista() + '<div class="n-pe"><button type="button" class="n-btn" data-m>Mudar respostas</button></div>';
+      T.querySelector('[data-m]').onclick = () => { passo = 1; desenha(); }; return;
+    }
+    if (passo > P.length) {
+      T.innerHTML = '<p>Salvando…</p>';
+      const deu = await guarda(), algo = temGostos({ gostos: R });
+      T.innerHTML = deu ? '<p class="script">Prontinho, ' + esc(chamar(ficha)) + '!</p><h1>' + (algo ? 'A sua professora já pode ver' : 'Tudo bem, fica pra depois') + '</h1>' + lista() + '<div class="n-pe"><button type="button" class="n-btn" data-f>Ir pra página inicial</button><div class="dois"><span></span><button type="button" class="n-lk" data-m>Mudar respostas</button></div></div>'
+        : '<h1>Não deu pra salvar</h1><p>Confere a internet e tenta de novo. As suas respostas continuam aqui.</p><div class="n-pe"><button type="button" class="n-btn" data-t>Tentar de novo</button></div>';
+      if (!deu) { T.querySelector('[data-t]').onclick = desenha; return; }
+      if (!algo) try { localStorage.setItem(chaveDepois(), '1'); } catch (e) {}
+      T.querySelector('[data-f]').onclick = sair; T.querySelector('[data-m]').onclick = () => { passo = 1; desenha(); }; return;
+    }
+    const p = P[passo - 1];
+    let h = '<div class="n-passos" role="img" aria-label="Pergunta ' + passo + ' de ' + P.length + '">' + P.map((_, i) => '<i' + (i < passo ? ' class="on"' : '') + '></i>').join('') + '</div>';
+    if (p.ops) h += '<h2 class="n-per" style="text-transform:none;color:inherit">' + p.q + '</h2><div class="n-ops">' + p.ops.map((o) => '<button type="button" aria-pressed="' + (R.pq === o) + '">' + o + '</button>').join('') + '</div><div data-onde' + (R.pq === 'Viagem' ? '' : ' hidden') + '><label class="n-per" style="font-size:19px" for="g_onde">Pra onde?</label><input type="text" id="g_onde" data-k="onde" maxlength="300" value="' + esc(R.onde || '') + '"></div>';
+    else h += p.c.map(([k, q]) => '<label class="n-per" for="g_' + k + '">' + q + '</label><textarea id="g_' + k + '" data-k="' + k + '" rows="2" maxlength="300">' + esc(R[k] || '') + '</textarea>').join('');
+    T.innerHTML = h + '<div class="n-pe"><button type="button" class="n-btn" data-c>' + (passo === P.length ? 'Terminar' : 'Continuar') + '</button><div class="dois"><button type="button" class="n-lk" data-v>Voltar</button><button type="button" class="n-lk" data-p>Pular</button></div></div>';
+    T.querySelectorAll('[data-k]').forEach((e) => { e.oninput = () => { R[e.dataset.k] = e.value.trim(); }; });
+    T.querySelectorAll('.n-ops button').forEach((b) => { b.onclick = () => { R.pq = R.pq === b.textContent ? '' : b.textContent; T.querySelectorAll('.n-ops button').forEach((x) => x.setAttribute('aria-pressed', x.textContent === R.pq)); const o = T.querySelector('[data-onde]'); o.hidden = R.pq !== 'Viagem'; if (!o.hidden) o.querySelector('input').focus(); }; });
+    T.querySelector('[data-c]').onclick = T.querySelector('[data-p]').onclick = () => { passo++; desenha(); };
+    T.querySelector('[data-v]').onclick = () => { if (passo === 1) { $('btnVoltarGostos').click(); return; } passo--; desenha(); };
+  };
+  desenha();
+}
+
+// ---------- onde a gente parou ----------
+// guardado por aluna e idioma; vale de um mês pro outro
+async function carregarOnde(a) {
+  const o = {};
+  await Promise.all(idiomasMeus(a).map(async (i) => { try { const s = await getDoc(doc(db, 'alunas', a.email, 'relatorios', i + '_onde')); if (s.exists()) o[i] = s.data(); } catch (e) {} }));
+  a.onde = o;
+}
+function pontoDe(a, idi) {
+  const tr = trilhaDe(idi, !!a.jw), o = (a.onde || {})[idi], n = o ? tr.findIndex((k) => chaveAula(k) === o.aula) : -1;
+  if (n < 0) { const l = tr.filter((k) => estaLiberada(a, k)); return { id: l[l.length - 1] || tr[0] || null, slide: 1, novo: true }; }
+  if (o.fim) return { id: tr[n + 1] || null, slide: 1, terminou: tr[n] };
+  return { id: tr[n], slide: o.slide || 1, parou: true };
+}
+function nomeAula(id) { const e = EBOOKS[id]; return 'Aula ' + e.aula + (e.modulo > 1 ? ' do Módulo ' + e.modulo : ''); }
+function frasePonto(a, idi, hoje) {
+  const p = pontoDe(a, idi);
+  if (p.terminou) return p.id ? (hoje ? 'Hoje começa a ' : 'Começa a ') + nomeAula(p.id) : 'Terminaram a ' + nomeAula(p.terminou);
+  if (p.parou) return 'Paramos na ' + nomeAula(p.id) + ', slide ' + p.slide;
+  return a.ultimaAula ? 'Marque onde vocês pararam' : 'Primeira aula dela na Clack';
+}
+function linkSlides(p) { return EBOOKS[p.id].slides + '?prof=1#' + p.slide; }
+// quem faz a aula junto: a dupla ou o grupo inteiro
+function juntas(a, idi) {
+  const c = cursoDe(a, idi); if (c.tipo === 'individual') return [a];
+  const ch = (x) => { const k = cursoDe(x, idi); return [k.prof, k.tipo, JSON.stringify((k.horarios || []).map((h) => h.dia + h.hora).sort())].join('|'); };
+  return [a].concat(turma.map((t) => t.a).filter((x) => x.email !== a.email && idiomasDe(x).includes(idi) && ch(x) === ch(a)));
+}
+
+// lê os slides e o material extra da aula, na hora, direto do que está no app
+const aulasLidas = {};
+const soTexto = (s, junto) => { const d = new DOMParser().parseFromString(s.replace(/<[^>]+>/g, junto ? '' : ' '), 'text/html'); return d.documentElement.textContent.replace(/\s+/g, ' ').trim(); };
+async function lerAula(id) {
+  if (aulasLidas[id]) return aulasLidas[id];
+  const pega = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.text(); };
+  const [sl, ex] = await Promise.all([pega(EBOOKS[id].slides), pega('extras/' + id + '.html').catch(() => '')]);
+  const secs = sl.slice(sl.indexOf('id="deck"')).match(/<section\b[\s\S]*?<\/section>/g) || [];
+  const slides = secs.map((s, i) => {
+    const h = s.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/);
+    const t = s.replace(/<svg[\s\S]*?<\/svg>|<p class="foot">[\s\S]*?<\/p>|<div class="tags">[\s\S]*?<\/div>|<img[^>]*>|<p class="legenda">[\s\S]*?<\/p>/g, '').replace(/<h[12][^>]*>[\s\S]*?<\/h[12]>/, '')
+      .replace(/<p class="quem">([\s\S]*?)<\/p>\s*<p class="frase">([\s\S]*?)<\/p>/g, '\n$1: $2\n').replace(/<\/t[dh]>\s*<t[dh][^>]*>/g, ' | ').replace(/<br\s*\/?>|<\/(p|div|tr|li|h3)>/g, '\n')
+      .split('\n').map((l) => soTexto(l, true).replace(/^[ |]+|[ |]+$/g, '')).filter((l) => l && !/^[▶\s\W_]*(ver a cena|ver|ouvir|cantar.*)?[\s\W_]*$/i.test(l));
+    return { t: i ? (h ? soTexto(h[1]) : 'Slide') : 'Capa', x: t.join('\n') };
+  });
+  const A = { slides, tema: '', extra: [] };
+  const m = ex.match(/<td>\s*Temas?\s*<\/td>\s*<td>([\s\S]*?)<\/td>/); A.tema = m ? soTexto(m[1]) : EBOOKS[id].aulaNome;
+  const ini = ex.search(/<h2[^>]*>\s*Onde\s+usar\s+cada\s+extra/);
+  if (ini >= 0) {
+    const nrm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}_]/gu, ''), res = {};
+    for (const x of ex.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[23]|<\/main>)/g)) {
+      const nome = soTexto(x[1]).split(' · '), ps = (x[2].match(/<p>[\s\S]*?<\/p>/g) || []).map(soTexto).filter((p) => p.length > 25 && !p.startsWith('Perguntas'));
+      res[nrm(nome.length > 1 ? nome.slice(1).join(' · ') : nome[0])] = ps[0] || '';
+    }
+    const tb = ex.slice(ex.indexOf('<tbody>', ini), ex.indexOf('</tbody>', ini));
+    (tb.match(/<tr[\s\S]*?<\/tr>/g) || []).forEach((r) => {
+      const c = (r.match(/<td[^>]*>[\s\S]*?<\/td>/g) || []).map(soTexto); if (c.length < 3) return;
+      const k = nrm(c[1]); let d = res[k];
+      if (d === undefined) { const a = Object.keys(res).find((y) => y.includes(k.slice(0, 14)) || k.includes(y.slice(0, 14))); d = a ? res[a] : ''; }
+      let s = ''; for (const f of d.split(/([.!?])\s+/).reduce((l, y, i) => { if (i % 2) l[l.length - 1] += y; else if (y) l.push(y); return l; }, [])) { if (s.length + f.length > 230) break; s += (s ? ' ' : '') + f; }
+      if (s.endsWith(':')) s = ''; if (c[1].startsWith('Banco') && s.endsWith('?')) s = 'Perguntas como: ' + s;
+      A.extra.push({ s: (c[0].split(' · ')[0].match(/\d+/g) || []).map(Number), n: c[1], q: c[2], r: s });
+    });
   }
-  if (!viuTutorial()) abrirTutorial('aluna', true);
+  aulasLidas[id] = A;
+  return A;
+}
+
+// texto pronto pra professora colar no Claude
+function textoClaude(grupo, idi, p, A) {
+  const LG = { ingles: 'inglês', espanhol: 'espanhol', libras: 'Libras' }[idi], lib = idi === 'libras', jw = EBOOKS[p.id].versao === 'jw', varias = grupo.length > 1, i = p.slide - 1;
+  const delas = varias ? 'delas' : 'dela', al = varias ? 'das alunas' : 'da aluna';
+  const gostos = grupo.map((a) => { const l = linhasGostos(a); return (varias ? chamar(a).toUpperCase() + ':\n' : '') + (l.length ? l.map((x) => '- ' + x[0] + ': ' + x[1]).join('\n') : '- Ela ainda não respondeu a ficha.'); }).join('\n\n');
+  return 'Você vai me ajudar a personalizar uma aula de ' + LG + ' da Clack School, uma escola de idiomas só pra mulheres. Os slides já estão prontos e não mudam. Eu quero só exemplos com a cara ' + al + '.\n\n' +
+    (varias ? 'ALUNAS: ' + grupo.map(chamar).join(', ') : 'ALUNA: ' + chamar(grupo[0])) + ', nível ' + EBOOKS[p.id].nivel + (EBOOKS[p.id].nivel === 'A1' ? ' (iniciante)' : '') + '\n\nAULA ' + EBOOKS[p.id].aula + ': ' + A.tema + '\n' +
+    (i < 1 ? 'Vamos começar do primeiro slide.' : 'Paramos no slide ' + p.slide + ' (' + A.slides[i].t + '). Continue daí.') + (i > 1 ? '\n\nJÁ VIMOS NESTA AULA: ' + A.slides.slice(1, i).map((s) => s.t).join('; ') + '.' : '') +
+    '\n\nO QUE ESTÁ ESCRITO NOS SLIDES QUE FALTAM:\n\n' + A.slides.map((s, k) => [k + 1, s.t, s.x]).slice(Math.max(i, 1)).map((x) => '[Slide ' + x[0] + ': ' + x[1] + ']\n' + x[2]).join('\n\n') +
+    '\n\nMATERIAL EXTRA QUE A PROFESSORA TEM PRA ESSES SLIDES (resumo):\n' + (A.extra.filter((e) => Math.max(1, ...e.s) > i).map((e) => '- ' + (e.s.length ? 'Slide' + (e.s.length > 1 ? 's ' : ' ') + e.s.join(' e ') + ': ' : '') + e.n + '. ' + (e.r ? e.r + ' ' : '') + 'Quando usar: ' + e.q).join('\n') || '- Nenhum pra esses slides.') +
+    '\n\nDO QUE ' + (varias ? 'ELAS GOSTAM' : 'ELA GOSTA') + ':\n' + gostos +
+    '\n\nME DEVOLVA:\n1. Cinco frases de exemplo com o conteúdo desta aula e os gostos ' + delas + (varias ? ', misturando os gostos de todas' : '') + '.\n2. Três perguntas pra eu fazer na conversa, com uma resposta possível pra cada.\n3. Um diálogo curto, de 6 a 8 falas, numa cena que combine com ' + (varias ? 'elas' : 'ela') + '.\n4. Um exercício de completar, com 5 frases e o gabarito.\n5. Um ou dois extras da lista acima que mais combinam com ' + (varias ? 'elas' : 'ela') + ', e como adaptar cada um aos gostos ' + delas + '.\n\nREGRAS:\n' +
+    (lib ? '- Escreva em glosa, com os sinais em MAIÚSCULAS, na ordem da Libras, do jeito que está nos slides.\n- Use só os sinais que aparecem nos slides e no material extra. Nomes próprios vão em datilologia (M-A-R-I-A).\n- Se precisar de um sinal que não está ali, escreva [CONFERIR O SINAL] do lado. Não explique como se faz um sinal: quem mostra é a professora.\n- Coloque o sentido em português embaixo de cada frase e diga quando a expressão do rosto muda.\n' : '- Use só ' + LG + ' de nível ' + EBOOKS[p.id].nivel + ' e o conteúdo desta aula e das anteriores.\n- Coloque a tradução em português embaixo de cada frase.\n') +
+    '- Diga em qual slide encaixar cada coisa.\n- Não copie letra de música nem fala de série.\n- Se não souber algo sobre um gosto ' + delas + ', não invente: me pergunte.' +
+    (jw ? '\n- Este material é da versão JW da escola. Pra assuntos da Bíblia, use só o jw.org, e não crie explicação de doutrina.\n- Nas cenas, as mulheres não são missionárias, anciãs nem oradoras.\n- Não use aniversário nem feriado religioso nos exemplos.' : '');
+}
+
+// caixa "onde paramos": aparece na ficha da aluna e na página da dupla ou do grupo
+function caixaAula(host, grupo, idi, vista, recado) {
+  const nome = grupo.map(chamar).reduce((s, x, i, l) => s + (i ? (i === l.length - 1 ? ' e ' : ', ') : '') + x, ''), volta = (r) => { caixaAula(host, grupo, idi, '', r); host.scrollIntoView({ block: 'start' }); window.scrollBy(0, -80); };
+  const p = pontoDe(grupo[0], idi), falha = '<p class="msg erro">Não deu pra abrir os slides. Confere a internet e tenta de novo.</p>';
+  if (vista === 'texto' && p.id) {
+    host.innerHTML = '<div class="card"><p>Lendo os slides e o material extra…</p></div>';
+    lerAula(p.id).then((A) => {
+      host.innerHTML = '<div class="card"><h3>Seu texto está pronto</h3><p>Ele já leva o que está escrito em cada slide e um resumo do material extra, então não precisa anexar nada. Copie, cole no Claude e leia antes de usar na aula.</p><textarea id="txtClaude" aria-label="Texto pra colar no Claude">' + esc(textoClaude(grupo, idi, { ...p, slide: Math.min(p.slide, A.slides.length) }, A)) + '</textarea><div class="n-pilha par" style="margin-top:14px"><button type="button" class="n-btn" data-cp>Copiar texto</button><button type="button" class="n-btn l" data-vt>Voltar</button></div><p role="status" data-st style="margin:10px 0 0;font-size:15px">Vai só o primeiro nome dela. E-mail e telefone ficam de fora.</p></div>';
+      host.querySelector('[data-vt]').onclick = () => volta();
+      host.querySelector('[data-cp]').onclick = async () => { const e = $('txtClaude'), st = host.querySelector('[data-st]'); try { await navigator.clipboard.writeText(e.value); st.innerHTML = '<b>Copiado! Agora é só colar no Claude.</b>'; } catch (x) { e.focus(); e.select(); st.innerHTML = '<b>Selecionei tudo. Agora é só copiar.</b>'; } };
+    }).catch(() => { host.innerHTML = falha; });
+    return;
+  }
+  if (vista === 'marcar') {
+    const tr = trilhaDe(idi, !!grupo[0].jw); let id = p.id || p.terminou, sl = null;
+    const desenha = async () => {
+      let A; try { A = await lerAula(id); } catch (e) { host.innerHTML = falha; return; }
+      const pin = () => {
+        host.innerHTML = '<div class="card"><h3>Onde vocês pararam?</h3><p style="margin:10px 0 0"><b>Qual aula?</b></p><div class="n-chips">' + tr.map((k) => '<button type="button" data-a="' + k + '" aria-pressed="' + (k === id) + '">' + nomeAula(k) + '</button>').join('') + '</div><button type="button" class="n-btn az" data-tudo>Terminamos a ' + nomeAula(id) + ' inteira</button><p style="text-align:center;margin:14px 0 10px"><b>ou toque no slide em que pararam</b></p><div class="n-num">' + A.slides.map((x, i) => '<button type="button" data-s="' + (i + 1) + '" aria-pressed="' + (sl === i + 1) + '" aria-label="Slide ' + (i + 1) + ': ' + esc(x.t) + '">' + (i + 1) + '</button>').join('') + '</div><p role="status" style="min-height:26px"><b>' + (sl ? 'Slide ' + sl + ': ' + esc(A.slides[sl - 1].t) : '') + '</b></p><div class="n-pilha par"><button type="button" class="n-btn" data-ok' + (sl ? '' : ' disabled') + '>Salvar</button><button type="button" class="n-btn l" data-vt>Voltar sem salvar</button></div></div>';
+        host.querySelectorAll('[data-a]').forEach((b) => { b.onclick = () => { id = b.dataset.a; sl = null; desenha(); }; });
+        host.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => { sl = Number(b.dataset.s); pin(); host.querySelector('[data-s="' + sl + '"]').focus({ preventScroll: true }); }; });
+        const salva = async (fim) => {
+          host.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+          const d = { idioma: idi, aula: chaveAula(id), slide: fim ? 1 : sl, fim, por: meuEmail(), em: iso(agora()) };
+          try { for (const a of grupo) { await setDoc(doc(db, 'alunas', a.email, 'relatorios', idi + '_onde'), d); a.onde = { ...(a.onde || {}), [idi]: d }; const t = turma.find((x) => x.a.email === a.email); if (t) t.a.onde = a.onde; } volta('Salvo! Na próxima aula, é isso que aparece aqui.'); }
+          catch (e) { pin(); host.insertAdjacentHTML('beforeend', '<p class="msg erro">Não deu pra salvar. Confere a internet e tenta de novo.</p>'); }
+        };
+        host.querySelector('[data-tudo]').onclick = () => salva(true); host.querySelector('[data-ok]').onclick = () => salva(sl === A.slides.length); host.querySelector('[data-vt]').onclick = () => volta();
+      };
+      pin();
+    };
+    host.innerHTML = '<div class="card"><p>Abrindo os slides…</p></div>'; desenha();
+    return;
+  }
+  const falta = p.id ? grupo.filter((a) => !estaLiberada(a, p.id)) : [];
+  host.innerHTML = (recado ? '<p class="n-ok" role="status">' + esc(recado) + '</p>' : '') + '<div class="n-parou">' +
+    (p.terminou ? '<small>' + (p.id ? 'AGORA COMEÇA A' : 'TERMINARAM A') + '</small><b>' + (p.id ? nomeAula(p.id) + ', do começo' : nomeAula(p.terminou) + ' inteira') + '</b>' + (p.id ? 'Vocês terminaram a ' + nomeAula(p.terminou) + ' inteira.' : 'A próxima aula ainda não está no aplicativo.')
+      : p.parou ? '<small>PARAMOS NA</small><b>' + nomeAula(p.id) + ', slide ' + p.slide + '</b><span data-tit></span>'
+        : p.id ? '<small>' + (grupo[0].ultimaAula ? 'AINDA NÃO MARCARAM ONDE PARARAM' : 'COMEÇAM NA') + '</small><b>' + nomeAula(p.id) + '</b>' + (grupo[0].ultimaAula ? 'Toque em “A aula terminou” e marque o slide.' : esc(EBOOKS[p.id].aulaNome)) : '<small>SEM AULAS AINDA</small><b>O material desse idioma está chegando</b>') + '</div>' +
+    (p.id || p.terminou ? '<div class="n-pilha par">' + (falta.length ? '<button type="button" class="n-btn az" data-lib>Liberar a ' + nomeAula(p.id) + ' pra ' + esc(falta.map(chamar).join(' e ')) + '</button>' : '') + (p.id ? '<a class="n-btn v" target="_blank" rel="noopener" href="' + linkSlides(p) + '">Abrir os slides</a><button type="button" class="n-btn" data-per>Personalizar esta aula</button>' : '') + '<button type="button" class="n-btn l" data-fim>A aula terminou</button></div>' : '') +
+    grupo.map((a) => { const l = linhasGostos(a); return '<div class="card"><h3>Sobre a ' + esc(chamar(a)) + '</h3>' + (l.length ? '<dl class="n-dl">' + l.map((x) => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl>' : '<p>Ela ainda não respondeu a ficha dos gostos.</p>') + '</div>'; }).join('');
+  if (p.parou) lerAula(p.id).then((A) => { const s = host.querySelector('[data-tit]'); if (s && A.slides[p.slide - 1]) s.textContent = A.slides[p.slide - 1].t; }).catch(() => {});
+  const L = host.querySelector('[data-lib]'), P = host.querySelector('[data-per]'), F = host.querySelector('[data-fim]');
+  if (P) P.onclick = () => caixaAula(host, grupo, idi, 'texto');
+  if (F) F.onclick = () => caixaAula(host, grupo, idi, 'marcar');
+  if (L) L.onclick = async () => {
+    L.disabled = true;
+    try {
+      for (const a of falta) { const nova = liberadasDe(a).concat(chaveAula(p.id)); await updateDoc(doc(db, 'alunas', a.email), { liberadas: nova }); a.liberadas = nova; const t = turma.find((x) => x.a.email === a.email); if (t) t.a.liberadas = nova; }
+      volta('A ' + nomeAula(p.id) + ' está aberta pra ' + nome + '.');
+    } catch (e) { L.disabled = false; host.insertAdjacentHTML('beforeend', '<p class="msg erro">Não deu pra liberar. Confere a internet e tenta de novo.</p>'); }
+  };
+}
+// abre a aula a partir da página inicial: sozinha vai pra ficha; dupla e grupo têm a página da turma
+async function abrirAula(grupo, idi, vista) {
+  if (grupo.length === 1) { await abrirFicha(grupo[0], idi, '', vista); return; }
+  const c = cursoDe(grupo[0], idi), B = telaSolta(esc(grupo.map(chamar).reduce((s, x, i, l) => s + (i ? (i === l.length - 1 ? ' e ' : ', ') : '') + x, '')), nomeIdioma(idi) + ' · ' + TIPOS[c.tipo] + ' · ' + (c.horarios || []).filter((h) => h.hora).map((h) => DIAS[h.dia] + ', ' + asHoras(h.hora)).join(' e '));
+  B.innerHTML = '<div id="caixaAula"></div><h3 style="margin:26px 0 10px">Presença e relatório de cada uma</h3><div class="n-pilha par"></div>';
+  grupo.forEach((a) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'n-btn l'; b.textContent = a.nome || a.email; b.onclick = () => abrirFicha(a, idi); B.lastChild.appendChild(b); });
+  caixaAula($('caixaAula'), grupo, idi, vista);
 }
 
 // ---------- mini tutorial ----------
@@ -1366,29 +1822,33 @@ const TUTORIAIS = {
     ['#cartaoAula', 'Sua próxima aula', 'Aqui aparece o dia e a hora. Toca em “Vou estar lá!” pra confirmar, ou avisa se não conseguir. A sua professora fica sabendo.'],
     [null, 'Não vai conseguir ir?', 'Avisa até 1 hora antes da aula. Na individual, a sua professora te manda um horário pra repor. Na dupla e no grupo, a aula fica gravada pra você.'],
     [null, 'Ficou vermelho? Olha lá!', 'Vermelho é recado importante: uma aula que você avisou que não vem, ou um horário de reposição esperando a sua resposta. Toca em “Pode ser!” ou “Não consigo”.'],
-    ['#listaEbooks', 'Suas pastas', 'Toca no idioma, depois no módulo, e as aulas estão lá dentro. Cada aula tem o caderno e os slides.'],
+    ['#atMat', 'Todas as aulas', 'Aqui ficam as suas aulas, separadas por módulo. Cada uma tem o caderno e os slides.'],
+    ['#atGosto', 'Do que eu gosto', 'São as suas respostas sobre séries, comidas, lugares… A sua professora usa nos exemplos das aulas. Muda quando quiser.'],
     [null, 'Uma aula de cada vez', 'A aula que aparece como “em breve” ainda vai chegar. Quem libera é a sua professora, conforme vocês avançam.'],
     [null, 'Tudo fica salvo', 'Respondeu no caderno? Já salvou. Pode fechar e voltar quando quiser.'],
     [null, 'Travou num exercício?', 'Embaixo de cada um tem o botão “Tenho uma dúvida”. A sua professora recebe e te responde ali mesmo.'],
     [null, 'Coloca o app no celular', 'No iPhone: toca em Compartilhar e depois em “Adicionar à Tela de Início”. No Android: toca nos três pontinhos e em “Adicionar à tela inicial”.'],
   ],
   prof: [
-    ['#blocoHoje', 'Suas aulas de hoje', 'As aulas do dia aparecem aqui sozinhas, com quem já confirmou e quem avisou que não vem. Depois da aula, marca quem veio e quem faltou. Na dupla e no grupo, também dá pra marcar que a aula foi gravada.'],
-    [null, 'Avisos das alunas', 'Se uma aluna não puder ir, o aviso aparece no topo desta página, com o recado dela. Não apita no celular, então dá uma olhadinha aqui antes das aulas.'],
+    ['#blocoHoje', 'Suas aulas de hoje', 'As aulas do dia aparecem aqui sozinhas, com onde vocês pararam e quem já confirmou. Depois que a aula começa, aparece a chamada pra marcar quem veio e quem faltou. Na dupla e no grupo, também dá pra marcar que a aula foi gravada.'],
+    [null, 'Onde vocês pararam', 'Quando a aula acabar, toca em “Marcar onde paramos” e escolhe o slide. Na próxima aula, o botão “Abrir os slides” já abre no lugar certo.'],
+    [null, 'Personalizar', 'Esse botão monta um texto com os slides que faltam, o material extra e os gostos da aluna. É só copiar, colar no Claude e receber exemplos com a cara dela.'],
+    ['#blocoPrec', 'Precisam de você', 'Aluna que não vem, dúvida, reposição e chamada que faltou: tudo aparece aqui. Não apita no celular, então dá uma olhadinha antes das aulas.'],
     [null, 'Reposição', 'É só na aula individual, quando a aluna avisa pelo menos 1 hora antes. Aparece o botão “Escolher horário” e você manda um dos seus horários livres.'],
-    ['#blocoDuv', 'Dúvidas das alunas', 'Quando a aluna toca em “Tenho uma dúvida”, chega aqui. Você responde e ela vê no exercício.'],
-    ['#btnProf', 'Minhas alunas', 'Aqui você libera a próxima aula, vê as respostas e abre a ficha de cada aluna.'],
-    [null, 'A ficha da aluna', 'Tem todas as datas do mês, a lista de presença e um relatório curtinho: onde vocês pararam e como ela está indo.'],
-    ['#blocoLivres', 'Seus horários livres', 'São eles que aparecem na hora de repor uma aula. A aluna recebe e diz se pode. Se algum mudar, avisa a Lari, que ela arruma pra você.'],
-    ['#listaEbooks', 'Materiais', 'Caderno, slides e material extra de cada aula, mais o guia da professora.'],
+    [null, 'Dúvidas das alunas', 'Quando a aluna toca em “Tenho uma dúvida”, chega em “Precisam de você”. Você responde e ela vê no exercício.'],
+    ['#atAlunas', 'Minhas alunas', 'Aqui você libera a próxima aula, vê as respostas e abre a ficha de cada aluna.'],
+    [null, 'A ficha da aluna', 'Tem todas as datas do mês, a lista de presença, onde vocês pararam, do que ela gosta e um relatório curtinho.'],
+    ['#atLivres', 'Seus horários livres', 'São eles que aparecem na hora de repor uma aula. A aluna recebe e diz se pode. Se algum mudar, avisa a Lari, que ela arruma pra você.'],
+    ['#atMat', 'Materiais', 'Caderno, slides e material extra de cada aula, mais o guia da professora.'],
   ],
   dona: [
-    ['#blocoHoje', 'O dia da Clack', 'Todas as aulas de hoje, de todas as professoras, com a chamada de cada uma e quem já confirmou.'],
-    [null, 'Quem não vem hoje', 'Quando uma aluna avisa que não vai conseguir ir hoje, aparece no topo pra você também, com o nome da professora.'],
-    ['#blocoCoisas', 'O que precisa de você', 'Aluna sem professora, chamada que ninguém fez, dúvida parada: aparece aqui.'],
-    ['#btnAdmin', 'Gestão', 'Aqui você cadastra a aluna e escolhe os idiomas, a professora de cada um, o dia e o horário. As datas do mês se preenchem sozinhas.'],
-    [null, 'Pagamentos', 'Dentro da Gestão. Soma sozinho as aulas que cada professora marcou e quanto você tem que pagar. Só você vê.'],
-    ['#listaEbooks', 'Materiais', 'Os cadernos, os slides e o material extra dos 3 idiomas.'],
+    ['#nums', 'O dia da Clack', 'Quantas aulas a escola tem hoje, quantas são suas e quantas alunas estão na Clack.'],
+    ['#blocoHoje', 'Suas aulas', 'Com onde vocês pararam, os slides e o “Personalizar”, que monta um texto com os gostos da aluna pra colar no Claude.'],
+    ['#blocoOutras', 'As outras aulas', 'Toca no nome da professora pra ver as aulas dela e a chamada.'],
+        ['#blocoPrec', 'O que precisa de você', 'Aluna nova, aluna que não vem hoje, chamada que ninguém fez, dúvida parada: aparece aqui.'],
+    ['#atAlunas', 'Alunas', 'Aqui você cadastra a aluna e escolhe os idiomas, a professora de cada um, o dia e o horário. As datas do mês se preenchem sozinhas.'],
+    ['#atPag', 'Pagamentos', 'Soma sozinho as aulas que cada professora marcou e quanto você tem que pagar. Só você vê.'],
+    ['#atMat', 'Materiais', 'Os cadernos, os slides e o material extra dos 3 idiomas.'],
   ],
 };
 function abrirTutorial(perfil, primeira) {
@@ -1400,7 +1860,7 @@ function abrirTutorial(perfil, primeira) {
   document.body.appendChild(ov);
   let i = primeira ? -1 : 0;
   const foco = ov.querySelector('.foco'), bal = ov.querySelector('.balao');
-  const fim = () => { window.removeEventListener('resize', desenha); ov.remove(); try { localStorage.setItem('clack_tutorial_' + usuaria.uid, '1'); } catch (e) {} if (primeira) { if (acessoAnterior) acessoAnterior.primeiro = false; window.scrollTo(0, 0); if (perfil === 'aluna') casaAluna(); else $('frase').textContent = ehAdmin ? fraseDona(valem(aulasDoDia(iso(agora())))) : fraseProf(valem(aulasDoDia(iso(agora()))), pendentes()); } };
+  const fim = () => { window.removeEventListener('resize', desenha); ov.remove(); try { localStorage.setItem('clack_tutorial_' + usuaria.uid, '1'); } catch (e) {} if (primeira) { if (acessoAnterior) acessoAnterior.primeiro = false; window.scrollTo(0, 0); if (perfil === 'aluna') casaAluna(); else porFrase(ehAdmin ? fraseDona(valem(aulasDoDia(iso(agora())))) : fraseProf(valem(aulasDoDia(iso(agora()))), pendentes())); } };
   const desenha = () => {
     const p = i < 0 ? [null, 'Deixa eu te mostrar?', perfil === 'dona' ? 'É rapidinho, Lari. Só o que mudou na sua página.' : 'É rapidinho, e depois você pode ver de novo quando quiser.'] : passos[i];
     ov.querySelector('small').textContent = i < 0 ? 'MINI TUTORIAL' : (i + 1) + ' de ' + passos.length;
@@ -1423,7 +1883,8 @@ function abrirTutorial(perfil, primeira) {
   window.addEventListener('resize', desenha);
   desenha(); ov.querySelector('[data-ir]').focus({ preventScroll: true });
 }
-$('btnTutorial').onclick = () => { pastaAluna = []; if (ficha && !ehAdmin) desenharPastasAluna(); abrirTutorial(ehAdmin ? 'dona' : ficha ? 'aluna' : 'prof', false); };
+$('btnAbertura').onclick = () => { window.scrollTo(0, 0); abertura(true); };
+$('btnTutorial').onclick = () => { abrirTutorial(ehAdmin ? 'dona' : ficha ? 'aluna' : 'prof', false); };
 
 // ---------- cadastro da aluna: até 2 idiomas, cada um com a sua professora ----------
 function camposAluna(box, a) {
@@ -1642,6 +2103,7 @@ function desenharPastas() {
   const trilha = document.createElement('nav');
   trilha.className = 'trilha-pastas';
   trilha.setAttribute('aria-label', 'Onde você está');
+  trilhaInicio(trilha);
   const partes = travado ? [] : [['Materiais', 0]];
   if (idi) partes.push([nomeIdioma(idi), 1]);
   if (niv) partes.push([niv, 2]);
@@ -1734,6 +2196,7 @@ document.querySelectorAll('[data-home]').forEach((b) => {
     if ($('slidesOverlay')) { $('slidesOverlay').hidden = true; document.body.style.overflow = ''; }
     pasta = [];
     pastaAluna = [];
+    irMat(false);
     if (usuaria) abrirInicio();
   };
 });

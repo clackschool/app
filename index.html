@@ -294,6 +294,88 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 .chip.jw{background:var(--ouro);color:var(--navy);margin-left:6px}
 .chip{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;background:var(--rosa);color:var(--vinho);border-radius:999px;padding:3px 10px;margin-top:4px}
 
+/* ===== página inicial nova: abertura, capa e cartões ===== */
+#tela-inicio,#tela-gostos,#tela-login,#abre{--ceu:var(--azul);font-feature-settings:"lnum"}
+[data-quem=prof]{--ceu:#E0BC58!important}[data-quem=gestao]{--ceu:#56061D!important}
+.n-ceu{background-color:var(--ceu);background-image:radial-gradient(rgba(2,46,76,.12) 1px,transparent 1.5px),radial-gradient(rgba(248,243,232,.12) 1px,transparent 1.5px);background-size:7px 7px,11px 11px}
+#abre{position:fixed;inset:0;z-index:95;border:0;padding:0;margin:0;width:100%;height:100%;background:none;overflow:hidden;display:block;cursor:pointer;font:inherit}
+#abre .meia{position:absolute;left:-6%;width:112%;height:54%;overflow:hidden}#abre .cima{top:0;transform-origin:0 0}#abre .baixo{bottom:0;transform-origin:0 100%}
+.n-raios{position:absolute;left:50%;width:2800px;height:2800px;margin-left:-1400px;background:repeating-conic-gradient(rgba(248,243,232,.17) 0 9deg,transparent 9deg 18deg)}.cima .n-raios{bottom:-1400px}.baixo .n-raios{top:-1400px}
+#abre .fil{position:absolute;left:0;right:0;height:46px;background:var(--navy);overflow:hidden}#abre .fil i{position:absolute;inset:12px -60px;background:repeating-linear-gradient(90deg,var(--creme) 0 24px,transparent 24px 46px);border-radius:3px}#abre .cima .fil{top:0}#abre .baixo .fil{bottom:0}
+#abre .cena,#abre .marca{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#abre .cena svg{width:min(420px,82%);overflow:visible;filter:drop-shadow(0 18px 20px rgba(2,46,76,.35))}#abre .haste{transform-origin:22px 96px}
+#abre .marca{opacity:0}#abre .marca b{font:900 clamp(82px,12vw,130px)/.9 Fraunces,Georgia,serif;color:var(--creme);text-shadow:0 5px 0 var(--navy)}#abre .marca span{font:900 27px/1 Fraunces,Georgia,serif;letter-spacing:.2em;background:var(--ouro);color:var(--navy);padding:8px 16px 8px 22px;transform:rotate(-3deg);margin-top:8px}
+#abre .clarao{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#abre .pular{position:absolute;bottom:64px;left:0;right:0;text-align:center;font-weight:800;color:var(--navy)}#abre[data-quem=gestao] .pular{color:var(--creme)}
+/* entrar */
+.n-entrar{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.n-poster{flex:1;min-height:320px;position:relative;display:grid;place-items:center;overflow:hidden;padding:26px 0 66px}.n-poster .n-raios{top:50%;margin-top:-1400px}.n-poster svg{overflow:visible;width:250px;position:relative;filter:drop-shadow(0 14px 16px rgba(2,46,76,.35))}
+.n-folha{background:var(--papel);border-radius:28px 28px 0 0;margin-top:-34px;position:relative;padding:28px 24px 30px;text-align:center}.n-folha>div{max-width:400px;margin:0 auto}.n-folha p{margin:0 0 14px}
+.n-folha h1{font-weight:900;font-size:34px;color:var(--vinho);margin:0 0 8px;text-wrap:balance}
+.n-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;border:0;border-radius:99px;min-height:54px;font:800 17.5px/1.2 Raleway,Arial,sans-serif;padding:8px 18px;background:var(--ouro);color:var(--navy);cursor:pointer;text-decoration:none;text-align:center}
+.n-btn.l{background:#fff;border:2px solid var(--navy)}.n-btn.v{background:var(--vinho);color:var(--creme)}.n-btn.az{background:var(--navy);color:var(--creme)}.n-btn:disabled{opacity:.45;cursor:default}.n-btn svg{width:20px;height:20px;flex:none}
+.n-lk{display:block;border:0;background:none;text-decoration:underline;font:700 17px Raleway,Arial,sans-serif;color:var(--vinho);min-height:44px;padding:0 4px;width:100%;cursor:pointer}
+@media(min-width:900px){.n-entrar{flex-direction:row}.n-poster{padding:0}.n-poster svg{width:min(440px,70%)}.n-folha{flex:0 0 480px;margin:0;border-radius:0;display:grid;align-content:center}.n-folha>div{width:380px}}
+/* capa */
+.n-hero{position:relative;overflow:hidden;padding:16px 22px 104px;color:var(--navy)}.n-dentro{max-width:980px;margin:0 auto;position:relative;z-index:1}
+.n-barra{display:flex;justify-content:space-between;align-items:center;gap:10px}.n-barra .marca{font:900 18px Fraunces,Georgia,serif;letter-spacing:.05em;color:var(--creme);text-shadow:0 1px 0 rgba(2,46,76,.45);background:none;border:0;padding:8px 0;cursor:pointer}
+.n-barra span{display:flex;gap:8px;align-items:center}.n-barra .eu{width:46px;height:46px;border-radius:50%;background:var(--vinho);color:var(--creme);border:3px solid var(--creme);font:900 18px/1 Fraunces,Georgia,serif;padding:0;cursor:pointer}
+.n-menu{position:absolute;right:0;top:54px;z-index:5;background:var(--papel);border-radius:14px;padding:12px 16px;box-shadow:0 12px 30px rgba(2,46,76,.4);text-align:right;font-size:15px;overflow-wrap:anywhere;max-width:280px}.n-menu .mini{margin-top:8px;font-size:15px;min-height:44px;padding:0 18px}
+.n-hero h1{font-weight:900;font-size:clamp(33px,5vw,48px);line-height:1.12;margin:26px 0 0;min-height:2.2em;max-width:17em;text-wrap:balance}
+.n-hero h1 mark{background:var(--ouro);color:inherit;padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.28}.n-hero h1 mark.cur{display:inline-block;transform:rotate(-1.5deg);line-height:1.15}
+.n-est{position:absolute;right:-56px;top:42px;width:210px;opacity:.55}.n-est path{fill:var(--ouro)}
+.n-tira{position:absolute;left:-30px;right:-30px;bottom:22px;height:44px;transform:rotate(-4deg);background:rgba(2,46,76,.28)}.n-tira::before,.n-tira::after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,rgba(248,243,232,.85) 0 13px,transparent 13px 27px)}.n-tira::before{top:6px}.n-tira::after{bottom:6px}
+[data-quem=prof] .n-barra .marca{color:var(--navy);text-shadow:none}[data-quem=prof] .n-hero mark{background:var(--creme)}[data-quem=prof] .n-est path{fill:var(--creme)}
+[data-quem=gestao] .n-hero{color:var(--creme)}[data-quem=gestao] .n-hero mark{color:var(--navy)}[data-quem=gestao] .n-est{opacity:.3}[data-quem=gestao] .eu{background:var(--ouro);color:var(--navy)}[data-quem=gestao] .n-tira{background:rgba(248,243,232,.14)}
+@media(min-width:900px){.n-est{right:6%;top:-10px;width:300px}.n-tira{transform:rotate(-1.4deg)}}
+.n-corpo{max-width:1016px;margin:-72px auto 0;padding:0 18px 60px;position:relative;z-index:1}
+#tela-inicio.mat .n-hero{padding-bottom:20px}#tela-inicio.mat .n-hero h1,#tela-inicio.mat .n-est,#tela-inicio.mat .n-tira{display:none}#tela-inicio.mat .n-corpo{margin-top:0}
+.n-corpo h2{font-weight:900;font-size:26px;line-height:1.15;color:var(--vinho);margin:32px 0 12px;text-transform:none}#colA>*:first-child,#colA>*:first-child>h2:first-child{margin-top:0}#colB>#blocoHoje{margin-top:32px}
+.n-corpo #secMat h2{font-size:32px;margin:26px 0 6px}
+@media(min-width:900px){.n-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.n-cols:has(.n-col:empty){grid-template-columns:minmax(0,640px)}.n-col+.n-col{padding-top:88px}#colB>*:first-child,#colB>*:first-child>h2:first-child{margin-top:0}}
+/* ingresso */
+.n-ing{display:grid;grid-template-columns:104px 1fr;filter:drop-shadow(0 12px 14px rgba(2,46,76,.28));margin-bottom:16px}.n-ing>div{padding:18px 16px;min-width:0}
+.n-can{background:var(--vinho);color:var(--creme);text-align:center;border-radius:16px 0 0 16px;display:flex;flex-direction:column;justify-content:center;-webkit-mask:radial-gradient(circle 11px at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.n-can small{font-weight:800;font-size:15px;text-transform:uppercase}.n-can b{font:900 34px/1.05 Fraunces,Georgia,serif}.n-can b.gr{font-size:27px}
+.n-cor{background:var(--papel);border-radius:0 16px 16px 0;border-left:3px dashed #C9B98F;-webkit-mask:radial-gradient(circle 11px at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.n-cor>b{font:900 21px/1.2 Fraunces,Georgia,serif;display:block}.n-cor .prazo,.n-cor .peq{margin:4px 0 0;font-size:15.5px;line-height:1.4}.n-cor .confirma{display:block;margin-top:12px}.n-cor .confirma .vou{display:flex;width:100%;justify-content:center;align-items:center;min-height:46px;border:0;border-radius:99px;background:var(--ouro);color:var(--navy);font:800 16px Raleway,Arial,sans-serif;cursor:pointer}.n-cor .confirma .nvou{width:100%;min-height:44px;color:var(--vinho)}.n-cor .confirma strong{display:block;text-align:center}
+/* caderno e tira de filme */
+.n-cont{width:100%;border:0;text-align:left;border-radius:18px;background:var(--navy);color:var(--creme);padding:0;overflow:hidden;box-shadow:0 12px 22px rgba(2,46,76,.25);display:block;cursor:pointer;font:inherit}
+.n-furo{display:block;height:20px;background:repeating-linear-gradient(90deg,transparent 0 12px,var(--creme) 12px 25px,transparent 25px 32px) 0 50%/100% 9px no-repeat}
+.n-cont>.m{display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:center;padding:12px 18px 14px}.n-play{width:62px;height:62px;border-radius:50%;background:var(--ouro);display:grid;place-items:center}.n-play svg{width:26px;margin-left:4px}
+.n-cont b{font:900 22px/1.15 Fraunces,Georgia,serif;display:block}.n-pg{display:block;height:9px;border-radius:9px;background:rgba(248,243,232,.3);margin-top:10px}.n-pg i{display:block;height:100%;border-radius:9px;background:var(--ouro)}.n-cont small{font-size:15px;font-weight:700;display:block;margin-top:5px}
+.n-filme{margin:0 -18px;padding:0 18px 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.n-filme::-webkit-scrollbar{display:none}.n-fita{display:flex;width:max-content;background:var(--navy);padding:24px 10px;border-radius:12px;gap:9px;position:relative}.n-fita::before,.n-fita::after{content:"";position:absolute;left:8px;right:8px;height:10px;background:repeating-linear-gradient(90deg,var(--creme) 0 13px,transparent 13px 27px)}.n-fita::before{top:7px}.n-fita::after{bottom:7px}
+.n-q{width:146px;height:150px;border:0;border-radius:6px;padding:12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:center;position:relative;overflow:hidden;color:var(--navy);font:inherit;cursor:pointer}.n-q b{font:900 40px/1 Fraunces,Georgia,serif}.n-q span{font-weight:800;font-size:15px;line-height:1.2}.n-q.f{background:#8D98A0;cursor:default}.n-q i{position:absolute;right:9px;top:9px;width:30px;height:30px;border-radius:50%;background:var(--creme);display:grid;place-items:center}.n-q i svg{width:17px}
+/* atalhos */
+.n-dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}.n-dois button{border:0;border-radius:16px;min-height:128px;text-align:left;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font:900 19px/1.15 Fraunces,Georgia,serif;color:var(--navy);box-shadow:0 8px 16px rgba(2,46,76,.14);cursor:pointer}.n-dois svg{width:40px;height:40px;flex:none}
+@media(min-width:900px){.n-dois.q4{grid-template-columns:repeat(4,1fr)}}
+.n-pri{background:var(--papel);border-radius:18px;padding:26px 20px 14px;box-shadow:0 14px 24px rgba(2,46,76,.22);position:relative;margin-bottom:16px}.n-pri::before{content:"";position:absolute;top:-13px;left:50%;width:120px;height:27px;margin-left:-60px;background:rgba(224,188,88,.92);transform:rotate(-3deg)}[data-quem=aluna] .n-pri h2{margin:0 0 8px}.n-pri p{margin:0 0 16px}
+/* professora e gestão */
+.n-dia{background:var(--papel);border-radius:18px;overflow:hidden;box-shadow:0 14px 26px rgba(2,46,76,.24)}.n-dia .cab{background:var(--navy);color:var(--creme);padding:12px 18px;font:900 20px Fraunces,Georgia,serif;display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;margin:0}.n-dia .cab small{font:700 15px Raleway,Arial,sans-serif}
+.n-bl{padding:15px 18px;border-top:2px dashed #D8C9A6}.n-dia>.n-bl:first-child,.n-dia>.cab+.n-bl{border-top:0}.n-bl.ja{background:#FBF1D8}
+.n-au{display:grid;grid-template-columns:66px 1fr;gap:12px;width:100%;border:0;background:none;text-align:left;padding:0;font:inherit;color:inherit;cursor:pointer}.n-au .h{font:900 25px/1.1 Fraunces,Georgia,serif;color:var(--vinho)}.n-au b{font-weight:800;font-size:18px;display:block}.n-au span{display:block;font-size:15.5px;line-height:1.35}
+.n-et{display:inline-block!important;font-weight:800;font-size:14px!important;border-radius:99px;padding:3px 11px;margin-top:6px;background:#E3F2E8;color:#174A2C}.n-et.n{background:#F2DADF;color:var(--vinho)}.n-et.e{background:#EFE6D2;color:var(--navy)}
+.n-bs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.n-bs .n-btn{min-height:50px;font-size:16px;padding:6px 10px}.n-bs .larga{grid-column:1/-1}
+.n-cham{margin-top:12px;padding-top:10px;border-top:2px dashed #D8C9A6}.n-cham>div{margin-bottom:10px}.n-cham>div>b{font-size:16px;display:block;margin-bottom:5px}
+.n-co{width:100%;border:0;border-radius:14px;background:var(--papel);display:grid;grid-template-columns:46px 1fr 14px;gap:13px;align-items:center;text-align:left;padding:13px 15px;margin-bottom:10px;font:700 17px/1.35 Raleway,Arial,sans-serif;color:var(--navy);box-shadow:0 6px 14px rgba(2,46,76,.12);cursor:pointer}.n-co>i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}.n-co>i svg{width:24px;height:24px}.n-co small{display:block;font-weight:600;font-size:15px;margin-top:2px}.n-co[aria-expanded=true] .set{transform:rotate(90deg)}.n-co span{min-width:0;overflow-wrap:anywhere}
+.n-exp{margin:-2px 0 14px}
+.n-nums{display:grid;grid-template-columns:repeat(3,1fr);background:var(--papel);border-radius:18px;box-shadow:0 14px 26px rgba(2,46,76,.28);overflow:hidden;margin-bottom:28px}.n-nums div{padding:17px 8px 15px;text-align:center;border-left:3px dashed #C9B98F}.n-nums div:first-child{border:0}.n-nums b{font:900 44px/1 Fraunces,Georgia,serif;color:var(--vinho);display:block}.n-nums span{font-weight:800;font-size:15px;line-height:1.2;display:block;margin-top:5px}
+.n-vazio{background:var(--papel);border-radius:18px;padding:20px 18px;box-shadow:0 14px 26px rgba(2,46,76,.24);font-weight:600}
+/* gostos da aluna */
+.n-gostos{max-width:560px;margin:0 auto;padding:24px 20px 40px;min-height:calc(100dvh - 60px);display:flex;flex-direction:column}
+.n-gostos h1{font-weight:900;font-size:32px;color:var(--vinho);margin:0 0 8px;text-wrap:balance}.n-gostos p{margin:0 0 12px}.n-gostos .script{font-size:28px;color:var(--vinho);margin:0 0 4px}
+.n-passos{display:flex;gap:5px;margin-bottom:22px}.n-passos i{flex:1;height:7px;border-radius:9px;background:#DCCDB3}.n-passos i.on{background:var(--vinho)}
+.n-per{display:block;font:900 25px/1.2 Fraunces,Georgia,serif;margin:0 0 12px;text-wrap:balance}.n-gostos textarea{min-height:0;background:#fff;border-color:#A8997C;border-radius:12px;padding:13px 14px;font-size:17px;margin-bottom:20px}.n-gostos input[type=text]{background:#fff;border-color:#A8997C;border-radius:12px;padding:13px 14px}
+.n-ops{display:grid;gap:10px;margin-bottom:14px}.n-ops button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:14px;min-height:54px;font:800 17px Raleway,Arial,sans-serif;text-align:left;padding:10px 16px;cursor:pointer}.n-ops [aria-pressed=true]{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.n-pe{margin-top:auto;padding-top:22px}.n-pe .dois{display:flex;justify-content:space-between;margin-top:8px}.n-pe .dois button{width:auto}
+.n-dl{margin:0}.n-dl dt{font-weight:800;color:var(--vinho);margin-top:12px}.n-dl dt:first-child{margin-top:0}.n-dl dd{margin:2px 0 0;overflow-wrap:anywhere}
+/* onde paramos e personalizar */
+.n-parou{background:var(--navy);color:var(--creme);border-radius:16px;padding:18px;margin:16px 0 12px}.n-parou small{color:var(--ouro);font-weight:800;font-size:15px;display:block}.n-parou b{font:900 29px/1.15 Fraunces,Georgia,serif;display:block;margin:4px 0}
+.n-pilha{display:grid;gap:10px}.n-pilha.par{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.n-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}.n-chips button,.n-num button{border:2px solid var(--navy);border-radius:99px;background:#fff;color:var(--navy);font:800 16px Raleway,Arial,sans-serif;padding:0 18px;min-height:46px;cursor:pointer}
+.n-num{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin:6px 0 10px}.n-num button{border-radius:10px;padding:0}.n-chips [aria-pressed=true],.n-num [aria-pressed=true]{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.n-ok{background:#E3F2E8;color:#174A2C;border-radius:12px;padding:12px 14px;font-weight:700;margin:12px 0}
+#txtClaude{font-size:15px;line-height:1.5;height:330px;background:#fff}#caixaAula h3{margin:18px 0 6px}#caixaAula .card h3{margin-top:0}
+
 /* tocador de áudio */
 .letra.tocando{outline:3px solid var(--vinho);outline-offset:1px}
 .ouvir.tocando{background:var(--navy);color:var(--ouro)}
@@ -328,28 +410,29 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 </div>
 
 <!-- LOGIN -->
-<div id="tela-login" class="tela centro" hidden>
-  <div class="caixa">
-    <svg class="selo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#022E4C"/><circle cx="50" cy="50" r="43" fill="none" stroke="#F8F3E8" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 3"/><text x="50" y="52" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="24" fill="#F8F3E8">CLACK</text><rect x="25" y="59" width="50" height="13" fill="#E0BC58" transform="rotate(-2 50 65)"/><text x="50" y="69" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="9" letter-spacing="1.5" fill="#022E4C">SCHOOL</text></svg>
-    <h1>Oi! Que bom<br>te ver aqui</h1>
-    <p>Entre pra abrir seu caderno e continuar de onde parou.</p>
-    <button class="btn-g" id="btnGoogle" type="button">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-      Entrar com Google
-    </button>
-    <div class="ou">ou com e-mail</div>
-    <div class="abas" role="tablist">
-      <button type="button" id="abaEntrar" class="on" role="tab" aria-selected="true">Já tenho senha</button>
-      <button type="button" id="abaPrimeiro" role="tab" aria-selected="false">Primeiro acesso</button>
-    </div>
-    <form id="formEmail" novalidate>
-      <div class="campo"><label for="email">E-MAIL</label><input type="text" id="email" inputmode="email" autocomplete="email" placeholder="seuemail@gmail.com"></div>
-      <div class="campo"><label for="senha">SENHA</label><input type="password" id="senha" autocomplete="current-password" placeholder="mínimo 6 caracteres"></div>
-      <button class="btn full" id="btnEmail" type="submit">Entrar</button>
-    </form>
-    <button class="link" id="btnEsqueci" type="button">Esqueci minha senha</button>
-    <p class="msg" id="msgLogin" hidden></p>
-    <p class="rodape">Clack School | Idiomas</p>
+<div id="tela-login" class="tela" hidden>
+  <div class="n-entrar">
+    <div class="n-poster n-ceu" id="posterEntrar"></div>
+    <div class="n-folha"><div>
+      <h1>Oi! Que bom te ver aqui</h1>
+      <p>Entre pra continuar de onde parou.</p>
+      <button class="n-btn" id="btnGoogle" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
+      <button class="n-btn l" id="btnMostraEmail" type="button" style="margin-top:12px" aria-expanded="false">Entrar com e-mail</button>
+      <div id="caixaEmail" hidden style="margin-top:20px">
+        <div class="abas" role="tablist">
+          <button type="button" id="abaEntrar" class="on" role="tab" aria-selected="true">Já tenho senha</button>
+          <button type="button" id="abaPrimeiro" role="tab" aria-selected="false">Primeiro acesso</button>
+        </div>
+        <form id="formEmail" novalidate>
+          <div class="campo"><label for="email">E-MAIL</label><input type="text" id="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="seuemail@gmail.com"></div>
+          <div class="campo"><label for="senha">SENHA</label><input type="password" id="senha" autocomplete="current-password" placeholder="mínimo 6 caracteres"></div>
+          <button class="n-btn v" id="btnEmail" type="submit">Entrar</button>
+        </form>
+        <button class="link" id="btnEsqueci" type="button" style="min-height:44px">Esqueci minha senha</button>
+      </div>
+      <p class="msg" id="msgLogin" hidden></p>
+      <p style="font-size:15px;font-weight:600;margin:14px 0 0">É aluna e não consegue entrar?<br><a id="linkZapLogin" href="#" target="_blank" rel="noopener">Chama a Clack no WhatsApp</a></p>
+    </div></div>
   </div>
 </div>
 
@@ -375,22 +458,33 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 </div>
 
 <!-- INÍCIO -->
-<div id="tela-inicio" class="tela" hidden>
-  <div class="topo"><button type="button" class="marca" data-home aria-label="Ir pra página inicial">CLACK SCHOOL</button><span style="display:flex;gap:8px"><button type="button" id="btnAdmin" hidden>Gestão</button><button type="button" id="btnProf" hidden>Minhas alunas</button><button type="button" data-sair>Sair</button></span></div>
-  <div class="wrap">
-    <div class="ola">
-      <p class="script frase" id="frase"></p>
+<div id="tela-inicio" class="tela" data-quem="aluna" hidden>
+  <header class="n-hero n-ceu">
+    <i class="n-tira"></i>
+    <svg class="n-est" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l11 33h35L68 58l11 34-29-20-29 20 11-34L4 37h35z"/></svg>
+    <div class="n-dentro">
+      <div class="n-barra"><button type="button" class="marca" data-home aria-label="Ir pra página inicial">CLACK SCHOOL</button><span><button type="button" class="mini" id="btnAdmin" hidden>Gestão</button><button type="button" class="mini" id="btnProf" hidden>Minhas alunas</button><button type="button" class="eu" id="btnEu" aria-label="Minha conta" aria-expanded="false"></button></span></div>
+      <div class="n-menu" id="menuEu" hidden><span id="emailEu"></span><br><button type="button" class="mini" data-sair>Sair</button></div>
+      <h1 id="frase"></h1>
     </div>
+  </header>
+  <div class="n-corpo">
     <div id="casa"></div>
-    <div class="ola">
-      <h2 id="tituloInicio">Seus <span class="hl">cadernos</span></h2>
-      <p id="textoInicio">Toque no caderno pra abrir. Tudo o que você responde fica salvo na sua conta.</p>
+    <div id="secMat" hidden>
+      <h2 id="tituloInicio"></h2>
+      <p id="textoInicio" style="margin:0"></p>
+      <div class="ebooks" id="listaEbooks"></div>
     </div>
-    <div class="ebooks" id="listaEbooks"></div>
-    <p style="margin-top:24px"><button type="button" class="link" id="btnTutorial">Ver o mini tutorial</button></p>
-    <p class="aviso-admin" id="avisoAdmin" hidden>Você entrou com a conta da escola. Pode abrir o caderno pra conferir, mas as respostas só ficam salvas neste aparelho. Pra testar como aluna, libere outro e-mail seu na área <b>Alunas</b>.</p>
+    <div id="peInicio" style="margin-top:24px;text-align:center"><button type="button" class="n-lk" id="btnTutorial">Ver o mini tutorial</button><button type="button" class="n-lk" id="btnAbertura">Ver a abertura de novo</button></div>
+    <p class="aviso-admin" id="avisoAdmin" hidden></p>
     <footer>Clack School | Idiomas</footer>
   </div>
+</div>
+
+<!-- DO QUE EU GOSTO -->
+<div id="tela-gostos" class="tela" hidden>
+  <div class="topo"><button type="button" id="btnVoltarGostos">← Voltar</button><button type="button" class="marca" data-home aria-label="Ir pra página inicial">CLACK SCHOOL</button><span class="sec-topo">SOBRE VOCÊ</span></div>
+  <div class="n-gostos" id="gostosHost"></div>
 </div>
 
 <!-- ADMIN -->
@@ -5062,8 +5156,8 @@ window.initEbook_ola_aula3_jw=function(store,save){
   });
 };
 </script>
-<script src="config.js?v=17"></script>
-<script src="catalogo.js?v=17"></script>
-<script type="module" src="app.js?v=17"></script>
+<script src="config.js?v=18"></script>
+<script src="catalogo.js?v=18"></script>
+<script type="module" src="app.js?v=18"></script>
 </body>
 </html>

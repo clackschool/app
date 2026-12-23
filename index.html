@@ -295,6 +295,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 .chip{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;background:var(--rosa);color:var(--vinho);border-radius:999px;padding:3px 10px;margin-top:4px}
 
 /* tocador de áudio */
+.letra.tocando{outline:3px solid var(--vinho);outline-offset:1px}
 .ouvir.tocando{background:var(--navy);color:var(--ouro)}
 #tocador{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.25);font-family:inherit}
 #tocador[hidden]{display:none}
@@ -458,16 +459,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 <!-- COLA -->
 <section class="bloco" id="cola">
   <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
-  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia.</p></div>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
   <div class="card">
     <p class="rot">CUMPRIMENTOS</p>
     <table>
       <tr><th>EXPRESSÃO</th><th>COMO SE FALA</th><th>QUANDO</th></tr>
-      <tr><td><b>Hello / Hi</b> <button class="ouvir" data-say="Hello! Hi!">▶</button></td><td class="p">rê-LÔU / RÁI</td><td>Qualquer hora</td></tr>
-      <tr><td><b>Good morning</b> <button class="ouvir" data-say="Good morning">▶</button></td><td class="p">gud MÓR-nin</td><td>De manhã</td></tr>
-      <tr><td><b>Good afternoon</b> <button class="ouvir" data-say="Good afternoon">▶</button></td><td class="p">gud éf-ter-NUUN</td><td>À tarde</td></tr>
-      <tr><td><b>Good evening</b> <button class="ouvir" data-say="Good evening">▶</button></td><td class="p">gud ÍV-nin</td><td>À noite, chegando</td></tr>
-      <tr><td><b>Good night</b> <button class="ouvir" data-say="Good night">▶</button></td><td class="p">gud NÁIT</td><td>À noite, indo embora</td></tr>
+      <tr><td><b>Hello / Hi</b> <button class="ouvir" data-som="audio/hello-aula1/001.mp3" data-say="Hello! Hi!">▶</button></td><td class="p">rê-LÔU / RÁI</td><td>Qualquer hora</td></tr>
+      <tr><td><b>Good morning</b> <button class="ouvir" data-som="audio/hello-aula1/002.mp3" data-say="Good morning">▶</button></td><td class="p">gud MÓR-nin</td><td>De manhã</td></tr>
+      <tr><td><b>Good afternoon</b> <button class="ouvir" data-som="audio/hello-aula1/003.mp3" data-say="Good afternoon">▶</button></td><td class="p">gud éf-ter-NUUN</td><td>À tarde</td></tr>
+      <tr><td><b>Good evening</b> <button class="ouvir" data-som="audio/hello-aula1/004.mp3" data-say="Good evening">▶</button></td><td class="p">gud ÍV-nin</td><td>À noite, chegando</td></tr>
+      <tr><td><b>Good night</b> <button class="ouvir" data-som="audio/hello-aula1/005.mp3" data-say="Good night">▶</button></td><td class="p">gud NÁIT</td><td>À noite, indo embora</td></tr>
     </table>
     <p class="dica">Cuidado! Chegou no jantar? É <b>Good evening</b>. <b>Good night</b> é só pra tchau ou boa noite de dormir.</p>
   </div>
@@ -478,7 +479,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
       <p>🤩 <b>excited</b> · ik-SÁI-tid · animada</p><p>😬 <b>nervous</b> · NÂR-vâs · nervosa</p>
       <p>🍽️ <b>hungry</b> · RÂN-gri · com fome</p><p>🥱 <b>bored</b> · BÓRD · entediada</p>
     </div>
-    <p>Responda sempre com um porquê: <b>I'm tired because I worked a lot.</b> <button class="ouvir" data-say="I'm tired because I worked a lot.">▶</button></p>
+    <p>Responda sempre com um porquê: <b>I'm tired because I worked a lot.</b> <button class="ouvir" data-som="audio/hello-aula1/006.mp3" data-say="I'm tired because I worked a lot.">▶</button></p>
   </div>
   <div class="card">
     <p class="rot">CENAS E MÚSICA DA AULA</p>
@@ -497,7 +498,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
     <p class="rot">O ALFABETO</p>
     <div class="letras" id="alfabeto"></div>
     <p class="dica">As letras amarelas são as que mais confundem: <b>E (Í)</b> e <b>I (ÁI)</b>, <b>G (DJÍ)</b> e <b>J (DJÊI)</b>.</p>
-    <p style="margin-top:14px"><b>Frases que salvam:</b> How do you spell it? <button class="ouvir" data-say="How do you spell it?">▶</button> · Can you repeat, please? <button class="ouvir" data-say="Can you repeat, please?">▶</button></p>
+    <p style="margin-top:14px"><b>Frases que salvam:</b> How do you spell it? <button class="ouvir" data-som="audio/hello-aula1/007.mp3" data-say="How do you spell it?">▶</button> · Can you repeat, please? <button class="ouvir" data-som="audio/hello-aula1/008.mp3" data-say="Can you repeat, please?">▶</button></p>
   </div>
 </section>
 
@@ -513,7 +514,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>A semana <span class="hl">da Emily</span></h2>
   <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda.</p></div>
   <div class="card az">
-    <p class="rot">EMILY'S FIRST WEEK <button class="ouvir" data-say="Emily's first week. On Monday morning, Emily says Good morning to everyone at the office. She is nervous. On Tuesday afternoon, she meets her neighbor. Good afternoon! I'm Emily. The neighbor smiles. On Wednesday evening, Emily goes to a party. Good evening! Hi, everyone! She is excited. On Friday night, she is very tired. She says Good night and goes to bed. Paris is new, but Emily is happy.">▶ ouvir</button></p>
+    <p class="rot">EMILY'S FIRST WEEK <button class="ouvir" data-som="audio/hello-aula1/009.mp3" data-say="Emily's first week. On Monday morning, Emily says Good morning to everyone at the office. She is nervous. On Tuesday afternoon, she meets her neighbor. Good afternoon! I'm Emily. The neighbor smiles. On Wednesday evening, Emily goes to a party. Good evening! Hi, everyone! She is excited. On Friday night, she is very tired. She says Good night and goes to bed. Paris is new, but Emily is happy.">▶ ouvir</button></p>
     <div class="citacao">
       <p>On Monday morning, Emily says “Good morning!” to everyone at the office. She is nervous.</p>
       <p>On Tuesday afternoon, she meets her neighbor. “Good afternoon! I'm Emily.” The neighbor smiles.</p>
@@ -548,7 +549,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>A Emily liga pra mãe, nos Estados Unidos. Em Paris são 21h; em Chicago, 14h. Ouça e complete com as palavras da caixa.</p>
   <p class="dica" style="margin:0">evening · afternoon · night · tired · happy · How</p></div>
   <div class="card az" id="dial4">
-    <p><button class="ouvir" data-say="Hi, Mom! Good evening! ... Good evening? It's 2 p.m. here! Good afternoon, honey! ... Oh, right! Here it's 9 p.m. I'm so tired. ... How are you? How is Paris? ... I'm tired, but I'm happy. Everything is new! ... Good night, sweetie. ... Good night, Mom!">▶ ouvir o diálogo</button></p>
+    <p><button class="ouvir" data-som="audio/hello-aula1/010.mp3" data-say="Hi, Mom! Good evening! ... Good evening? It's 2 p.m. here! Good afternoon, honey! ... Oh, right! Here it's 9 p.m. I'm so tired. ... How are you? How is Paris? ... I'm tired, but I'm happy. Everything is new! ... Good night, sweetie. ... Good night, Mom!">▶ ouvir o diálogo</button></p>
     <div class="fala b"><small>EMILY</small>Hi, Mom! Good <input class="inline" type="text" data-ans="evening">!</div>
     <div class="fala a"><small>MOM</small>Good evening? It's 2 p.m. here! Good <input class="inline" type="text" data-ans="afternoon">, honey!</div>
     <div class="fala b"><small>EMILY</small>Oh, right! Here it's 9 p.m. I'm so <input class="inline" type="text" data-ans="tired">.</div>
@@ -576,10 +577,10 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">JOGO</span></div><h2>Siglas que <span class="hl">a gente soletra</span></h2>
   <p>Na internet, muita sigla em inglês é falada letra por letra. Toque ▶ pra ouvir e ligue cada uma ao significado.</p></div>
   <div class="card vi" id="sel6">
-    <div class="q"><p class="enun">ASAP <button class="ouvir" data-say="A. S. A. P.">▶</button></p><select data-ans="o mais rápido possível"><option value="">escolha…</option><option>o mais rápido possível</option><option>melhores amigas</option><option>rindo alto, kkkk</option><option>faça você mesma</option></select><p class="fb"></p></div>
-    <div class="q"><p class="enun">BFF <button class="ouvir" data-say="B. F. F.">▶</button></p><select data-ans="melhores amigas"><option value="">escolha…</option><option>o mais rápido possível</option><option>melhores amigas</option><option>rindo alto, kkkk</option><option>faça você mesma</option></select><p class="fb"></p></div>
-    <div class="q"><p class="enun">LOL <button class="ouvir" data-say="L. O. L.">▶</button></p><select data-ans="rindo alto, kkkk"><option value="">escolha…</option><option>o mais rápido possível</option><option>melhores amigas</option><option>rindo alto, kkkk</option><option>faça você mesma</option></select><p class="fb"></p></div>
-    <div class="q"><p class="enun">DIY <button class="ouvir" data-say="D. I. Y.">▶</button></p><select data-ans="faça você mesma"><option value="">escolha…</option><option>o mais rápido possível</option><option>melhores amigas</option><option>rindo alto, kkkk</option><option>faça você mesma</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">ASAP <button class="ouvir" data-som="audio/hello-aula1/011.mp3" data-say="A. S. A. P.">▶</button></p><select data-ans="o mais rápido possível"><option value="">escolha…</option><option>o mais rápido possível</option><option>melhores amigas</option><option>rindo alto, kkkk</option><option>faça você mesma</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">BFF <button class="ouvir" data-som="audio/hello-aula1/012.mp3" data-say="B. F. F.">▶</button></p><select data-ans="melhores amigas"><option value="">escolha…</option><option>o mais rápido possível</option><option>melhores amigas</option><option>rindo alto, kkkk</option><option>faça você mesma</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">LOL <button class="ouvir" data-som="audio/hello-aula1/013.mp3" data-say="L. O. L.">▶</button></p><select data-ans="rindo alto, kkkk"><option value="">escolha…</option><option>o mais rápido possível</option><option>melhores amigas</option><option>rindo alto, kkkk</option><option>faça você mesma</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">DIY <button class="ouvir" data-som="audio/hello-aula1/014.mp3" data-say="D. I. Y.">▶</button></p><select data-ans="faça você mesma"><option value="">escolha…</option><option>o mais rápido possível</option><option>melhores amigas</option><option>rindo alto, kkkk</option><option>faça você mesma</option></select><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
     <p class="dica">Desafio: soletre em voz alta o seu nome, o nome da sua série favorita e o seu e-mail. Lembra: <b>@</b> se fala <b>at</b> e <b>.</b> se fala <b>dot</b>.</p>
   </div>
@@ -591,15 +592,15 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
   <div class="card az">
     <p class="rot">CENA 1 · OLIVIA E HARRY</p>
-    <div class="fala a"><small>OLIVIA</small>Hi, Harry! Coffee and croissant? <button class="ouvir" data-say="Hi, Harry! Coffee and croissant?">▶</button></div>
-    <div class="fala b"><small>HARRY</small>Yes, please! I'm so sleepy. I woke up at 6. <button class="ouvir" data-say="Yes, please! I'm so sleepy. I woke up at 6.">▶</button></div>
-    <div class="fala a"><small>OLIVIA</small>Me too! How's it going? <button class="ouvir" data-say="Me too! How's it going?">▶</button></div>
-    <div class="fala b"><small>HARRY</small>Not bad. A little tired, but happy. <button class="ouvir" data-say="Not bad. A little tired, but happy.">▶</button></div>
+    <div class="fala a"><small>OLIVIA</small>Hi, Harry! Coffee and croissant? <button class="ouvir" data-som="audio/hello-aula1/015.mp3" data-say="Hi, Harry! Coffee and croissant?">▶</button></div>
+    <div class="fala b"><small>HARRY</small>Yes, please! I'm so sleepy. I woke up at 6. <button class="ouvir" data-som="audio/hello-aula1/016.mp3" data-say="Yes, please! I'm so sleepy. I woke up at 6.">▶</button></div>
+    <div class="fala a"><small>OLIVIA</small>Me too! How's it going? <button class="ouvir" data-som="audio/hello-aula1/017.mp3" data-say="Me too! How's it going?">▶</button></div>
+    <div class="fala b"><small>HARRY</small>Not bad. A little tired, but happy. <button class="ouvir" data-som="audio/hello-aula1/018.mp3" data-say="Not bad. A little tired, but happy.">▶</button></div>
     <p class="rot" style="margin-top:18px">CENA 2 · OLIVER E AMELIA</p>
-    <div class="fala a"><small>OLIVER</small>Good evening, Amelia! Dinner time? <button class="ouvir" data-say="Good evening, Amelia! Dinner time?">▶</button></div>
-    <div class="fala b"><small>AMELIA</small>Yes! I'm starving. Long day at work. <button class="ouvir" data-say="Yes! I'm starving. Long day at work.">▶</button></div>
-    <div class="fala a"><small>OLIVER</small>How are you doing? <button class="ouvir" data-say="How are you doing?">▶</button></div>
-    <div class="fala b"><small>AMELIA</small>I'm tired, but happy. It's Friday! <button class="ouvir" data-say="I'm tired, but happy. It's Friday!">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>Good evening, Amelia! Dinner time? <button class="ouvir" data-som="audio/hello-aula1/019.mp3" data-say="Good evening, Amelia! Dinner time?">▶</button></div>
+    <div class="fala b"><small>AMELIA</small>Yes! I'm starving. Long day at work. <button class="ouvir" data-som="audio/hello-aula1/020.mp3" data-say="Yes! I'm starving. Long day at work.">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>How are you doing? <button class="ouvir" data-som="audio/hello-aula1/021.mp3" data-say="How are you doing?">▶</button></div>
+    <div class="fala b"><small>AMELIA</small>I'm tired, but happy. It's Friday! <button class="ouvir" data-som="audio/hello-aula1/022.mp3" data-say="I'm tired, but happy. It's Friday!">▶</button></div>
     <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
   </div>
 </section>
@@ -681,16 +682,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 <!-- COLA -->
 <section class="bloco" id="cola">
   <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
-  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia.</p></div>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
   <div class="card">
     <p class="rot">CUMPRIMENTOS</p>
     <table>
       <tr><th>EXPRESSÃO</th><th>COMO SE FALA</th><th>QUANDO</th></tr>
-      <tr><td><b>Hello / Hi</b> <button class="ouvir" data-say="Hello! Hi!">▶</button></td><td class="p">rê-LÔU / RÁI</td><td>Qualquer hora</td></tr>
-      <tr><td><b>Good morning</b> <button class="ouvir" data-say="Good morning">▶</button></td><td class="p">gud MÓR-nin</td><td>De manhã</td></tr>
-      <tr><td><b>Good afternoon</b> <button class="ouvir" data-say="Good afternoon">▶</button></td><td class="p">gud éf-ter-NUUN</td><td>À tarde</td></tr>
-      <tr><td><b>Good evening</b> <button class="ouvir" data-say="Good evening">▶</button></td><td class="p">gud ÍV-nin</td><td>À noite, chegando</td></tr>
-      <tr><td><b>Good night</b> <button class="ouvir" data-say="Good night">▶</button></td><td class="p">gud NÁIT</td><td>À noite, indo embora</td></tr>
+      <tr><td><b>Hello / Hi</b> <button class="ouvir" data-som="audio/hello-aula1/001.mp3" data-say="Hello! Hi!">▶</button></td><td class="p">rê-LÔU / RÁI</td><td>Qualquer hora</td></tr>
+      <tr><td><b>Good morning</b> <button class="ouvir" data-som="audio/hello-aula1/002.mp3" data-say="Good morning">▶</button></td><td class="p">gud MÓR-nin</td><td>De manhã</td></tr>
+      <tr><td><b>Good afternoon</b> <button class="ouvir" data-som="audio/hello-aula1/003.mp3" data-say="Good afternoon">▶</button></td><td class="p">gud éf-ter-NUUN</td><td>À tarde</td></tr>
+      <tr><td><b>Good evening</b> <button class="ouvir" data-som="audio/hello-aula1/004.mp3" data-say="Good evening">▶</button></td><td class="p">gud ÍV-nin</td><td>À noite, chegando</td></tr>
+      <tr><td><b>Good night</b> <button class="ouvir" data-som="audio/hello-aula1/005.mp3" data-say="Good night">▶</button></td><td class="p">gud NÁIT</td><td>À noite, indo embora</td></tr>
     </table>
     <p class="dica">Cuidado! Chegou na reunião de quinta à noite? É <b>Good evening</b>. <b>Good night</b> é só pra tchau ou boa noite de dormir.</p>
   </div>
@@ -701,20 +702,20 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
       <p>🤩 <b>excited</b> · ik-SÁI-tid · animada</p><p>😬 <b>nervous</b> · NÂR-vâs · nervosa</p>
       <p>🍽️ <b>hungry</b> · RÂN-gri · com fome</p><p>🥱 <b>bored</b> · BÓRD · entediada</p>
     </div>
-    <p>Responda sempre com um porquê: <b>I'm tired because I worked a lot.</b> <button class="ouvir" data-say="I'm tired because I worked a lot.">▶</button></p>
+    <p>Responda sempre com um porquê: <b>I'm tired because I worked a lot.</b> <button class="ouvir" data-som="audio/hello-aula1/006.mp3" data-say="I'm tired because I worked a lot.">▶</button></p>
   </div>
   <div class="card vi">
     <p class="rot">O ALFABETO</p>
     <div class="letras" id="alfabeto"></div>
     <p class="dica">As letras amarelas são as que mais confundem: <b>E (Í)</b> e <b>I (ÁI)</b>, <b>G (DJÍ)</b> e <b>J (DJÊI)</b>.</p>
-    <p style="margin-top:14px"><b>Frases que salvam:</b> How do you spell it? <button class="ouvir" data-say="How do you spell it?">▶</button> · Can you repeat, please? <button class="ouvir" data-say="Can you repeat, please?">▶</button></p>
+    <p style="margin-top:14px"><b>Frases que salvam:</b> How do you spell it? <button class="ouvir" data-som="audio/hello-aula1/007.mp3" data-say="How do you spell it?">▶</button> · Can you repeat, please? <button class="ouvir" data-som="audio/hello-aula1/008.mp3" data-say="Can you repeat, please?">▶</button></p>
   </div>
   <div class="card az">
     <p class="rot">NA CONGREGAÇÃO E NO CAMPO</p>
-    <p><b>Welcome to our congregation!</b> · bem-vinda à nossa congregação <button class="ouvir" data-say="Welcome to our congregation!">▶</button></p>
-    <p><b>Nice to meet you, sister!</b> · prazer em te conhecer, irmã <button class="ouvir" data-say="Nice to meet you, sister!">▶</button></p>
-    <p><b>Where are you from?</b> · de onde você é? <button class="ouvir" data-say="Where are you from?">▶</button></p>
-    <p><b>I'm Ana. That is my name.</b> · eu sou a Ana. Esse é o meu nome. <button class="ouvir" data-say="I'm Ana. That is my name.">▶</button></p>
+    <p><b>Welcome to our congregation!</b> · bem-vinda à nossa congregação <button class="ouvir" data-som="audio/hello-aula1/049.mp3" data-say="Welcome to our congregation!">▶</button></p>
+    <p><b>Nice to meet you, sister!</b> · prazer em te conhecer, irmã <button class="ouvir" data-som="audio/hello-aula1/050.mp3" data-say="Nice to meet you, sister!">▶</button></p>
+    <p><b>Where are you from?</b> · de onde você é? <button class="ouvir" data-som="audio/hello-aula1/051.mp3" data-say="Where are you from?">▶</button></p>
+    <p><b>I'm Ana. That is my name.</b> · eu sou a Ana. Esse é o meu nome. <button class="ouvir" data-som="audio/hello-aula1/052.mp3" data-say="I'm Ana. That is my name.">▶</button></p>
     <p class="dica">Jeová também se apresenta assim: “I am Jehovah. That is my name.” (Isaías 42:8, Tradução do Novo Mundo). <a href="https://www.jw.org/en/library/bible/study-bible/books/isaiah/42/" target="_blank" rel="noopener">▶ Ler Isaías 42 no jw.org</a></p>
   </div>
 </section>
@@ -731,7 +732,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>A semana <span class="hl">da Ana</span></h2>
   <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda.</p></div>
   <div class="card az">
-    <p class="rot">ANA'S WEEK <button class="ouvir" data-say="Ana's week. On Monday morning, Ana goes to work. She says Good morning to her boss. She is tired. On Thursday evening, she goes to the meeting. Good evening, brother! She is happy. On Saturday morning, she goes in the ministry with her group. Good morning, everyone! She is excited. On Saturday night, she says Good night to her family and goes to bed. It is a busy week, but Ana is happy.">▶ ouvir</button></p>
+    <p class="rot">ANA'S WEEK <button class="ouvir" data-som="audio/hello-aula1/053.mp3" data-say="Ana's week. On Monday morning, Ana goes to work. She says Good morning to her boss. She is tired. On Thursday evening, she goes to the meeting. Good evening, brother! She is happy. On Saturday morning, she goes in the ministry with her group. Good morning, everyone! She is excited. On Saturday night, she says Good night to her family and goes to bed. It is a busy week, but Ana is happy.">▶ ouvir</button></p>
     <div class="citacao">
       <p>On Monday morning, Ana goes to work. She says “Good morning!” to her boss. She is tired.</p>
       <p>On Thursday evening, she goes to the meeting. “Good evening, brother!” She is happy.</p>
@@ -766,7 +767,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>É noite de reunião. A Grace, uma irmã de Londres, chega na congregação da Ana. Ouça e complete com as palavras da caixa.</p>
   <p class="dica" style="margin:0">evening · from · How · tired · happy · meet</p></div>
   <div class="card az" id="dial4">
-    <p><button class="ouvir" data-say="Good evening! Welcome to our congregation! ... Good evening! Thank you. I'm Grace. I'm from London. ... Nice to meet you, Grace! I'm Ana. How are you? ... I'm tired, but I'm happy. It's my first time in Brazil! ... Nice to meet you too!">▶ ouvir o diálogo</button></p>
+    <p><button class="ouvir" data-som="audio/hello-aula1/054.mp3" data-say="Good evening! Welcome to our congregation! ... Good evening! Thank you. I'm Grace. I'm from London. ... Nice to meet you, Grace! I'm Ana. How are you? ... I'm tired, but I'm happy. It's my first time in Brazil! ... Nice to meet you too!">▶ ouvir o diálogo</button></p>
     <div class="fala b"><small>ANA</small>Good <input class="inline" type="text" data-ans="evening">! Welcome to our congregation!</div>
     <div class="fala a"><small>GRACE</small>Good evening! Thank you. I'm Grace. I'm <input class="inline" type="text" data-ans="from"> London.</div>
     <div class="fala b"><small>ANA</small>Nice to meet you, Grace! I'm Ana. <input class="inline" type="text" data-ans="how"> are you?</div>
@@ -793,10 +794,10 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">JOGO</span></div><h2>Qual é <span class="hl">o livro?</span></h2>
   <p>Toque ▶ pra ouvir cada livro da Bíblia soletrado em inglês e descubra qual é.</p></div>
   <div class="card vi" id="sel6">
-    <div class="q"><p class="enun">G-E-N-E-S-I-S <button class="ouvir" data-say="G. E. N. E. S. I. S.">▶</button></p><select data-ans="Gênesis"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
-    <div class="q"><p class="enun">P-S-A-L-M-S <button class="ouvir" data-say="P. S. A. L. M. S.">▶</button></p><select data-ans="Salmos"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
-    <div class="q"><p class="enun">A-C-T-S <button class="ouvir" data-say="A. C. T. S.">▶</button></p><select data-ans="Atos"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
-    <div class="q"><p class="enun">J-O-H-N <button class="ouvir" data-say="J. O. H. N.">▶</button></p><select data-ans="João"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">G-E-N-E-S-I-S <button class="ouvir" data-som="audio/hello-aula1/055.mp3" data-say="G. E. N. E. S. I. S.">▶</button></p><select data-ans="Gênesis"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">P-S-A-L-M-S <button class="ouvir" data-som="audio/hello-aula1/056.mp3" data-say="P. S. A. L. M. S.">▶</button></p><select data-ans="Salmos"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">A-C-T-S <button class="ouvir" data-som="audio/hello-aula1/057.mp3" data-say="A. C. T. S.">▶</button></p><select data-ans="Atos"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
+    <div class="q"><p class="enun">J-O-H-N <button class="ouvir" data-som="audio/hello-aula1/058.mp3" data-say="J. O. H. N.">▶</button></p><select data-ans="João"><option value="">escolha…</option><option>Gênesis</option><option>Salmos</option><option>Atos</option><option>João</option></select><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
     <p class="dica">Desafio: soletre em voz alta o seu nome, <b>JEHOVAH</b> (sem trocar o J pelo G!) e o seu e-mail. Lembra: <b>@</b> se fala <b>at</b> e <b>.</b> se fala <b>dot</b>.</p>
   </div>
@@ -807,10 +808,10 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">SHADOWING</span></div><h2>Fala junto <span class="hl">com a Emily</span></h2>
   <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
   <div class="card az">
-    <div class="fala a"><small>CLAIRE</small>Good morning! You're Emily, right? <button class="ouvir" data-say="Good morning! You're Emily, right?">▶</button></div>
-    <div class="fala b"><small>EMILY</small>Yes! Hi! Nice to meet you. <button class="ouvir" data-say="Yes! Hi! Nice to meet you.">▶</button></div>
-    <div class="fala a"><small>CLAIRE</small>Nice to meet you too. How are you? <button class="ouvir" data-say="Nice to meet you too. How are you?">▶</button></div>
-    <div class="fala b"><small>EMILY</small>I'm a little nervous. It's my first day! <button class="ouvir" data-say="I'm a little nervous. It's my first day!">▶</button></div>
+    <div class="fala a"><small>CLAIRE</small>Good morning! You're Emily, right? <button class="ouvir" data-som="audio/hello-aula1/059.mp3" data-say="Good morning! You're Emily, right?">▶</button></div>
+    <div class="fala b"><small>EMILY</small>Yes! Hi! Nice to meet you. <button class="ouvir" data-som="audio/hello-aula1/060.mp3" data-say="Yes! Hi! Nice to meet you.">▶</button></div>
+    <div class="fala a"><small>CLAIRE</small>Nice to meet you too. How are you? <button class="ouvir" data-som="audio/hello-aula1/061.mp3" data-say="Nice to meet you too. How are you?">▶</button></div>
+    <div class="fala b"><small>EMILY</small>I'm a little nervous. It's my first day! <button class="ouvir" data-som="audio/hello-aula1/062.mp3" data-say="I'm a little nervous. It's my first day!">▶</button></div>
     <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
   </div>
 </section>
@@ -893,16 +894,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 <!-- COLA -->
 <section class="bloco" id="cola">
   <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
-  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia.</p></div>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
   <div class="card">
     <p class="rot">SALUDOS · CUMPRIMENTOS</p>
     <table>
       <tr><th>EXPRESSÃO</th><th>COMO SE FALA</th><th>QUANDO</th></tr>
-      <tr><td><b>¡Hola!</b> <button class="ouvir" data-say="¡Hola!">▶</button></td><td class="p">Ô-la</td><td>Qualquer hora</td></tr>
-      <tr><td><b>Buenos días</b> <button class="ouvir" data-say="Buenos días">▶</button></td><td class="p">BUÊ-nos DÍ-as</td><td>De manhã</td></tr>
-      <tr><td><b>Buenas tardes</b> <button class="ouvir" data-say="Buenas tardes">▶</button></td><td class="p">BUÊ-nas TÁR-des</td><td>À tarde</td></tr>
-      <tr><td><b>Buenas noches</b> <button class="ouvir" data-say="Buenas noches">▶</button></td><td class="p">BUÊ-nas NÔ-tches</td><td>À noite</td></tr>
-      <tr><td><b>¡Chau! / Adiós</b> <button class="ouvir" data-say="¡Chau! Adiós.">▶</button></td><td class="p">TCHÁU / a-DIÓS</td><td>Tchau</td></tr>
+      <tr><td><b>¡Hola!</b> <button class="ouvir" data-som="audio/hola-aula1/001.mp3" data-say="¡Hola!">▶</button></td><td class="p">Ô-la</td><td>Qualquer hora</td></tr>
+      <tr><td><b>Buenos días</b> <button class="ouvir" data-som="audio/hola-aula1/002.mp3" data-say="Buenos días">▶</button></td><td class="p">BUÊ-nos DÍ-as</td><td>De manhã</td></tr>
+      <tr><td><b>Buenas tardes</b> <button class="ouvir" data-som="audio/hola-aula1/003.mp3" data-say="Buenas tardes">▶</button></td><td class="p">BUÊ-nas TÁR-des</td><td>À tarde</td></tr>
+      <tr><td><b>Buenas noches</b> <button class="ouvir" data-som="audio/hola-aula1/004.mp3" data-say="Buenas noches">▶</button></td><td class="p">BUÊ-nas NÔ-tches</td><td>À noite</td></tr>
+      <tr><td><b>¡Chau! / Adiós</b> <button class="ouvir" data-som="audio/hola-aula1/005.mp3" data-say="¡Chau! Adiós.">▶</button></td><td class="p">TCHÁU / a-DIÓS</td><td>Tchau</td></tr>
     </table>
     <p class="dica">Cuidado! É <b>Buenos días</b>, no plural. E <b>Buenas noches</b> serve pra chegar e pra ir embora.</p>
   </div>
@@ -913,7 +914,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
       <p>🤩 <b>emocionada</b> · e-mo-sio-NÁ-da · animada</p><p>😬 <b>nerviosa</b> · ner-BIÔ-sa · nervosa</p>
       <p>🍽️ <b>con hambre</b> · con ÂM-bre · com fome</p><p>🥱 <b>aburrida</b> · a-bu-RRÍ-da · entediada</p>
     </div>
-    <p>Responda sempre com um porquê: <b>Estoy cansada porque trabajé mucho.</b> <button class="ouvir" data-say="Estoy cansada porque trabajé mucho.">▶</button></p>
+    <p>Responda sempre com um porquê: <b>Estoy cansada porque trabajé mucho.</b> <button class="ouvir" data-som="audio/hola-aula1/006.mp3" data-say="Estoy cansada porque trabajé mucho.">▶</button></p>
     <p class="dica">Pra como você está agora, é <b>estoy</b>, nunca “soy”.</p>
   </div>
   <div class="card">
@@ -933,7 +934,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
     <p class="rot">EL ABECEDARIO</p>
     <div class="letras" id="alfabeto"></div>
     <p class="dica">As letras amarelas são as que mais pegam: <b>G</b> e <b>J</b> (som de RR), <b>H</b> (muda), <b>Ñ</b> (NH) e <b>V</b> (igual ao B).</p>
-    <p style="margin-top:14px"><b>Frases que salvam:</b> ¿Cómo se escribe? <button class="ouvir" data-say="¿Cómo se escribe?">▶</button> · ¿Puedes repetir, por favor? <button class="ouvir" data-say="¿Puedes repetir, por favor?">▶</button></p>
+    <p style="margin-top:14px"><b>Frases que salvam:</b> ¿Cómo se escribe? <button class="ouvir" data-som="audio/hola-aula1/007.mp3" data-say="¿Cómo se escribe?">▶</button> · ¿Puedes repetir, por favor? <button class="ouvir" data-som="audio/hola-aula1/008.mp3" data-say="¿Puedes repetir, por favor?">▶</button></p>
   </div>
 </section>
 
@@ -949,7 +950,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>La semana <span class="hl">de Ana</span></h2>
   <p>A Ana acabou de se mudar pra vila. Leia o texto em voz alta (pode ouvir antes no ▶) e responda.</p></div>
   <div class="card az">
-    <p class="rot">LA SEMANA DE ANA EN LA VECINDAD <button class="ouvir" data-say="El lunes por la mañana, Ana dice ¡Buenos días! a Doña Florinda. Está nerviosa. El martes por la tarde, conoce a Quico. ¡Buenas tardes! Soy Ana. Quico sonríe. El sábado por la noche, hay una fiesta en la vecindad. ¡Buenas noches! ¡Hola a todos! Ana está emocionada. Después, muy cansada, dice ¡Buenas noches! a Don Ramón y se va a dormir. Todo es nuevo, pero Ana está feliz.">▶ ouvir</button></p>
+    <p class="rot">LA SEMANA DE ANA EN LA VECINDAD <button class="ouvir" data-som="audio/hola-aula1/009.mp3" data-say="El lunes por la mañana, Ana dice ¡Buenos días! a Doña Florinda. Está nerviosa. El martes por la tarde, conoce a Quico. ¡Buenas tardes! Soy Ana. Quico sonríe. El sábado por la noche, hay una fiesta en la vecindad. ¡Buenas noches! ¡Hola a todos! Ana está emocionada. Después, muy cansada, dice ¡Buenas noches! a Don Ramón y se va a dormir. Todo es nuevo, pero Ana está feliz.">▶ ouvir</button></p>
     <div class="citacao">
       <p>El lunes por la mañana, Ana dice “¡Buenos días!” a Doña Florinda. Está nerviosa.</p>
       <p>El martes por la tarde, conoce a Quico. “¡Buenas tardes! Soy Ana.” Quico sonríe.</p>
@@ -984,7 +985,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>A Ana liga da vila, no México, pra mãe, no Brasil. No México são 18h; no Brasil, 21h. Ouça e complete com as palavras da caixa.</p>
   <p class="dica" style="margin:0">tardes · noches · cansada · Cómo · feliz · mamá</p></div>
   <div class="card az" id="dial4">
-    <p><button class="ouvir" data-say="¡Hola, mamá! ¡Buenas tardes! ... ¿Buenas tardes? ¡Aquí son las nueve! ¡Buenas noches, hija! ... ¡Ay, es verdad! Estoy muy cansada. ... ¿Cómo estás? ¿Qué tal la vecindad? ... Estoy cansada, pero estoy feliz. ¡Todo es nuevo! ... ¡Buenas noches, mamá!">▶ ouvir o diálogo</button></p>
+    <p><button class="ouvir" data-som="audio/hola-aula1/010.mp3" data-say="¡Hola, mamá! ¡Buenas tardes! ... ¿Buenas tardes? ¡Aquí son las nueve! ¡Buenas noches, hija! ... ¡Ay, es verdad! Estoy muy cansada. ... ¿Cómo estás? ¿Qué tal la vecindad? ... Estoy cansada, pero estoy feliz. ¡Todo es nuevo! ... ¡Buenas noches, mamá!">▶ ouvir o diálogo</button></p>
     <div class="fala b"><small>ANA</small>¡Hola, mamá! ¡Buenas <input class="inline" type="text" data-ans="tardes">!</div>
     <div class="fala a"><small>MAMÁ</small>¿Buenas tardes? ¡Aquí son las nueve! ¡Buenas <input class="inline" type="text" data-ans="noches">, hija!</div>
     <div class="fala b"><small>ANA</small>¡Ay, es verdad! Estoy muy <input class="inline" type="text" data-ans="cansada">.</div>
@@ -1028,15 +1029,15 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
   <div class="card az">
     <p class="rot">CENA 1 · LUCÍA E MATEO</p>
-    <div class="fala a"><small>LUCÍA</small>¡Hola, Mateo! ¿Café y pan dulce? <button class="ouvir" data-say="¡Hola, Mateo! ¿Café y pan dulce?">▶</button></div>
-    <div class="fala b"><small>MATEO</small>¡Sí, por favor! Tengo mucho sueño. Me desperté a las seis. <button class="ouvir" data-say="¡Sí, por favor! Tengo mucho sueño. Me desperté a las seis.">▶</button></div>
-    <div class="fala a"><small>LUCÍA</small>¡Yo también! ¿Qué tal? <button class="ouvir" data-say="¡Yo también! ¿Qué tal?">▶</button></div>
-    <div class="fala b"><small>MATEO</small>Bien. Un poco cansado, pero feliz. <button class="ouvir" data-say="Bien. Un poco cansado, pero feliz.">▶</button></div>
+    <div class="fala a"><small>LUCÍA</small>¡Hola, Mateo! ¿Café y pan dulce? <button class="ouvir" data-som="audio/hola-aula1/011.mp3" data-say="¡Hola, Mateo! ¿Café y pan dulce?">▶</button></div>
+    <div class="fala b"><small>MATEO</small>¡Sí, por favor! Tengo mucho sueño. Me desperté a las seis. <button class="ouvir" data-som="audio/hola-aula1/012.mp3" data-say="¡Sí, por favor! Tengo mucho sueño. Me desperté a las seis.">▶</button></div>
+    <div class="fala a"><small>LUCÍA</small>¡Yo también! ¿Qué tal? <button class="ouvir" data-som="audio/hola-aula1/013.mp3" data-say="¡Yo también! ¿Qué tal?">▶</button></div>
+    <div class="fala b"><small>MATEO</small>Bien. Un poco cansado, pero feliz. <button class="ouvir" data-som="audio/hola-aula1/014.mp3" data-say="Bien. Un poco cansado, pero feliz.">▶</button></div>
     <p class="rot" style="margin-top:18px">CENA 2 · DIEGO E SOFÍA</p>
-    <div class="fala a"><small>DIEGO</small>¡Buenas noches, Sofía! ¿Hora de cenar? <button class="ouvir" data-say="¡Buenas noches, Sofía! ¿Hora de cenar?">▶</button></div>
-    <div class="fala b"><small>SOFÍA</small>¡Sí! Tengo mucha hambre. Fue un día largo. <button class="ouvir" data-say="¡Sí! Tengo mucha hambre. Fue un día largo.">▶</button></div>
-    <div class="fala a"><small>DIEGO</small>¿Cómo estás? <button class="ouvir" data-say="¿Cómo estás?">▶</button></div>
-    <div class="fala b"><small>SOFÍA</small>Estoy cansada, pero feliz. ¡Es viernes! <button class="ouvir" data-say="Estoy cansada, pero feliz. ¡Es viernes!">▶</button></div>
+    <div class="fala a"><small>DIEGO</small>¡Buenas noches, Sofía! ¿Hora de cenar? <button class="ouvir" data-som="audio/hola-aula1/015.mp3" data-say="¡Buenas noches, Sofía! ¿Hora de cenar?">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>¡Sí! Tengo mucha hambre. Fue un día largo. <button class="ouvir" data-som="audio/hola-aula1/016.mp3" data-say="¡Sí! Tengo mucha hambre. Fue un día largo.">▶</button></div>
+    <div class="fala a"><small>DIEGO</small>¿Cómo estás? <button class="ouvir" data-som="audio/hola-aula1/017.mp3" data-say="¿Cómo estás?">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>Estoy cansada, pero feliz. ¡Es viernes! <button class="ouvir" data-som="audio/hola-aula1/018.mp3" data-say="Estoy cansada, pero feliz. ¡Es viernes!">▶</button></div>
     <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
   </div>
 </section>
@@ -1119,16 +1120,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 <!-- COLA -->
 <section class="bloco" id="cola">
   <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
-  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia.</p></div>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
   <div class="card">
     <p class="rot">SALUDOS · CUMPRIMENTOS</p>
     <table>
       <tr><th>EXPRESSÃO</th><th>COMO SE FALA</th><th>QUANDO</th></tr>
-      <tr><td><b>¡Hola!</b> <button class="ouvir" data-say="¡Hola!">▶</button></td><td class="p">Ô-la</td><td>Qualquer hora</td></tr>
-      <tr><td><b>Buenos días</b> <button class="ouvir" data-say="Buenos días">▶</button></td><td class="p">BUÊ-nos DÍ-as</td><td>De manhã</td></tr>
-      <tr><td><b>Buenas tardes</b> <button class="ouvir" data-say="Buenas tardes">▶</button></td><td class="p">BUÊ-nas TÁR-des</td><td>À tarde</td></tr>
-      <tr><td><b>Buenas noches</b> <button class="ouvir" data-say="Buenas noches">▶</button></td><td class="p">BUÊ-nas NÔ-tches</td><td>À noite</td></tr>
-      <tr><td><b>¡Chau! / Adiós</b> <button class="ouvir" data-say="¡Chau! Adiós.">▶</button></td><td class="p">TCHÁU / a-DIÓS</td><td>Tchau</td></tr>
+      <tr><td><b>¡Hola!</b> <button class="ouvir" data-som="audio/hola-aula1/001.mp3" data-say="¡Hola!">▶</button></td><td class="p">Ô-la</td><td>Qualquer hora</td></tr>
+      <tr><td><b>Buenos días</b> <button class="ouvir" data-som="audio/hola-aula1/002.mp3" data-say="Buenos días">▶</button></td><td class="p">BUÊ-nos DÍ-as</td><td>De manhã</td></tr>
+      <tr><td><b>Buenas tardes</b> <button class="ouvir" data-som="audio/hola-aula1/003.mp3" data-say="Buenas tardes">▶</button></td><td class="p">BUÊ-nas TÁR-des</td><td>À tarde</td></tr>
+      <tr><td><b>Buenas noches</b> <button class="ouvir" data-som="audio/hola-aula1/004.mp3" data-say="Buenas noches">▶</button></td><td class="p">BUÊ-nas NÔ-tches</td><td>À noite</td></tr>
+      <tr><td><b>¡Chau! / Adiós</b> <button class="ouvir" data-som="audio/hola-aula1/005.mp3" data-say="¡Chau! Adiós.">▶</button></td><td class="p">TCHÁU / a-DIÓS</td><td>Tchau</td></tr>
     </table>
     <p class="dica">Cuidado! É <b>Buenos días</b>, no plural. Chegou na reunião de quinta à noite? <b>Buenas noches!</b> E na saída também.</p>
   </div>
@@ -1139,21 +1140,21 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
       <p>🤩 <b>emocionada</b> · e-mo-sio-NÁ-da · animada</p><p>😬 <b>nerviosa</b> · ner-BIÔ-sa · nervosa</p>
       <p>🍽️ <b>con hambre</b> · con ÂM-bre · com fome</p><p>🥱 <b>aburrida</b> · a-bu-RRÍ-da · entediada</p>
     </div>
-    <p>Responda sempre com um porquê: <b>Estoy cansada porque trabajé mucho.</b> <button class="ouvir" data-say="Estoy cansada porque trabajé mucho.">▶</button></p>
+    <p>Responda sempre com um porquê: <b>Estoy cansada porque trabajé mucho.</b> <button class="ouvir" data-som="audio/hola-aula1/006.mp3" data-say="Estoy cansada porque trabajé mucho.">▶</button></p>
     <p class="dica">Pra como você está agora, é <b>estoy</b>, nunca “soy”.</p>
   </div>
   <div class="card vi">
     <p class="rot">EL ABECEDARIO</p>
     <div class="letras" id="alfabeto"></div>
     <p class="dica">As letras amarelas são as que mais pegam: <b>G</b> e <b>J</b> (som de RR), <b>H</b> (muda), <b>Ñ</b> (NH) e <b>V</b> (igual ao B).</p>
-    <p style="margin-top:14px"><b>Frases que salvam:</b> ¿Cómo se escribe? <button class="ouvir" data-say="¿Cómo se escribe?">▶</button> · ¿Puedes repetir, por favor? <button class="ouvir" data-say="¿Puedes repetir, por favor?">▶</button></p>
+    <p style="margin-top:14px"><b>Frases que salvam:</b> ¿Cómo se escribe? <button class="ouvir" data-som="audio/hola-aula1/007.mp3" data-say="¿Cómo se escribe?">▶</button> · ¿Puedes repetir, por favor? <button class="ouvir" data-som="audio/hola-aula1/008.mp3" data-say="¿Puedes repetir, por favor?">▶</button></p>
   </div>
   <div class="card az">
     <p class="rot">EN LA CONGREGACIÓN Y EN LA PREDICACIÓN</p>
-    <p><b>¡Bienvenida a nuestra congregación!</b> · bem-vinda à nossa congregação <button class="ouvir" data-say="¡Bienvenida a nuestra congregación!">▶</button></p>
-    <p><b>¡Mucho gusto, hermana!</b> · prazer, irmã <button class="ouvir" data-say="¡Mucho gusto, hermana!">▶</button></p>
-    <p><b>¿De dónde eres?</b> · de onde você é? <button class="ouvir" data-say="¿De dónde eres?">▶</button></p>
-    <p><b>Soy Ana. Ese es mi nombre.</b> · eu sou a Ana. Esse é o meu nome. <button class="ouvir" data-say="Soy Ana. Ese es mi nombre.">▶</button></p>
+    <p><b>¡Bienvenida a nuestra congregación!</b> · bem-vinda à nossa congregação <button class="ouvir" data-som="audio/hola-aula1/052.mp3" data-say="¡Bienvenida a nuestra congregación!">▶</button></p>
+    <p><b>¡Mucho gusto, hermana!</b> · prazer, irmã <button class="ouvir" data-som="audio/hola-aula1/053.mp3" data-say="¡Mucho gusto, hermana!">▶</button></p>
+    <p><b>¿De dónde eres?</b> · de onde você é? <button class="ouvir" data-som="audio/hola-aula1/054.mp3" data-say="¿De dónde eres?">▶</button></p>
+    <p><b>Soy Ana. Ese es mi nombre.</b> · eu sou a Ana. Esse é o meu nome. <button class="ouvir" data-som="audio/hola-aula1/055.mp3" data-say="Soy Ana. Ese es mi nombre.">▶</button></p>
     <p class="dica">Jeová também se apresenta assim: “Yo soy Jehová. Ese es mi nombre” (Isaías 42:8, Traducción del Nuevo Mundo). <a href="https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/isaias/42/" target="_blank" rel="noopener">▶ Ler Isaías 42 no jw.org</a></p>
   </div>
 </section>
@@ -1170,7 +1171,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>La semana <span class="hl">de Ana</span></h2>
   <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda.</p></div>
   <div class="card az">
-    <p class="rot">LA SEMANA DE ANA <button class="ouvir" data-say="El lunes por la mañana, Ana va al trabajo. Dice ¡Buenos días! a su jefa. Está cansada. El jueves por la noche, va a la reunión. ¡Buenas noches, hermano! Está feliz. El sábado por la mañana, sale a la predicación con su grupo. ¡Buenos días a todos! Está emocionada. El sábado por la noche, dice ¡Buenas noches! a su familia y se va a dormir. Es una semana ocupada, pero Ana está feliz.">▶ ouvir</button></p>
+    <p class="rot">LA SEMANA DE ANA <button class="ouvir" data-som="audio/hola-aula1/056.mp3" data-say="El lunes por la mañana, Ana va al trabajo. Dice ¡Buenos días! a su jefa. Está cansada. El jueves por la noche, va a la reunión. ¡Buenas noches, hermano! Está feliz. El sábado por la mañana, sale a la predicación con su grupo. ¡Buenos días a todos! Está emocionada. El sábado por la noche, dice ¡Buenas noches! a su familia y se va a dormir. Es una semana ocupada, pero Ana está feliz.">▶ ouvir</button></p>
     <div class="citacao">
       <p>El lunes por la mañana, Ana va al trabajo. Dice “¡Buenos días!” a su jefa. Está cansada.</p>
       <p>El jueves por la noche, va a la reunión. “¡Buenas noches, hermano!” Está feliz.</p>
@@ -1205,7 +1206,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>É noite de reunião. A Lucía, uma irmã de Bogotá, chega na congregação da Ana. Ouça e complete com as palavras da caixa.</p>
   <p class="dica" style="margin:0">noches · Soy · Cómo · cansada · feliz · gusto</p></div>
   <div class="card az" id="dial4">
-    <p><button class="ouvir" data-say="¡Buenas noches! ¡Bienvenida a nuestra congregación! ... ¡Buenas noches! Gracias. Soy Lucía. Soy de Bogotá. ... ¡Mucho gusto, Lucía! Soy Ana. ¿Cómo estás? ... Estoy cansada, pero estoy feliz. ¡Es mi primera vez en Brasil! ... ¡Mucho gusto!">▶ ouvir o diálogo</button></p>
+    <p><button class="ouvir" data-som="audio/hola-aula1/057.mp3" data-say="¡Buenas noches! ¡Bienvenida a nuestra congregación! ... ¡Buenas noches! Gracias. Soy Lucía. Soy de Bogotá. ... ¡Mucho gusto, Lucía! Soy Ana. ¿Cómo estás? ... Estoy cansada, pero estoy feliz. ¡Es mi primera vez en Brasil! ... ¡Mucho gusto!">▶ ouvir o diálogo</button></p>
     <div class="fala b"><small>ANA</small>¡Buenas <input class="inline" type="text" data-ans="noches">! ¡Bienvenida a nuestra congregación!</div>
     <div class="fala a"><small>LUCÍA</small>¡Buenas noches! Gracias. Soy Lucía. <input class="inline" type="text" data-ans="soy"> de Bogotá.</div>
     <div class="fala b"><small>ANA</small>¡Mucho gusto, Lucía! Soy Ana. ¿<input class="inline" type="text" data-ans="cómo"> estás?</div>
@@ -1247,10 +1248,10 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 7</span><span class="tag o">SHADOWING</span></div><h2>Fala junto <span class="hl">com a vila</span></h2>
   <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
   <div class="card az">
-    <div class="fala a"><small>DOÑA FLORINDA</small>¡Buenos días! Tú eres la vecina nueva, ¿verdad? <button class="ouvir" data-say="¡Buenos días! Tú eres la vecina nueva, ¿verdad?">▶</button></div>
-    <div class="fala b"><small>ANA</small>¡Sí! ¡Hola! Mucho gusto. <button class="ouvir" data-say="¡Sí! ¡Hola! Mucho gusto.">▶</button></div>
-    <div class="fala a"><small>DOÑA FLORINDA</small>Igualmente. ¿Cómo estás? <button class="ouvir" data-say="Igualmente. ¿Cómo estás?">▶</button></div>
-    <div class="fala b"><small>ANA</small>Estoy un poco nerviosa. ¡Es mi primer día aquí! <button class="ouvir" data-say="Estoy un poco nerviosa. ¡Es mi primer día aquí!">▶</button></div>
+    <div class="fala a"><small>DOÑA FLORINDA</small>¡Buenos días! Tú eres la vecina nueva, ¿verdad? <button class="ouvir" data-som="audio/hola-aula1/058.mp3" data-say="¡Buenos días! Tú eres la vecina nueva, ¿verdad?">▶</button></div>
+    <div class="fala b"><small>ANA</small>¡Sí! ¡Hola! Mucho gusto. <button class="ouvir" data-som="audio/hola-aula1/059.mp3" data-say="¡Sí! ¡Hola! Mucho gusto.">▶</button></div>
+    <div class="fala a"><small>DOÑA FLORINDA</small>Igualmente. ¿Cómo estás? <button class="ouvir" data-som="audio/hola-aula1/060.mp3" data-say="Igualmente. ¿Cómo estás?">▶</button></div>
+    <div class="fala b"><small>ANA</small>Estoy un poco nerviosa. ¡Es mi primer día aquí! <button class="ouvir" data-som="audio/hola-aula1/061.mp3" data-say="Estoy un poco nerviosa. ¡Es mi primer día aquí!">▶</button></div>
     <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
   </div>
 </section>
@@ -1781,22 +1782,22 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 
 <section class="bloco" id="cola">
   <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
-  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia.</p></div>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
   <div class="card">
     <p class="rot">OS PRONOMES</p>
-    <table><tr><th>PRONOME</th><th>COMO SE FALA</th><th>QUER DIZER</th></tr><tr><td><b>I</b> <button class="ouvir" data-say="I">▶</button></td><td class="p">ÁI</td><td>eu</td></tr><tr><td><b>you</b> <button class="ouvir" data-say="you">▶</button></td><td class="p">IÚ</td><td>você, vocês</td></tr><tr><td><b>he</b> <button class="ouvir" data-say="he">▶</button></td><td class="p">RRÍ</td><td>ele</td></tr><tr><td><b>she</b> <button class="ouvir" data-say="she">▶</button></td><td class="p">XÍ</td><td>ela</td></tr><tr><td><b>it</b> <button class="ouvir" data-say="it">▶</button></td><td class="p">ÍT</td><td>coisa, bicho, lugar</td></tr><tr><td><b>we</b> <button class="ouvir" data-say="we">▶</button></td><td class="p">UÍ</td><td>nós, a gente</td></tr><tr><td><b>they</b> <button class="ouvir" data-say="they">▶</button></td><td class="p">DÊI</td><td>eles, elas</td></tr></table>
+    <table><tr><th>PRONOME</th><th>COMO SE FALA</th><th>QUER DIZER</th></tr><tr><td><b>I</b> <button class="ouvir" data-som="audio/hello-aula2/001.mp3" data-say="I">▶</button></td><td class="p">ÁI</td><td>eu</td></tr><tr><td><b>you</b> <button class="ouvir" data-som="audio/hello-aula2/002.mp3" data-say="you">▶</button></td><td class="p">IÚ</td><td>você, vocês</td></tr><tr><td><b>he</b> <button class="ouvir" data-som="audio/hello-aula2/003.mp3" data-say="he">▶</button></td><td class="p">RRÍ</td><td>ele</td></tr><tr><td><b>she</b> <button class="ouvir" data-som="audio/hello-aula2/004.mp3" data-say="she">▶</button></td><td class="p">XÍ</td><td>ela</td></tr><tr><td><b>it</b> <button class="ouvir" data-som="audio/hello-aula2/005.mp3" data-say="it">▶</button></td><td class="p">ÍT</td><td>coisa, bicho, lugar</td></tr><tr><td><b>we</b> <button class="ouvir" data-som="audio/hello-aula2/006.mp3" data-say="we">▶</button></td><td class="p">UÍ</td><td>nós, a gente</td></tr><tr><td><b>they</b> <button class="ouvir" data-som="audio/hello-aula2/007.mp3" data-say="they">▶</button></td><td class="p">DÊI</td><td>eles, elas</td></tr></table>
     <p class="dica">Coisa em inglês não é ele nem ela: é <b>it</b>. E qualquer plural é <b>they</b>, seja de homens, mulheres ou coisas.</p>
   </div>
   <div class="card az">
     <p class="rot">O VERBO TO BE (SER E ESTAR)</p>
-    <table><tr><th>COMPLETO</th><th>NA CONVERSA</th><th>COMO SE FALA</th></tr><tr><td>I am</td><td><b>I'm</b> <button class="ouvir" data-say="I&#x27;m">▶</button></td><td class="p">ÁIM</td></tr><tr><td>you are</td><td><b>you're</b> <button class="ouvir" data-say="you&#x27;re">▶</button></td><td class="p">IÓR</td></tr><tr><td>he is</td><td><b>he's</b> <button class="ouvir" data-say="he&#x27;s">▶</button></td><td class="p">RRÍZ</td></tr><tr><td>she is</td><td><b>she's</b> <button class="ouvir" data-say="she&#x27;s">▶</button></td><td class="p">XÍZ</td></tr><tr><td>it is</td><td><b>it's</b> <button class="ouvir" data-say="it&#x27;s">▶</button></td><td class="p">ÍTS</td></tr><tr><td>we are</td><td><b>we're</b> <button class="ouvir" data-say="we&#x27;re">▶</button></td><td class="p">UÍR</td></tr><tr><td>they are</td><td><b>they're</b> <button class="ouvir" data-say="they&#x27;re">▶</button></td><td class="p">DÉR</td></tr></table>
-    <p>Um verbo, dois sentidos: <b>I'm Brazilian</b> (sou) · <b>I'm tired</b> (estou) <button class="ouvir" data-say="I&#x27;m Brazilian. I&#x27;m tired.">▶</button></p>
-    <p style="margin:0"><b>Negativa:</b> I'm not · he/she/it <b>isn't</b> (ÍZ-ent) · you/we/they <b>aren't</b> (ÁRNT) <button class="ouvir" data-say="I&#x27;m not. She isn&#x27;t. They aren&#x27;t.">▶</button></p>
+    <table><tr><th>COMPLETO</th><th>NA CONVERSA</th><th>COMO SE FALA</th></tr><tr><td>I am</td><td><b>I'm</b> <button class="ouvir" data-som="audio/hello-aula2/008.mp3" data-say="I&#x27;m">▶</button></td><td class="p">ÁIM</td></tr><tr><td>you are</td><td><b>you're</b> <button class="ouvir" data-som="audio/hello-aula2/009.mp3" data-say="you&#x27;re">▶</button></td><td class="p">IÓR</td></tr><tr><td>he is</td><td><b>he's</b> <button class="ouvir" data-som="audio/hello-aula2/010.mp3" data-say="he&#x27;s">▶</button></td><td class="p">RRÍZ</td></tr><tr><td>she is</td><td><b>she's</b> <button class="ouvir" data-som="audio/hello-aula2/011.mp3" data-say="she&#x27;s">▶</button></td><td class="p">XÍZ</td></tr><tr><td>it is</td><td><b>it's</b> <button class="ouvir" data-som="audio/hello-aula2/012.mp3" data-say="it&#x27;s">▶</button></td><td class="p">ÍTS</td></tr><tr><td>we are</td><td><b>we're</b> <button class="ouvir" data-som="audio/hello-aula2/013.mp3" data-say="we&#x27;re">▶</button></td><td class="p">UÍR</td></tr><tr><td>they are</td><td><b>they're</b> <button class="ouvir" data-som="audio/hello-aula2/014.mp3" data-say="they&#x27;re">▶</button></td><td class="p">DÉR</td></tr></table>
+    <p>Um verbo, dois sentidos: <b>I'm Brazilian</b> (sou) · <b>I'm tired</b> (estou) <button class="ouvir" data-som="audio/hello-aula2/015.mp3" data-say="I&#x27;m Brazilian. I&#x27;m tired.">▶</button></p>
+    <p style="margin:0"><b>Negativa:</b> I'm not · he/she/it <b>isn't</b> (ÍZ-ent) · you/we/they <b>aren't</b> (ÁRNT) <button class="ouvir" data-som="audio/hello-aula2/016.mp3" data-say="I&#x27;m not. She isn&#x27;t. They aren&#x27;t.">▶</button></p>
   </div>
   <div class="card vi">
     <p class="rot">PERGUNTAR E RESPONDER</p>
-    <p>Na pergunta, o verbo vem primeiro: <b>Are you tired?</b> <button class="ouvir" data-say="Are you tired?">▶</button> · <b>Is she from Brazil?</b> <button class="ouvir" data-say="Is she from Brazil?">▶</button></p>
-    <p style="margin:0">Respostas curtas: <b>Yes, I am.</b> / <b>No, I'm not.</b> · <b>Yes, she is.</b> / <b>No, she isn't.</b> <button class="ouvir" data-say="Yes, I am. No, I&#x27;m not. Yes, she is. No, she isn&#x27;t.">▶</button></p>
+    <p>Na pergunta, o verbo vem primeiro: <b>Are you tired?</b> <button class="ouvir" data-som="audio/hello-aula2/017.mp3" data-say="Are you tired?">▶</button> · <b>Is she from Brazil?</b> <button class="ouvir" data-som="audio/hello-aula2/018.mp3" data-say="Is she from Brazil?">▶</button></p>
+    <p style="margin:0">Respostas curtas: <b>Yes, I am.</b> / <b>No, I'm not.</b> · <b>Yes, she is.</b> / <b>No, she isn't.</b> <button class="ouvir" data-som="audio/hello-aula2/019.mp3" data-say="Yes, I am. No, I&#x27;m not. Yes, she is. No, she isn&#x27;t.">▶</button></p>
     <p class="dica">No sim, nunca contraia: é <b>Yes, I am</b>, e não “Yes, I'm”.</p>
   </div>
   <div class="card">
@@ -1804,7 +1805,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
     <p>🎬 <b>A Emily conhece a Mindy</b><br>Temporada 1 · Ep. 1 · de 20:10 até 20:48<br><a class="btn claro" style="margin-top:8px" href="https://clip.cafe/emily-in-paris-2020/do-you-have-any-friends-in-paris/" target="_blank" rel="noopener">▶ Ver a cena</a></p>
     <p>🎵 <b>Happy · trecho 2 (começo)</b><br>Vídeo com a letra · de 0:00 até 0:23<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=KPzVkniugQE" target="_blank" rel="noopener">▶ Ouvir com a letra</a></p>
     <p class="dica">Caça ao to be: ouça e conte quantas vezes aparece <b>I'm</b> e <b>she's</b>. · <b>take a break</b> = fazer uma pausa · <b>by the way</b> = aliás</p>
-    <p style="font-size:15px">Apresente o cantor com he's: <b>He's Pharrell Williams. He's American. He's a singer.</b> <button class="ouvir" data-say="He's Pharrell Williams. He's American. He's a singer.">▶</button></p>
+    <p style="font-size:15px">Apresente o cantor com he's: <b>He's Pharrell Williams. He's American. He's a singer.</b> <button class="ouvir" data-som="audio/hello-aula2/020.mp3" data-say="He's Pharrell Williams. He's American. He's a singer.">▶</button></p>
   </div>
   <div class="card az">
     <p class="rot">CUIDADO! OS 3 ERROS MAIS COMUNS</p>
@@ -1831,7 +1832,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>Os colegas <span class="hl">da Emily</span></h2>
   <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda em inglês, com frases completas.</p></div>
   <div class="card az">
-    <p class="rot">EMILY'S NEW COLLEAGUES <button class="ouvir" data-say="This is Julien. He is French and he is very elegant. He is Emily&#x27;s colleague at Savoir. Luc is a colleague too. They are from Paris. They are funny, but they are not always nice to Emily. Sylvie is the boss. She is serious and she is not happy with Emily. Emily is American. She is new in Paris and she is a little nervous. Are you OK? Mindy asks. Yes, I am. I&#x27;m just tired!">▶ ouvir</button></p>
+    <p class="rot">EMILY'S NEW COLLEAGUES <button class="ouvir" data-som="audio/hello-aula2/021.mp3" data-say="This is Julien. He is French and he is very elegant. He is Emily&#x27;s colleague at Savoir. Luc is a colleague too. They are from Paris. They are funny, but they are not always nice to Emily. Sylvie is the boss. She is serious and she is not happy with Emily. Emily is American. She is new in Paris and she is a little nervous. Are you OK? Mindy asks. Yes, I am. I&#x27;m just tired!">▶ ouvir</button></p>
     <div class="citacao"><p>This is Julien. He is French and he is very elegant. He is Emily's colleague at Savoir.</p><p>Luc is a colleague too. They are from Paris. They are funny, but they are not always nice to Emily.</p><p>Sylvie is the boss. She is serious and she is not happy with Emily.</p><p>Emily is American. She is new in Paris and she is a little nervous.</p><p style="margin:0">“Are you OK?” Mindy asks. “Yes, I am. I'm just tired!”</p></div>
     <div class="q"><p class="enun">1. Is Julien French?</p><input type="text" data-save="ex2_1"></div>
     <div class="q"><p class="enun">2. Who is the boss?</p><input type="text" data-save="ex2_2"></div>
@@ -1844,12 +1845,12 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">VOCABULÁRIO</span></div><h2>Quem é <span class="hl">quem?</span></h2>
   <p>Troque cada palavra pelo pronome certo. Lembra: coisa é <b>it</b> e plural é <b>they</b>.</p></div>
   <div class="card" id="sel3">
-<div class="q"><p class="enun">1. <b>Emily and Mindy</b> <button class="ouvir" data-say="Emily and Mindy">▶</button></p><select data-ans="they"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">2. <b>my phone</b> <button class="ouvir" data-say="my phone">▶</button></p><select data-ans="it"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">3. <b>Julien</b> <button class="ouvir" data-say="Julien">▶</button></p><select data-ans="he"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">4. <b>Sylvie</b> <button class="ouvir" data-say="Sylvie">▶</button></p><select data-ans="she"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">5. <b>my friends and I</b> <button class="ouvir" data-say="my friends and I">▶</button></p><select data-ans="we"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">6. <b>Paris</b> <button class="ouvir" data-say="Paris">▶</button></p><select data-ans="it"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">1. <b>Emily and Mindy</b> <button class="ouvir" data-som="audio/hello-aula2/022.mp3" data-say="Emily and Mindy">▶</button></p><select data-ans="they"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. <b>my phone</b> <button class="ouvir" data-som="audio/hello-aula2/023.mp3" data-say="my phone">▶</button></p><select data-ans="it"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. <b>Julien</b> <button class="ouvir" data-som="audio/hello-aula2/024.mp3" data-say="Julien">▶</button></p><select data-ans="he"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. <b>Sylvie</b> <button class="ouvir" data-som="audio/hello-aula2/025.mp3" data-say="Sylvie">▶</button></p><select data-ans="she"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. <b>my friends and I</b> <button class="ouvir" data-som="audio/hello-aula2/026.mp3" data-say="my friends and I">▶</button></p><select data-ans="we"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. <b>Paris</b> <button class="ouvir" data-som="audio/hello-aula2/027.mp3" data-say="Paris">▶</button></p><select data-ans="it"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
   </div>
 </section>
@@ -1858,7 +1859,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>Primeiro dia no curso de fotografia. A Olivia é a professora. Ouça e complete com as palavras da caixa.</p>
   <p class="dica" style="margin:0">am · are · is · isn't · 'm not · 's</p></div>
   <div class="card az" id="dial4">
-    <p><button class="ouvir" data-say="Good evening! Welcome to the class. Are you ready? ... Yes, I am. But I&#x27;m a little nervous! ... Don&#x27;t worry. Oliver is my cousin. He&#x27;s nervous too! ... No, I&#x27;m not! Well, a little. ... Is the class big? ... No, it isn&#x27;t. It&#x27;s a small class. ... Hi! Sorry, we are late!">▶ ouvir o diálogo</button></p>
+    <p><button class="ouvir" data-som="audio/hello-aula2/028.mp3" data-say="Good evening! Welcome to the class. Are you ready? ... Yes, I am. But I&#x27;m a little nervous! ... Don&#x27;t worry. Oliver is my cousin. He&#x27;s nervous too! ... No, I&#x27;m not! Well, a little. ... Is the class big? ... No, it isn&#x27;t. It&#x27;s a small class. ... Hi! Sorry, we are late!">▶ ouvir o diálogo</button></p>
     <div class="fala a"><small>OLIVIA</small>Good evening! Welcome to the class. Are you ready?</div>
     <div class="fala b"><small>AMELIA</small>Yes, I <input class="inline" type="text" data-ans="am">. But I'm a little nervous!</div>
     <div class="fala a"><small>OLIVIA</small>Don't worry. Oliver <input class="inline" type="text" data-ans="is"> my cousin. He's nervous too!</div>
@@ -1874,11 +1875,11 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">GRAMÁTICA</span></div><h2>Passe pra <span class="hl">negativa</span></h2>
   <p>Escreva cada frase na negativa. Pode usar a forma completa (<b>is not</b>) ou a da conversa (<b>isn't</b>).</p></div>
   <div class="card vi" id="inp5">
-<div class="q"><p class="enun">1. I am French. <button class="ouvir" data-say="I am French.">▶</button></p><input type="text" data-ans="I'm not French|I am not French" data-save="ex5_1"><p class="fb"></p></div>
-<div class="q"><p class="enun">2. She is my boss. <button class="ouvir" data-say="She is my boss.">▶</button></p><input type="text" data-ans="She isn't my boss|She is not my boss|She's not my boss" data-save="ex5_2"><p class="fb"></p></div>
-<div class="q"><p class="enun">3. They are from London. <button class="ouvir" data-say="They are from London.">▶</button></p><input type="text" data-ans="They aren't from London|They are not from London|They're not from London" data-save="ex5_3"><p class="fb"></p></div>
-<div class="q"><p class="enun">4. It is cold today. <button class="ouvir" data-say="It is cold today.">▶</button></p><input type="text" data-ans="It isn't cold today|It is not cold today|It's not cold today" data-save="ex5_4"><p class="fb"></p></div>
-<div class="q"><p class="enun">5. We are late. <button class="ouvir" data-say="We are late.">▶</button></p><input type="text" data-ans="We aren't late|We are not late|We're not late" data-save="ex5_5"><p class="fb"></p></div>
+<div class="q"><p class="enun">1. I am French. <button class="ouvir" data-som="audio/hello-aula2/029.mp3" data-say="I am French.">▶</button></p><input type="text" data-ans="I'm not French|I am not French" data-save="ex5_1"><p class="fb"></p></div>
+<div class="q"><p class="enun">2. She is my boss. <button class="ouvir" data-som="audio/hello-aula2/030.mp3" data-say="She is my boss.">▶</button></p><input type="text" data-ans="She isn't my boss|She is not my boss|She's not my boss" data-save="ex5_2"><p class="fb"></p></div>
+<div class="q"><p class="enun">3. They are from London. <button class="ouvir" data-som="audio/hello-aula2/031.mp3" data-say="They are from London.">▶</button></p><input type="text" data-ans="They aren't from London|They are not from London|They're not from London" data-save="ex5_3"><p class="fb"></p></div>
+<div class="q"><p class="enun">4. It is cold today. <button class="ouvir" data-som="audio/hello-aula2/032.mp3" data-say="It is cold today.">▶</button></p><input type="text" data-ans="It isn't cold today|It is not cold today|It's not cold today" data-save="ex5_4"><p class="fb"></p></div>
+<div class="q"><p class="enun">5. We are late. <button class="ouvir" data-som="audio/hello-aula2/033.mp3" data-say="We are late.">▶</button></p><input type="text" data-ans="We aren't late|We are not late|We're not late" data-save="ex5_5"><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="inp5">Conferir</button></div>
     <p class="dica">Desafio: agora fale cada frase em voz alta e complete com a verdade. <b>I'm not French. I'm Brazilian!</b></p>
   </div>
@@ -1887,16 +1888,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">CONVERSA</span></div><h2>Perguntas e <span class="hl">respostas curtas</span></h2>
   <p>Escolha a resposta curta certa. Depois responda as perguntas de baixo sobre você, em voz alta ou por escrito.</p></div>
   <div class="card" id="sel6">
-<div class="q"><p class="enun">1. Are you tired? <button class="ouvir" data-say="Are you tired?">▶</button></p><select data-ans="Yes, I am."><option value="">escolha…</option><option>Yes, I am.</option><option>Yes, I'm.</option><option>Yes, I is.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">2. Is Emily French? <button class="ouvir" data-say="Is Emily French?">▶</button></p><select data-ans="No, she isn't."><option value="">escolha…</option><option>No, she isn't.</option><option>No, she aren't.</option><option>No, he isn't.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">3. Are Julien and Luc from Paris? <button class="ouvir" data-say="Are Julien and Luc from Paris?">▶</button></p><select data-ans="Yes, they are."><option value="">escolha…</option><option>Yes, they is.</option><option>Yes, they are.</option><option>Yes, we are.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">4. Is Paris in Italy? <button class="ouvir" data-say="Is Paris in Italy?">▶</button></p><select data-ans="No, it isn't."><option value="">escolha…</option><option>No, it isn't.</option><option>No, she isn't.</option><option>No, it aren't.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">5. Are we late? <button class="ouvir" data-say="Are we late?">▶</button></p><select data-ans="No, we aren't."><option value="">escolha…</option><option>No, we isn't.</option><option>No, we aren't.</option><option>No, I'm not late.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">1. Are you tired? <button class="ouvir" data-som="audio/hello-aula2/017.mp3" data-say="Are you tired?">▶</button></p><select data-ans="Yes, I am."><option value="">escolha…</option><option>Yes, I am.</option><option>Yes, I'm.</option><option>Yes, I is.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Is Emily French? <button class="ouvir" data-som="audio/hello-aula2/034.mp3" data-say="Is Emily French?">▶</button></p><select data-ans="No, she isn't."><option value="">escolha…</option><option>No, she isn't.</option><option>No, she aren't.</option><option>No, he isn't.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Are Julien and Luc from Paris? <button class="ouvir" data-som="audio/hello-aula2/035.mp3" data-say="Are Julien and Luc from Paris?">▶</button></p><select data-ans="Yes, they are."><option value="">escolha…</option><option>Yes, they is.</option><option>Yes, they are.</option><option>Yes, we are.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. Is Paris in Italy? <button class="ouvir" data-som="audio/hello-aula2/036.mp3" data-say="Is Paris in Italy?">▶</button></p><select data-ans="No, it isn't."><option value="">escolha…</option><option>No, it isn't.</option><option>No, she isn't.</option><option>No, it aren't.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. Are we late? <button class="ouvir" data-som="audio/hello-aula2/037.mp3" data-say="Are we late?">▶</button></p><select data-ans="No, we aren't."><option value="">escolha…</option><option>No, we isn't.</option><option>No, we aren't.</option><option>No, I'm not late.</option></select><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
     <p class="rot" style="margin-top:18px">E VOCÊ?</p>
-    <div class="q"><p class="enun">Are you a morning person? <button class="ouvir" data-say="Are you a morning person?">▶</button></p><input type="text" data-save="ex6_a"></div>
-    <div class="q"><p class="enun">Is your best friend funny? <button class="ouvir" data-say="Is your best friend funny?">▶</button></p><input type="text" data-save="ex6_b"></div>
-    <div class="q"><p class="enun">Are your parents from Brazil? <button class="ouvir" data-say="Are your parents from Brazil?">▶</button></p><input type="text" data-save="ex6_c"></div>
+    <div class="q"><p class="enun">Are you a morning person? <button class="ouvir" data-som="audio/hello-aula2/038.mp3" data-say="Are you a morning person?">▶</button></p><input type="text" data-save="ex6_a"></div>
+    <div class="q"><p class="enun">Is your best friend funny? <button class="ouvir" data-som="audio/hello-aula2/039.mp3" data-say="Is your best friend funny?">▶</button></p><input type="text" data-save="ex6_b"></div>
+    <div class="q"><p class="enun">Are your parents from Brazil? <button class="ouvir" data-som="audio/hello-aula2/040.mp3" data-say="Are your parents from Brazil?">▶</button></p><input type="text" data-save="ex6_c"></div>
   </div>
 </section>
 <section class="bloco" id="ex7">
@@ -1904,16 +1905,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
   <div class="card az">
     <p class="rot">CENA 1 · OLIVIA APRESENTA O PRIMO</p>
-    <div class="fala a"><small>OLIVIA</small>Harry, this is Oliver. He's my cousin. <button class="ouvir" data-say="Harry, this is Oliver. He&#x27;s my cousin.">▶</button></div>
-    <div class="fala b"><small>HARRY</small>Hi, Oliver! I'm Harry. Nice to meet you. <button class="ouvir" data-say="Hi, Oliver! I&#x27;m Harry. Nice to meet you.">▶</button></div>
-    <div class="fala a"><small>OLIVER</small>Nice to meet you too. Are you from London? <button class="ouvir" data-say="Nice to meet you too. Are you from London?">▶</button></div>
-    <div class="fala b"><small>HARRY</small>No, I'm not. I'm from Manchester. <button class="ouvir" data-say="No, I&#x27;m not. I&#x27;m from Manchester.">▶</button></div>
-    <div class="fala a"><small>OLIVER</small>Cool! We're from Brighton, me and Olivia. <button class="ouvir" data-say="Cool! We&#x27;re from Brighton, me and Olivia.">▶</button></div>
+    <div class="fala a"><small>OLIVIA</small>Harry, this is Oliver. He's my cousin. <button class="ouvir" data-som="audio/hello-aula2/041.mp3" data-say="Harry, this is Oliver. He&#x27;s my cousin.">▶</button></div>
+    <div class="fala b"><small>HARRY</small>Hi, Oliver! I'm Harry. Nice to meet you. <button class="ouvir" data-som="audio/hello-aula2/042.mp3" data-say="Hi, Oliver! I&#x27;m Harry. Nice to meet you.">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>Nice to meet you too. Are you from London? <button class="ouvir" data-som="audio/hello-aula2/043.mp3" data-say="Nice to meet you too. Are you from London?">▶</button></div>
+    <div class="fala b"><small>HARRY</small>No, I'm not. I'm from Manchester. <button class="ouvir" data-som="audio/hello-aula2/044.mp3" data-say="No, I&#x27;m not. I&#x27;m from Manchester.">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>Cool! We're from Brighton, me and Olivia. <button class="ouvir" data-som="audio/hello-aula2/045.mp3" data-say="Cool! We&#x27;re from Brighton, me and Olivia.">▶</button></div>
     <p class="rot" style="margin-top:18px">CENA 2 · OLIVER E AMELIA NO CURSO DE FOTOGRAFIA</p>
-    <div class="fala a"><small>OLIVER</small>Hi! Are you new here? <button class="ouvir" data-say="Hi! Are you new here?">▶</button></div>
-    <div class="fala b"><small>AMELIA</small>Yes, I am. I'm Amelia. I'm from Brazil. <button class="ouvir" data-say="Yes, I am. I&#x27;m Amelia. I&#x27;m from Brazil.">▶</button></div>
-    <div class="fala a"><small>OLIVER</small>Nice to meet you! I'm Oliver. And this is Olivia. She's the teacher. <button class="ouvir" data-say="Nice to meet you! I&#x27;m Oliver. And this is Olivia. She&#x27;s the teacher.">▶</button></div>
-    <div class="fala b"><small>AMELIA</small>Oh, hi! It's my first class. I'm a little nervous! <button class="ouvir" data-say="Oh, hi! It&#x27;s my first class. I&#x27;m a little nervous!">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>Hi! Are you new here? <button class="ouvir" data-som="audio/hello-aula2/046.mp3" data-say="Hi! Are you new here?">▶</button></div>
+    <div class="fala b"><small>AMELIA</small>Yes, I am. I'm Amelia. I'm from Brazil. <button class="ouvir" data-som="audio/hello-aula2/047.mp3" data-say="Yes, I am. I&#x27;m Amelia. I&#x27;m from Brazil.">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>Nice to meet you! I'm Oliver. And this is Olivia. She's the teacher. <button class="ouvir" data-som="audio/hello-aula2/048.mp3" data-say="Nice to meet you! I&#x27;m Oliver. And this is Olivia. She&#x27;s the teacher.">▶</button></div>
+    <div class="fala b"><small>AMELIA</small>Oh, hi! It's my first class. I'm a little nervous! <button class="ouvir" data-som="audio/hello-aula2/049.mp3" data-say="Oh, hi! It&#x27;s my first class. I&#x27;m a little nervous!">▶</button></div>
     <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
   </div>
 </section>
@@ -1987,22 +1988,22 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 
 <section class="bloco" id="cola">
   <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
-  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia.</p></div>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
   <div class="card">
     <p class="rot">OS PRONOMES</p>
-    <table><tr><th>PRONOME</th><th>COMO SE FALA</th><th>QUER DIZER</th></tr><tr><td><b>I</b> <button class="ouvir" data-say="I">▶</button></td><td class="p">ÁI</td><td>eu</td></tr><tr><td><b>you</b> <button class="ouvir" data-say="you">▶</button></td><td class="p">IÚ</td><td>você, vocês</td></tr><tr><td><b>he</b> <button class="ouvir" data-say="he">▶</button></td><td class="p">RRÍ</td><td>ele</td></tr><tr><td><b>she</b> <button class="ouvir" data-say="she">▶</button></td><td class="p">XÍ</td><td>ela</td></tr><tr><td><b>it</b> <button class="ouvir" data-say="it">▶</button></td><td class="p">ÍT</td><td>coisa, bicho, lugar</td></tr><tr><td><b>we</b> <button class="ouvir" data-say="we">▶</button></td><td class="p">UÍ</td><td>nós, a gente</td></tr><tr><td><b>they</b> <button class="ouvir" data-say="they">▶</button></td><td class="p">DÊI</td><td>eles, elas</td></tr></table>
+    <table><tr><th>PRONOME</th><th>COMO SE FALA</th><th>QUER DIZER</th></tr><tr><td><b>I</b> <button class="ouvir" data-som="audio/hello-aula2/001.mp3" data-say="I">▶</button></td><td class="p">ÁI</td><td>eu</td></tr><tr><td><b>you</b> <button class="ouvir" data-som="audio/hello-aula2/002.mp3" data-say="you">▶</button></td><td class="p">IÚ</td><td>você, vocês</td></tr><tr><td><b>he</b> <button class="ouvir" data-som="audio/hello-aula2/003.mp3" data-say="he">▶</button></td><td class="p">RRÍ</td><td>ele</td></tr><tr><td><b>she</b> <button class="ouvir" data-som="audio/hello-aula2/004.mp3" data-say="she">▶</button></td><td class="p">XÍ</td><td>ela</td></tr><tr><td><b>it</b> <button class="ouvir" data-som="audio/hello-aula2/005.mp3" data-say="it">▶</button></td><td class="p">ÍT</td><td>coisa, bicho, lugar</td></tr><tr><td><b>we</b> <button class="ouvir" data-som="audio/hello-aula2/006.mp3" data-say="we">▶</button></td><td class="p">UÍ</td><td>nós, a gente</td></tr><tr><td><b>they</b> <button class="ouvir" data-som="audio/hello-aula2/007.mp3" data-say="they">▶</button></td><td class="p">DÊI</td><td>eles, elas</td></tr></table>
     <p class="dica">Coisa em inglês não é ele nem ela: é <b>it</b>. E qualquer plural é <b>they</b>, seja de homens, mulheres ou coisas.</p>
   </div>
   <div class="card az">
     <p class="rot">O VERBO TO BE (SER E ESTAR)</p>
-    <table><tr><th>COMPLETO</th><th>NA CONVERSA</th><th>COMO SE FALA</th></tr><tr><td>I am</td><td><b>I'm</b> <button class="ouvir" data-say="I&#x27;m">▶</button></td><td class="p">ÁIM</td></tr><tr><td>you are</td><td><b>you're</b> <button class="ouvir" data-say="you&#x27;re">▶</button></td><td class="p">IÓR</td></tr><tr><td>he is</td><td><b>he's</b> <button class="ouvir" data-say="he&#x27;s">▶</button></td><td class="p">RRÍZ</td></tr><tr><td>she is</td><td><b>she's</b> <button class="ouvir" data-say="she&#x27;s">▶</button></td><td class="p">XÍZ</td></tr><tr><td>it is</td><td><b>it's</b> <button class="ouvir" data-say="it&#x27;s">▶</button></td><td class="p">ÍTS</td></tr><tr><td>we are</td><td><b>we're</b> <button class="ouvir" data-say="we&#x27;re">▶</button></td><td class="p">UÍR</td></tr><tr><td>they are</td><td><b>they're</b> <button class="ouvir" data-say="they&#x27;re">▶</button></td><td class="p">DÉR</td></tr></table>
-    <p>Um verbo, dois sentidos: <b>I'm Brazilian</b> (sou) · <b>I'm tired</b> (estou) <button class="ouvir" data-say="I&#x27;m Brazilian. I&#x27;m tired.">▶</button></p>
-    <p style="margin:0"><b>Negativa:</b> I'm not · he/she/it <b>isn't</b> (ÍZ-ent) · you/we/they <b>aren't</b> (ÁRNT) <button class="ouvir" data-say="I&#x27;m not. She isn&#x27;t. They aren&#x27;t.">▶</button></p>
+    <table><tr><th>COMPLETO</th><th>NA CONVERSA</th><th>COMO SE FALA</th></tr><tr><td>I am</td><td><b>I'm</b> <button class="ouvir" data-som="audio/hello-aula2/008.mp3" data-say="I&#x27;m">▶</button></td><td class="p">ÁIM</td></tr><tr><td>you are</td><td><b>you're</b> <button class="ouvir" data-som="audio/hello-aula2/009.mp3" data-say="you&#x27;re">▶</button></td><td class="p">IÓR</td></tr><tr><td>he is</td><td><b>he's</b> <button class="ouvir" data-som="audio/hello-aula2/010.mp3" data-say="he&#x27;s">▶</button></td><td class="p">RRÍZ</td></tr><tr><td>she is</td><td><b>she's</b> <button class="ouvir" data-som="audio/hello-aula2/011.mp3" data-say="she&#x27;s">▶</button></td><td class="p">XÍZ</td></tr><tr><td>it is</td><td><b>it's</b> <button class="ouvir" data-som="audio/hello-aula2/012.mp3" data-say="it&#x27;s">▶</button></td><td class="p">ÍTS</td></tr><tr><td>we are</td><td><b>we're</b> <button class="ouvir" data-som="audio/hello-aula2/013.mp3" data-say="we&#x27;re">▶</button></td><td class="p">UÍR</td></tr><tr><td>they are</td><td><b>they're</b> <button class="ouvir" data-som="audio/hello-aula2/014.mp3" data-say="they&#x27;re">▶</button></td><td class="p">DÉR</td></tr></table>
+    <p>Um verbo, dois sentidos: <b>I'm Brazilian</b> (sou) · <b>I'm tired</b> (estou) <button class="ouvir" data-som="audio/hello-aula2/015.mp3" data-say="I&#x27;m Brazilian. I&#x27;m tired.">▶</button></p>
+    <p style="margin:0"><b>Negativa:</b> I'm not · he/she/it <b>isn't</b> (ÍZ-ent) · you/we/they <b>aren't</b> (ÁRNT) <button class="ouvir" data-som="audio/hello-aula2/016.mp3" data-say="I&#x27;m not. She isn&#x27;t. They aren&#x27;t.">▶</button></p>
   </div>
   <div class="card vi">
     <p class="rot">PERGUNTAR E RESPONDER</p>
-    <p>Na pergunta, o verbo vem primeiro: <b>Are you tired?</b> <button class="ouvir" data-say="Are you tired?">▶</button> · <b>Is she from Brazil?</b> <button class="ouvir" data-say="Is she from Brazil?">▶</button></p>
-    <p style="margin:0">Respostas curtas: <b>Yes, I am.</b> / <b>No, I'm not.</b> · <b>Yes, she is.</b> / <b>No, she isn't.</b> <button class="ouvir" data-say="Yes, I am. No, I&#x27;m not. Yes, she is. No, she isn&#x27;t.">▶</button></p>
+    <p>Na pergunta, o verbo vem primeiro: <b>Are you tired?</b> <button class="ouvir" data-som="audio/hello-aula2/017.mp3" data-say="Are you tired?">▶</button> · <b>Is she from Brazil?</b> <button class="ouvir" data-som="audio/hello-aula2/018.mp3" data-say="Is she from Brazil?">▶</button></p>
+    <p style="margin:0">Respostas curtas: <b>Yes, I am.</b> / <b>No, I'm not.</b> · <b>Yes, she is.</b> / <b>No, she isn't.</b> <button class="ouvir" data-som="audio/hello-aula2/019.mp3" data-say="Yes, I am. No, I&#x27;m not. Yes, she is. No, she isn&#x27;t.">▶</button></p>
     <p class="dica">No sim, nunca contraia: é <b>Yes, I am</b>, e não “Yes, I'm”.</p>
   </div>
   <div class="card">
@@ -2010,7 +2011,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
     <p>🎬 <b>A Emily conhece a Mindy</b><br>Temporada 1 · Ep. 1 · de 20:10 até 20:48<br><a class="btn claro" style="margin-top:8px" href="https://clip.cafe/emily-in-paris-2020/do-you-have-any-friends-in-paris/" target="_blank" rel="noopener">▶ Ver a cena</a></p>
     <p>🎵 <b>Happy · trecho 2 (começo)</b><br>Vídeo com a letra · de 0:00 até 0:23<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=KPzVkniugQE" target="_blank" rel="noopener">▶ Ouvir com a letra</a></p>
     <p class="dica">Caça ao to be: ouça e conte quantas vezes aparece <b>I'm</b> e <b>she's</b>. · <b>take a break</b> = fazer uma pausa · <b>by the way</b> = aliás</p>
-    <p style="font-size:15px">Apresente o cantor com he's: <b>He's Pharrell Williams. He's American. He's a singer.</b> <button class="ouvir" data-say="He's Pharrell Williams. He's American. He's a singer.">▶</button></p>
+    <p style="font-size:15px">Apresente o cantor com he's: <b>He's Pharrell Williams. He's American. He's a singer.</b> <button class="ouvir" data-som="audio/hello-aula2/020.mp3" data-say="He's Pharrell Williams. He's American. He's a singer.">▶</button></p>
   </div>
   <div class="card az">
     <p class="rot">CUIDADO! OS 3 ERROS MAIS COMUNS</p>
@@ -2020,8 +2021,8 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   </div>
   <div class="card vi">
     <p class="rot">TEXTOS BÍBLICOS DA AULA</p>
-    <p class="citacao">“I am Jehovah. That is my name.” <b>Isaiah 42:8</b> <button class="ouvir" data-say="I am Jehovah. That is my name.">▶</button></p>
-    <p class="citacao">“You are my friends if you do what I am commanding you.” <b>John 15:14</b> <button class="ouvir" data-say="You are my friends if you do what I am commanding you.">▶</button></p>
+    <p class="citacao">“I am Jehovah. That is my name.” <b>Isaiah 42:8</b> <button class="ouvir" data-som="audio/hello-aula2/050.mp3" data-say="I am Jehovah. That is my name.">▶</button></p>
+    <p class="citacao">“You are my friends if you do what I am commanding you.” <b>John 15:14</b> <button class="ouvir" data-som="audio/hello-aula2/051.mp3" data-say="You are my friends if you do what I am commanding you.">▶</button></p>
     <p>Repare no verbo to be: <b>I am</b>, <b>is</b> e <b>you are</b>. Leia os capítulos em inglês no jw.org ou no JW Library.</p>
     <a class="btn claro" style="margin-bottom:8px" href="https://www.jw.org/en/library/bible/study-bible/books/isaiah/42/" target="_blank" rel="noopener">▶ Ler Isaías 42 no jw.org</a>
     <a class="btn claro" href="https://www.jw.org/en/library/bible/study-bible/books/john/15/" target="_blank" rel="noopener">▶ Ler João 15 no jw.org</a>
@@ -2045,7 +2046,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>A nova <span class="hl">congregação da Ana</span></h2>
   <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda em inglês, com frases completas.</p></div>
   <div class="card az">
-    <p class="rot">ANA'S NEW CONGREGATION <button class="ouvir" data-say="Ana is from Brazil. She is in London now. She is new in the congregation and she is a little nervous. Grace is her friend. She is from London and she is very kind. They are in the same field service group. David and Ruth are a couple. They are pioneers. They are busy, but they are always happy. The Kingdom Hall is small, but it is beautiful. Are you OK, Ana? Grace asks. Yes, I am. I&#x27;m just tired. English all day is hard!">▶ ouvir</button></p>
+    <p class="rot">ANA'S NEW CONGREGATION <button class="ouvir" data-som="audio/hello-aula2/052.mp3" data-say="Ana is from Brazil. She is in London now. She is new in the congregation and she is a little nervous. Grace is her friend. She is from London and she is very kind. They are in the same field service group. David and Ruth are a couple. They are pioneers. They are busy, but they are always happy. The Kingdom Hall is small, but it is beautiful. Are you OK, Ana? Grace asks. Yes, I am. I&#x27;m just tired. English all day is hard!">▶ ouvir</button></p>
     <div class="citacao"><p>Ana is from Brazil. She is in London now. She is new in the congregation and she is a little nervous.</p><p>Grace is her friend. She is from London and she is very kind. They are in the same field service group.</p><p>David and Ruth are a couple. They are pioneers. They are busy, but they are always happy.</p><p>The Kingdom Hall is small, but it is beautiful.</p><p style="margin:0">“Are you OK, Ana?” Grace asks. “Yes, I am. I'm just tired. English all day is hard!”</p></div>
     <div class="q"><p class="enun">1. Is Ana from London?</p><input type="text" data-save="ex2_1"></div>
     <div class="q"><p class="enun">2. Who is Grace?</p><input type="text" data-save="ex2_2"></div>
@@ -2058,12 +2059,12 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">VOCABULÁRIO</span></div><h2>Quem é <span class="hl">quem?</span></h2>
   <p>Troque cada palavra pelo pronome certo. Lembra: coisa é <b>it</b> e plural é <b>they</b>.</p></div>
   <div class="card" id="sel3">
-<div class="q"><p class="enun">1. <b>Grace and Ana</b> <button class="ouvir" data-say="Grace and Ana">▶</button></p><select data-ans="they"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">2. <b>my Bible</b> <button class="ouvir" data-say="my Bible">▶</button></p><select data-ans="it"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">3. <b>Brother Harry</b> <button class="ouvir" data-say="Brother Harry">▶</button></p><select data-ans="he"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">4. <b>Sister Ruth</b> <button class="ouvir" data-say="Sister Ruth">▶</button></p><select data-ans="she"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">5. <b>my family and I</b> <button class="ouvir" data-say="my family and I">▶</button></p><select data-ans="we"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">6. <b>the Kingdom Hall</b> <button class="ouvir" data-say="the Kingdom Hall">▶</button></p><select data-ans="it"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">1. <b>Grace and Ana</b> <button class="ouvir" data-som="audio/hello-aula2/053.mp3" data-say="Grace and Ana">▶</button></p><select data-ans="they"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. <b>my Bible</b> <button class="ouvir" data-som="audio/hello-aula2/054.mp3" data-say="my Bible">▶</button></p><select data-ans="it"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. <b>Brother Harry</b> <button class="ouvir" data-som="audio/hello-aula2/055.mp3" data-say="Brother Harry">▶</button></p><select data-ans="he"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. <b>Sister Ruth</b> <button class="ouvir" data-som="audio/hello-aula2/056.mp3" data-say="Sister Ruth">▶</button></p><select data-ans="she"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. <b>my family and I</b> <button class="ouvir" data-som="audio/hello-aula2/057.mp3" data-say="my family and I">▶</button></p><select data-ans="we"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. <b>the Kingdom Hall</b> <button class="ouvir" data-som="audio/hello-aula2/058.mp3" data-say="the Kingdom Hall">▶</button></p><select data-ans="it"><option value="">escolha…</option><option>he</option><option>she</option><option>it</option><option>we</option><option>they</option></select><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
   </div>
 </section>
@@ -2072,7 +2073,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>Uma irmã de outro país chega na reunião de quinta. Ouça e complete com as palavras da caixa.</p>
   <p class="dica" style="margin:0">am · are · is · 'm not · 's · are</p></div>
   <div class="card az" id="dial4">
-    <p><button class="ouvir" data-say="Good evening! Are you new here? ... Yes, I am. I&#x27;m Amelia. I&#x27;m from Brazil. ... Welcome, Amelia! I&#x27;m Olivia. This is my cousin Oliver. ... Nice to meet you. Are you here on vacation? ... No, I&#x27;m not. I&#x27;m here for work. My husband is here too. ... Brother Harry is at the door. He&#x27;s very kind!">▶ ouvir o diálogo</button></p>
+    <p><button class="ouvir" data-som="audio/hello-aula2/059.mp3" data-say="Good evening! Are you new here? ... Yes, I am. I&#x27;m Amelia. I&#x27;m from Brazil. ... Welcome, Amelia! I&#x27;m Olivia. This is my cousin Oliver. ... Nice to meet you. Are you here on vacation? ... No, I&#x27;m not. I&#x27;m here for work. My husband is here too. ... Brother Harry is at the door. He&#x27;s very kind!">▶ ouvir o diálogo</button></p>
     <div class="fala a"><small>OLIVIA</small>Good evening! <input class="inline" type="text" data-ans="are"> you new here?</div>
     <div class="fala b"><small>AMELIA</small>Yes, I <input class="inline" type="text" data-ans="am">. I'm Amelia. I'm from Brazil.</div>
     <div class="fala a"><small>OLIVIA</small>Welcome, Amelia! I'm Olivia. This is my cousin Oliver.</div>
@@ -2087,11 +2088,11 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">GRAMÁTICA</span></div><h2>Passe pra <span class="hl">negativa</span></h2>
   <p>Escreva cada frase na negativa. Pode usar a forma completa (<b>is not</b>) ou a da conversa (<b>isn't</b>).</p></div>
   <div class="card vi" id="inp5">
-<div class="q"><p class="enun">1. I am a pioneer. <button class="ouvir" data-say="I am a pioneer.">▶</button></p><input type="text" data-ans="I'm not a pioneer|I am not a pioneer" data-save="ex5_1"><p class="fb"></p></div>
-<div class="q"><p class="enun">2. She is my Bible student. <button class="ouvir" data-say="She is my Bible student.">▶</button></p><input type="text" data-ans="She isn't my Bible student|She is not my Bible student|She's not my Bible student" data-save="ex5_2"><p class="fb"></p></div>
-<div class="q"><p class="enun">3. They are from Portugal. <button class="ouvir" data-say="They are from Portugal.">▶</button></p><input type="text" data-ans="They aren't from Portugal|They are not from Portugal|They're not from Portugal" data-save="ex5_3"><p class="fb"></p></div>
-<div class="q"><p class="enun">4. The meeting is on Monday. <button class="ouvir" data-say="The meeting is on Monday.">▶</button></p><input type="text" data-ans="The meeting isn't on Monday|The meeting is not on Monday" data-save="ex5_4"><p class="fb"></p></div>
-<div class="q"><p class="enun">5. We are late. <button class="ouvir" data-say="We are late.">▶</button></p><input type="text" data-ans="We aren't late|We are not late|We're not late" data-save="ex5_5"><p class="fb"></p></div>
+<div class="q"><p class="enun">1. I am a pioneer. <button class="ouvir" data-som="audio/hello-aula2/060.mp3" data-say="I am a pioneer.">▶</button></p><input type="text" data-ans="I'm not a pioneer|I am not a pioneer" data-save="ex5_1"><p class="fb"></p></div>
+<div class="q"><p class="enun">2. She is my Bible student. <button class="ouvir" data-som="audio/hello-aula2/061.mp3" data-say="She is my Bible student.">▶</button></p><input type="text" data-ans="She isn't my Bible student|She is not my Bible student|She's not my Bible student" data-save="ex5_2"><p class="fb"></p></div>
+<div class="q"><p class="enun">3. They are from Portugal. <button class="ouvir" data-som="audio/hello-aula2/062.mp3" data-say="They are from Portugal.">▶</button></p><input type="text" data-ans="They aren't from Portugal|They are not from Portugal|They're not from Portugal" data-save="ex5_3"><p class="fb"></p></div>
+<div class="q"><p class="enun">4. The meeting is on Monday. <button class="ouvir" data-som="audio/hello-aula2/063.mp3" data-say="The meeting is on Monday.">▶</button></p><input type="text" data-ans="The meeting isn't on Monday|The meeting is not on Monday" data-save="ex5_4"><p class="fb"></p></div>
+<div class="q"><p class="enun">5. We are late. <button class="ouvir" data-som="audio/hello-aula2/033.mp3" data-say="We are late.">▶</button></p><input type="text" data-ans="We aren't late|We are not late|We're not late" data-save="ex5_5"><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="inp5">Conferir</button></div>
     <p class="dica">Desafio: agora fale cada frase em voz alta e complete com a verdade. <b>I'm not French. I'm Brazilian!</b></p>
   </div>
@@ -2100,16 +2101,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">CONVERSA</span></div><h2>Perguntas e <span class="hl">respostas curtas</span></h2>
   <p>Escolha a resposta curta certa. Depois responda as perguntas de baixo sobre você, em voz alta ou por escrito.</p></div>
   <div class="card" id="sel6">
-<div class="q"><p class="enun">1. Are you a pioneer? <button class="ouvir" data-say="Are you a pioneer?">▶</button></p><select data-ans="Yes, I am."><option value="">escolha…</option><option>Yes, I am.</option><option>Yes, I'm.</option><option>Yes, I is.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">2. Is Grace from Brazil? <button class="ouvir" data-say="Is Grace from Brazil?">▶</button></p><select data-ans="No, she isn't."><option value="">escolha…</option><option>No, she isn't.</option><option>No, she aren't.</option><option>No, he isn't.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">3. Are David and Ruth pioneers? <button class="ouvir" data-say="Are David and Ruth pioneers?">▶</button></p><select data-ans="Yes, they are."><option value="">escolha…</option><option>Yes, they is.</option><option>Yes, they are.</option><option>Yes, we are.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">4. Is the Kingdom Hall big? <button class="ouvir" data-say="Is the Kingdom Hall big?">▶</button></p><select data-ans="No, it isn't."><option value="">escolha…</option><option>No, it isn't.</option><option>No, she isn't.</option><option>No, it aren't.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">5. Are we late for the meeting? <button class="ouvir" data-say="Are we late for the meeting?">▶</button></p><select data-ans="No, we aren't."><option value="">escolha…</option><option>No, we isn't.</option><option>No, we aren't.</option><option>No, I'm not late.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">1. Are you a pioneer? <button class="ouvir" data-som="audio/hello-aula2/064.mp3" data-say="Are you a pioneer?">▶</button></p><select data-ans="Yes, I am."><option value="">escolha…</option><option>Yes, I am.</option><option>Yes, I'm.</option><option>Yes, I is.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Is Grace from Brazil? <button class="ouvir" data-som="audio/hello-aula2/065.mp3" data-say="Is Grace from Brazil?">▶</button></p><select data-ans="No, she isn't."><option value="">escolha…</option><option>No, she isn't.</option><option>No, she aren't.</option><option>No, he isn't.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Are David and Ruth pioneers? <button class="ouvir" data-som="audio/hello-aula2/066.mp3" data-say="Are David and Ruth pioneers?">▶</button></p><select data-ans="Yes, they are."><option value="">escolha…</option><option>Yes, they is.</option><option>Yes, they are.</option><option>Yes, we are.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. Is the Kingdom Hall big? <button class="ouvir" data-som="audio/hello-aula2/067.mp3" data-say="Is the Kingdom Hall big?">▶</button></p><select data-ans="No, it isn't."><option value="">escolha…</option><option>No, it isn't.</option><option>No, she isn't.</option><option>No, it aren't.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. Are we late for the meeting? <button class="ouvir" data-som="audio/hello-aula2/068.mp3" data-say="Are we late for the meeting?">▶</button></p><select data-ans="No, we aren't."><option value="">escolha…</option><option>No, we isn't.</option><option>No, we aren't.</option><option>No, I'm not late.</option></select><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
     <p class="rot" style="margin-top:18px">E VOCÊ?</p>
-    <div class="q"><p class="enun">Are you a morning person? <button class="ouvir" data-say="Are you a morning person?">▶</button></p><input type="text" data-save="ex6_a"></div>
-    <div class="q"><p class="enun">Is your congregation big or small? <button class="ouvir" data-say="Is your congregation big or small?">▶</button></p><input type="text" data-save="ex6_b"></div>
-    <div class="q"><p class="enun">Are your parents from Brazil? <button class="ouvir" data-say="Are your parents from Brazil?">▶</button></p><input type="text" data-save="ex6_c"></div>
+    <div class="q"><p class="enun">Are you a morning person? <button class="ouvir" data-som="audio/hello-aula2/038.mp3" data-say="Are you a morning person?">▶</button></p><input type="text" data-save="ex6_a"></div>
+    <div class="q"><p class="enun">Is your congregation big or small? <button class="ouvir" data-som="audio/hello-aula2/069.mp3" data-say="Is your congregation big or small?">▶</button></p><input type="text" data-save="ex6_b"></div>
+    <div class="q"><p class="enun">Are your parents from Brazil? <button class="ouvir" data-som="audio/hello-aula2/040.mp3" data-say="Are your parents from Brazil?">▶</button></p><input type="text" data-save="ex6_c"></div>
   </div>
 </section>
 <section class="bloco" id="ex7">
@@ -2117,16 +2118,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
   <div class="card az">
     <p class="rot">CENA 1 · NO SALÃO DO REINO</p>
-    <div class="fala a"><small>OLIVIA</small>Harry, this is Brother Oliver. He's my cousin. <button class="ouvir" data-say="Harry, this is Brother Oliver. He&#x27;s my cousin.">▶</button></div>
-    <div class="fala b"><small>HARRY</small>Hi, Oliver! I'm Harry. Welcome! <button class="ouvir" data-say="Hi, Oliver! I&#x27;m Harry. Welcome!">▶</button></div>
-    <div class="fala a"><small>OLIVER</small>Thank you! Are you an elder here? <button class="ouvir" data-say="Thank you! Are you an elder here?">▶</button></div>
-    <div class="fala b"><small>HARRY</small>No, I'm not. I'm a ministerial servant. <button class="ouvir" data-say="No, I&#x27;m not. I&#x27;m a ministerial servant.">▶</button></div>
-    <div class="fala a"><small>OLIVER</small>Nice! We're from Brighton, me and Olivia. <button class="ouvir" data-say="Nice! We&#x27;re from Brighton, me and Olivia.">▶</button></div>
+    <div class="fala a"><small>OLIVIA</small>Harry, this is Brother Oliver. He's my cousin. <button class="ouvir" data-som="audio/hello-aula2/070.mp3" data-say="Harry, this is Brother Oliver. He&#x27;s my cousin.">▶</button></div>
+    <div class="fala b"><small>HARRY</small>Hi, Oliver! I'm Harry. Welcome! <button class="ouvir" data-som="audio/hello-aula2/071.mp3" data-say="Hi, Oliver! I&#x27;m Harry. Welcome!">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>Thank you! Are you an elder here? <button class="ouvir" data-som="audio/hello-aula2/072.mp3" data-say="Thank you! Are you an elder here?">▶</button></div>
+    <div class="fala b"><small>HARRY</small>No, I'm not. I'm a ministerial servant. <button class="ouvir" data-som="audio/hello-aula2/073.mp3" data-say="No, I&#x27;m not. I&#x27;m a ministerial servant.">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>Nice! We're from Brighton, me and Olivia. <button class="ouvir" data-som="audio/hello-aula2/074.mp3" data-say="Nice! We&#x27;re from Brighton, me and Olivia.">▶</button></div>
     <p class="rot" style="margin-top:18px">CENA 2 · OLIVER E AMELIA NO CURSO DE FOTOGRAFIA</p>
-    <div class="fala a"><small>OLIVER</small>Hi! Are you new here? <button class="ouvir" data-say="Hi! Are you new here?">▶</button></div>
-    <div class="fala b"><small>AMELIA</small>Yes, I am. I'm Amelia. I'm from Brazil. <button class="ouvir" data-say="Yes, I am. I&#x27;m Amelia. I&#x27;m from Brazil.">▶</button></div>
-    <div class="fala a"><small>OLIVER</small>Nice to meet you! I'm Oliver. And this is Olivia. She's the teacher. <button class="ouvir" data-say="Nice to meet you! I&#x27;m Oliver. And this is Olivia. She&#x27;s the teacher.">▶</button></div>
-    <div class="fala b"><small>AMELIA</small>Oh, hi! It's my first class. I'm a little nervous! <button class="ouvir" data-say="Oh, hi! It&#x27;s my first class. I&#x27;m a little nervous!">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>Hi! Are you new here? <button class="ouvir" data-som="audio/hello-aula2/046.mp3" data-say="Hi! Are you new here?">▶</button></div>
+    <div class="fala b"><small>AMELIA</small>Yes, I am. I'm Amelia. I'm from Brazil. <button class="ouvir" data-som="audio/hello-aula2/047.mp3" data-say="Yes, I am. I&#x27;m Amelia. I&#x27;m from Brazil.">▶</button></div>
+    <div class="fala a"><small>OLIVER</small>Nice to meet you! I'm Oliver. And this is Olivia. She's the teacher. <button class="ouvir" data-som="audio/hello-aula2/048.mp3" data-say="Nice to meet you! I&#x27;m Oliver. And this is Olivia. She&#x27;s the teacher.">▶</button></div>
+    <div class="fala b"><small>AMELIA</small>Oh, hi! It's my first class. I'm a little nervous! <button class="ouvir" data-som="audio/hello-aula2/049.mp3" data-say="Oh, hi! It&#x27;s my first class. I&#x27;m a little nervous!">▶</button></div>
     <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
   </div>
 </section>
@@ -2200,29 +2201,29 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 
 <section class="bloco" id="cola">
   <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
-  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia.</p></div>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
   <div class="card">
     <p class="rot">OS PRONOMES</p>
-    <table><tr><th>PRONOME</th><th>COMO SE FALA</th><th>QUER DIZER</th></tr><tr><td><b>yo</b> <button class="ouvir" data-say="yo">▶</button></td><td class="p">IÔ</td><td>eu</td></tr><tr><td><b>tú</b> <button class="ouvir" data-say="tú">▶</button></td><td class="p">TÚ</td><td>você (com quem é próxima)</td></tr><tr><td><b>usted</b> <button class="ouvir" data-say="usted">▶</button></td><td class="p">us-TÉ</td><td>o senhor, a senhora (respeito)</td></tr><tr><td><b>él · ella</b> <button class="ouvir" data-say="él, ella">▶</button></td><td class="p">ÉL · Ê-ia</td><td>ele · ela</td></tr><tr><td><b>nosotros · nosotras</b> <button class="ouvir" data-say="nosotros, nosotras">▶</button></td><td class="p">no-SÔ-tros · no-SÔ-tras</td><td>nós (nosotras: só mulheres)</td></tr><tr><td><b>ustedes</b> <button class="ouvir" data-say="ustedes">▶</button></td><td class="p">us-TÉ-des</td><td>vocês</td></tr><tr><td><b>ellos · ellas</b> <button class="ouvir" data-say="ellos, ellas">▶</button></td><td class="p">Ê-ios · Ê-ias</td><td>eles · elas</td></tr></table>
+    <table><tr><th>PRONOME</th><th>COMO SE FALA</th><th>QUER DIZER</th></tr><tr><td><b>yo</b> <button class="ouvir" data-som="audio/hola-aula2/001.mp3" data-say="yo">▶</button></td><td class="p">IÔ</td><td>eu</td></tr><tr><td><b>tú</b> <button class="ouvir" data-som="audio/hola-aula2/002.mp3" data-say="tú">▶</button></td><td class="p">TÚ</td><td>você (com quem é próxima)</td></tr><tr><td><b>usted</b> <button class="ouvir" data-som="audio/hola-aula2/003.mp3" data-say="usted">▶</button></td><td class="p">us-TÉ</td><td>o senhor, a senhora (respeito)</td></tr><tr><td><b>él · ella</b> <button class="ouvir" data-som="audio/hola-aula2/004.mp3" data-say="él, ella">▶</button></td><td class="p">ÉL · Ê-ia</td><td>ele · ela</td></tr><tr><td><b>nosotros · nosotras</b> <button class="ouvir" data-som="audio/hola-aula2/005.mp3" data-say="nosotros, nosotras">▶</button></td><td class="p">no-SÔ-tros · no-SÔ-tras</td><td>nós (nosotras: só mulheres)</td></tr><tr><td><b>ustedes</b> <button class="ouvir" data-som="audio/hola-aula2/006.mp3" data-say="ustedes">▶</button></td><td class="p">us-TÉ-des</td><td>vocês</td></tr><tr><td><b>ellos · ellas</b> <button class="ouvir" data-som="audio/hola-aula2/007.mp3" data-say="ellos, ellas">▶</button></td><td class="p">Ê-ios · Ê-ias</td><td>eles · elas</td></tr></table>
     <p class="dica"><b>tú</b> com acento é você; <b>tu</b> sem acento é seu, sua. E <b>vosotros</b> você só vai ouvir na Espanha: na América Latina é sempre <b>ustedes</b>.</p>
   </div>
   <div class="card az">
     <p class="rot">O VERBO SER</p>
-    <table><tr><th>QUEM</th><th>SER</th><th>COMO SE FALA</th></tr><tr><td>yo</td><td><b>soy</b> <button class="ouvir" data-say="soy">▶</button></td><td class="p">SÔI</td></tr><tr><td>tú</td><td><b>eres</b> <button class="ouvir" data-say="eres">▶</button></td><td class="p">É-res</td></tr><tr><td>usted · él · ella</td><td><b>es</b> <button class="ouvir" data-say="es">▶</button></td><td class="p">ÉS</td></tr><tr><td>nosotros · nosotras</td><td><b>somos</b> <button class="ouvir" data-say="somos">▶</button></td><td class="p">SÔ-mos</td></tr><tr><td>ustedes · ellos · ellas</td><td><b>son</b> <button class="ouvir" data-say="son">▶</button></td><td class="p">SÔN</td></tr></table>
-    <p>Ser é pra quem você é: <b>Soy brasileña.</b> Como você está agora é com estar: <b>Estoy cansada.</b> <button class="ouvir" data-say="Soy brasileña. Estoy cansada.">▶</button></p>
-    <p style="margin:0"><b>Negativa:</b> é só pôr <b>no</b> antes do verbo: no soy · no es · no son <button class="ouvir" data-say="No soy. No es. No son.">▶</button></p>
+    <table><tr><th>QUEM</th><th>SER</th><th>COMO SE FALA</th></tr><tr><td>yo</td><td><b>soy</b> <button class="ouvir" data-som="audio/hola-aula2/008.mp3" data-say="soy">▶</button></td><td class="p">SÔI</td></tr><tr><td>tú</td><td><b>eres</b> <button class="ouvir" data-som="audio/hola-aula2/009.mp3" data-say="eres">▶</button></td><td class="p">É-res</td></tr><tr><td>usted · él · ella</td><td><b>es</b> <button class="ouvir" data-som="audio/hola-aula2/010.mp3" data-say="es">▶</button></td><td class="p">ÉS</td></tr><tr><td>nosotros · nosotras</td><td><b>somos</b> <button class="ouvir" data-som="audio/hola-aula2/011.mp3" data-say="somos">▶</button></td><td class="p">SÔ-mos</td></tr><tr><td>ustedes · ellos · ellas</td><td><b>son</b> <button class="ouvir" data-som="audio/hola-aula2/012.mp3" data-say="son">▶</button></td><td class="p">SÔN</td></tr></table>
+    <p>Ser é pra quem você é: <b>Soy brasileña.</b> Como você está agora é com estar: <b>Estoy cansada.</b> <button class="ouvir" data-som="audio/hola-aula2/013.mp3" data-say="Soy brasileña. Estoy cansada.">▶</button></p>
+    <p style="margin:0"><b>Negativa:</b> é só pôr <b>no</b> antes do verbo: no soy · no es · no son <button class="ouvir" data-som="audio/hola-aula2/014.mp3" data-say="No soy. No es. No son.">▶</button></p>
   </div>
   <div class="card vi">
     <p class="rot">PERGUNTAR E RESPONDER</p>
-    <p>A pergunta é igual à frase, só muda a entonação: <b>¿Eres de Brasil?</b> <button class="ouvir" data-say="¿Eres de Brasil?">▶</button> · <b>¿Ella es tu hermana?</b> <button class="ouvir" data-say="¿Ella es tu hermana?">▶</button></p>
-    <p style="margin:0">Respostas: <b>Sí, soy de Brasil.</b> / <b>No, no soy de Brasil.</b> <button class="ouvir" data-say="Sí, soy de Brasil. No, no soy de Brasil.">▶</button></p>
+    <p>A pergunta é igual à frase, só muda a entonação: <b>¿Eres de Brasil?</b> <button class="ouvir" data-som="audio/hola-aula2/015.mp3" data-say="¿Eres de Brasil?">▶</button> · <b>¿Ella es tu hermana?</b> <button class="ouvir" data-som="audio/hola-aula2/016.mp3" data-say="¿Ella es tu hermana?">▶</button></p>
+    <p style="margin:0">Respostas: <b>Sí, soy de Brasil.</b> / <b>No, no soy de Brasil.</b> <button class="ouvir" data-som="audio/hola-aula2/017.mp3" data-say="Sí, soy de Brasil. No, no soy de Brasil.">▶</button></p>
     <p class="dica">Por escrito, a pergunta abre com <b>¿</b>. E pode tirar o pronome: <b>Soy Ana</b> já diz que é você.</p>
   </div>
   <div class="card">
     <p class="rot">CENA E MÚSICA DA AULA</p>
     <p>🎬 <b>Quem é quem na vila?</b><br>Canal oficial do Chavo · de 0:00 até 0:17<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=BYiJfuaHVmQ" target="_blank" rel="noopener">▶ Ver a cena</a></p>
     <p>🎵 <b>Waka Waka · trecho 2</b><br>Shakira · de 0:21 até 0:36<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=YOm6fMOoy_A&amp;t=21s" target="_blank" rel="noopener">▶ Ouvir o trecho</a></p>
-    <p class="dica">Apresente a cantora com o verbo ser: <b>Ella es Shakira. Es de Colombia. Es cantante.</b> <button class="ouvir" data-say="Ella es Shakira. Es de Colombia. Es cantante.">▶</button></p>
+    <p class="dica">Apresente a cantora com o verbo ser: <b>Ella es Shakira. Es de Colombia. Es cantante.</b> <button class="ouvir" data-som="audio/hola-aula2/018.mp3" data-say="Ella es Shakira. Es de Colombia. Es cantante.">▶</button></p>
   </div>
   <div class="card az">
     <p class="rot">CUIDADO! OS 3 ERROS MAIS COMUNS</p>
@@ -2249,7 +2250,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>A família <span class="hl">da Sofía</span></h2>
   <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda em espanhol, com frases completas.</p></div>
   <div class="card az">
-    <p class="rot">LA FAMILIA DE SOFÍA <button class="ouvir" data-say="Hola, soy Sofía. Soy de Brasil, pero ahora vivo en Valencia. Mi mamá es profesora. Es muy paciente. Mi papá no es profesor. Es cocinero. Clara y Julia son mis hermanas. Son muy divertidas. Mi mejor amiga es Lucía. Es española y es muy simpática. Nosotras somos vecinas. ¡Y no somos tranquilas!">▶ ouvir</button></p>
+    <p class="rot">LA FAMILIA DE SOFÍA <button class="ouvir" data-som="audio/hola-aula2/019.mp3" data-say="Hola, soy Sofía. Soy de Brasil, pero ahora vivo en Valencia. Mi mamá es profesora. Es muy paciente. Mi papá no es profesor. Es cocinero. Clara y Julia son mis hermanas. Son muy divertidas. Mi mejor amiga es Lucía. Es española y es muy simpática. Nosotras somos vecinas. ¡Y no somos tranquilas!">▶ ouvir</button></p>
     <div class="citacao"><p>Hola, soy Sofía. Soy de Brasil, pero ahora vivo en Valencia.</p><p>Mi mamá es profesora. Es muy paciente. Mi papá no es profesor. Es cocinero.</p><p>Clara y Julia son mis hermanas. Son muy divertidas.</p><p>Mi mejor amiga es Lucía. Es española y es muy simpática.</p><p style="margin:0">Nosotras somos vecinas. ¡Y no somos tranquilas!</p></div>
     <div class="q"><p class="enun">1. ¿De dónde es Sofía?</p><input type="text" data-save="ex2_1"></div>
     <div class="q"><p class="enun">2. ¿Su papá es profesor?</p><input type="text" data-save="ex2_2"></div>
@@ -2262,12 +2263,12 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">VOCABULÁRIO</span></div><h2>Quem é <span class="hl">quem?</span></h2>
   <p>Troque cada nome pelo pronome certo. Lembra: homem e mulher juntos é <b>ellos</b>; só mulheres é <b>ellas</b> ou <b>nosotras</b>.</p></div>
   <div class="card" id="sel3">
-<div class="q"><p class="enun">1. <b>Lucía y Sofía</b> <button class="ouvir" data-say="Lucía y Sofía">▶</button></p><select data-ans="ellas"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">2. <b>Mateo</b> <button class="ouvir" data-say="Mateo">▶</button></p><select data-ans="él"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">3. <b>Diego y Lucía</b> <button class="ouvir" data-say="Diego y Lucía">▶</button></p><select data-ans="ellos"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">4. <b>mi mamá</b> <button class="ouvir" data-say="mi mamá">▶</button></p><select data-ans="ella"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">5. <b>mi amiga y yo</b> <button class="ouvir" data-say="mi amiga y yo">▶</button></p><select data-ans="nosotras"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">6. <b>tú y la profesora</b> <button class="ouvir" data-say="tú y la profesora">▶</button></p><select data-ans="ustedes"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">1. <b>Lucía y Sofía</b> <button class="ouvir" data-som="audio/hola-aula2/020.mp3" data-say="Lucía y Sofía">▶</button></p><select data-ans="ellas"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. <b>Mateo</b> <button class="ouvir" data-som="audio/hola-aula2/021.mp3" data-say="Mateo">▶</button></p><select data-ans="él"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. <b>Diego y Lucía</b> <button class="ouvir" data-som="audio/hola-aula2/022.mp3" data-say="Diego y Lucía">▶</button></p><select data-ans="ellos"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. <b>mi mamá</b> <button class="ouvir" data-som="audio/hola-aula2/023.mp3" data-say="mi mamá">▶</button></p><select data-ans="ella"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. <b>mi amiga y yo</b> <button class="ouvir" data-som="audio/hola-aula2/024.mp3" data-say="mi amiga y yo">▶</button></p><select data-ans="nosotras"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. <b>tú y la profesora</b> <button class="ouvir" data-som="audio/hola-aula2/025.mp3" data-say="tú y la profesora">▶</button></p><select data-ans="ustedes"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
   </div>
 </section>
@@ -2276,7 +2277,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>Primeiro dia no curso de culinária. A Lucía é a professora. Ouça e complete com as palavras da caixa.</p>
   <p class="dica" style="margin:0">soy · eres · es · somos · son · no</p></div>
   <div class="card az" id="dial4">
-    <p><button class="ouvir" data-say="¡Buenas tardes! Soy Lucía. ... ¡Hola! Yo soy Sofía. ¿Tú también eres nueva? ... No, no soy nueva. ¡Soy la profesora! ... ¡Ay, perdón! ¿Y él? ... Él es Mateo. Mateo y Diego son nuevos. ... ¡Qué bien! Entonces nosotros somos la clase nueva.">▶ ouvir o diálogo</button></p>
+    <p><button class="ouvir" data-som="audio/hola-aula2/026.mp3" data-say="¡Buenas tardes! Soy Lucía. ... ¡Hola! Yo soy Sofía. ¿Tú también eres nueva? ... No, no soy nueva. ¡Soy la profesora! ... ¡Ay, perdón! ¿Y él? ... Él es Mateo. Mateo y Diego son nuevos. ... ¡Qué bien! Entonces nosotros somos la clase nueva.">▶ ouvir o diálogo</button></p>
     <div class="fala a"><small>LUCÍA</small>¡Buenas tardes! <input class="inline" type="text" data-ans="soy"> Lucía.</div>
     <div class="fala b"><small>SOFÍA</small>¡Hola! Yo <input class="inline" type="text" data-ans="soy"> Sofía. ¿Tú también <input class="inline" type="text" data-ans="eres"> nueva?</div>
     <div class="fala a"><small>LUCÍA</small>No, <input class="inline" type="text" data-ans="no"> soy nueva. ¡Soy la profesora!</div>
@@ -2291,11 +2292,11 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">GRAMÁTICA</span></div><h2>Passe pra <span class="hl">negativa</span></h2>
   <p>Escreva cada frase na negativa. É só pôr <b>no</b> antes do verbo. Pode tirar o pronome, se quiser.</p></div>
   <div class="card vi" id="inp5">
-<div class="q"><p class="enun">1. Yo soy francesa. <button class="ouvir" data-say="Yo soy francesa.">▶</button></p><input type="text" data-ans="No soy francesa|Yo no soy francesa" data-save="ex5_1"><p class="fb"></p></div>
-<div class="q"><p class="enun">2. Ella es mi jefa. <button class="ouvir" data-say="Ella es mi jefa.">▶</button></p><input type="text" data-ans="No es mi jefa|Ella no es mi jefa" data-save="ex5_2"><p class="fb"></p></div>
-<div class="q"><p class="enun">3. Ellos son de Madrid. <button class="ouvir" data-say="Ellos son de Madrid.">▶</button></p><input type="text" data-ans="No son de Madrid|Ellos no son de Madrid" data-save="ex5_3"><p class="fb"></p></div>
-<div class="q"><p class="enun">4. Tú eres profesora. <button class="ouvir" data-say="Tú eres profesora.">▶</button></p><input type="text" data-ans="No eres profesora|Tú no eres profesora" data-save="ex5_4"><p class="fb"></p></div>
-<div class="q"><p class="enun">5. Nosotras somos hermanas. <button class="ouvir" data-say="Nosotras somos hermanas.">▶</button></p><input type="text" data-ans="No somos hermanas|Nosotras no somos hermanas" data-save="ex5_5"><p class="fb"></p></div>
+<div class="q"><p class="enun">1. Yo soy francesa. <button class="ouvir" data-som="audio/hola-aula2/027.mp3" data-say="Yo soy francesa.">▶</button></p><input type="text" data-ans="No soy francesa|Yo no soy francesa" data-save="ex5_1"><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Ella es mi jefa. <button class="ouvir" data-som="audio/hola-aula2/028.mp3" data-say="Ella es mi jefa.">▶</button></p><input type="text" data-ans="No es mi jefa|Ella no es mi jefa" data-save="ex5_2"><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Ellos son de Madrid. <button class="ouvir" data-som="audio/hola-aula2/029.mp3" data-say="Ellos son de Madrid.">▶</button></p><input type="text" data-ans="No son de Madrid|Ellos no son de Madrid" data-save="ex5_3"><p class="fb"></p></div>
+<div class="q"><p class="enun">4. Tú eres profesora. <button class="ouvir" data-som="audio/hola-aula2/030.mp3" data-say="Tú eres profesora.">▶</button></p><input type="text" data-ans="No eres profesora|Tú no eres profesora" data-save="ex5_4"><p class="fb"></p></div>
+<div class="q"><p class="enun">5. Nosotras somos hermanas. <button class="ouvir" data-som="audio/hola-aula2/031.mp3" data-say="Nosotras somos hermanas.">▶</button></p><input type="text" data-ans="No somos hermanas|Nosotras no somos hermanas" data-save="ex5_5"><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="inp5">Conferir</button></div>
     <p class="dica">Desafio: agora fale cada frase em voz alta e complete com a verdade. <b>No soy francesa. ¡Soy brasileña!</b></p>
   </div>
@@ -2304,16 +2305,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">CONVERSA</span></div><h2>Perguntas e <span class="hl">respostas</span></h2>
   <p>Escolha a resposta certa. Lembra: o verbo combina com quem responde. Depois responda as perguntas de baixo sobre você, em voz alta ou por escrito.</p></div>
   <div class="card" id="sel6">
-<div class="q"><p class="enun">1. ¿Eres de Brasil? <button class="ouvir" data-say="¿Eres de Brasil?">▶</button></p><select data-ans="Sí, soy de Brasil."><option value="">escolha…</option><option>Sí, soy de Brasil.</option><option>Sí, es de Brasil.</option><option>Sí, eres de Brasil.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">2. ¿Lucía es profesora? <button class="ouvir" data-say="¿Lucía es profesora?">▶</button></p><select data-ans="Sí, es profesora."><option value="">escolha…</option><option>Sí, soy profesora.</option><option>Sí, es profesora.</option><option>Sí, son profesora.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">3. ¿Mateo y Diego son de Madrid? <button class="ouvir" data-say="¿Mateo y Diego son de Madrid?">▶</button></p><select data-ans="No, no son de Madrid."><option value="">escolha…</option><option>No, no es de Madrid.</option><option>No, no son de Madrid.</option><option>No, no somos de Madrid.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">4. ¿Ustedes son hermanas? <button class="ouvir" data-say="¿Ustedes son hermanas?">▶</button></p><select data-ans="Sí, somos hermanas."><option value="">escolha…</option><option>Sí, son hermanas.</option><option>Sí, somos hermanas.</option><option>Sí, soy hermanas.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">5. ¿Usted es la señora García? <button class="ouvir" data-say="¿Usted es la señora García?">▶</button></p><select data-ans="No, no soy la señora García."><option value="">escolha…</option><option>No, no soy la señora García.</option><option>No, no eres la señora García.</option><option>No, no es la señora García.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">1. ¿Eres de Brasil? <button class="ouvir" data-som="audio/hola-aula2/015.mp3" data-say="¿Eres de Brasil?">▶</button></p><select data-ans="Sí, soy de Brasil."><option value="">escolha…</option><option>Sí, soy de Brasil.</option><option>Sí, es de Brasil.</option><option>Sí, eres de Brasil.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. ¿Lucía es profesora? <button class="ouvir" data-som="audio/hola-aula2/032.mp3" data-say="¿Lucía es profesora?">▶</button></p><select data-ans="Sí, es profesora."><option value="">escolha…</option><option>Sí, soy profesora.</option><option>Sí, es profesora.</option><option>Sí, son profesora.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. ¿Mateo y Diego son de Madrid? <button class="ouvir" data-som="audio/hola-aula2/033.mp3" data-say="¿Mateo y Diego son de Madrid?">▶</button></p><select data-ans="No, no son de Madrid."><option value="">escolha…</option><option>No, no es de Madrid.</option><option>No, no son de Madrid.</option><option>No, no somos de Madrid.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. ¿Ustedes son hermanas? <button class="ouvir" data-som="audio/hola-aula2/034.mp3" data-say="¿Ustedes son hermanas?">▶</button></p><select data-ans="Sí, somos hermanas."><option value="">escolha…</option><option>Sí, son hermanas.</option><option>Sí, somos hermanas.</option><option>Sí, soy hermanas.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. ¿Usted es la señora García? <button class="ouvir" data-som="audio/hola-aula2/035.mp3" data-say="¿Usted es la señora García?">▶</button></p><select data-ans="No, no soy la señora García."><option value="">escolha…</option><option>No, no soy la señora García.</option><option>No, no eres la señora García.</option><option>No, no es la señora García.</option></select><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
     <p class="rot" style="margin-top:18px">E VOCÊ?</p>
-    <div class="q"><p class="enun">¿Eres más de mañana o de noche? <button class="ouvir" data-say="¿Eres más de mañana o de noche?">▶</button></p><input type="text" data-save="ex6_a"></div>
-    <div class="q"><p class="enun">¿Tu mejor amiga es divertida? <button class="ouvir" data-say="¿Tu mejor amiga es divertida?">▶</button></p><input type="text" data-save="ex6_b"></div>
-    <div class="q"><p class="enun">¿Tus padres son de Brasil? <button class="ouvir" data-say="¿Tus padres son de Brasil?">▶</button></p><input type="text" data-save="ex6_c"></div>
+    <div class="q"><p class="enun">¿Eres más de mañana o de noche? <button class="ouvir" data-som="audio/hola-aula2/036.mp3" data-say="¿Eres más de mañana o de noche?">▶</button></p><input type="text" data-save="ex6_a"></div>
+    <div class="q"><p class="enun">¿Tu mejor amiga es divertida? <button class="ouvir" data-som="audio/hola-aula2/037.mp3" data-say="¿Tu mejor amiga es divertida?">▶</button></p><input type="text" data-save="ex6_b"></div>
+    <div class="q"><p class="enun">¿Tus padres son de Brasil? <button class="ouvir" data-som="audio/hola-aula2/038.mp3" data-say="¿Tus padres son de Brasil?">▶</button></p><input type="text" data-save="ex6_c"></div>
   </div>
 </section>
 <section class="bloco" id="ex7">
@@ -2321,16 +2322,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
   <div class="card az">
     <p class="rot">CENA 1 · LUCÍA APRESENTA O PRIMO</p>
-    <div class="fala a"><small>LUCÍA</small>Diego, él es Mateo. Es mi primo. <button class="ouvir" data-say="Diego, él es Mateo. Es mi primo.">▶</button></div>
-    <div class="fala b"><small>DIEGO</small>¡Hola, Mateo! Soy Diego. Mucho gusto. <button class="ouvir" data-say="¡Hola, Mateo! Soy Diego. Mucho gusto.">▶</button></div>
-    <div class="fala a"><small>MATEO</small>Igualmente. ¿Eres de Madrid? <button class="ouvir" data-say="Igualmente. ¿Eres de Madrid?">▶</button></div>
-    <div class="fala b"><small>DIEGO</small>No, no soy de Madrid. Soy de Sevilla. <button class="ouvir" data-say="No, no soy de Madrid. Soy de Sevilla.">▶</button></div>
-    <div class="fala a"><small>MATEO</small>¡Qué bien! Nosotros somos de Valencia, Lucía y yo. <button class="ouvir" data-say="¡Qué bien! Nosotros somos de Valencia, Lucía y yo.">▶</button></div>
+    <div class="fala a"><small>LUCÍA</small>Diego, él es Mateo. Es mi primo. <button class="ouvir" data-som="audio/hola-aula2/039.mp3" data-say="Diego, él es Mateo. Es mi primo.">▶</button></div>
+    <div class="fala b"><small>DIEGO</small>¡Hola, Mateo! Soy Diego. Mucho gusto. <button class="ouvir" data-som="audio/hola-aula2/040.mp3" data-say="¡Hola, Mateo! Soy Diego. Mucho gusto.">▶</button></div>
+    <div class="fala a"><small>MATEO</small>Igualmente. ¿Eres de Madrid? <button class="ouvir" data-som="audio/hola-aula2/041.mp3" data-say="Igualmente. ¿Eres de Madrid?">▶</button></div>
+    <div class="fala b"><small>DIEGO</small>No, no soy de Madrid. Soy de Sevilla. <button class="ouvir" data-som="audio/hola-aula2/042.mp3" data-say="No, no soy de Madrid. Soy de Sevilla.">▶</button></div>
+    <div class="fala a"><small>MATEO</small>¡Qué bien! Nosotros somos de Valencia, Lucía y yo. <button class="ouvir" data-som="audio/hola-aula2/043.mp3" data-say="¡Qué bien! Nosotros somos de Valencia, Lucía y yo.">▶</button></div>
     <p class="rot" style="margin-top:18px">CENA 2 · MATEO E SOFÍA NO CURSO DE CULINÁRIA</p>
-    <div class="fala a"><small>MATEO</small>¡Hola! ¿Eres nueva aquí? <button class="ouvir" data-say="¡Hola! ¿Eres nueva aquí?">▶</button></div>
-    <div class="fala b"><small>SOFÍA</small>Sí, soy nueva. Soy Sofía. Soy de Brasil. <button class="ouvir" data-say="Sí, soy nueva. Soy Sofía. Soy de Brasil.">▶</button></div>
-    <div class="fala a"><small>MATEO</small>¡Mucho gusto! Soy Mateo. Y ella es Lucía. Es la profesora. <button class="ouvir" data-say="¡Mucho gusto! Soy Mateo. Y ella es Lucía. Es la profesora.">▶</button></div>
-    <div class="fala b"><small>SOFÍA</small>¡Hola! Es mi primera clase. ¡Estoy un poco nerviosa! <button class="ouvir" data-say="¡Hola! Es mi primera clase. ¡Estoy un poco nerviosa!">▶</button></div>
+    <div class="fala a"><small>MATEO</small>¡Hola! ¿Eres nueva aquí? <button class="ouvir" data-som="audio/hola-aula2/044.mp3" data-say="¡Hola! ¿Eres nueva aquí?">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>Sí, soy nueva. Soy Sofía. Soy de Brasil. <button class="ouvir" data-som="audio/hola-aula2/045.mp3" data-say="Sí, soy nueva. Soy Sofía. Soy de Brasil.">▶</button></div>
+    <div class="fala a"><small>MATEO</small>¡Mucho gusto! Soy Mateo. Y ella es Lucía. Es la profesora. <button class="ouvir" data-som="audio/hola-aula2/046.mp3" data-say="¡Mucho gusto! Soy Mateo. Y ella es Lucía. Es la profesora.">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>¡Hola! Es mi primera clase. ¡Estoy un poco nerviosa! <button class="ouvir" data-som="audio/hola-aula2/047.mp3" data-say="¡Hola! Es mi primera clase. ¡Estoy un poco nerviosa!">▶</button></div>
     <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
   </div>
 </section>
@@ -2404,35 +2405,35 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 
 <section class="bloco" id="cola">
   <div class="cab"><div class="tags"><span class="tag o">PRA CONSULTAR</span></div><h2>Cola <span class="hl">da aula</span></h2>
-  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia.</p></div>
+  <p>Tudo o que você viu na aula, num lugar só. Toque em <b>▶</b> pra ouvir a pronúncia. O tocador aparece embaixo, pra você pausar, voltar, repetir e avançar.</p></div>
   <div class="card">
     <p class="rot">OS PRONOMES</p>
-    <table><tr><th>PRONOME</th><th>COMO SE FALA</th><th>QUER DIZER</th></tr><tr><td><b>yo</b> <button class="ouvir" data-say="yo">▶</button></td><td class="p">IÔ</td><td>eu</td></tr><tr><td><b>tú</b> <button class="ouvir" data-say="tú">▶</button></td><td class="p">TÚ</td><td>você (com quem é próxima)</td></tr><tr><td><b>usted</b> <button class="ouvir" data-say="usted">▶</button></td><td class="p">us-TÉ</td><td>o senhor, a senhora (respeito)</td></tr><tr><td><b>él · ella</b> <button class="ouvir" data-say="él, ella">▶</button></td><td class="p">ÉL · Ê-ia</td><td>ele · ela</td></tr><tr><td><b>nosotros · nosotras</b> <button class="ouvir" data-say="nosotros, nosotras">▶</button></td><td class="p">no-SÔ-tros · no-SÔ-tras</td><td>nós (nosotras: só mulheres)</td></tr><tr><td><b>ustedes</b> <button class="ouvir" data-say="ustedes">▶</button></td><td class="p">us-TÉ-des</td><td>vocês</td></tr><tr><td><b>ellos · ellas</b> <button class="ouvir" data-say="ellos, ellas">▶</button></td><td class="p">Ê-ios · Ê-ias</td><td>eles · elas</td></tr></table>
+    <table><tr><th>PRONOME</th><th>COMO SE FALA</th><th>QUER DIZER</th></tr><tr><td><b>yo</b> <button class="ouvir" data-som="audio/hola-aula2/001.mp3" data-say="yo">▶</button></td><td class="p">IÔ</td><td>eu</td></tr><tr><td><b>tú</b> <button class="ouvir" data-som="audio/hola-aula2/002.mp3" data-say="tú">▶</button></td><td class="p">TÚ</td><td>você (com quem é próxima)</td></tr><tr><td><b>usted</b> <button class="ouvir" data-som="audio/hola-aula2/003.mp3" data-say="usted">▶</button></td><td class="p">us-TÉ</td><td>o senhor, a senhora (respeito)</td></tr><tr><td><b>él · ella</b> <button class="ouvir" data-som="audio/hola-aula2/004.mp3" data-say="él, ella">▶</button></td><td class="p">ÉL · Ê-ia</td><td>ele · ela</td></tr><tr><td><b>nosotros · nosotras</b> <button class="ouvir" data-som="audio/hola-aula2/005.mp3" data-say="nosotros, nosotras">▶</button></td><td class="p">no-SÔ-tros · no-SÔ-tras</td><td>nós (nosotras: só mulheres)</td></tr><tr><td><b>ustedes</b> <button class="ouvir" data-som="audio/hola-aula2/006.mp3" data-say="ustedes">▶</button></td><td class="p">us-TÉ-des</td><td>vocês</td></tr><tr><td><b>ellos · ellas</b> <button class="ouvir" data-som="audio/hola-aula2/007.mp3" data-say="ellos, ellas">▶</button></td><td class="p">Ê-ios · Ê-ias</td><td>eles · elas</td></tr></table>
     <p class="dica"><b>tú</b> com acento é você; <b>tu</b> sem acento é seu, sua. E <b>vosotros</b> você só vai ouvir na Espanha: na América Latina é sempre <b>ustedes</b>.</p>
   </div>
   <div class="card az">
     <p class="rot">O VERBO SER</p>
-    <table><tr><th>QUEM</th><th>SER</th><th>COMO SE FALA</th></tr><tr><td>yo</td><td><b>soy</b> <button class="ouvir" data-say="soy">▶</button></td><td class="p">SÔI</td></tr><tr><td>tú</td><td><b>eres</b> <button class="ouvir" data-say="eres">▶</button></td><td class="p">É-res</td></tr><tr><td>usted · él · ella</td><td><b>es</b> <button class="ouvir" data-say="es">▶</button></td><td class="p">ÉS</td></tr><tr><td>nosotros · nosotras</td><td><b>somos</b> <button class="ouvir" data-say="somos">▶</button></td><td class="p">SÔ-mos</td></tr><tr><td>ustedes · ellos · ellas</td><td><b>son</b> <button class="ouvir" data-say="son">▶</button></td><td class="p">SÔN</td></tr></table>
-    <p>Ser é pra quem você é: <b>Soy brasileña.</b> Como você está agora é com estar: <b>Estoy cansada.</b> <button class="ouvir" data-say="Soy brasileña. Estoy cansada.">▶</button></p>
-    <p style="margin:0"><b>Negativa:</b> é só pôr <b>no</b> antes do verbo: no soy · no es · no son <button class="ouvir" data-say="No soy. No es. No son.">▶</button></p>
+    <table><tr><th>QUEM</th><th>SER</th><th>COMO SE FALA</th></tr><tr><td>yo</td><td><b>soy</b> <button class="ouvir" data-som="audio/hola-aula2/008.mp3" data-say="soy">▶</button></td><td class="p">SÔI</td></tr><tr><td>tú</td><td><b>eres</b> <button class="ouvir" data-som="audio/hola-aula2/009.mp3" data-say="eres">▶</button></td><td class="p">É-res</td></tr><tr><td>usted · él · ella</td><td><b>es</b> <button class="ouvir" data-som="audio/hola-aula2/010.mp3" data-say="es">▶</button></td><td class="p">ÉS</td></tr><tr><td>nosotros · nosotras</td><td><b>somos</b> <button class="ouvir" data-som="audio/hola-aula2/011.mp3" data-say="somos">▶</button></td><td class="p">SÔ-mos</td></tr><tr><td>ustedes · ellos · ellas</td><td><b>son</b> <button class="ouvir" data-som="audio/hola-aula2/012.mp3" data-say="son">▶</button></td><td class="p">SÔN</td></tr></table>
+    <p>Ser é pra quem você é: <b>Soy brasileña.</b> Como você está agora é com estar: <b>Estoy cansada.</b> <button class="ouvir" data-som="audio/hola-aula2/013.mp3" data-say="Soy brasileña. Estoy cansada.">▶</button></p>
+    <p style="margin:0"><b>Negativa:</b> é só pôr <b>no</b> antes do verbo: no soy · no es · no son <button class="ouvir" data-som="audio/hola-aula2/014.mp3" data-say="No soy. No es. No son.">▶</button></p>
   </div>
   <div class="card vi">
     <p class="rot">PERGUNTAR E RESPONDER</p>
-    <p>A pergunta é igual à frase, só muda a entonação: <b>¿Eres de Brasil?</b> <button class="ouvir" data-say="¿Eres de Brasil?">▶</button> · <b>¿Ella es tu hermana?</b> <button class="ouvir" data-say="¿Ella es tu hermana?">▶</button></p>
-    <p style="margin:0">Respostas: <b>Sí, soy de Brasil.</b> / <b>No, no soy de Brasil.</b> <button class="ouvir" data-say="Sí, soy de Brasil. No, no soy de Brasil.">▶</button></p>
+    <p>A pergunta é igual à frase, só muda a entonação: <b>¿Eres de Brasil?</b> <button class="ouvir" data-som="audio/hola-aula2/015.mp3" data-say="¿Eres de Brasil?">▶</button> · <b>¿Ella es tu hermana?</b> <button class="ouvir" data-som="audio/hola-aula2/016.mp3" data-say="¿Ella es tu hermana?">▶</button></p>
+    <p style="margin:0">Respostas: <b>Sí, soy de Brasil.</b> / <b>No, no soy de Brasil.</b> <button class="ouvir" data-som="audio/hola-aula2/017.mp3" data-say="Sí, soy de Brasil. No, no soy de Brasil.">▶</button></p>
     <p class="dica">Por escrito, a pergunta abre com <b>¿</b>. E pode tirar o pronome: <b>Soy Ana</b> já diz que é você.</p>
   </div>
   <div class="card">
     <p class="rot">CENA E MÚSICA DA AULA</p>
     <p>🎬 <b>Quem é quem na vila?</b><br>Canal oficial do Chavo · de 0:00 até 0:17<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=BYiJfuaHVmQ" target="_blank" rel="noopener">▶ Ver a cena</a></p>
-    <p>Aponte e diga: <b>Él es Quico. Ella es Doña Florinda.</b> <button class="ouvir" data-say="Él es Quico. Ella es Doña Florinda.">▶</button></p>
+    <p>Aponte e diga: <b>Él es Quico. Ella es Doña Florinda.</b> <button class="ouvir" data-som="audio/hola-aula2/048.mp3" data-say="Él es Quico. Ella es Doña Florinda.">▶</button></p>
     <p>🎵 <b>Waka Waka · trecho 2</b><br>Shakira · de 0:21 até 0:36<br><a class="btn claro" style="margin-top:8px" href="https://www.youtube.com/watch?v=YOm6fMOoy_A&amp;t=21s" target="_blank" rel="noopener">▶ Ouvir o trecho</a></p>
-    <p class="dica">Apresente a cantora com o verbo ser: <b>Ella es Shakira. Es de Colombia. Es cantante.</b> <button class="ouvir" data-say="Ella es Shakira. Es de Colombia. Es cantante.">▶</button></p>
+    <p class="dica">Apresente a cantora com o verbo ser: <b>Ella es Shakira. Es de Colombia. Es cantante.</b> <button class="ouvir" data-som="audio/hola-aula2/018.mp3" data-say="Ella es Shakira. Es de Colombia. Es cantante.">▶</button></p>
   </div>
   <div class="card vi">
     <p class="rot">TEXTOS BÍBLICOS DA AULA</p>
-    <p class="citacao">“Yo soy Jehová. Ese es mi nombre.” <b>Isaías 42:8</b> <button class="ouvir" data-say="Yo soy Jehová. Ese es mi nombre.">▶</button></p>
-    <p class="citacao">“Ustedes son mis amigos si hacen lo que les mando.” <b>Juan 15:14</b> <button class="ouvir" data-say="Ustedes son mis amigos si hacen lo que les mando.">▶</button></p>
+    <p class="citacao">“Yo soy Jehová. Ese es mi nombre.” <b>Isaías 42:8</b> <button class="ouvir" data-som="audio/hola-aula2/049.mp3" data-say="Yo soy Jehová. Ese es mi nombre.">▶</button></p>
+    <p class="citacao">“Ustedes son mis amigos si hacen lo que les mando.” <b>Juan 15:14</b> <button class="ouvir" data-som="audio/hola-aula2/050.mp3" data-say="Ustedes son mis amigos si hacen lo que les mando.">▶</button></p>
     <p>Repare no verbo ser: <b>soy</b>, <b>es</b> e <b>son</b>. Leia os capítulos em espanhol no jw.org ou na JW Library.</p>
     <a class="btn claro" href="https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/isaias/42/" target="_blank" rel="noopener">▶ Ler Isaías 42 no jw.org</a>
     <a class="btn claro" style="margin-top:8px" href="https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/juan/15/" target="_blank" rel="noopener">▶ Ler Juan 15 no jw.org</a>
@@ -2462,7 +2463,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 2</span><span class="tag o">READING</span></div><h2>A nova <span class="hl">congregação da Ana</span></h2>
   <p>Leia o texto em voz alta (pode ouvir antes no ▶) e responda em espanhol, com frases completas.</p></div>
   <div class="card az">
-    <p class="rot">LA NUEVA CONGREGACIÓN DE ANA <button class="ouvir" data-say="Hola, soy Ana. Soy de Brasil, pero ahora vivo en Madrid. Soy nueva en la congregación. Carmen es mi amiga. Es de Madrid y es muy amable. Somos del mismo grupo de predicación. Pablo y Elena son esposos. Son precursores. Están muy ocupados, pero siempre están felices. El Salón del Reino no es grande, pero es muy bonito. ¿Estás bien, Ana? pregunta Carmen. Sí, estoy bien. ¡Pero un día entero en español es difícil!">▶ ouvir</button></p>
+    <p class="rot">LA NUEVA CONGREGACIÓN DE ANA <button class="ouvir" data-som="audio/hola-aula2/051.mp3" data-say="Hola, soy Ana. Soy de Brasil, pero ahora vivo en Madrid. Soy nueva en la congregación. Carmen es mi amiga. Es de Madrid y es muy amable. Somos del mismo grupo de predicación. Pablo y Elena son esposos. Son precursores. Están muy ocupados, pero siempre están felices. El Salón del Reino no es grande, pero es muy bonito. ¿Estás bien, Ana? pregunta Carmen. Sí, estoy bien. ¡Pero un día entero en español es difícil!">▶ ouvir</button></p>
     <div class="citacao"><p>Hola, soy Ana. Soy de Brasil, pero ahora vivo en Madrid. Soy nueva en la congregación.</p><p>Carmen es mi amiga. Es de Madrid y es muy amable. Somos del mismo grupo de predicación.</p><p>Pablo y Elena son esposos. Son precursores. Están muy ocupados, pero siempre están felices.</p><p>El Salón del Reino no es grande, pero es muy bonito.</p><p style="margin:0">—¿Estás bien, Ana? —pregunta Carmen. —Sí, estoy bien. ¡Pero un día entero en español es difícil!</p></div>
     <div class="q"><p class="enun">1. ¿De dónde es Ana?</p><input type="text" data-save="ex2_1"></div>
     <div class="q"><p class="enun">2. ¿Quién es Carmen?</p><input type="text" data-save="ex2_2"></div>
@@ -2475,12 +2476,12 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 3</span><span class="tag o">VOCABULÁRIO</span></div><h2>Quem é <span class="hl">quem?</span></h2>
   <p>Troque cada nome pelo pronome certo. Lembra: homem e mulher juntos é <b>ellos</b>; só mulheres é <b>ellas</b> ou <b>nosotras</b>.</p></div>
   <div class="card" id="sel3">
-<div class="q"><p class="enun">1. <b>Carmen y Ana</b> <button class="ouvir" data-say="Carmen y Ana">▶</button></p><select data-ans="ellas"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">2. <b>el hermano Pablo</b> <button class="ouvir" data-say="el hermano Pablo">▶</button></p><select data-ans="él"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">3. <b>Pablo y Elena</b> <button class="ouvir" data-say="Pablo y Elena">▶</button></p><select data-ans="ellos"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">4. <b>la hermana Elena</b> <button class="ouvir" data-say="la hermana Elena">▶</button></p><select data-ans="ella"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">5. <b>mi hermana y yo</b> <button class="ouvir" data-say="mi hermana y yo">▶</button></p><select data-ans="nosotras"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">6. <b>tú y tu compañera de predicación</b> <button class="ouvir" data-say="tú y tu compañera de predicación">▶</button></p><select data-ans="ustedes"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">1. <b>Carmen y Ana</b> <button class="ouvir" data-som="audio/hola-aula2/052.mp3" data-say="Carmen y Ana">▶</button></p><select data-ans="ellas"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. <b>el hermano Pablo</b> <button class="ouvir" data-som="audio/hola-aula2/053.mp3" data-say="el hermano Pablo">▶</button></p><select data-ans="él"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. <b>Pablo y Elena</b> <button class="ouvir" data-som="audio/hola-aula2/054.mp3" data-say="Pablo y Elena">▶</button></p><select data-ans="ellos"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. <b>la hermana Elena</b> <button class="ouvir" data-som="audio/hola-aula2/055.mp3" data-say="la hermana Elena">▶</button></p><select data-ans="ella"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. <b>mi hermana y yo</b> <button class="ouvir" data-som="audio/hola-aula2/056.mp3" data-say="mi hermana y yo">▶</button></p><select data-ans="nosotras"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">6. <b>tú y tu compañera de predicación</b> <button class="ouvir" data-som="audio/hola-aula2/057.mp3" data-say="tú y tu compañera de predicación">▶</button></p><select data-ans="ustedes"><option value="">escolha…</option><option>él</option><option>ella</option><option>nosotras</option><option>ellos</option><option>ellas</option><option>ustedes</option></select><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="sel3">Conferir</button></div>
   </div>
 </section>
@@ -2489,7 +2490,7 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>Uma irmã de outro país chega na reunião de quinta. Ouça e complete com as palavras da caixa.</p>
   <p class="dica" style="margin:0">soy · eres · es · somos · son · no</p></div>
   <div class="card az" id="dial4">
-    <p><button class="ouvir" data-say="¡Buenas noches! ¿Eres nueva aquí? ... Sí, soy Sofía. Soy de Brasil. ... ¡Bienvenida, Sofía! Soy Lucía. Él es mi primo Mateo. ... Mucho gusto. ¿Estás aquí de vacaciones? ... No, no. Mi esposo y yo somos precursores aquí. ... ¡Qué bien! Los ancianos son muy amables. El hermano Diego es el de la puerta.">▶ ouvir o diálogo</button></p>
+    <p><button class="ouvir" data-som="audio/hola-aula2/058.mp3" data-say="¡Buenas noches! ¿Eres nueva aquí? ... Sí, soy Sofía. Soy de Brasil. ... ¡Bienvenida, Sofía! Soy Lucía. Él es mi primo Mateo. ... Mucho gusto. ¿Estás aquí de vacaciones? ... No, no. Mi esposo y yo somos precursores aquí. ... ¡Qué bien! Los ancianos son muy amables. El hermano Diego es el de la puerta.">▶ ouvir o diálogo</button></p>
     <div class="fala a"><small>LUCÍA</small>¡Buenas noches! ¿<input class="inline" type="text" data-ans="eres"> nueva aquí?</div>
     <div class="fala b"><small>SOFÍA</small>Sí, <input class="inline" type="text" data-ans="soy"> Sofía. Soy de Brasil.</div>
     <div class="fala a"><small>LUCÍA</small>¡Bienvenida, Sofía! Soy Lucía. Él es mi primo Mateo.</div>
@@ -2504,11 +2505,11 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 5</span><span class="tag o">GRAMÁTICA</span></div><h2>Passe pra <span class="hl">negativa</span></h2>
   <p>Escreva cada frase na negativa. É só pôr <b>no</b> antes do verbo. Pode tirar o pronome, se quiser.</p></div>
   <div class="card vi" id="inp5">
-<div class="q"><p class="enun">1. Yo soy precursora. <button class="ouvir" data-say="Yo soy precursora.">▶</button></p><input type="text" data-ans="No soy precursora|Yo no soy precursora" data-save="ex5_1"><p class="fb"></p></div>
-<div class="q"><p class="enun">2. Ella es mi estudiante de la Biblia. <button class="ouvir" data-say="Ella es mi estudiante de la Biblia.">▶</button></p><input type="text" data-ans="No es mi estudiante de la Biblia|Ella no es mi estudiante de la Biblia" data-save="ex5_2"><p class="fb"></p></div>
-<div class="q"><p class="enun">3. Ellos son de Portugal. <button class="ouvir" data-say="Ellos son de Portugal.">▶</button></p><input type="text" data-ans="No son de Portugal|Ellos no son de Portugal" data-save="ex5_3"><p class="fb"></p></div>
-<div class="q"><p class="enun">4. El Salón del Reino es grande. <button class="ouvir" data-say="El Salón del Reino es grande.">▶</button></p><input type="text" data-ans="El Salón del Reino no es grande|No es grande" data-save="ex5_4"><p class="fb"></p></div>
-<div class="q"><p class="enun">5. Nosotras somos de Madrid. <button class="ouvir" data-say="Nosotras somos de Madrid.">▶</button></p><input type="text" data-ans="No somos de Madrid|Nosotras no somos de Madrid" data-save="ex5_5"><p class="fb"></p></div>
+<div class="q"><p class="enun">1. Yo soy precursora. <button class="ouvir" data-som="audio/hola-aula2/059.mp3" data-say="Yo soy precursora.">▶</button></p><input type="text" data-ans="No soy precursora|Yo no soy precursora" data-save="ex5_1"><p class="fb"></p></div>
+<div class="q"><p class="enun">2. Ella es mi estudiante de la Biblia. <button class="ouvir" data-som="audio/hola-aula2/060.mp3" data-say="Ella es mi estudiante de la Biblia.">▶</button></p><input type="text" data-ans="No es mi estudiante de la Biblia|Ella no es mi estudiante de la Biblia" data-save="ex5_2"><p class="fb"></p></div>
+<div class="q"><p class="enun">3. Ellos son de Portugal. <button class="ouvir" data-som="audio/hola-aula2/061.mp3" data-say="Ellos son de Portugal.">▶</button></p><input type="text" data-ans="No son de Portugal|Ellos no son de Portugal" data-save="ex5_3"><p class="fb"></p></div>
+<div class="q"><p class="enun">4. El Salón del Reino es grande. <button class="ouvir" data-som="audio/hola-aula2/062.mp3" data-say="El Salón del Reino es grande.">▶</button></p><input type="text" data-ans="El Salón del Reino no es grande|No es grande" data-save="ex5_4"><p class="fb"></p></div>
+<div class="q"><p class="enun">5. Nosotras somos de Madrid. <button class="ouvir" data-som="audio/hola-aula2/063.mp3" data-say="Nosotras somos de Madrid.">▶</button></p><input type="text" data-ans="No somos de Madrid|Nosotras no somos de Madrid" data-save="ex5_5"><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="inp5">Conferir</button></div>
     <p class="dica">Desafio: agora fale cada frase em voz alta e complete com a verdade. <b>No soy francesa. ¡Soy brasileña!</b></p>
   </div>
@@ -2517,16 +2518,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <div class="cab"><div class="tags"><span class="tag v">EXERCÍCIO 6</span><span class="tag o">CONVERSA</span></div><h2>Perguntas e <span class="hl">respostas</span></h2>
   <p>Escolha a resposta certa. Lembra: o verbo combina com quem responde. Depois responda as perguntas de baixo sobre você, em voz alta ou por escrito.</p></div>
   <div class="card" id="sel6">
-<div class="q"><p class="enun">1. ¿Eres precursora? <button class="ouvir" data-say="¿Eres precursora?">▶</button></p><select data-ans="Sí, soy precursora."><option value="">escolha…</option><option>Sí, soy precursora.</option><option>Sí, es precursora.</option><option>Sí, eres precursora.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">2. ¿Carmen es de Brasil? <button class="ouvir" data-say="¿Carmen es de Brasil?">▶</button></p><select data-ans="No, no es de Brasil."><option value="">escolha…</option><option>No, no soy de Brasil.</option><option>No, no es de Brasil.</option><option>No, no son de Brasil.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">3. ¿Pablo y Elena son precursores? <button class="ouvir" data-say="¿Pablo y Elena son precursores?">▶</button></p><select data-ans="Sí, son precursores."><option value="">escolha…</option><option>Sí, es precursores.</option><option>Sí, son precursores.</option><option>Sí, somos precursores.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">4. ¿Ustedes son hermanas? <button class="ouvir" data-say="¿Ustedes son hermanas?">▶</button></p><select data-ans="Sí, somos hermanas."><option value="">escolha…</option><option>Sí, son hermanas.</option><option>Sí, somos hermanas.</option><option>Sí, soy hermanas.</option></select><p class="fb"></p></div>
-<div class="q"><p class="enun">5. ¿Usted es la señora García? <button class="ouvir" data-say="¿Usted es la señora García?">▶</button></p><select data-ans="No, no soy la señora García."><option value="">escolha…</option><option>No, no soy la señora García.</option><option>No, no eres la señora García.</option><option>No, no es la señora García.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">1. ¿Eres precursora? <button class="ouvir" data-som="audio/hola-aula2/064.mp3" data-say="¿Eres precursora?">▶</button></p><select data-ans="Sí, soy precursora."><option value="">escolha…</option><option>Sí, soy precursora.</option><option>Sí, es precursora.</option><option>Sí, eres precursora.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">2. ¿Carmen es de Brasil? <button class="ouvir" data-som="audio/hola-aula2/065.mp3" data-say="¿Carmen es de Brasil?">▶</button></p><select data-ans="No, no es de Brasil."><option value="">escolha…</option><option>No, no soy de Brasil.</option><option>No, no es de Brasil.</option><option>No, no son de Brasil.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">3. ¿Pablo y Elena son precursores? <button class="ouvir" data-som="audio/hola-aula2/066.mp3" data-say="¿Pablo y Elena son precursores?">▶</button></p><select data-ans="Sí, son precursores."><option value="">escolha…</option><option>Sí, es precursores.</option><option>Sí, son precursores.</option><option>Sí, somos precursores.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">4. ¿Ustedes son hermanas? <button class="ouvir" data-som="audio/hola-aula2/034.mp3" data-say="¿Ustedes son hermanas?">▶</button></p><select data-ans="Sí, somos hermanas."><option value="">escolha…</option><option>Sí, son hermanas.</option><option>Sí, somos hermanas.</option><option>Sí, soy hermanas.</option></select><p class="fb"></p></div>
+<div class="q"><p class="enun">5. ¿Usted es la señora García? <button class="ouvir" data-som="audio/hola-aula2/035.mp3" data-say="¿Usted es la señora García?">▶</button></p><select data-ans="No, no soy la señora García."><option value="">escolha…</option><option>No, no soy la señora García.</option><option>No, no eres la señora García.</option><option>No, no es la señora García.</option></select><p class="fb"></p></div>
     <div class="acoes"><button class="btn" data-check="sel6">Conferir</button></div>
     <p class="rot" style="margin-top:18px">E VOCÊ?</p>
-    <div class="q"><p class="enun">¿Eres más de mañana o de noche? <button class="ouvir" data-say="¿Eres más de mañana o de noche?">▶</button></p><input type="text" data-save="ex6_a"></div>
-    <div class="q"><p class="enun">¿Tu congregación es grande o pequeña? <button class="ouvir" data-say="¿Tu congregación es grande o pequeña?">▶</button></p><input type="text" data-save="ex6_b"></div>
-    <div class="q"><p class="enun">¿Tus padres son de Brasil? <button class="ouvir" data-say="¿Tus padres son de Brasil?">▶</button></p><input type="text" data-save="ex6_c"></div>
+    <div class="q"><p class="enun">¿Eres más de mañana o de noche? <button class="ouvir" data-som="audio/hola-aula2/036.mp3" data-say="¿Eres más de mañana o de noche?">▶</button></p><input type="text" data-save="ex6_a"></div>
+    <div class="q"><p class="enun">¿Tu congregación es grande o pequeña? <button class="ouvir" data-som="audio/hola-aula2/067.mp3" data-say="¿Tu congregación es grande o pequeña?">▶</button></p><input type="text" data-save="ex6_b"></div>
+    <div class="q"><p class="enun">¿Tus padres son de Brasil? <button class="ouvir" data-som="audio/hola-aula2/038.mp3" data-say="¿Tus padres son de Brasil?">▶</button></p><input type="text" data-save="ex6_c"></div>
   </div>
 </section>
 <section class="bloco" id="ex7">
@@ -2534,16 +2535,16 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
   <p>Shadowing é repetir junto, como uma sombra, copiando o ritmo e a entonação. Toque ▶, ouça uma vez e depois fale junto, umas 3 vezes.</p></div>
   <div class="card az">
     <p class="rot">CENA 1 · NO SALÓN DEL REINO</p>
-    <div class="fala a"><small>LUCÍA</small>Diego, él es el hermano Mateo. Es mi primo. <button class="ouvir" data-say="Diego, él es el hermano Mateo. Es mi primo.">▶</button></div>
-    <div class="fala b"><small>DIEGO</small>¡Hola, Mateo! Soy Diego. ¡Bienvenido! <button class="ouvir" data-say="¡Hola, Mateo! Soy Diego. ¡Bienvenido!">▶</button></div>
-    <div class="fala a"><small>MATEO</small>¡Gracias! ¿Eres anciano aquí? <button class="ouvir" data-say="¡Gracias! ¿Eres anciano aquí?">▶</button></div>
-    <div class="fala b"><small>DIEGO</small>No, no soy anciano. Soy siervo ministerial. <button class="ouvir" data-say="No, no soy anciano. Soy siervo ministerial.">▶</button></div>
-    <div class="fala a"><small>MATEO</small>¡Qué bien! Nosotros somos de Valencia, Lucía y yo. <button class="ouvir" data-say="¡Qué bien! Nosotros somos de Valencia, Lucía y yo.">▶</button></div>
+    <div class="fala a"><small>LUCÍA</small>Diego, él es el hermano Mateo. Es mi primo. <button class="ouvir" data-som="audio/hola-aula2/068.mp3" data-say="Diego, él es el hermano Mateo. Es mi primo.">▶</button></div>
+    <div class="fala b"><small>DIEGO</small>¡Hola, Mateo! Soy Diego. ¡Bienvenido! <button class="ouvir" data-som="audio/hola-aula2/069.mp3" data-say="¡Hola, Mateo! Soy Diego. ¡Bienvenido!">▶</button></div>
+    <div class="fala a"><small>MATEO</small>¡Gracias! ¿Eres anciano aquí? <button class="ouvir" data-som="audio/hola-aula2/070.mp3" data-say="¡Gracias! ¿Eres anciano aquí?">▶</button></div>
+    <div class="fala b"><small>DIEGO</small>No, no soy anciano. Soy siervo ministerial. <button class="ouvir" data-som="audio/hola-aula2/071.mp3" data-say="No, no soy anciano. Soy siervo ministerial.">▶</button></div>
+    <div class="fala a"><small>MATEO</small>¡Qué bien! Nosotros somos de Valencia, Lucía y yo. <button class="ouvir" data-som="audio/hola-aula2/043.mp3" data-say="¡Qué bien! Nosotros somos de Valencia, Lucía y yo.">▶</button></div>
     <p class="rot" style="margin-top:18px">CENA 2 · MATEO E SOFÍA NO CURSO DE CULINÁRIA</p>
-    <div class="fala a"><small>MATEO</small>¡Hola! ¿Eres nueva aquí? <button class="ouvir" data-say="¡Hola! ¿Eres nueva aquí?">▶</button></div>
-    <div class="fala b"><small>SOFÍA</small>Sí, soy nueva. Soy Sofía. Soy de Brasil. <button class="ouvir" data-say="Sí, soy nueva. Soy Sofía. Soy de Brasil.">▶</button></div>
-    <div class="fala a"><small>MATEO</small>¡Mucho gusto! Soy Mateo. Y ella es Lucía. Es la profesora. <button class="ouvir" data-say="¡Mucho gusto! Soy Mateo. Y ella es Lucía. Es la profesora.">▶</button></div>
-    <div class="fala b"><small>SOFÍA</small>¡Hola! Es mi primera clase. ¡Estoy un poco nerviosa! <button class="ouvir" data-say="¡Hola! Es mi primera clase. ¡Estoy un poco nerviosa!">▶</button></div>
+    <div class="fala a"><small>MATEO</small>¡Hola! ¿Eres nueva aquí? <button class="ouvir" data-som="audio/hola-aula2/044.mp3" data-say="¡Hola! ¿Eres nueva aquí?">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>Sí, soy nueva. Soy Sofía. Soy de Brasil. <button class="ouvir" data-som="audio/hola-aula2/045.mp3" data-say="Sí, soy nueva. Soy Sofía. Soy de Brasil.">▶</button></div>
+    <div class="fala a"><small>MATEO</small>¡Mucho gusto! Soy Mateo. Y ella es Lucía. Es la profesora. <button class="ouvir" data-som="audio/hola-aula2/046.mp3" data-say="¡Mucho gusto! Soy Mateo. Y ella es Lucía. Es la profesora.">▶</button></div>
+    <div class="fala b"><small>SOFÍA</small>¡Hola! Es mi primera clase. ¡Estoy un poco nerviosa! <button class="ouvir" data-som="audio/hola-aula2/047.mp3" data-say="¡Hola! Es mi primera clase. ¡Estoy un poco nerviosa!">▶</button></div>
     <label class="check"><input type="checkbox" data-save="ex7_ok"> Fiz o shadowing 3 vezes</label>
   </div>
 </section>
@@ -4303,25 +4304,13 @@ input[type=date],input[type=time]{font-family:inherit;font-size:16px;color:var(-
 
 window.initEbook_hello_aula1=function(store,save){
 
-  // pronúncia (voz do navegador)
-  function say(t){
-    try{
-      if(!('speechSynthesis' in window)){return}
-      speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.85;
-      var v=speechSynthesis.getVoices().filter(function(x){return /^en(-|_)US/i.test(x.lang)});
-      if(v.length)u.voice=v[0];
-      speechSynthesis.speak(u);
-    }catch(e){}
-  }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('.ouvir');if(b){e.preventDefault();say(b.getAttribute('data-say'))}
-  });
+  // áudios das letras e palavras
+  var SOM={"A": "audio/hello-aula1/023.mp3", "B": "audio/hello-aula1/024.mp3", "C": "audio/hello-aula1/025.mp3", "D": "audio/hello-aula1/026.mp3", "E": "audio/hello-aula1/027.mp3", "F": "audio/hello-aula1/028.mp3", "G": "audio/hello-aula1/029.mp3", "H": "audio/hello-aula1/030.mp3", "I": "audio/hello-aula1/031.mp3", "J": "audio/hello-aula1/032.mp3", "K": "audio/hello-aula1/033.mp3", "L": "audio/hello-aula1/034.mp3", "M": "audio/hello-aula1/035.mp3", "N": "audio/hello-aula1/036.mp3", "O": "audio/hello-aula1/037.mp3", "P": "audio/hello-aula1/038.mp3", "Q": "audio/hello-aula1/039.mp3", "R": "audio/hello-aula1/040.mp3", "S": "audio/hello-aula1/041.mp3", "T": "audio/hello-aula1/042.mp3", "U": "audio/hello-aula1/043.mp3", "V": "audio/hello-aula1/044.mp3", "W": "audio/hello-aula1/045.mp3", "X": "audio/hello-aula1/046.mp3", "Y": "audio/hello-aula1/047.mp3", "Z": "audio/hello-aula1/048.mp3"};
 
   // alfabeto
   var L=[['A','ÊI'],['B','BÍ'],['C','SÍ'],['D','DÍ'],['E','Í',1],['F','ÉF'],['G','DJÍ',1],['H','ÊITCH'],['I','ÁI',1],['J','DJÊI',1],['K','KÊI'],['L','ÉL'],['M','ÉM'],['N','ÉN'],['O','ÔU'],['P','PÍ'],['Q','KIÚ'],['R','ÁR'],['S','ÉS'],['T','TÍ'],['U','IÚ'],['V','VÍ'],['W','DÂ-bliu'],['X','ÉKS'],['Y','UÁI'],['Z','ZÍ']];
   var al=document.getElementById('alfabeto');
-  L.forEach(function(x){var d=document.createElement('button');d.type='button';d.className='letra'+(x[2]?' ok':'');d.style.border='0';d.style.cursor='pointer';d.style.fontFamily='inherit';d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.setAttribute('aria-label','Ouvir a letra '+x[0]);d.onclick=function(){say(x[0])};al.appendChild(d)});
+  L.forEach(function(x){var d=document.createElement('button');d.type='button';d.className='letra'+(x[2]?' ok':'');d.style.border='0';d.style.cursor='pointer';d.style.fontFamily='inherit';d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.setAttribute('aria-label','Ouvir a letra '+x[0]);d.setAttribute('data-say','Letra '+x[0]);d.setAttribute('data-som',SOM[x[0]]);al.appendChild(d)});
 
   // ex1 quiz
   var Q1=[['Sua chefe, às 8h da manhã','Good morning',['Good morning','Good evening','Good night']],
@@ -4348,8 +4337,10 @@ window.initEbook_hello_aula1=function(store,save){
   var fam=['ÊI','Í','É','ÁI','ÔU','IÚ','ÁR'];
   var f5=document.getElementById('fam5');
   Object.keys(F).forEach(function(l){var d=document.createElement('div');d.className='q';
-    d.innerHTML='<p class="enun">Letra '+l+' <button class="ouvir" data-say="'+l+'">▶</button></p><select data-ans="'+F[l]+'"><option value="">família…</option>'+fam.map(function(f){return '<option>'+f+'</option>'}).join('')+'</select><p class="fb"></p>';
+    d.innerHTML='<p class="enun">Letra '+l+' <button class="ouvir" data-som="'+SOM[l]+'" data-say="'+l+'">▶</button></p><select data-ans="'+F[l]+'"><option value="">família…</option>'+fam.map(function(f){return '<option>'+f+'</option>'}).join('')+'</select><p class="fb"></p>';
     f5.appendChild(d)});
+
+  clackTocador(document.getElementById('ebookHost'));
 
   // salvar campos
   document.querySelectorAll('[data-save]').forEach(function(el){
@@ -4380,25 +4371,13 @@ window.initEbook_hello_aula1=function(store,save){
 
 window.initEbook_hello_aula1_jw=function(store,save){
 
-  // pronúncia (voz do navegador)
-  function say(t){
-    try{
-      if(!('speechSynthesis' in window)){return}
-      speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.85;
-      var v=speechSynthesis.getVoices().filter(function(x){return /^en(-|_)US/i.test(x.lang)});
-      if(v.length)u.voice=v[0];
-      speechSynthesis.speak(u);
-    }catch(e){}
-  }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('.ouvir');if(b){e.preventDefault();say(b.getAttribute('data-say'))}
-  });
+  // áudios das letras e palavras
+  var SOM={"A": "audio/hello-aula1/023.mp3", "B": "audio/hello-aula1/024.mp3", "C": "audio/hello-aula1/025.mp3", "D": "audio/hello-aula1/026.mp3", "E": "audio/hello-aula1/027.mp3", "F": "audio/hello-aula1/028.mp3", "G": "audio/hello-aula1/029.mp3", "H": "audio/hello-aula1/030.mp3", "I": "audio/hello-aula1/031.mp3", "J": "audio/hello-aula1/032.mp3", "K": "audio/hello-aula1/033.mp3", "L": "audio/hello-aula1/034.mp3", "M": "audio/hello-aula1/035.mp3", "N": "audio/hello-aula1/036.mp3", "O": "audio/hello-aula1/037.mp3", "P": "audio/hello-aula1/038.mp3", "Q": "audio/hello-aula1/039.mp3", "R": "audio/hello-aula1/040.mp3", "S": "audio/hello-aula1/041.mp3", "T": "audio/hello-aula1/042.mp3", "U": "audio/hello-aula1/043.mp3", "V": "audio/hello-aula1/044.mp3", "W": "audio/hello-aula1/045.mp3", "X": "audio/hello-aula1/046.mp3", "Y": "audio/hello-aula1/047.mp3", "Z": "audio/hello-aula1/048.mp3"};
 
   // alfabeto
   var L=[['A','ÊI'],['B','BÍ'],['C','SÍ'],['D','DÍ'],['E','Í',1],['F','ÉF'],['G','DJÍ',1],['H','ÊITCH'],['I','ÁI',1],['J','DJÊI',1],['K','KÊI'],['L','ÉL'],['M','ÉM'],['N','ÉN'],['O','ÔU'],['P','PÍ'],['Q','KIÚ'],['R','ÁR'],['S','ÉS'],['T','TÍ'],['U','IÚ'],['V','VÍ'],['W','DÂ-bliu'],['X','ÉKS'],['Y','UÁI'],['Z','ZÍ']];
   var al=document.getElementById('alfabeto');
-  L.forEach(function(x){var d=document.createElement('button');d.type='button';d.className='letra'+(x[2]?' ok':'');d.style.border='0';d.style.cursor='pointer';d.style.fontFamily='inherit';d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.setAttribute('aria-label','Ouvir a letra '+x[0]);d.onclick=function(){say(x[0])};al.appendChild(d)});
+  L.forEach(function(x){var d=document.createElement('button');d.type='button';d.className='letra'+(x[2]?' ok':'');d.style.border='0';d.style.cursor='pointer';d.style.fontFamily='inherit';d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.setAttribute('aria-label','Ouvir a letra '+x[0]);d.setAttribute('data-say','Letra '+x[0]);d.setAttribute('data-som',SOM[x[0]]);al.appendChild(d)});
 
   // ex1 quiz
   var Q1=[['Sua chefe, às 8h da manhã','Good morning',['Good morning','Good evening','Good night']],
@@ -4425,8 +4404,10 @@ window.initEbook_hello_aula1_jw=function(store,save){
   var fam=['ÊI','Í','É','ÁI','ÔU','IÚ','ÁR'];
   var f5=document.getElementById('fam5');
   Object.keys(F).forEach(function(l){var d=document.createElement('div');d.className='q';
-    d.innerHTML='<p class="enun">Letra '+l+' <button class="ouvir" data-say="'+l+'">▶</button></p><select data-ans="'+F[l]+'"><option value="">família…</option>'+fam.map(function(f){return '<option>'+f+'</option>'}).join('')+'</select><p class="fb"></p>';
+    d.innerHTML='<p class="enun">Letra '+l+' <button class="ouvir" data-som="'+SOM[l]+'" data-say="'+l+'">▶</button></p><select data-ans="'+F[l]+'"><option value="">família…</option>'+fam.map(function(f){return '<option>'+f+'</option>'}).join('')+'</select><p class="fb"></p>';
     f5.appendChild(d)});
+
+  clackTocador(document.getElementById('ebookHost'));
 
   // salvar campos
   document.querySelectorAll('[data-save]').forEach(function(el){
@@ -4457,26 +4438,14 @@ window.initEbook_hello_aula1_jw=function(store,save){
 
 window.initEbook_hola_aula1=function(store,save){
 
-  // pronúncia (voz do navegador)
-  function say(t){
-    try{
-      if(!('speechSynthesis' in window)){return}
-      speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=0.85;
-      var v=speechSynthesis.getVoices().filter(function(x){return /^es/i.test(x.lang)});
-      if(v.length)u.voice=v[0];
-      speechSynthesis.speak(u);
-    }catch(e){}
-  }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('.ouvir');if(b){e.preventDefault();say(b.getAttribute('data-say'))}
-  });
+  // áudios das letras e palavras
+  var SOM={"A": "audio/hola-aula1/019.mp3", "B": "audio/hola-aula1/020.mp3", "C": "audio/hola-aula1/021.mp3", "D": "audio/hola-aula1/022.mp3", "E": "audio/hola-aula1/023.mp3", "F": "audio/hola-aula1/024.mp3", "G": "audio/hola-aula1/025.mp3", "H": "audio/hola-aula1/026.mp3", "I": "audio/hola-aula1/027.mp3", "J": "audio/hola-aula1/028.mp3", "K": "audio/hola-aula1/029.mp3", "L": "audio/hola-aula1/030.mp3", "M": "audio/hola-aula1/031.mp3", "N": "audio/hola-aula1/032.mp3", "Ñ": "audio/hola-aula1/033.mp3", "O": "audio/hola-aula1/034.mp3", "P": "audio/hola-aula1/035.mp3", "Q": "audio/hola-aula1/036.mp3", "R": "audio/hola-aula1/037.mp3", "S": "audio/hola-aula1/038.mp3", "T": "audio/hola-aula1/039.mp3", "U": "audio/hola-aula1/040.mp3", "V": "audio/hola-aula1/041.mp3", "W": "audio/hola-aula1/042.mp3", "X": "audio/hola-aula1/043.mp3", "Y": "audio/hola-aula1/044.mp3", "Z": "audio/hola-aula1/045.mp3", "jueves": "audio/hola-aula1/046.mp3", "gente": "audio/hola-aula1/047.mp3", "hola": "audio/hola-aula1/048.mp3", "mañana": "audio/hola-aula1/049.mp3", "Valencia": "audio/hola-aula1/050.mp3", "zapato": "audio/hola-aula1/051.mp3"};
 
   // alfabeto
   var L=[['A','A'],['B','BÊ'],['C','SÊ'],['D','DÊ'],['E','Ê'],['F','ÊFE'],['G','RRÊ',1],['H','ÁTCHE',1],['I','I'],['J','RRÔTA',1],['K','CÁ'],['L','ÊLE'],['M','ÊME'],['N','ÊNE'],['Ñ','ÊNHE',1],['O','Ô'],['P','PÊ'],['Q','CU'],['R','ÉRRE'],['S','ÊSE'],['T','TÊ'],['U','U'],['V','ÚBE',1],['W','ÚBE DÔBLE'],['X','ÊQUIS'],['Y','IÊ'],['Z','SÊTA']];
   var LN={'A':'a','B':'be','C':'ce','D':'de','E':'e','F':'efe','G':'ge','H':'hache','I':'i','J':'jota','K':'ka','L':'ele','M':'eme','N':'ene','Ñ':'eñe','O':'o','P':'pe','Q':'cu','R':'erre','S':'ese','T':'te','U':'u','V':'uve','W':'uve doble','X':'equis','Y':'ye','Z':'zeta'};
   var al=document.getElementById('alfabeto');
-  L.forEach(function(x){var d=document.createElement('button');d.type='button';d.className='letra'+(x[2]?' ok':'');d.style.border='0';d.style.cursor='pointer';d.style.fontFamily='inherit';d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.setAttribute('aria-label','Ouvir a letra '+x[0]);d.onclick=function(){say(LN[x[0]])};al.appendChild(d)});
+  L.forEach(function(x){var d=document.createElement('button');d.type='button';d.className='letra'+(x[2]?' ok':'');d.style.border='0';d.style.cursor='pointer';d.style.fontFamily='inherit';d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.setAttribute('aria-label','Ouvir a letra '+x[0]);d.setAttribute('data-say','Letra '+x[0]);d.setAttribute('data-som',SOM[x[0]]);al.appendChild(d)});
 
   // ex1 quiz
   var Q1=[['Sua chefe, às 8h da manhã','Buenos días',['Buenos días','Buenas noches','Bueno día']],
@@ -4503,8 +4472,10 @@ window.initEbook_hola_aula1=function(store,save){
   var fam=['RR aspirado','muda','NH','igual ao B','S'];
   var f5=document.getElementById('fam5');
   W5.forEach(function(w){var d=document.createElement('div');d.className='q';
-    d.innerHTML='<p class="enun">'+w[0].replace(new RegExp(w[1],'i'),function(m){return '<b class="vinho-t" style="text-decoration:underline">'+m+'</b>'})+' <button class="ouvir" data-say="'+w[0]+'">▶</button></p><select data-ans="'+w[2]+'"><option value="">som…</option>'+fam.map(function(f){return '<option>'+f+'</option>'}).join('')+'</select><p class="fb"></p>';
+    d.innerHTML='<p class="enun">'+w[0].replace(new RegExp(w[1],'i'),function(m){return '<b class="vinho-t" style="text-decoration:underline">'+m+'</b>'})+' <button class="ouvir" data-som="'+SOM[w[0]]+'" data-say="'+w[0]+'">▶</button></p><select data-ans="'+w[2]+'"><option value="">som…</option>'+fam.map(function(f){return '<option>'+f+'</option>'}).join('')+'</select><p class="fb"></p>';
     f5.appendChild(d)});
+
+  clackTocador(document.getElementById('ebookHost'));
 
   // salvar campos
   document.querySelectorAll('[data-save]').forEach(function(el){
@@ -4535,26 +4506,14 @@ window.initEbook_hola_aula1=function(store,save){
 
 window.initEbook_hola_aula1_jw=function(store,save){
 
-  // pronúncia (voz do navegador)
-  function say(t){
-    try{
-      if(!('speechSynthesis' in window)){return}
-      speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=0.85;
-      var v=speechSynthesis.getVoices().filter(function(x){return /^es/i.test(x.lang)});
-      if(v.length)u.voice=v[0];
-      speechSynthesis.speak(u);
-    }catch(e){}
-  }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('.ouvir');if(b){e.preventDefault();say(b.getAttribute('data-say'))}
-  });
+  // áudios das letras e palavras
+  var SOM={"A": "audio/hola-aula1/019.mp3", "B": "audio/hola-aula1/020.mp3", "C": "audio/hola-aula1/021.mp3", "D": "audio/hola-aula1/022.mp3", "E": "audio/hola-aula1/023.mp3", "F": "audio/hola-aula1/024.mp3", "G": "audio/hola-aula1/025.mp3", "H": "audio/hola-aula1/026.mp3", "I": "audio/hola-aula1/027.mp3", "J": "audio/hola-aula1/028.mp3", "K": "audio/hola-aula1/029.mp3", "L": "audio/hola-aula1/030.mp3", "M": "audio/hola-aula1/031.mp3", "N": "audio/hola-aula1/032.mp3", "Ñ": "audio/hola-aula1/033.mp3", "O": "audio/hola-aula1/034.mp3", "P": "audio/hola-aula1/035.mp3", "Q": "audio/hola-aula1/036.mp3", "R": "audio/hola-aula1/037.mp3", "S": "audio/hola-aula1/038.mp3", "T": "audio/hola-aula1/039.mp3", "U": "audio/hola-aula1/040.mp3", "V": "audio/hola-aula1/041.mp3", "W": "audio/hola-aula1/042.mp3", "X": "audio/hola-aula1/043.mp3", "Y": "audio/hola-aula1/044.mp3", "Z": "audio/hola-aula1/045.mp3", "jueves": "audio/hola-aula1/046.mp3", "gente": "audio/hola-aula1/047.mp3", "hola": "audio/hola-aula1/048.mp3", "mañana": "audio/hola-aula1/049.mp3", "Valencia": "audio/hola-aula1/050.mp3", "zapato": "audio/hola-aula1/051.mp3"};
 
   // alfabeto
   var L=[['A','A'],['B','BÊ'],['C','SÊ'],['D','DÊ'],['E','Ê'],['F','ÊFE'],['G','RRÊ',1],['H','ÁTCHE',1],['I','I'],['J','RRÔTA',1],['K','CÁ'],['L','ÊLE'],['M','ÊME'],['N','ÊNE'],['Ñ','ÊNHE',1],['O','Ô'],['P','PÊ'],['Q','CU'],['R','ÉRRE'],['S','ÊSE'],['T','TÊ'],['U','U'],['V','ÚBE',1],['W','ÚBE DÔBLE'],['X','ÊQUIS'],['Y','IÊ'],['Z','SÊTA']];
   var LN={'A':'a','B':'be','C':'ce','D':'de','E':'e','F':'efe','G':'ge','H':'hache','I':'i','J':'jota','K':'ka','L':'ele','M':'eme','N':'ene','Ñ':'eñe','O':'o','P':'pe','Q':'cu','R':'erre','S':'ese','T':'te','U':'u','V':'uve','W':'uve doble','X':'equis','Y':'ye','Z':'zeta'};
   var al=document.getElementById('alfabeto');
-  L.forEach(function(x){var d=document.createElement('button');d.type='button';d.className='letra'+(x[2]?' ok':'');d.style.border='0';d.style.cursor='pointer';d.style.fontFamily='inherit';d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.setAttribute('aria-label','Ouvir a letra '+x[0]);d.onclick=function(){say(LN[x[0]])};al.appendChild(d)});
+  L.forEach(function(x){var d=document.createElement('button');d.type='button';d.className='letra'+(x[2]?' ok':'');d.style.border='0';d.style.cursor='pointer';d.style.fontFamily='inherit';d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.setAttribute('aria-label','Ouvir a letra '+x[0]);d.setAttribute('data-say','Letra '+x[0]);d.setAttribute('data-som',SOM[x[0]]);al.appendChild(d)});
 
   // ex1 quiz
   var Q1=[['Sua chefe, às 8h da manhã','Buenos días',['Buenos días','Buenas noches','Bueno día']],
@@ -4581,8 +4540,10 @@ window.initEbook_hola_aula1_jw=function(store,save){
   var fam=['RR aspirado','muda','NH','igual ao B','S'];
   var f5=document.getElementById('fam5');
   W5.forEach(function(w){var d=document.createElement('div');d.className='q';
-    d.innerHTML='<p class="enun">'+w[0].replace(new RegExp(w[1],'i'),function(m){return '<b class="vinho-t" style="text-decoration:underline">'+m+'</b>'})+' <button class="ouvir" data-say="'+w[0]+'">▶</button></p><select data-ans="'+w[2]+'"><option value="">som…</option>'+fam.map(function(f){return '<option>'+f+'</option>'}).join('')+'</select><p class="fb"></p>';
+    d.innerHTML='<p class="enun">'+w[0].replace(new RegExp(w[1],'i'),function(m){return '<b class="vinho-t" style="text-decoration:underline">'+m+'</b>'})+' <button class="ouvir" data-som="'+SOM[w[0]]+'" data-say="'+w[0]+'">▶</button></p><select data-ans="'+w[2]+'"><option value="">som…</option>'+fam.map(function(f){return '<option>'+f+'</option>'}).join('')+'</select><p class="fb"></p>';
     f5.appendChild(d)});
+
+  clackTocador(document.getElementById('ebookHost'));
 
   // salvar campos
   document.querySelectorAll('[data-save]').forEach(function(el){
@@ -4720,19 +4681,7 @@ window.initEbook_ola_aula1_jw=function(store,save){
 };
 
 window.initEbook_hello_aula2=function(store,save){
-  function say(t){
-    try{
-      if(!('speechSynthesis' in window)){return}
-      speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.85;
-      var v=speechSynthesis.getVoices().filter(function(x){return /^en(-|_)US/i.test(x.lang)});
-      if(v.length)u.voice=v[0];
-      speechSynthesis.speak(u);
-    }catch(e){}
-  }
-  document.querySelectorAll('#ebookHost .ouvir').forEach(function(b){
-    b.addEventListener('click',function(e){e.stopPropagation();if(b.hasAttribute('data-say')){e.preventDefault();say(b.getAttribute('data-say'))}})
-  });
+  clackTocador(document.getElementById('ebookHost'));
   document.querySelectorAll('[data-save]').forEach(function(el){
     var k=el.getAttribute('data-save');
     if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
@@ -4760,19 +4709,7 @@ window.initEbook_hello_aula2=function(store,save){
 };
 
 window.initEbook_hello_aula2_jw=function(store,save){
-  function say(t){
-    try{
-      if(!('speechSynthesis' in window)){return}
-      speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.85;
-      var v=speechSynthesis.getVoices().filter(function(x){return /^en(-|_)US/i.test(x.lang)});
-      if(v.length)u.voice=v[0];
-      speechSynthesis.speak(u);
-    }catch(e){}
-  }
-  document.querySelectorAll('#ebookHost .ouvir').forEach(function(b){
-    b.addEventListener('click',function(e){e.stopPropagation();if(b.hasAttribute('data-say')){e.preventDefault();say(b.getAttribute('data-say'))}})
-  });
+  clackTocador(document.getElementById('ebookHost'));
   document.querySelectorAll('[data-save]').forEach(function(el){
     var k=el.getAttribute('data-save');
     if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
@@ -4800,19 +4737,7 @@ window.initEbook_hello_aula2_jw=function(store,save){
 };
 
 window.initEbook_hola_aula2=function(store,save){
-  function say(t){
-    try{
-      if(!('speechSynthesis' in window)){return}
-      speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=0.85;
-      var v=speechSynthesis.getVoices().filter(function(x){return /^es/i.test(x.lang)});
-      if(v.length)u.voice=v[0];
-      speechSynthesis.speak(u);
-    }catch(e){}
-  }
-  document.querySelectorAll('#ebookHost .ouvir').forEach(function(b){
-    b.addEventListener('click',function(e){e.stopPropagation();if(b.hasAttribute('data-say')){e.preventDefault();say(b.getAttribute('data-say'))}})
-  });
+  clackTocador(document.getElementById('ebookHost'));
   document.querySelectorAll('[data-save]').forEach(function(el){
     var k=el.getAttribute('data-save');
     if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
@@ -4840,19 +4765,7 @@ window.initEbook_hola_aula2=function(store,save){
 };
 
 window.initEbook_hola_aula2_jw=function(store,save){
-  function say(t){
-    try{
-      if(!('speechSynthesis' in window)){return}
-      speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=0.85;
-      var v=speechSynthesis.getVoices().filter(function(x){return /^es/i.test(x.lang)});
-      if(v.length)u.voice=v[0];
-      speechSynthesis.speak(u);
-    }catch(e){}
-  }
-  document.querySelectorAll('#ebookHost .ouvir').forEach(function(b){
-    b.addEventListener('click',function(e){e.stopPropagation();if(b.hasAttribute('data-say')){e.preventDefault();say(b.getAttribute('data-say'))}})
-  });
+  clackTocador(document.getElementById('ebookHost'));
   document.querySelectorAll('[data-save]').forEach(function(el){
     var k=el.getAttribute('data-save');
     if(store[k]!==undefined){if(el.type==='checkbox')el.checked=!!store[k];else el.value=store[k]}
@@ -4944,7 +4857,7 @@ window.clackTocador=function(host){
   host.classList.remove('comtocador');
   host.insertAdjacentHTML('beforeend',"<div id=\"tocador\" role=\"region\" aria-label=\"Tocador de áudio\" hidden><div class=\"dentro\"><p class=\"txt\" id=\"tkTxt\"></p><button class=\"fechar\" id=\"tkX\" aria-label=\"Fechar o tocador\">✕</button>\n<input type=\"range\" id=\"tkBar\" min=\"0\" max=\"1000\" value=\"0\" aria-label=\"Posição do áudio\">\n<div class=\"bts\"><button id=\"tkAnt\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 5h2.5v14H6zM20 5v14L9.5 12z\"/></svg>Voltar</button><button id=\"tkPlay\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 4h4v16H6zM14 4h4v16h-4z\"/></svg><span>Pausar</span></button><button id=\"tkRep\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5V1L6.5 6 12 11V7.5a5 5 0 1 1-5 5H4.5A7.5 7.5 0 1 0 12 5z\"/></svg>Repetir</button><button id=\"tkPro\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15.5 5H18v14h-2.5zM4 5v14l10.500-7z\"/></svg>Avançar</button></div></div></div>");
   if(window.speechSynthesis)speechSynthesis.cancel();
-  var tk={a:new Audio(),i:-1,b:[].slice.call(host.querySelectorAll('.ouvir[data-som]')),arr:false};
+  var tk={a:new Audio(),i:-1,b:[].slice.call(host.querySelectorAll('[data-som]')),arr:false};
   function $(i){return document.getElementById(i)}
   function pinta(){var p=!tk.a.paused&&!tk.a.ended;$('tkPlay').querySelector('path').setAttribute('d',p?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');$('tkPlay').querySelector('span').textContent=p?'Pausar':'Tocar'}
   function toca(i){
@@ -4952,7 +4865,7 @@ window.clackTocador=function(host){
     if(tk.i>=0)tk.b[tk.i].classList.remove('tocando');
     tk.i=i;var b=tk.b[i];b.classList.add('tocando');
     $('tocador').hidden=false;host.classList.add('comtocador');
-    $('tkTxt').textContent=b.closest('#dial4')?'Diálogo do exercício 4':b.getAttribute('data-say');
+    $('tkTxt').textContent=b.getAttribute('data-say').indexOf(' ... ')>0?'Diálogo do exercício 4':b.getAttribute('data-say');
     $('tkAnt').disabled=i===0;$('tkPro').disabled=i===tk.b.length-1;$('tkBar').value=0;
     tk.a.src=b.getAttribute('data-som');
     var p=tk.a.play();if(p&&p.catch)p.catch(function(){pinta()});
@@ -5149,8 +5062,8 @@ window.initEbook_ola_aula3_jw=function(store,save){
   });
 };
 </script>
-<script src="config.js?v=16"></script>
-<script src="catalogo.js?v=16"></script>
-<script type="module" src="app.js?v=16"></script>
+<script src="config.js?v=17"></script>
+<script src="catalogo.js?v=17"></script>
+<script type="module" src="app.js?v=17"></script>
 </body>
 </html>

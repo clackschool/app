@@ -83,10 +83,11 @@ function relatorio(id, c) {
     certos.forEach((i) => {
       const r = c[i.k];
       if (!r) { corpo += '<li>' + esc(i.p) + ' → <span class="vazio">não respondeu</span></li>'; return; }
-      const acertou = i.alt ? i.alt.some((a) => normAlt(a) === normAlt(r)) : normR(r) === normR(i.r);
+      const lib = E.idioma === 'libras', g = (x) => (lib && !/-/.test(x) ? window.clackGenero(x) : x); // na Libras, feminino e masculino valem igual
+      const acertou = i.alt ? i.alt.some((a) => normAlt(g(a)) === normAlt(g(r))) : normR(g(r)) === normR(g(i.r));
       if (acertou) ok++;
       corpo += '<li>' + esc(i.p) + ' → <b>' + esc(r) + '</b> ' +
-        (acertou ? '<span class="ok">✓</span>' : '<span class="no">✗</span> <small>(certo: ' + esc(i.r) + ')</small>') + '</li>';
+        (acertou ? '<span class="ok">✓</span>' + (E.idioma === 'espanhol' && ![].concat(i.alt || i.r).some((x) => normR(x) === normR(r)) ? ' <small>(faltou o acento: ' + esc(i.r) + ')</small>' : '') : '<span class="no">✗</span> <small>(certo: ' + esc(i.r) + ')</small>') + '</li>';
     });
     textos.forEach((i) => {
       corpo += '<li>' + esc(i.p) + (c[i.k] ? '<div class="texto">' + esc(c[i.k]) + '</div>' : ' → <span class="vazio">não respondeu</span>') + '</li>';
@@ -454,6 +455,7 @@ async function abrirEbook(id) {
     host.innerHTML = '';
     host.appendChild($('tpl-' + id).content.cloneNode(true));
     EBOOKS[id].init()(store, () => salvar(id));
+    window.clackEscrita(host, EBOOKS[id].idioma);
     ebookAberto = id;
     const ls = host.querySelector('#linkSlides');
     if (ls) {

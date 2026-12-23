@@ -726,12 +726,12 @@ const HORARIOS_INICIAIS = [
   ['en','grupo','Iniciante',[[0,'16h'],[2,'16h']],'Beatriz'],['en','grupo','Intermediário',[[0,'19h30']],'Ana'],['en','grupo','Iniciante',[[0,'20h30']],'Ana'],
   ['en','dupla','',[[3,'15h']],'Beatriz'],['en','dupla','',[[4,'19h']],'Ana'],['en','dupla','',[[1,'20h'],[2,'20h']],'Ana'],
   ['en','individual','',[[2,'18h']],'Beatriz'],['en','individual','',[[4,'19h30']],'Beatriz'],
-  ['es','grupo','Iniciante',[[2,'19h']],'Melanie'],['es','grupo','Iniciante',[[1,'15h']],'Melanie'],['es','grupo','Intermediário',[[3,'19h']],'Melanie'],
-  ['es','grupo','Iniciante',[[3,'20h']],'Melanie'],['es','grupo','Iniciante',[[2,'9h'],[3,'9h']],'Melanie'],['es','grupo','Iniciante',[[0,'20h']],'Melanie'],
-  ['es','grupo','Iniciante',[[2,'20h']],'Melanie'],
-  ['es','dupla','',[[1,'14h']],'Melanie'],['es','dupla','',[[2,'14h']],'Melanie'],['es','dupla','',[[2,'17h']],'Melanie'],['es','dupla','',[[1,'16h'],[2,'16h']],'Melanie'],
-  ['es','dupla','',[[3,'18h']],'Melanie'],
-  ['es','individual','',[[2,'11h']],'Melanie'],['es','individual','',[[3,'11h']],'Melanie'],['es','individual','',[[4,'20h']],'Melanie'],['es','individual','',[[1,'8h']],'Melanie'],
+  ['es','grupo','Iniciante',[[2,'19h']],'Melani'],['es','grupo','Iniciante',[[1,'15h']],'Melani'],['es','grupo','Intermediário',[[3,'19h']],'Melani'],
+  ['es','grupo','Iniciante',[[3,'20h']],'Melani'],['es','grupo','Iniciante',[[2,'9h'],[3,'9h']],'Melani'],['es','grupo','Iniciante',[[0,'20h']],'Melani'],
+  ['es','grupo','Iniciante',[[2,'20h']],'Melani'],
+  ['es','dupla','',[[1,'14h']],'Melani'],['es','dupla','',[[2,'14h']],'Melani'],['es','dupla','',[[2,'17h']],'Melani'],['es','dupla','',[[1,'16h'],[2,'16h']],'Melani'],
+  ['es','dupla','',[[3,'18h']],'Melani'],
+  ['es','individual','',[[2,'11h']],'Melani'],['es','individual','',[[3,'11h']],'Melani'],['es','individual','',[[4,'20h']],'Melani'],['es','individual','',[[1,'8h']],'Melani'],
   ['lb','grupo','Iniciante',[[0,'19h']],'Eduarda'],['lb','grupo','Iniciante',[[2,'20h']],'Eduarda'],['lb','grupo','Iniciante',[[3,'19h']],'Eduarda'],
   ['lb','grupo','Iniciante',[[4,'19h']],'Eduarda'],['lb','grupo','Iniciante',[[3,'10h'],[4,'10h']],'Eduarda'],['lb','grupo','Iniciante',[[3,'20h'],[4,'20h']],'Eduarda'],
   ['lb','dupla','',[[3,'9h']],'Eduarda'],['lb','dupla','',[[3,'17h']],'Eduarda'],['lb','dupla','',[[4,'17h']],'Eduarda'],['lb','dupla','',[[3,'18h'],[4,'18h']],'Eduarda'],
@@ -875,6 +875,9 @@ function horasLongas(t) {
   if (hs.length === 2 && hs[0].h === hs[1].h) return DSITEL[hs[0].d] + ' e ' + DSITEL[hs[1].d] + ', ' + h1(hs[0]);
   return hs.map((x) => DSITEL[x.d] + ', ' + h1(x)).join(' e ');
 }
+// "Melani" e "Melanie", "Lari" e "Larissa Vitória": é a mesma pessoa
+function mesmaProf(a, b) { const x = normR(a).split(' ')[0], y = normR(b).split(' ')[0]; return !!x && !!y && (x === y || (Math.min(x.length, y.length) > 3 && (x.startsWith(y) || y.startsWith(x)))); }
+function euEmail() { const q = professoras.find((p) => mesmaProf(p.nome, 'Lari')); return q ? q.email : ''; }
 function lotada(t) { return (t.ocupadas || 0) >= t.vagas; }
 function mesmoTipo(a, b) { return a.idioma === b.idioma && a.tipo === b.tipo && (a.nivel || '') === (b.nivel || '') && a.horarios.length === b.horarios.length; }
 function cruza(t, dia, hora) { return (t.horarios || []).some((x) => x.d + 1 === dia && bate(horaApp(x.h), hora)); }
@@ -891,8 +894,8 @@ function profLivrePara(p, t, turmas, fixas) {
   return t.horarios.every((x) => {
     const dia = x.d + 1, hora = horaApp(x.h);
     return (p.livres || []).some((h) => h.dia === dia && h.hora === hora)
-      && !turmas.some((o) => o.ativo !== false && normR(o.prof) === normR(p.nome) && cruza(o, dia, hora))
-      && !(fixas[p.email] || []).some((h) => h.dia === dia && bate(h.hora, hora));
+      && !turmas.some((o) => o.ativo !== false && mesmaProf(o.prof, p.nome) && cruza(o, dia, hora))
+      && ![...(fixas[p.email] || []), ...(p.eu && euEmail(p) ? fixas[euEmail(p)] || [] : [])].some((h) => h.dia === dia && bate(h.hora, hora));
   });
 }
 async function olharLotados(turmas) {
@@ -900,11 +903,12 @@ async function olharLotados(turmas) {
   if (!cheias.length) return [];
   const fixas = await fixasPorProf();
   let minha = []; try { const m = await getDoc(doc(db, 'financeiro', 'minhaAgenda')); minha = (m.exists() && m.data().livres) || []; } catch (e) {}
-  const eu = { nome: 'Lari', email: ADMIN, livres: minha, eu: true };
+  const euProf = professoras.find((p) => mesmaProf(p.nome, 'Lari'));
+  const eu = { nome: 'Lari', email: ADMIN, livres: minha.concat((euProf && euProf.livres) || []), eu: true };
   return cheias.map((t) => {
     const comVaga = turmas.filter((o) => o.id !== t.id && o.ativo !== false && !lotada(o) && mesmoTipo(o, t));
     const juntas = comVaga.filter((o) => o.horarios.every((x, i) => x.d === t.horarios[i].d && x.h === t.horarios[i].h));
-    let livres = professoras.filter((p) => p.idioma === LANGID[t.idioma] && profLivrePara(p, t, turmas, fixas));
+    let livres = professoras.filter((p) => p.idioma === LANGID[t.idioma] && !mesmaProf(p.nome, 'Lari') && profLivrePara(p, t, turmas, fixas));
     if (!livres.length && t.idioma === 'en' && profLivrePara(eu, t, turmas, fixas)) livres = [eu]; // a Lari só em último caso
     const dist = (o) => Math.abs(o.horarios[0].d - t.horarios[0].d) * 3 + Math.abs(hNumSite(o.horarios[0].h) - hNumSite(t.horarios[0].h));
     return { t, juntas, livres, perto: comVaga.filter((o) => !juntas.includes(o)).sort((a, b) => dist(a) - dist(b)).slice(0, 3) };

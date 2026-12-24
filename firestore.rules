@@ -60,6 +60,15 @@ service cloud.firestore {
         && request.resource.data.sinal == false && request.resource.data.status == 'nova'
         && request.resource.data.criadoEm == request.time;
     }
+
+    // celulares que recebem notificação: cada uma mexe só no próprio
+    match /avisos/{id} {
+      allow read, delete: if ehAdmin() || (logada() && verificada() && resource.data.email == emailDela());
+      allow create, update: if logada() && verificada() && request.resource.data.email == emailDela()
+        && (ehAdmin() || ehAluna() || ehProfessora()) && request.resource.data.token is string && request.resource.data.token.size() <= 500
+        && request.resource.data.keys().hasOnly(['token', 'email', 'perfil', 'aparelho', 'em']);
+    }
+
     // quais meses estão fechados (sem valor nenhum)
     match /mesesFechados/{id} {
       allow write: if ehAdmin();

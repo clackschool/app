@@ -473,7 +473,7 @@ async function abrirEbook(id) {
 $('btnVoltarEbook').onclick = () => abrirInicio();
 let voltaFicha = 'inicio';
 $('btnVoltarFicha').onclick = () => { if (voltaFicha === 'admin') { mostrar('admin'); trocarAba(abaGestao); } else abrirInicio(); };
-document.addEventListener('visibilitychange', () => { if (!document.hidden && usuaria && !ficha && (ehAdmin || ehProf) && !$('tela-inicio').hidden && !verMat && !document.querySelector('.tutorial, .n-exp:not([hidden])') && !document.activeElement.matches('textarea,input')) casaEquipe(true); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && usuaria && !ligandoAvisos && !ficha && (ehAdmin || ehProf) && !$('tela-inicio').hidden && !verMat && !document.querySelector('.tutorial, .n-exp:not([hidden])') && !document.activeElement.matches('textarea,input')) casaEquipe(true); });
 window.addEventListener('beforeunload', () => {
   Object.keys(cadernos).forEach((id) => {
     try { localStorage.setItem(chaveLocal(id), JSON.stringify(cadernos[id].store)); } catch (e) {}
@@ -1675,27 +1675,42 @@ async function ligarAvisos() {
   const id = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)))].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
   await setDoc(doc(db, 'avisos', id), { token, email: meuEmail(), perfil: quemSou(), aparelho: IPHONE ? 'iPhone' : 'Android', em: serverTimestamp() });
 }
-// por enquanto só a gestão; professoras e alunas entram depois do teste
+// cada celular guarda quando ligou; de vez em quando renova sozinho (e volta pra conta certa, se outra pessoa usou o mesmo celular)
+async function renovarAvisos() {
+  if (PREVIA || !avisosLigados() || !('Notification' in window) || Notification.permission !== 'granted') return;
+  let dono = ''; try { dono = localStorage.getItem('clack_avisos_de') || ''; } catch (e) {}
+  if (dono === usuaria.uid && Date.now() - Number(avisosLigados()) < 7 * 864e5) return;
+  try { await ligarAvisos(); anotaAvisos(); } catch (e) { /* tenta de novo na próxima vez que abrir */ }
+}
+function anotaAvisos() { try { localStorage.setItem(chaveAvisos(), String(Date.now())); localStorage.setItem('clack_avisos_de', usuaria.uid); } catch (e) {} }
+const AVISO_TXT = {
+  gestao: 'Quando alguém quiser estudar na Clack ou um horário lotar, seu celular apita.',
+  prof: 'Suas aulas do dia, aluna que não vem, dúvida nova e resposta de reposição chegam direto no seu celular.',
+  aluna: 'Eu te lembro do dia da aula, aviso quando a sua dúvida for respondida e quando tiver aula nova.',
+};
+let ligandoAvisos = false;
 function cartaoAvisos(onde) {
-  if (!ehAdmin || (!PREVIA && !/Android|iPhone|iPad|iPod/.test(navigator.userAgent) && !IPHONE)) return;
+  if (!PREVIA && !/Android|iPhone|iPad|iPod/.test(navigator.userAgent) && !IPHONE) return;
   const pode = PREVIA || ('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window);
-  if (pode && !PREVIA && avisosLigados() && Notification.permission === 'granted') return;
-  if (PREVIA && avisosLigados()) return;
+  if (PREVIA ? avisosLigados() : pode && avisosLigados() && Notification.permission === 'granted') { renovarAvisos(); return; }
+  const adia = 'clack_avisos_depois_' + usuaria.uid; try { if (Date.now() < Number(localStorage.getItem(adia) || 0)) return; } catch (e) {}
   const s = document.createElement('section'); s.className = 'n-pri'; s.id = 'cartaoAvisos'; onde.appendChild(s);
+  const depois = () => { const l = document.createElement('button'); l.type = 'button'; l.className = 'n-lk'; l.textContent = 'Agora não'; l.onclick = () => { try { localStorage.setItem(adia, String(Date.now() + 7 * 864e5)); } catch (e) {} s.remove(); }; s.appendChild(l); };
   if (!NA_TELA && !PREVIA) {
     s.innerHTML = '<h2>Quer que eu te avise no celular?</h2><p>Primeiro, coloca o app da Clack na tela inicial:</p><ol>' + (IPHONE ? '<li>Abre esta página no <b>Safari</b> e toca em <b>Compartilhar</b> (o quadradinho com a seta).</li><li>Escolhe <b>Adicionar à Tela de Início</b>.</li>' : '<li>Toca nos <b>três pontinhos</b> do Chrome, lá em cima.</li><li>Escolhe <b>Adicionar à tela inicial</b> e depois <b>Instalar</b>.</li>') + '<li>Abre o app pelo desenho da Clack que apareceu na tela. O botão de ligar as notificações vai estar aqui.</li></ol>';
-    return;
+    depois(); return;
   }
-  s.innerHTML = '<h2>Quer que eu te avise no celular?</h2><p>Quando alguém quiser estudar na Clack ou um horário lotar, seu celular apita.</p><button type="button" class="n-btn v">Ativar notificações</button><p class="msg" hidden></p>';
+  s.innerHTML = '<h2>Quer que eu te avise no celular?</h2><p>' + AVISO_TXT[quemSou()] + '</p><button type="button" class="n-btn v">Ativar notificações</button><p class="msg" hidden></p>';
+  depois();
   const b = s.querySelector('.n-btn'), m = s.querySelector('.msg');
   if (!pode) { b.hidden = true; aviso(m, 'Esse celular ainda não aceita notificação do app. Atualiza o sistema e tenta de novo.'); return; }
   b.onclick = async () => {
-    b.disabled = true; b.textContent = 'Ligando…';
-    try { await ligarAvisos(); try { localStorage.setItem(chaveAvisos(), '1'); } catch (e) {} s.innerHTML = '<h2>Prontinho! 🎬</h2><p>As notificações estão ligadas neste celular.</p>'; }
+    b.disabled = true; b.textContent = 'Ligando…'; ligandoAvisos = true;
+    try { await ligarAvisos(); anotaAvisos(); s.innerHTML = '<h2>Prontinho! 🎬</h2><p>As notificações estão ligadas neste celular.</p>'; }
     catch (e) {
       b.disabled = false; b.textContent = 'Tentar de novo';
-      aviso(m, Notification.permission === 'denied' ? 'As notificações da Clack estão bloqueadas no celular. Abre as configurações do app, toca em Notificações, permite e volta aqui.' : 'Não deu pra ligar agora. Confere a internet e tenta de novo.');
-    }
+      aviso(m, !PREVIA && Notification.permission === 'denied' ? 'As notificações da Clack estão bloqueadas no celular. Abre as configurações do app, toca em Notificações, permite e volta aqui.' : 'Não deu pra ligar agora. Confere a internet e tenta de novo.');
+    } finally { ligandoAvisos = false; }
   };
 }
 // quem toca na notificação cai direto no lugar certo
@@ -1889,7 +1904,7 @@ async function casaEquipe(quieto) {
     atalhos('Bastidores', [['#669BBC', 'gente', 'Alunas', 'atAlunas', () => abrirPainel('admin')], ['#F2DADF', 'astro', 'Professoras', 'atProfs', () => { abrirPainel('admin'); trocarAba('profs'); }], ['#E0BC58', 'nota', 'Pagamentos', 'atPag', () => { abrirPainel('admin'); trocarAba('pag'); }], ['#BFD3DF', 'pasta', 'Todo o material', 'atMat', abrirMateriais]]);
   } else {
     const s = document.createElement('section'); s.id = 'blocoHoje'; colA.appendChild(s); poeDia(s);
-    colB.appendChild(pre);
+    cartaoAvisos(colA); if ($('cartaoAvisos')) $('cartaoAvisos').style.marginTop = '26px'; colB.appendChild(pre);
     atalhos('Seu camarim', [['#669BBC', 'gente', 'Minhas alunas', 'atAlunas', () => abrirPainel('prof')], ['#F2DADF', 'pasta', 'Slides e material extra', 'atMat', abrirMateriais], ['#E0BC58', 'hora', 'Meus horários livres', 'atLivres', () => editorLivres(telaSolta('Meus horários livres', 'É daqui que saem as opções de reposição. O que tem aluna já fica marcado sozinho.'), meuEmail())], ['#BFD3DF', 'livro', 'Guia da professora', 'atGuia', () => abrirSlides('extras/guia.html')]]);
   }
   const tot = duv.length + avisos.length; document.title = (tot ? '(' + tot + ') ' : '') + TITULO;
@@ -1899,13 +1914,13 @@ async function casaEquipe(quieto) {
 const TITULO = document.title;
 // com a página aberta, a frase e a próxima aula acompanham o relógio
 setInterval(() => {
-  if (!usuaria || document.hidden || $('tela-inicio').hidden || verMat || document.querySelector('.tutorial,#abre')) return;
+  if (!usuaria || ligandoAvisos || document.hidden || $('tela-inicio').hidden || verMat || document.querySelector('.tutorial,#abre')) return;
   if (ficha && !ehAdmin) { if (!document.activeElement.matches('textarea') && !document.querySelector('#casa .recusa:not([hidden]),#casa .confirma textarea')) casaAluna(); }
   else if (turma.length) { const h = valem(aulasDoDia(iso(agora()))); porFrase(ehAdmin ? fraseDona(h) : fraseProf(h, pendentes())); }
 }, 60000);
 // a página da professora busca novidades sozinha (avisos, dúvidas, respostas)
 setInterval(() => {
-  if (!usuaria || ficha || !(ehAdmin || ehProf) || document.hidden || $('tela-inicio').hidden || verMat || document.querySelector('.tutorial, #abre, .n-exp:not([hidden]), #casa details[open]') || document.activeElement.matches('textarea,input,select') || [...document.querySelectorAll('#casa textarea')].some((x) => x.value)) return;
+  if (!usuaria || ligandoAvisos || ficha || !(ehAdmin || ehProf) || document.hidden || $('tela-inicio').hidden || verMat || document.querySelector('.tutorial, #abre, .n-exp:not([hidden]), #casa details[open]') || document.activeElement.matches('textarea,input,select') || [...document.querySelectorAll('#casa textarea')].some((x) => x.value)) return;
   casaEquipe(true);
 }, 120000);
 // o prazo da reposição vira sozinho na tela da aluna
@@ -2000,6 +2015,7 @@ async function casaAluna() {
   else { poeCont(colA, colA.firstChild ? tCont : ''); if (ings.length) { const s = sec(colB, 'Sua próxima aula'); poeIng(s); } }
   if (depois) coisa(sec(colB, ''), '#F2DADF', 'st', 'Me conta do que você gosta<small>A sua professora usa nos exemplos das aulas</small>', abrirGostos);
   if (!colA.firstChild) colA.innerHTML = '<p class="n-vazio">A sua primeira aula aparece aqui assim que a Clack marcar o dia e o horário.</p>';
+  if (!responder || depois) cartaoAvisos(colA);
   // o filme: as aulas do módulo em que ela está, em cada idioma
   const cores = ['#669BBC', '#E0BC58', '#F2DADF', '#BFD3DF', '#E9A45B', '#A9C7A0'], idis = idiomasDe(ficha);
   idis.forEach((idi) => {

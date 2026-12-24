@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olá! · Aula 6 · Material extra da professora · Versão JW — Clack School</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Raleway:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<style>
+:root{--navy:#022E4C;--azul:#669BBC;--creme:#F8F3E8;--vinho:#56061D;--ouro:#E0BC58;--papel:#FFFDF8;--rosa:#F2DADF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Raleway,Arial,sans-serif;font-weight:500;color:var(--navy);font-size:18px;line-height:1.55;
+  background-color:var(--creme);
+  background-image:radial-gradient(circle at 12% 8%,rgba(224,188,88,.16),transparent 30%),radial-gradient(circle at 90% 60%,rgba(86,6,29,.07),transparent 35%),radial-gradient(rgba(86,6,29,.08) 1px,transparent 1.5px),radial-gradient(rgba(2,46,76,.07) 1px,transparent 1.5px),repeating-linear-gradient(17deg,rgba(120,90,50,.045) 0 2px,transparent 2px 9px);
+  background-size:auto,auto,7px 7px,11px 11px,auto;background-position:0 0,0 0,0 0,3px 5px,0 0;background-attachment:fixed}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 80px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.08}
+h2{font-weight:900;font-size:clamp(28px,6vw,40px);text-transform:uppercase;color:var(--vinho)}
+h3{font-weight:700;font-size:24px}
+.hl{display:inline-block;background:var(--ouro);color:var(--navy);padding:0 10px;transform:rotate(-1.5deg)}
+.script{font-family:Caveat,'Brush Script MT',cursive;font-weight:700}
+a{color:var(--vinho)}
+
+/* capa */
+.capa{position:relative;overflow:hidden;background:var(--azul);color:var(--creme);padding:56px 22px 90px;text-align:center;
+  background-image:radial-gradient(rgba(2,46,76,.10) 1px,transparent 1.5px),repeating-linear-gradient(17deg,rgba(2,46,76,.04) 0 2px,transparent 2px 9px);background-size:7px 7px,auto}
+.capa h1{font-weight:900;font-size:clamp(72px,18vw,140px);text-transform:uppercase;letter-spacing:.01em}
+.capa .script{font-size:34px;margin:0}
+.capa .sub{font-weight:800;font-size:20px;margin:14px 0 0}
+.capa .trilha{margin:18px auto 0;max-width:520px;font-weight:600}
+.tira{position:absolute;left:-10%;width:120%;height:58px;background:
+ repeating-linear-gradient(90deg,var(--bgc,#669BBC) 0 12px,transparent 12px 26px) left 0 top 8px/100% 10px no-repeat,
+ repeating-linear-gradient(90deg,var(--bgc,#669BBC) 0 12px,transparent 12px 26px) left 0 bottom 8px/100% 10px no-repeat,rgba(2,46,76,.16)}
+.capa .tira{bottom:18px;transform:rotate(-4deg)}
+.estrela{position:absolute;opacity:.35}
+.btn{display:inline-block;background:var(--vinho);color:var(--creme);font-weight:800;font-size:17px;padding:14px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 5px 0 #2E0310;font-family:inherit}
+.btn.ouro{background:var(--ouro);color:var(--navy);box-shadow:0 5px 0 #9A7E2E}
+.btn.claro{background:var(--papel);color:var(--vinho);box-shadow:0 5px 0 rgba(2,46,76,.2)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.capa .btn{margin-top:24px}
+
+/* índice */
+nav.indice{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-28px auto 0;position:relative;z-index:2;max-width:860px;padding:0 18px}
+nav.indice a{background:var(--papel);color:var(--navy);text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border:2px dashed var(--navy);border-radius:6px}
+
+/* blocos */
+section.bloco{margin-top:56px}
+.cab{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-weight:800;font-size:13px;letter-spacing:.1em;padding:5px 12px}
+.tag.v{background:var(--vinho);color:var(--creme);border:2px dashed var(--creme);outline:2px solid var(--vinho);border-radius:8px}
+.tag.o{background:var(--ouro);color:var(--navy);border:2px dashed var(--navy);border-radius:4px}
+.card{position:relative;background:var(--papel);border-radius:8px;padding:28px 22px 22px;box-shadow:0 10px 24px rgba(2,46,76,.12);margin-top:22px}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:24px;margin-left:-55px;background:rgba(224,188,88,.85);transform:rotate(-3deg)}
+.card.az::before{background:rgba(102,155,188,.85);transform:rotate(2deg)}
+.card.vi::before{background:rgba(86,6,29,.7)}
+.card p{margin:0 0 12px}
+.rot{font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--vinho);margin:0 0 6px}
+.dica{background:var(--rosa);border-radius:8px;padding:14px 16px;font-weight:600;margin-top:14px}
+.rosa-bg{background:var(--rosa)}
+
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{background:var(--navy);color:var(--creme);text-align:left;padding:10px 12px;font-size:13px;letter-spacing:.08em}
+td{padding:10px 12px;border-bottom:2px dashed #E6D9C3}
+td.p{color:var(--vinho);font-weight:800}
+
+.letras{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.letra{background:var(--creme);border-radius:8px;text-align:center;padding:6px 2px}
+.letra b{display:block;font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--navy)}
+.letra span{font-size:13px;font-weight:800;color:var(--vinho)}
+.letra.ok{background:var(--ouro)}
+
+/* exercícios */
+.q{padding:14px 0;border-bottom:2px dashed #EADFCC}
+.q:last-of-type{border-bottom:0}
+.q .enun{font-weight:700;margin:0 0 10px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes button{font-family:inherit;font-size:15px;font-weight:700;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:var(--papel);color:var(--navy);cursor:pointer}
+.opcoes button.certo{background:#2E7D4F;border-color:#2E7D4F;color:#fff}
+.opcoes button.errado{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.fb{font-weight:700;font-size:15px;margin-top:6px;min-height:1em}
+.fb.ok{color:#2E7D4F}.fb.no{color:var(--vinho)}
+input[type=text],textarea,select{font-family:inherit;font-size:16px;color:var(--navy);background:var(--creme);border:2px solid #CDBFA6;border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input[type=text]:focus,textarea:focus,select:focus{outline:3px solid var(--ouro);border-color:var(--navy)}
+input.inline{display:inline-block;width:150px;padding:6px 10px;margin:0 4px}
+.linha{margin:0 0 12px;line-height:2.4}
+.fala{margin:8px 0;padding:10px 16px;border-radius:18px;max-width:92%}
+.fala.a{background:var(--papel);border:3px solid var(--navy);border-bottom-left-radius:4px}
+.fala.b{background:var(--vinho);color:var(--creme);margin-left:auto;border-bottom-right-radius:4px}
+.fala small{display:block;font-weight:800;letter-spacing:.1em;font-size:12px;opacity:.85}
+.ouvir{font-family:inherit;font-size:13px;font-weight:800;border:0;border-radius:999px;padding:5px 12px;margin-left:6px;cursor:pointer;background:var(--ouro);color:var(--navy);vertical-align:middle}
+.citacao{background:var(--creme);border-left:0;border-radius:8px;padding:16px 18px;font-size:17px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-weight:600}
+.check input{width:24px;height:24px;accent-color:var(--vinho);flex:none;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.salvo{font-size:13px;font-weight:700;color:#5b6b78}
+footer{text-align:center;font-weight:800;font-size:14px;margin-top:64px;color:var(--navy)}
+.adesivo{position:absolute;width:70px;height:70px}
+
+.ouvir.tocando{background:var(--navy);color:var(--ouro)}
+#tocador{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.25);font-family:inherit}
+#tocador[hidden]{display:none}
+#tocador .dentro{max-width:720px;margin:0 auto}
+#tocador .txt{font-size:15px;line-height:1.35;margin:0 40px 6px 0;max-height:2.7em;overflow:hidden;color:#fff}
+#tocador .fechar{position:absolute;right:10px;top:6px;width:36px;height:36px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
+#tocador input[type=range]{width:100%;margin:0 0 4px;accent-color:var(--ouro);display:block;height:18px;padding:0;border:0;background:none}
+#tocador .bts{display:flex;justify-content:center;gap:8px}
+#tocador .bts button{font-family:inherit;border:0;background:none;color:#fff;cursor:pointer;min-width:66px;min-height:48px;padding:2px 4px;font-size:12px;font-weight:700;border-radius:12px}
+#tocador .bts svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:currentColor}
+#tocador .bts #tkPlay{background:var(--ouro);color:var(--navy)}
+#tocador button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+#tocador button:disabled{opacity:.35}
+body.comtocador{padding-bottom:150px}
+
+.marca{font-weight:900;letter-spacing:.32em;color:var(--ouro);font-size:15px;margin:0 0 18px;text-transform:uppercase}
+.aviso{background:var(--vinho);color:var(--creme);border-radius:8px;padding:14px 18px;font-weight:700;margin-top:34px}
+.capa h1{font-size:clamp(60px,14vw,112px)}
+.tiraimg{display:block;width:100%;max-width:560px;margin:0 auto 26px}
+.card h3{color:var(--vinho);margin:0 0 14px}.card h4{font-family:Fraunces,Georgia,serif;font-size:20px;margin:16px 0 8px}
+.card ol,.card ul{margin:0 0 14px;padding-left:26px}.card li{margin:0 0 8px;padding-left:4px}.card li::marker{color:var(--vinho);font-weight:800}
+.card :last-child{margin-bottom:0}.rot.sub{margin-top:18px}.lead{color:var(--vinho)}
+.rola{overflow-x:auto;margin:0 0 14px}.card th{letter-spacing:.04em}td{vertical-align:top}
+.volta{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--navy);color:var(--creme);text-decoration:none;font-weight:800;font-size:14px;padding:12px 16px;border-radius:999px}
+section.bloco,.card{scroll-margin-top:14px}
+@media print{.volta,.barra,nav.indice,.capa .btn{display:none}.card{break-inside:avoid;box-shadow:none;border:1px solid #d8cdb5}}
+
+.barra{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--creme);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.barra b{font-family:Fraunces,Georgia,serif;letter-spacing:.06em}.barra button{font:inherit;font-weight:800;font-size:15px;background:var(--creme);color:var(--navy);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+section.bloco,.card{scroll-margin-top:74px}
+tbody td:first-child{color:var(--vinho);font-weight:800}
+h2.todo{display:inline-block;align-self:flex-start;background:var(--ouro);color:var(--navy);padding:4px 12px;transform:rotate(-1.5deg)}
+li p{margin:0!important}
+blockquote{margin:0 0 14px;background:var(--creme);border-radius:8px;padding:16px 18px}blockquote p:last-child{margin:0}
+</style>
+<meta name="robots" content="noindex"></head>
+<body>
+<div class="barra"><b>CLACK SCHOOL</b><button type="button" onclick="window.close()">✕ Fechar aba</button></div>
+<header class="capa" id="inicio"><svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg><svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+<p class="marca">Clack School</p><p class="script">Libras · módulo 1 · versão JW</p><h1>Olá!</h1>
+<p class="sub"><span class="hl">Aula 6 · material extra da professora</span></p>
+<a class="btn ouro" href="../slides/ola-aula6-jw.html" target="_blank" rel="noopener">▶ Abrir os slides da aula</a><div class="tira" aria-hidden="true"></div></header>
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#s-visao-geral-da-aula">Visão geral da aula</a><a href="#s-onde-usar-cada-extra">Onde usar</a><a href="#s-extras-de-revisao-e-cena">Revisão e cena</a><a href="#s-extras-de-sinais-e-apresentacao">Sinais e apresentação</a><a href="#s-extras-de-atuacao">Atuação</a><a href="#s-extras-da-cena-final">Cena final</a><a href="#s-extras-jw">Extras JW</a><a href="#s-gabaritos-erros-comuns-e-adaptacoes">Gabaritos</a>
+</nav>
+
+<main class="wrap">
+<p class="aviso">Só pra professora. Na chamada, compartilhe só a aba dos slides: esta aba a aluna não vê.</p>
+<section class="bloco" id="s-visao-geral-da-aula">
+<img class="tiraimg" src="img/35c7a2fd8544.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">PRA VOCÊ</span></div><h2>Visão geral <span class="hl">da aula</span></h2></div>
+<div class="card "><p>A Aula 6 de Libras tem o mesmo tema e a mesma sequência da Aula 6 de inglês e espanhol: é a cena final do módulo. Não tem matéria nova. A aluna junta cumprimento, nome soletrado, cidade, idade e celular numa apresentação só, sem voz, do OI até a despedida. O seu papel muda um pouco também: hoje você corrige menos e assiste mais. As situações de congresso aparecem misturadas com o dia a dia, e os bônus trazem um vídeo em Libras e uma frase de um artigo do jw.org.</p><div class="rola"><table><thead><tr><th>Item</th><th>Detalhe</th></tr></thead><tbody><tr><td>Módulo</td><td>1 · Olá! (A1) · edição JW</td></tr><tr><td>Aula</td><td>6 de 6</td></tr><tr><td>Tema</td><td>Revisão das Aulas 1 a 5 e apresentação completa</td></tr><tr><td>Cena real</td><td>Diálogo 1 em Libras, do canal Letras-Libras UFRJ</td></tr><tr><td>Dicionário dos sinais</td><td>Sing Libras (botões ▶ dos slides)</td></tr><tr><td>Conteúdo JW</td><td>Vídeo Faça novos amigos!, em Libras (slide 16) e artigo sobre Rebeca, de A Sentinela nº 3 de 2016 (slide 17)</td></tr><tr><td>Fontes JW</td><td>Só jw.org e JW Library</td></tr><tr><td>Slides</td><td>14 fixos + 3 bônus</td></tr><tr><td>Duração</td><td>50 a 60 minutos</td></tr><tr><td>Formatos</td><td>Individual, dupla ou grupo de até 4</td></tr></tbody></table></div></div>
+<div class="card az"><p class="rot">Antes da aula, separe</p><label class="check"><input type="checkbox" data-save="c1"> <span>Os slides abertos no modo de apresentação, com internet pros botões ▶.</span></label><label class="check"><input type="checkbox" data-save="c2"> <span>Câmera enquadrada do peito pra cima, com luz no rosto.</span></label><label class="check"><input type="checkbox" data-save="c3"> <span>O primeiro vídeo que ela mandou no módulo, se você tiver: assistir de novo no fim é emocionante.</span></label><label class="check"><input type="checkbox" data-save="c4"> <span>Papel pra anotar os ajustes durante a cena final, sem interromper.</span></label><label class="check"><input type="checkbox" data-save="c5"> <span>A folha do Checkpoint do módulo, que está nos Extras da cena final.</span></label></div>
+<div class="card vi"><p class="rot">ANOTE ISTO</p><p>Vídeos da aula. Teste os links antes; os sinais são verbetes de dicionário, curtos, e passam inteiros:</p><div class="rola"><table><thead><tr><th>Onde</th><th>Vídeo</th><th>Início e fim</th></tr></thead><tbody><tr><td>Slide 3 e bônus 16</td><td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=C2uHNaAC014">Diálogo 1, com legenda, Letras-Libras UFRJ</a></td><td>Vídeo inteiro (0:38)</td></tr><tr><td>Slide 4</td><td><a target="_blank" rel="noopener" href="https://www.singlibras.com/dicionario/bom-dia">BOM-DIA</a>, <a target="_blank" rel="noopener" href="https://www.singlibras.com/dicionario/eu">EU</a>, <a target="_blank" rel="noopener" href="https://www.singlibras.com/dicionario/voce">VOCÊ</a>, <a target="_blank" rel="noopener" href="https://www.singlibras.com/dicionario/amigo">AMIGO</a>, <a target="_blank" rel="noopener" href="https://www.singlibras.com/dicionario/surdo">SURDO</a>, <a target="_blank" rel="noopener" href="https://www.singlibras.com/dicionario/brasil">BRASIL</a>, <a target="_blank" rel="noopener" href="https://www.singlibras.com/dicionario/cidade">CIDADE</a>, <a target="_blank" rel="noopener" href="https://www.singlibras.com/dicionario/idade">IDADE</a>, <a target="_blank" rel="noopener" href="https://www.singlibras.com/dicionario/celular">CELULAR</a>, <a target="_blank" rel="noopener" href="https://www.singlibras.com/dicionario/qual">QUAL</a></td><td>Vídeo inteiro</td></tr><tr><td>Bônus 16</td><td><a target="_blank" rel="noopener" href="https://www.jw.org/open?lank=pub-pk_25_VIDEO&amp;wtlocale=LSB">Faça novos amigos!, em Libras, no jw.org</a></td><td>Vídeo inteiro (2:06)</td></tr><tr><td>Bônus 17</td><td><a target="_blank" rel="noopener" href="https://www.jw.org/pt/biblioteca/revistas/sentinela-n3-maio-2016/rebeca-na-biblia/">Artigo de A Sentinela nº 3 de 2016</a></td><td>O trecho do poço</td></tr></tbody></table></div></div>
+<div class="card "><p class="rot">ANOTE ISTO</p><p><b class="lead">Sobre a cena do slide 3.</b> São dois homens se conhecendo, em Libras de verdade, com a legenda em português escrita no vídeo. Na primeira vez, cubra a parte de baixo da tela com a mão ou peça pra ela não ler. A legenda está em português comum; na hora de copiar, sigam os sinais, não a legenda.</p><p><b class="lead">Sinalização em primeiro lugar.</b> A meta é a aluna passar a maior parte da aula sem voz. Na apresentação, erro pequeno não para a cena: anote e comente só no final, começando pelo que saiu bem.</p><p><b class="lead">Sobre dados pessoais.</b> Idade, celular e endereço podem ser inventados. Avise de novo antes da cena final, principalmente se ela for gravar.</p><p>Sinais que ficam com você, ao vivo: NOME, SINAL, PRAZER, TUDO-BEM e TCHAU. Se o seu sinal for diferente do que aparece num vídeo, conte pra ela: Libras tem variação de região pra região.</p><p><b class="lead">Aquecimento sem slide (5 min).</b> Sinalize cinco frases sobre você, uma delas mentira. Ela descobre qual é, perguntando com o rosto. Depois é a vez dela.</p><p>Banco de perguntas da Aula 6 (em glosa, pro slide 10 e pra qualquer momento da aula):</p><ul><li><p>VOCÊ QUEM?</p></li><li><p>HOJE VOCÊ COMO?</p></li><li><p>CIDADE VOCÊ GOSTAR?</p></li><li><p>MÃE VOCÊ, CIDADE QUAL?</p></li><li><p>AMIGA VOCÊ, IDADE?</p></li><li><p>NÚMERO VOCÊ GOSTAR QUAL?</p></li><li><p>SINAL VOCÊ GOSTAR QUAL?</p></li><li><p>BÍBLIA, PESSOA VOCÊ GOSTAR QUAL?</p></li></ul></div>
+</section>
+<section class="bloco" id="s-onde-usar-cada-extra">
+<img class="tiraimg" src="img/c68eb9f671cb.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">PRA VOCÊ</span></div><h2 class="todo">Onde usar cada extra</h2></div>
+<div class="card az"><p>Tudo aqui é conteúdo novo, que não está nos slides. A aluna não vê este material; você escolhe o que levar e quando.</p><div class="rola"><table><thead><tr><th>Slide</th><th>Extra</th><th>Quando usar</th></tr></thead><tbody><tr><td>Slide 2 · Lembra da Aula 5?</td><td><a href="#e-revisao-das-cinco-aulas">Revisão das cinco aulas</a></td><td>Depois do aquecimento, bem rápido.</td></tr><tr><td>Slide 3 · Dois novos amigos</td><td><a href="#e-roteiro-da-conversa">Roteiro da conversa</a></td><td>Na segunda vez que passar o vídeo, ou se ela não entendeu só com os olhos.</td></tr><tr><td>Slide 3 · Dois novos amigos</td><td><a href="#e-surdo-ouvinte-ou-mudo">Surdo, ouvinte ou mudo?</a></td><td>Quando aparecer o sinal SURDO.</td></tr><tr><td>Slide 4 · O módulo em 10 sinais</td><td><a href="#e-bingo-dos-sinais">Bingo dos sinais</a></td><td>Quando a tabela já estiver fácil.</td></tr><tr><td>Slide 5 · Monte a sua apresentação</td><td><a href="#e-tres-versoes-da-mesma-pessoa">Três versões da mesma pessoa</a></td><td>Antes de ela montar a própria.</td></tr><tr><td>Slide 6 · Pergunta relâmpago</td><td><a href="#e-so-com-o-rosto">Só com o rosto</a></td><td>Se o rosto dela ficar parado nas perguntas.</td></tr><tr><td>Slide 7 · Quem são elas?</td><td><a href="#e-a-foto-que-conta-uma-historia">A foto que conta uma história</a></td><td>Depois das quatro fotos.</td></tr><tr><td>Slides 8 e 9 · Cenas 1 e 2</td><td><a href="#e-dialogo-o-almoco-no-congresso">Diálogo: o almoço no congresso</a></td><td>Depois das cenas.</td></tr><tr><td>Slide 11 · Os 3 erros</td><td><a href="#e-caca-aos-erros-do-modulo">Caça aos erros do módulo</a></td><td>Logo depois do slide, como revisão geral.</td></tr><tr><td>Slides 12 e 13 · E se precisar improvisar? e Cena final</td><td><a href="#e-novas-plateias">Novas plateias</a></td><td>Na segunda tomada da cena final.</td></tr><tr><td>Slide 13 · Cena final</td><td><a href="#e-checkpoint-do-modulo">Checkpoint do módulo</a></td><td>Durante ou logo depois da apresentação.</td></tr><tr><td>Bônus 15 · Rodada final</td><td><a href="#e-mais-jogos-de-revisao">Mais jogos de revisão</a></td><td>Se sobrar tempo, em grupo ou numa revisão.</td></tr><tr><td>Slide 16 · Amigas de qualquer idade</td><td><a href="#e-roteiro-do-video">Roteiro do vídeo</a></td><td>Na segunda vez que passar o vídeo.</td></tr><tr><td>Slide 17 · Prazer, Rebeca</td><td><a href="#e-de-quem-voce-e-filha">De quem você é filha?</a></td><td>Depois da frase do artigo.</td></tr></tbody></table></div></div>
+</section>
+<section class="bloco" id="s-extras-de-revisao-e-cena">
+<img class="tiraimg" src="img/1917dd9ea743.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">EXTRAS</span></div><h2>Extras de <span class="hl">revisão e cena</span></h2></div>
+<div class="card vi" id="e-revisao-das-cinco-aulas"><p><span class="tag v">SLIDE 2</span></p><h3>Revisão das cinco aulas</h3><p>Você sinaliza, ela responde sinalizando. Um minuto, sem parar.</p><div class="rola"><table><thead><tr><th>Aula</th><th>Você sinaliza</th><th>Ela responde</th></tr></thead><tbody><tr><td>1</td><td>OI! TUDO-BEM?</td><td>TUDO-BEM! EU ___.</td></tr><tr><td>2</td><td>ELA QUEM? (aponte alguém ou uma foto)</td><td>ELA ___.</td></tr><tr><td>3</td><td>VOCÊ ONDE?</td><td>EU BRASIL. CIDADE ___.</td></tr><tr><td>4</td><td>IDADE VOCÊ?</td><td>IDADE ___.</td></tr><tr><td>5</td><td>NOME COMPLETO VOCÊ QUAL?</td><td>NOME ___, soletrado.</td></tr></tbody></table></div><p>Travou em alguma? É a aula pra reforçar nos jogos de hoje.</p></div>
+<div class="card " id="e-roteiro-da-conversa"><p><span class="tag v">SLIDE 3</span></p><h3>Roteiro da conversa</h3><p>Vão juntas, pedaço por pedaço. Pause no fim de cada linha e ela copia.</p><div class="rola"><table><thead><tr><th>Tempo</th><th>O que acontece</th><th>O que olhar</th></tr></thead><tbody><tr><td>0:01</td><td>Os dois se cumprimentam: OI, BOM-DIA e TUDO-BEM.</td><td>O sorriso e a cabeça.</td></tr><tr><td>0:08</td><td>O de camiseta soletra o nome.</td><td>A mão parada, na altura do ombro.</td></tr><tr><td>0:14</td><td>O de camisa polo soletra o nome e mostra o sinal dele.</td><td>A diferença entre soletrar e mostrar o sinal.</td></tr><tr><td>0:20</td><td>Ele pergunta o sinal do outro, que responde mostrando.</td><td>O rosto na pergunta.</td></tr><tr><td>0:24</td><td>Vem a pergunta: ouvinte ou surdo?</td><td>O rosto e o corpo de quem espera a resposta.</td></tr><tr><td>0:32</td><td>PRAZER e TCHAU.</td><td>A mão no peito.</td></tr></tbody></table></div><p>Depois, ela conta a cena em Libras: quem são os dois, o que um perguntou e como terminou.</p></div>
+<div class="card az" id="e-surdo-ouvinte-ou-mudo"><p><span class="tag v">SLIDE 3</span></p><h3>Surdo, ouvinte ou mudo?</h3><p>Vale dois minutos de conversa, em português mesmo. Diga surdo ou surda: é a palavra que a comunidade usa. Surdo-mudo é um termo antigo e errado, porque a maioria das pessoas surdas tem voz, e quem fala Libras não é mudo: fala com as mãos. Quem ouve é ouvinte.</p><p>Pergunte: "Você já ouviu alguém falar surdo-mudo? Como você explicaria, com carinho, a palavra certa?"</p></div>
+</section>
+<section class="bloco" id="s-extras-de-sinais-e-apresentacao">
+<img class="tiraimg" src="img/35c7a2fd8544.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">EXTRAS</span></div><h2>Extras de <span class="hl">sinais e apresentação</span></h2></div>
+<div class="card vi" id="e-bingo-dos-sinais"><p><span class="tag v">SLIDE 4</span></p><h3>Bingo dos sinais</h3><p>Ela escolhe 6 dos 10 sinais do slide e anota em glosa. Você conta uma situação em português, e ela marca o sinal que serve e faz com a mão.</p><ol><li><p>"São oito da manhã."</p></li><li><p>"Perguntaram quantos anos você tem."</p></li><li><p>"Ele não ouve."</p></li><li><p>"Onde você nasceu?"</p></li><li><p>"Vão te mandar mensagem."</p></li><li><p>"Vocês se conhecem há dez anos e se adoram."</p></li></ol><p>Marcou as seis? Clack! Depois ela inventa as situações e você joga.</p></div>
+<div class="card " id="e-tres-versoes-da-mesma-pessoa"><p><span class="tag v">SLIDE 5</span></p><h3>Três versões da mesma pessoa</h3><p>Sinalize as três. Ela diz onde a Marina está em cada uma e qual combina mais com ela.</p><p><b>Versão 1:</b> OI! EU M-A-R-I-N-A. PRAZER!</p><p><b>Versão 2:</b> BOM-DIA! NOME M-A-R-I-N-A C-O-S-T-A. IDADE 4-1. EU PROFESSORA NOVA.</p><p><b>Versão 3:</b> OI! NOME M-A-R-I-N-A. EU FELIZ! ELA (aponta) IRMÃ EU, NERVOSA!</p><p>Conclusão pra ela: não existe apresentação certa. Existe a que combina com o lugar. Agora ela monta a dela em duas versões: uma pra festa, outra pro trabalho.</p></div>
+<div class="card az" id="e-so-com-o-rosto"><p><span class="tag v">SLIDE 6</span></p><h3>Só com o rosto</h3><p>Você faz a frase só com o rosto, com as mãos paradas. Ela diz se é pergunta de QUAL, pergunta de sim ou não, ou resposta.</p><div class="rola"><table><thead><tr><th>Rosto</th><th>O que é</th><th>Exemplo</th></tr></thead><tbody><tr><td>Testa franzida, cabeça um pouco pra frente</td><td>pergunta com QUAL, QUEM ou ONDE</td><td>CIDADE VOCÊ QUAL?</td></tr><tr><td>Sobrancelhas pra cima</td><td>pergunta de sim ou não</td><td>VOCÊ SURDA?</td></tr><tr><td>Cabeça balançando</td><td>não</td><td>EU PROFESSORA NÃO.</td></tr><tr><td>Rosto calmo</td><td>frase comum</td><td>EU BRASIL.</td></tr></tbody></table></div><p>Depois troquem. No fim, ela junta a mão.</p></div>
+</section>
+<section class="bloco" id="s-extras-de-atuacao">
+<img class="tiraimg" src="img/c68eb9f671cb.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">EXTRAS</span></div><h2>Extras <span class="hl">de atuação</span></h2></div>
+<div class="card vi" id="e-a-foto-que-conta-uma-historia"><p><span class="tag v">SLIDE 7</span></p><h3>A foto que conta uma história</h3><p>Peça uma foto do celular dela, com gente. Ela apresenta todo mundo, apontando: nome soletrado, idade, cidade, como está na foto. Você faz três perguntas de verdade, em Libras.</p><p>Em grupo, cada uma mostra uma foto e as outras chutam antes: MÃE VOCÊ? IRMÃ?</p></div>
+<div class="card " id="e-dialogo-o-almoco-no-congresso"><p><span class="tag v">SLIDES 8 E 9</span></p><h3>Diálogo: o almoço no congresso</h3><p>Continua a história dos slides: a Bia e a Isabella vão almoçar. Sinalizem sem voz e troquem de papel.</p><div class="fala a"><small>Bia</small>OI! MESA VOCÊ? (aponta, sobrancelhas pra cima)</div><div class="fala b"><small>Senhora</small>NÃO. VOCÊS SENTAR! EU D-O-R-A.</div><div class="fala a"><small>Isabella</small>PRAZER! EU I-S-A-B-E-L-L-A. ELA B-I-A.</div><div class="fala b"><small>Senhora</small>CIDADE VOCÊ QUAL? (testa franzida)</div><div class="fala a"><small>Isabella</small>CIDADE S-A-N-T-O-S.</div><div class="fala b"><small>Senhora</small>S-A-N-T-O-S? FILHA EU CIDADE S-A-N-T-O-S!</div><div class="fala a"><small>Isabella</small>NOME ELA QUAL?</div><div class="fala b"><small>Senhora</small>J-Ú-L-I-A.</div><div class="fala a"><small>Isabella</small>J-Ú-L-I-A? AMIGA EU!</div><p class="rot sub">Perguntas</p><ol><li><p>Como é o nome da senhora?</p></li><li><p>De que cidade é a Isabella?</p></li><li><p>Quem é a Júlia?</p></li><li><p>Em que falas o rosto franze?</p></li></ol><p>Se faltar algum sinal, soletrem ou mostre ao vivo. O objetivo é a conversa andar.</p></div>
+<div class="card az" id="e-caca-aos-erros-do-modulo"><p><span class="tag v">SLIDE 11</span></p><h3>Caça aos erros do módulo</h3><p>Mostre cada cena do jeito errado, de propósito. Ela para você e faz do jeito certo.</p><ol><li><p>Sinalize EU SOU DO BRASIL, palavra por palavra.</p></li><li><p>Pergunte NOME VOCÊ QUAL? sorrindo, com a testa lisa.</p></li><li><p>Soletre o seu nome olhando pra própria mão.</p></li><li><p>Sinalize IDADE 3-4 ANO TER.</p></li><li><p>Chame a pessoa surda gritando OI de costas.</p></li><li><p>Diga NÃO com a cabeça parada.</p></li><li><p>Invente na hora um sinal pessoal pra você mesma.</p></li><li><p>Soletre pulando a mão a cada letra.</p></li></ol></div>
+</section>
+<section class="bloco" id="s-extras-da-cena-final">
+<img class="tiraimg" src="img/1917dd9ea743.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">EXTRAS</span></div><h2>Extras da <span class="hl">cena final</span></h2></div>
+<div class="card vi" id="e-novas-plateias"><p><span class="tag v">SLIDES 12 E 13</span></p><h3>Novas plateias</h3><p>Na segunda tomada, mude quem está assistindo. Os sinais são os mesmos, o jeito muda.</p><ul><li><p>Pra uma criança surda de 5 anos: sinais grandes, devagar, rosto bem vivo.</p></li><li><p>Pra uma chamada de vídeo com a imagem travando: pausas maiores e mão bem no centro.</p></li><li><p>Pra uma sala de reunião: calma, sem brincadeira.</p></li><li><p>Pra três irmãs surdas, na fila do almoço do congresso: cada uma faz uma pergunta.</p></li></ul><p>Registro extra: um cartão de apresentação de 5 linhas, em glosa, pra colar na parede. Começa com OI! e termina com VOCÊ?</p></div>
+<div class="card " id="e-checkpoint-do-modulo"><p><span class="tag v">SLIDE 13</span></p><h3>Checkpoint do módulo</h3><p>É a sua folha pra decidir se ela segue pro Módulo 2. Marque enquanto ela sinaliza. Não mostre como prova: é uma conversa.</p><div class="rola"><table><thead><tr><th>Ela consegue…</th><th>Sozinha</th><th>Com ajuda</th><th>Ainda não</th></tr></thead><tbody><tr><td>cumprimentar e dizer como está</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>soletrar o nome com a mão parada</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>dizer cidade e país</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>dizer a idade e um celular</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>apresentar outra pessoa apontando</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>perguntar com o rosto certo</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>olhar pra pessoa, e não pra mão</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>continuar depois de errar</td><td>☐</td><td>☐</td><td>☐</td></tr></tbody></table></div><p class="rot sub">Como ler</p><ul><li><p>Seis ou mais em "sozinha": pode ir pro Módulo 2 tranquila.</p></li><li><p>Três a cinco: vá pro Módulo 2 e use o aquecimento das primeiras aulas pra reforçar o que faltou.</p></li><li><p>Menos de três: faça mais um encontro de revisão com os jogos e os diálogos extras.</p></li></ul><p>Conte pra ela duas coisas que melhoraram muito e uma pra treinar. Nessa ordem.</p></div>
+<div class="card az" id="e-mais-jogos-de-revisao"><p><span class="tag v">BÔNUS 15</span></p><h3>Mais jogos de revisão</h3><ul><li><p>Sinal proibido: vocês conversam um minuto e ninguém pode usar o sinal EU. Quem usar, soletra uma palavra difícil.</p></li><li><p>Eco: você sinaliza uma frase sua, ela transforma em frase dela. CIDADE S-Ã-O P-A-U-L-O. CIDADE R-E-C-I-F-E.</p></li><li><p>Três sinais, uma história: diga três sinais do módulo e ela inventa uma cena com os três.</p></li></ul></div>
+</section>
+<section class="bloco" id="s-extras-jw">
+<img class="tiraimg" src="img/35c7a2fd8544.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">EXTRAS</span></div><h2>Extras <span class="hl">JW</span></h2></div>
+<div class="card vi" id="e-roteiro-do-video"><p><span class="tag v">SLIDE 16</span></p><h3>Roteiro do vídeo</h3><p>O vídeo está em Libras e não tem legenda. Se precisar, abra a versão em português, na mesma página, pra você se preparar antes.</p><div class="rola"><table><thead><tr><th>Parte</th><th>O que acontece</th><th>O que copiar</th></tr></thead><tbody><tr><td>Começo</td><td>Uma menina vê os quadros de uma irmã idosa.</td><td>O sinal de bonito e o rosto de quem se encanta.</td></tr><tr><td>Meio</td><td>A irmã conta a juventude dela na Alemanha, quando pregar era proibido. Ela copiava revistas à mão e ajudava os irmãos na prisão.</td><td>Como o rosto muda quando a história fica séria.</td></tr><tr><td>Depois</td><td>Ela muda de país e conhece o marido.</td><td>O espaço: um lugar de cada lado do corpo.</td></tr><tr><td>Fim</td><td>A menina mostra um desenho: um dia no parque e uma amiga nova. A lição é que amizade não tem idade.</td><td>AMIGA e o olhar.</td></tr></tbody></table></div><p><b class="lead">Conversa:</b> AMIGA VOCÊ, IDADE? Desafio da semana: puxar conversa com uma irmã mais velha, de qualquer língua, e perguntar de que cidade ela é.</p></div>
+<div class="card " id="e-de-quem-voce-e-filha"><p><span class="tag v">SLIDE 17</span></p><h3>De quem você é filha?</h3><p>Na época da Rebeca, a gente se apresentava pela família: filha de quem, de que cidade. Compare com hoje e façam as duas apresentações em Libras.</p><div class="rola"><table><thead><tr><th>Naquela época</th><th>Hoje</th></tr></thead><tbody><tr><td>PAI EU, NOME ___.</td><td>NOME EU ___.</td></tr><tr><td>FAMÍLIA EU, CIDADE ___.</td><td>CIDADE ___.</td></tr><tr><td>CASA EU, VOCÊ BEM-VINDO!</td><td>CELULAR ___.</td></tr></tbody></table></div><p>Pergunte: "A Rebeca é tímida ou simpática? O que mostra isso?" Ela está carregando água e mesmo assim ajuda um desconhecido e os camelos dele. Isso diz mais sobre ela do que qualquer apresentação.</p><p>Se quiserem, procurem Gênesis em Libras no jw.org e assistam ao relato do capítulo 24. Ela levanta a mão a cada sinal que reconhecer.</p></div>
+</section>
+<section class="bloco" id="s-gabaritos-erros-comuns-e-adaptacoes">
+<img class="tiraimg" src="img/c68eb9f671cb.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">PRA VOCÊ</span></div><h2>Gabaritos, erros <span class="hl">comuns e adaptações</span></h2></div>
+<div class="card az"><p><b class="lead">Slide 3 · a conversa:</b> os nomes são Ramon e Hillys. Eles usam OI, BOM-DIA e TUDO-BEM. No final, um pergunta o sinal do outro e depois se é ouvinte ou surdo; a resposta é SURDO.</p><p><b class="lead">Slide 4 · bingo:</b> 1 BOM-DIA · 2 IDADE · 3 SURDO · 4 CIDADE (ou BRASIL) · 5 CELULAR · 6 AMIGO.</p><p><b class="lead">Slide 5 · três versões:</b> 1 encontro rápido · 2 trabalho novo · 3 festa ou encontro de amigos.</p><p><b class="lead">Slides 8 e 9 · o almoço:</b> 1 Dora. · 2 Santos. · 3 É filha da Dora e amiga da Isabella. · 4 Em CIDADE VOCÊ QUAL? e em NOME ELA QUAL?</p><p><b class="lead">Slide 11 · caça aos erros:</b> 1 EU BRASIL. · 2 Testa franzida. · 3 Olhar pra pessoa. · 4 IDADE 3-4. · 5 Acenar, tocar de leve no ombro ou piscar a luz. · 6 A cabeça balança junto. · 7 Quem dá o sinal é uma pessoa surda. · 8 Mão parada, na altura do ombro.</p><p><b class="lead">Slide 12 · E se precisar improvisar?:</b> SIM, 4-5. OI! NOME (soletrado). · CIDADE (soletrada). VOCÊ QUAL? (ou só VOCÊ?, com o rosto de pergunta)</p><p><b class="lead">Bônus 16 · vídeo:</b> a irmã morava na Alemanha quando era jovem.</p><p><b class="lead">Bônus 17 · artigo:</b> na glosa somem as palavrinhas é e de. O rosto fica com a testa franzida.</p></div>
+<div class="card vi"><p class="rot">Erros comuns nesta aula</p><div class="rola"><table><thead><tr><th>Errado</th><th>Certo</th><th>Como corrigir</th></tr></thead><tbody><tr><td>Sinalizar tudo colado</td><td>Uma frase, uma pausa</td><td>Conte as pausas abaixando as mãos.</td></tr><tr><td>Falar em voz alta junto</td><td>Sem voz</td><td>Combine: quem falar, recomeça a frase.</td></tr><tr><td>Rosto parado na pergunta</td><td>Testa franzida ou sobrancelhas pra cima</td><td>Façam a pergunta só com o rosto primeiro.</td></tr><tr><td>Olhar pra própria mão</td><td>Olhar pra pessoa</td><td>Fique no centro da câmera e peça o olhar dela.</td></tr><tr><td>Parar e pedir desculpa a cada erro</td><td>Seguir em frente</td><td>Você sorri, ela continua.</td></tr></tbody></table></div></div>
+<div class="card "><p class="rot">Adaptações por formato</p><div class="rola"><table><thead><tr><th>Formato</th><th>Como adaptar os extras</th></tr></thead><tbody><tr><td>Individual</td><td>Você é a plateia e também a repórter: depois da apresentação, faça três perguntas em Libras.</td></tr><tr><td>Dupla</td><td>Uma se apresenta, a outra reapresenta ela: ELA A-N-A. CIDADE ___.</td></tr><tr><td>Grupo (até 4)</td><td>Façam uma roda. Quem assiste anota um dado de cada uma e confere no final.</td></tr></tbody></table></div></div>
+</section>
+<footer>Clack School | Idiomas · Aula 6</footer>
+</main>
+<a class="volta" href="#inicio">↑ Início</a>
+<script>(function(){var K='clack-extra-ola-aula6-jw',d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}document.querySelectorAll('[data-save]').forEach(function(c){c.checked=!!d[c.dataset.save];c.addEventListener('change',function(){d[c.dataset.save]=c.checked;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}})})})()</script></body></html>

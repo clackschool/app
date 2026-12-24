@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Hola! · Aula 6 · Material extra da professora — Clack School</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Raleway:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap">
+<style>
+:root{--navy:#022E4C;--azul:#669BBC;--creme:#F8F3E8;--vinho:#56061D;--ouro:#E0BC58;--papel:#FFFDF8;--rosa:#F2DADF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Raleway,Arial,sans-serif;font-weight:500;color:var(--navy);font-size:18px;line-height:1.55;
+  background-color:var(--creme);
+  background-image:radial-gradient(circle at 12% 8%,rgba(224,188,88,.16),transparent 30%),radial-gradient(circle at 90% 60%,rgba(86,6,29,.07),transparent 35%),radial-gradient(rgba(86,6,29,.08) 1px,transparent 1.5px),radial-gradient(rgba(2,46,76,.07) 1px,transparent 1.5px),repeating-linear-gradient(17deg,rgba(120,90,50,.045) 0 2px,transparent 2px 9px);
+  background-size:auto,auto,7px 7px,11px 11px,auto;background-position:0 0,0 0,0 0,3px 5px,0 0;background-attachment:fixed}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 80px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.08}
+h2{font-weight:900;font-size:clamp(28px,6vw,40px);text-transform:uppercase;color:var(--vinho)}
+h3{font-weight:700;font-size:24px}
+.hl{display:inline-block;background:var(--ouro);color:var(--navy);padding:0 10px;transform:rotate(-1.5deg)}
+.script{font-family:Caveat,'Brush Script MT',cursive;font-weight:700}
+a{color:var(--vinho)}
+
+/* capa */
+.capa{position:relative;overflow:hidden;background:var(--azul);color:var(--creme);padding:56px 22px 90px;text-align:center;
+  background-image:radial-gradient(rgba(2,46,76,.10) 1px,transparent 1.5px),repeating-linear-gradient(17deg,rgba(2,46,76,.04) 0 2px,transparent 2px 9px);background-size:7px 7px,auto}
+.capa h1{font-weight:900;font-size:clamp(72px,18vw,140px);text-transform:uppercase;letter-spacing:.01em}
+.capa .script{font-size:34px;margin:0}
+.capa .sub{font-weight:800;font-size:20px;margin:14px 0 0}
+.capa .trilha{margin:18px auto 0;max-width:520px;font-weight:600}
+.tira{position:absolute;left:-10%;width:120%;height:58px;background:
+ repeating-linear-gradient(90deg,var(--bgc,#669BBC) 0 12px,transparent 12px 26px) left 0 top 8px/100% 10px no-repeat,
+ repeating-linear-gradient(90deg,var(--bgc,#669BBC) 0 12px,transparent 12px 26px) left 0 bottom 8px/100% 10px no-repeat,rgba(2,46,76,.16)}
+.capa .tira{bottom:18px;transform:rotate(-4deg)}
+.estrela{position:absolute;opacity:.35}
+.btn{display:inline-block;background:var(--vinho);color:var(--creme);font-weight:800;font-size:17px;padding:14px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 5px 0 #2E0310;font-family:inherit}
+.btn.ouro{background:var(--ouro);color:var(--navy);box-shadow:0 5px 0 #9A7E2E}
+.btn.claro{background:var(--papel);color:var(--vinho);box-shadow:0 5px 0 rgba(2,46,76,.2)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.capa .btn{margin-top:24px}
+
+/* índice */
+nav.indice{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-28px auto 0;position:relative;z-index:2;max-width:860px;padding:0 18px}
+nav.indice a{background:var(--papel);color:var(--navy);text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border:2px dashed var(--navy);border-radius:6px}
+
+/* blocos */
+section.bloco{margin-top:56px}
+.cab{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-weight:800;font-size:13px;letter-spacing:.1em;padding:5px 12px}
+.tag.v{background:var(--vinho);color:var(--creme);border:2px dashed var(--creme);outline:2px solid var(--vinho);border-radius:8px}
+.tag.o{background:var(--ouro);color:var(--navy);border:2px dashed var(--navy);border-radius:4px}
+.card{position:relative;background:var(--papel);border-radius:8px;padding:28px 22px 22px;box-shadow:0 10px 24px rgba(2,46,76,.12);margin-top:22px}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:24px;margin-left:-55px;background:rgba(224,188,88,.85);transform:rotate(-3deg)}
+.card.az::before{background:rgba(102,155,188,.85);transform:rotate(2deg)}
+.card.vi::before{background:rgba(86,6,29,.7)}
+.card p{margin:0 0 12px}
+.rot{font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--vinho);margin:0 0 6px}
+.dica{background:var(--rosa);border-radius:8px;padding:14px 16px;font-weight:600;margin-top:14px}
+.rosa-bg{background:var(--rosa)}
+
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{background:var(--navy);color:var(--creme);text-align:left;padding:10px 12px;font-size:13px;letter-spacing:.08em}
+td{padding:10px 12px;border-bottom:2px dashed #E6D9C3}
+td.p{color:var(--vinho);font-weight:800}
+
+.letras{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.letra{background:var(--creme);border-radius:8px;text-align:center;padding:6px 2px}
+.letra b{display:block;font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--navy)}
+.letra span{font-size:13px;font-weight:800;color:var(--vinho)}
+.letra.ok{background:var(--ouro)}
+
+/* exercícios */
+.q{padding:14px 0;border-bottom:2px dashed #EADFCC}
+.q:last-of-type{border-bottom:0}
+.q .enun{font-weight:700;margin:0 0 10px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes button{font-family:inherit;font-size:15px;font-weight:700;padding:10px 14px;border-radius:999px;border:2px solid var(--navy);background:var(--papel);color:var(--navy);cursor:pointer}
+.opcoes button.certo{background:#2E7D4F;border-color:#2E7D4F;color:#fff}
+.opcoes button.errado{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.fb{font-weight:700;font-size:15px;margin-top:6px;min-height:1em}
+.fb.ok{color:#2E7D4F}.fb.no{color:var(--vinho)}
+input[type=text],textarea,select{font-family:inherit;font-size:16px;color:var(--navy);background:var(--creme);border:2px solid #CDBFA6;border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input[type=text]:focus,textarea:focus,select:focus{outline:3px solid var(--ouro);border-color:var(--navy)}
+input.inline{display:inline-block;width:150px;padding:6px 10px;margin:0 4px}
+.linha{margin:0 0 12px;line-height:2.4}
+.fala{margin:8px 0;padding:10px 16px;border-radius:18px;max-width:92%}
+.fala.a{background:var(--papel);border:3px solid var(--navy);border-bottom-left-radius:4px}
+.fala.b{background:var(--vinho);color:var(--creme);margin-left:auto;border-bottom-right-radius:4px}
+.fala small{display:block;font-weight:800;letter-spacing:.1em;font-size:12px;opacity:.85}
+.ouvir{font-family:inherit;font-size:13px;font-weight:800;border:0;border-radius:999px;padding:5px 12px;margin-left:6px;cursor:pointer;background:var(--ouro);color:var(--navy);vertical-align:middle}
+.citacao{background:var(--creme);border-left:0;border-radius:8px;padding:16px 18px;font-size:17px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-weight:600}
+.check input{width:24px;height:24px;accent-color:var(--vinho);flex:none;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.salvo{font-size:13px;font-weight:700;color:#5b6b78}
+footer{text-align:center;font-weight:800;font-size:14px;margin-top:64px;color:var(--navy)}
+.adesivo{position:absolute;width:70px;height:70px}
+
+.ouvir.tocando{background:var(--navy);color:var(--ouro)}
+#tocador{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.25);font-family:inherit}
+#tocador[hidden]{display:none}
+#tocador .dentro{max-width:720px;margin:0 auto}
+#tocador .txt{font-size:15px;line-height:1.35;margin:0 40px 6px 0;max-height:2.7em;overflow:hidden;color:#fff}
+#tocador .fechar{position:absolute;right:10px;top:6px;width:36px;height:36px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
+#tocador input[type=range]{width:100%;margin:0 0 4px;accent-color:var(--ouro);display:block;height:18px;padding:0;border:0;background:none}
+#tocador .bts{display:flex;justify-content:center;gap:8px}
+#tocador .bts button{font-family:inherit;border:0;background:none;color:#fff;cursor:pointer;min-width:66px;min-height:48px;padding:2px 4px;font-size:12px;font-weight:700;border-radius:12px}
+#tocador .bts svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:currentColor}
+#tocador .bts #tkPlay{background:var(--ouro);color:var(--navy)}
+#tocador button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+#tocador button:disabled{opacity:.35}
+body.comtocador{padding-bottom:150px}
+
+.marca{font-weight:900;letter-spacing:.32em;color:var(--ouro);font-size:15px;margin:0 0 18px;text-transform:uppercase}
+.aviso{background:var(--vinho);color:var(--creme);border-radius:8px;padding:14px 18px;font-weight:700;margin-top:34px}
+.capa h1{font-size:clamp(60px,14vw,112px)}
+.tiraimg{display:block;width:100%;max-width:560px;margin:0 auto 26px}
+.card h3{color:var(--vinho);margin:0 0 14px}.card h4{font-family:Fraunces,Georgia,serif;font-size:20px;margin:16px 0 8px}
+.card ol,.card ul{margin:0 0 14px;padding-left:26px}.card li{margin:0 0 8px;padding-left:4px}.card li::marker{color:var(--vinho);font-weight:800}
+.card :last-child{margin-bottom:0}.rot.sub{margin-top:18px}.lead{color:var(--vinho)}
+.rola{overflow-x:auto;margin:0 0 14px}.card th{letter-spacing:.04em}td{vertical-align:top}
+.volta{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--navy);color:var(--creme);text-decoration:none;font-weight:800;font-size:14px;padding:12px 16px;border-radius:999px}
+section.bloco,.card{scroll-margin-top:14px}
+@media print{.volta,.barra,nav.indice,.capa .btn{display:none}.card{break-inside:avoid;box-shadow:none;border:1px solid #d8cdb5}}
+
+.barra{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--creme);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.barra b{font-family:Fraunces,Georgia,serif;letter-spacing:.06em}.barra button{font:inherit;font-weight:800;font-size:15px;background:var(--creme);color:var(--navy);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+section.bloco,.card{scroll-margin-top:74px}
+tbody td:first-child{color:var(--vinho);font-weight:800}
+h2.todo{display:inline-block;align-self:flex-start;background:var(--ouro);color:var(--navy);padding:4px 12px;transform:rotate(-1.5deg)}
+li p{margin:0!important}
+blockquote{margin:0 0 14px;background:var(--creme);border-radius:8px;padding:16px 18px}blockquote p:last-child{margin:0}
+</style>
+<meta name="robots" content="noindex"></head>
+<body>
+<div class="barra"><b>CLACK SCHOOL</b><button type="button" onclick="window.close()">✕ Fechar aba</button></div>
+<header class="capa" id="inicio"><svg class="estrela" style="left:-40px;top:-30px;width:200px" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"/></svg><svg class="estrela" style="right:-30px;bottom:60px;width:140px;opacity:.3" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#56061D"/></svg>
+<p class="marca">Clack School</p><p class="script">espanhol · módulo 1</p><h1>¡Hola!</h1>
+<p class="sub"><span class="hl">Aula 6 · material extra da professora</span></p>
+<a class="btn ouro" href="../slides/hola-aula6.html" target="_blank" rel="noopener">▶ Abrir os slides da aula</a><div class="tira" aria-hidden="true"></div></header>
+<nav class="indice" aria-label="Partes do caderno">
+  <a href="#s-visao-geral-da-aula">Visão geral da aula</a><a href="#s-onde-usar-cada-extra">Onde usar</a><a href="#s-extras-de-revisao-e-cena">Revisão e cena</a><a href="#s-extras-de-vocabulario-e-apresentacao">Vocabulário e apresentação</a><a href="#s-extras-de-conversa">Conversa</a><a href="#s-jogos-e-producao">Jogos e produção</a><a href="#s-gabaritos-erros-comuns-e-adaptacoes">Gabaritos</a>
+</nav>
+
+<main class="wrap">
+<p class="aviso">Só pra professora. Na chamada, compartilhe só a aba dos slides: esta aba a aluna não vê.</p>
+<section class="bloco" id="s-visao-geral-da-aula">
+<img class="tiraimg" src="img/35c7a2fd8544.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">PRA VOCÊ</span></div><h2>Visão geral <span class="hl">da aula</span></h2></div>
+<div class="card "><p>A Aula 6 fecha o módulo. Não tem matéria nova: a aluna junta cumprimento, verbo ser, países, números e dados pessoais numa apresentação só, do ¡Hola! até o correo. A meta é simples: no fim, ela fala de si por um minuto, sem roteiro. O seu papel muda um pouco também: hoje você corrige menos e assiste mais.</p><div class="rola"><table><thead><tr><th>Item</th><th>Detalhe</th></tr></thead><tbody><tr><td>Módulo</td><td>1 · ¡Hola! (A1)</td></tr><tr><td>Aula</td><td>6 de 6</td></tr><tr><td>Temas</td><td>Revisão das Aulas 1 a 5 e apresentação completa</td></tr><tr><td>Trilha</td><td>Extr@ en español, episódio 1, Easy ELE (bônus) e a música Waka Waka</td></tr><tr><td>Slides</td><td>14 fixos + 2 bônus</td></tr><tr><td>Duração</td><td>50 a 60 minutos</td></tr><tr><td>Formatos</td><td>Individual, dupla ou grupo de até 4</td></tr></tbody></table></div></div>
+<div class="card az"><p class="rot">Antes da aula, separe</p><label class="check"><input type="checkbox" data-save="c1"> <span>Os slides abertos no modo de apresentação, com internet pros botões ▶.</span></label><label class="check"><input type="checkbox" data-save="c2"> <span>O primeiro áudio que ela mandou no módulo, se você tiver: ouvir de novo no fim é emocionante.</span></label><label class="check"><input type="checkbox" data-save="c3"> <span>Papel pra anotar os erros durante a cena final, sem interromper.</span></label><label class="check"><input type="checkbox" data-save="c4"> <span>A folha do Checkpoint do módulo, que está nos Jogos e produção.</span></label></div>
+<div class="card vi"><p class="rot">Trechos da aula</p><div class="rola"><table><thead><tr><th>Onde</th><th>Trecho</th><th>Início e fim</th></tr></thead><tbody><tr><td>Slide 3 · O Sam se apresenta</td><td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=f_2FylE2U88&amp;t=482s">Extr@ en español, episódio 1</a></td><td>8:02 até 8:56</td></tr><tr><td>Slide 14 · Fim do módulo</td><td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YOm6fMOoy_A">Waka Waka, com a letra</a></td><td>Música inteira</td></tr><tr><td>Bônus 16 · María y Pablo</td><td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=LK60fDopDBU&amp;t=14s">Presentarse en español, do Easy ELE</a></td><td>0:14 até 1:35</td></tr></tbody></table></div></div>
+<div class="card "><p class="rot">ANOTE ISTO</p><p><b class="lead">Sobre a cena:</b> a aluna já conhece o Sam da Aula 3. Aqui ele chega na casa da Lola, em Barcelona, e tenta se apresentar. Ele troca "me llamo" por "me llama", e a Ana corrige. É perfeito pra hoje: a sua aluna já sabe mais do que ele! Pra ligar a legenda, toque no CC e escolha espanhol. A partir de 8:44, as frases do Sam e da Lola aparecem escritas na tela. Fique só nesse trecho: em outras partes do episódio há piadas de duplo sentido.</p><p><b class="lead">Conversa em primeiro lugar:</b> na apresentação, erro pequeno não para a cena. Anote e comente só no final, começando pelo que saiu bem.</p><p><b class="lead">Sobre dados pessoais:</b> idade, telefone e e-mail podem ser inventados. Avise de novo antes da cena final, principalmente se ela for gravar.</p><p><b class="lead">Aquecimento sem slide (5 min):</b> diga cinco frases sobre você, uma delas mentira. Ela descobre qual é, perguntando. Depois é a vez dela.</p></div>
+<div class="card az"><p class="rot">Banco de perguntas</p><ul><li><p>¿Quién eres? Dime tres cosas.</p></li><li><p>¿De dónde eres? ¿Y tu madre?</p></li><li><p>¿Cómo estás hoy? ¿Por qué?</p></li><li><p>¿Quién es tu amiga más antigua? ¿Cuántos años tiene?</p></li><li><p>¿Cuál es tu número favorito? ¿Por qué?</p></li><li><p>¿Cuál es un buen apodo para ti?</p></li><li><p>¿Cuál es tu palabra favorita en español?</p></li><li><p>¿Quién es tu personaje favorito del Chavo? ¿Por qué?</p></li></ul></div>
+</section>
+<section class="bloco" id="s-onde-usar-cada-extra">
+<img class="tiraimg" src="img/c68eb9f671cb.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">PRA VOCÊ</span></div><h2 class="todo">Onde usar cada extra</h2></div>
+<div class="card vi"><p>Tudo aqui é conteúdo novo, que não está nos slides. A aluna não vê este material; você escolhe o que levar e quando.</p><div class="rola"><table><thead><tr><th>Slide</th><th>Extra</th><th>Quando usar</th></tr></thead><tbody><tr><td>Slide 2 · Lembra da Aula 5?</td><td><a href="#e-texto-a-mesa-trocada">Texto: a mesa trocada</a></td><td>Depois do aquecimento, como leitura curta.</td></tr><tr><td>Slide 3 · O Sam se apresenta</td><td><a href="#e-roteiro-de-escuta-do-sam">Roteiro de escuta do Sam</a></td><td>Na segunda vez que passar a cena, ou se ela não entendeu no ouvido.</td></tr><tr><td>Slide 3 · O Sam se apresenta</td><td><a href="#e-professora-por-um-minuto">Professora por um minuto</a></td><td>Logo depois da cena.</td></tr><tr><td>Slide 4 · O módulo em 12 frases</td><td><a href="#e-bingo-das-12-frases">Bingo das 12 frases</a></td><td>Quando a tabela já estiver fácil.</td></tr><tr><td>Slide 5 · Monte a sua apresentação</td><td><a href="#e-tres-versoes-da-mesma-pessoa">Três versões da mesma pessoa</a></td><td>Antes de ela montar a própria.</td></tr><tr><td>Slide 6 · Pregunta relámpago</td><td><a href="#e-resposta-puxa-resposta">Resposta puxa resposta</a></td><td>Se ela responder só com uma palavra.</td></tr><tr><td>Slide 7 · ¿Quiénes son ellas?</td><td><a href="#e-a-foto-que-conta-uma-historia">A foto que conta uma história</a></td><td>Depois das quatro fotos.</td></tr><tr><td>Slides 8 e 9 · Cenas 1 e 2</td><td><a href="#e-dialogo-a-fila-do-cafe">Diálogo: a fila do café</a></td><td>Depois das cenas, pra ler em voz alta.</td></tr><tr><td>Slide 10 · ¡A conversar!</td><td><a href="#e-banco-de-perguntas-da-aula-6">Banco de perguntas da Aula 6</a></td><td>Pra esticar a conversa enquanto ela estiver bem.</td></tr><tr><td>Slide 11 · Os 3 erros</td><td><a href="#e-caca-aos-erros-do-modulo">Caça aos erros do módulo</a></td><td>Logo depois do slide, como revisão geral.</td></tr><tr><td>Slides 12 e 13 · E se precisar improvisar? e Escena final</td><td><a href="#e-novas-plateias">Novas plateias</a></td><td>Na segunda tomada da cena final.</td></tr><tr><td>Slide 13 · Escena final</td><td><a href="#e-checkpoint-do-modulo">Checkpoint do módulo</a></td><td>Durante ou logo depois da apresentação.</td></tr><tr><td>Bônus 15 · Ronda final</td><td><a href="#e-mais-jogos-de-revisao">Mais jogos de revisão</a></td><td>Se sobrar tempo, em grupo ou numa revisão.</td></tr><tr><td>Bônus 16 · María y Pablo</td><td><a href="#e-roteiro-de-escuta-da-maria-e-do-pablo">Roteiro de escuta da María e do Pablo</a></td><td>Na segunda vez que passar o vídeo.</td></tr></tbody></table></div></div>
+</section>
+<section class="bloco" id="s-extras-de-revisao-e-cena">
+<img class="tiraimg" src="img/1917dd9ea743.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">EXTRAS</span></div><h2>Extras de <span class="hl">revisão e cena</span></h2></div>
+<div class="card " id="e-texto-a-mesa-trocada"><p><span class="tag v">SLIDE 2</span></p><h3>Texto: a mesa trocada</h3><p>Revisa o módulo inteiro. A aluna lê em voz alta e responde.</p><h4>La mesa equivocada</h4><p>Es viernes por la noche. Nina está en un restaurante para una cena con su clase nueva. Está un poco nerviosa.</p><p>—¡Buenas noches! La mesa 60, por favor —dice Nina. La música está muy alta. —¿Mesa 70? ¡Por aquí! —dice el camarero.</p><p>En la mesa 70 hay seis personas. —¡Hola a todos! Soy Nina. ¡Soy de Brasil y tengo 29 años!</p><p>—¡Mucho gusto, Nina! —dice un señor—. Me llamo Gustavo. Tengo 92 años y esta es mi familia.</p><p>—¿Su familia? ¿No es la clase de español? —No, no es la clase. ¡Pero eres bienvenida!</p><p>Una chica está en la puerta. —¿Nina? ¡Soy Carla, de la clase! ¡Estamos en la mesa 60!</p><p>—¡Perdón! ¡Es la mesa equivocada! —dice Nina.</p><p>—No pasa nada —dice Gustavo—. ¿Cuál es tu teléfono? ¡Nuestra cena es todos los viernes!</p><p class="rot sub">Perguntas</p><ol><li><p>¿Cómo está Nina?</p></li><li><p>¿Cuál es la mesa correcta?</p></li><li><p>¿Cuántos años tiene Gustavo?</p></li><li><p>¿Quién es Carla?</p></li><li><p>Pra aluna: "Você já se apresentou pras pessoas erradas? O que aconteceu?"</p></li></ol></div>
+<div class="card az" id="e-roteiro-de-escuta-do-sam"><p><span class="tag v">SLIDE 3</span></p><h3>Roteiro de escuta do Sam</h3><p>Se ela não entendeu no ouvido, abra este roteiro e vão juntas, pedaço por pedaço: ela lê a coluna do meio e escuta de novo só aquele trecho.</p><div class="rola"><table><thead><tr><th>Tempo</th><th>O que acontece, em espanhol fácil</th><th>Palavras pra caçar</th></tr></thead><tbody><tr><td>8:02</td><td>Sam está en la puerta. Dice hola y dice su nombre… con un error.</td><td>hola · me llama</td></tr><tr><td>8:10</td><td>Ana le da la frase correcta. Sam está confundido: ¿ella también se llama Sam?</td><td>quieres decir · me llamo</td></tr><tr><td>8:18</td><td>Ana dice su propio nombre y repite la frase entera, con la nacionalidad.</td><td>Ana · americano</td></tr><tr><td>8:29</td><td>Sam entra en el piso.</td><td>entra</td></tr><tr><td>8:42</td><td>Sam habla con su madre por teléfono. Está en España y está muy contento.</td><td>España · me presenté</td></tr><tr><td>8:52</td><td>Repite su presentación, ahora sí: nombre y nacionalidad. ¿Correcto? Él no está muy seguro.</td><td>me llamo Sam · americano</td></tr></tbody></table></div><p><b class="lead">Transcrição palavra por palavra:</b> embaixo do vídeo, toque em "...mais" e depois em "Mostrar transcrição". O texto abre do lado, com os minutos, e vocês leem junto. Ela tem erros de digitação, então confie mais no ouvido.</p><p>Curiosidade: americano, em espanhol, é qualquer pessoa das Américas. Quem nasce nos Estados Unidos é estadounidense. O Sam ainda vai aprender!</p></div>
+<div class="card vi" id="e-professora-por-um-minuto"><p><span class="tag v">SLIDE 3</span></p><h3>Professora por um minuto</h3><p>Você é o Sam. Leia cada frase com sotaque carregado, e a aluna corrige em voz alta, como a Ana.</p><ol><li><p>Hola, me llama Sam.</p></li><li><p>Soy de americano.</p></li><li><p>Soy 25 años.</p></li><li><p>Mi amigas es Lola.</p></li><li><p>¿Cómo te llamo tú?</p></li><li><p>Mucho gusta.</p></li></ol><p>Depois troquem: ela inventa um erro de propósito e você corrige. Quem erra de propósito é porque já sabe o certo.</p></div>
+</section>
+<section class="bloco" id="s-extras-de-vocabulario-e-apresentacao">
+<img class="tiraimg" src="img/35c7a2fd8544.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">EXTRAS</span></div><h2>Extras de <span class="hl">vocabulário e apresentação</span></h2></div>
+<div class="card " id="e-bingo-das-12-frases"><p><span class="tag v">SLIDE 4</span></p><h3>Bingo das 12 frases</h3><p>Ela escolhe 6 das 12 frases do slide e copia num papel. Você conta uma situação em português, e ela marca a frase que serve.</p><ol><li><p>"Você não sabe escrever o nome da rua."</p></li><li><p>"A sua amiga acabou de chegar na roda."</p></li><li><p>"Perguntaram a sua idade."</p></li><li><p>"Você acabou de conhecer alguém."</p></li><li><p>"Vão te mandar as fotos."</p></li><li><p>"Você vai viajar amanhã e não para quieta."</p></li><li><p>"Perguntaram de que país você é."</p></li><li><p>"Pediram o seu número."</p></li></ol><p>Marcou as seis? ¡Clack! Depois ela inventa as situações e você joga.</p></div>
+<div class="card az" id="e-tres-versoes-da-mesma-pessoa"><p><span class="tag v">SLIDE 5</span></p><h3>Três versões da mesma pessoa</h3><p>Leia as três em voz alta. Ela diz onde a Marina está em cada uma e qual das três é mais parecida com ela.</p><p><b>Versión 1:</b> ¡Hola! Soy Marina. ¡Mucho gusto!</p><p><b>Versión 2:</b> Buenos días a todos. Me llamo Marina Costa. Tengo 41 años, soy de Curitiba y soy la profesora nueva.</p><p><b>Versión 3:</b> ¡Hola! Me llamo Marina, pero mi apodo es Má. ¡Soy brasileña y estoy súper emocionada! Ella es mi hermana. Es un poco tímida.</p><p>Conclusão pra ela: não existe apresentação certa. Existe a que combina com o lugar. Agora ela monta a dela em duas versões: uma pra festa, outra pro trabalho.</p></div>
+<div class="card vi" id="e-resposta-puxa-resposta"><p><span class="tag v">SLIDE 6</span></p><h3>Resposta puxa resposta</h3><p>Ensine a regra do "mais um": toda resposta ganha mais uma informação.</p><div class="rola"><table><thead><tr><th>Pergunta</th><th>Resposta curta</th><th>Resposta com mais um</th></tr></thead><tbody><tr><td>¿De dónde eres?</td><td>Soy de Brasil.</td><td>Soy de Brasil, pero mi madre es italiana.</td></tr><tr><td>¿Cuántos años tienes?</td><td>Tengo 40.</td><td>Tengo 40. ¿Y tú?</td></tr><tr><td>¿Cómo estás?</td><td>Bien.</td><td>Cansada, ¡pero es viernes!</td></tr><tr><td>¿Ella es tu hermana?</td><td>Sí.</td><td>Sí, es mi hermana. Se llama Bia.</td></tr></tbody></table></div><p>Você pergunta, ela responde com mais um. Se vier resposta curta, faça cara de curiosa e espere.</p></div>
+</section>
+<section class="bloco" id="s-extras-de-conversa">
+<img class="tiraimg" src="img/c68eb9f671cb.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">EXTRAS</span></div><h2>Extras <span class="hl">de conversa</span></h2></div>
+<div class="card " id="e-a-foto-que-conta-uma-historia"><p><span class="tag v">SLIDE 7</span></p><h3>A foto que conta uma história</h3><p>Peça uma foto do celular dela, com gente. Ela apresenta todo mundo, em espanhol: nome, quem é, idade, cidade, como está na foto. Você faz três perguntas de verdade, daquelas de quem ficou curiosa.</p><p>Em grupo, cada uma mostra uma foto e as outras chutam antes: "¿Es tu madre? ¿Están en Brasil?"</p></div>
+<div class="card az" id="e-dialogo-a-fila-do-cafe"><p><span class="tag v">SLIDES 8 E 9</span></p><h3>Diálogo: a fila do café</h3><p>Continua a história dos slides: a Sofía e a Bella vão tomar um café. Leia em voz alta, depois troquem de papel.</p><div class="fala a"><small>Camarero</small>¡Buenas tardes! ¿Cómo te llamas?</div><div class="fala b"><small>Bella</small>Me llamo Bella.</div><div class="fala a"><small>Camarero</small>¿Estela?</div><div class="fala b"><small>Bella</small>¡No, Bella! Be, e, dos eles, a.</div><div class="fala a"><small>Camarero</small>¡Perdona! ¿Y tu amiga?</div><div class="fala a"><small>Sofía</small>Soy Sofía. Ese, o, efe, i, a.</div><div class="fala a"><small>Camarero</small>¡Muy bien! Son nueve euros. ¿Sois hermanas?</div><div class="fala a"><small>Sofía</small>¡No! Somos amigas. Ella es italiana y yo soy brasileña.</div><div class="fala a"><small>Camarero</small>¿De verdad? ¡Mi abuela es brasileña! ¡Es de Salvador!</div><div class="fala b"><small>Bella</small>¡Mira, Sofía! Tu café: "Filosofía".</div><p class="rot sub">Perguntas</p><ol><li><p>¿Cómo se escribe Bella?</p></li><li><p>¿Cuánto cuesta el café?</p></li><li><p>¿Sofía y Bella son hermanas?</p></li><li><p>¿De dónde es la abuela?</p></li><li><p>¿Qué nombre tiene el café de Sofía?</p></li></ol><p>Repare em ¿sois hermanas?: é o jeito da Espanha de falar com vocês. Na América Latina, seria ¿son hermanas?</p></div>
+<div class="card vi" id="e-banco-de-perguntas-da-aula-6"><p><span class="tag v">SLIDE 10</span></p><h3>Banco de perguntas da Aula 6</h3><p class="rot sub">Sobre ela</p><ul><li><p>¿Cuáles son tres palabras buenas sobre ti?</p></li><li><p>¿Eres tímida o extrovertida?</p></li><li><p>¿Cómo es tu sábado perfecto? ¡Una frase!</p></li></ul><p class="rot sub">Sobre as pessoas dela</p><ul><li><p>¿Quién es la persona divertida de tu familia?</p></li><li><p>¿Quién es tu vecina favorita? ¿De dónde es?</p></li><li><p>¿Cuántos años tiene la persona más joven de tu familia?</p></li></ul><p class="rot sub">Sobre o módulo</p><ul><li><p>¿Qué es fácil para ti? ¿Qué es difícil?</p></li><li><p>¿Qué palabra en español es divertida?</p></li><li><p>¿Tu español es mejor hoy? ¡Claro que sí!</p></li></ul></div>
+<div class="card " id="e-caca-aos-erros-do-modulo"><p><span class="tag v">SLIDE 11</span></p><h3>Caça aos erros do módulo</h3><p>Erros das cinco aulas, misturados. Ela acha, conserta e diz de que assunto é. As respostas estão nos gabaritos.</p><ol><li><p>¡Buenas noche!</p></li><li><p>Soy 52 años.</p></li><li><p>Ella es de brasileña.</p></li><li><p>¿Cuántos cuesta el café?</p></li><li><p>Yo es Ana.</p></li><li><p>¿Qué es tu correo?</p></li><li><p>Mi apellido es Bia. (o nome é Beatriz)</p></li><li><p>Muito gusto.</p></li><li><p>Soy cansada hoy.</p></li><li><p>Mi endereço es calle Sol, 14.</p></li></ol></div>
+</section>
+<section class="bloco" id="s-jogos-e-producao">
+<img class="tiraimg" src="img/1917dd9ea743.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">EXTRAS</span></div><h2>Jogos <span class="hl">e produção</span></h2></div>
+<div class="card az" id="e-novas-plateias"><p><span class="tag v">SLIDES 12 E 13</span></p><h3>Novas plateias</h3><p>Na segunda tomada, mude quem está assistindo. O texto é o mesmo, o jeito muda.</p><ul><li><p>Pra uma criança de 5 anos: devagar, com gestos e um nome engraçado.</p></li><li><p>Pra câmera de um programa de TV: animada, e com 20 segundos no relógio.</p></li><li><p>Pra uma sala de reunião: tranquila, sem apelido.</p></li><li><p>Pra três pessoas de países diferentes, num aeroporto: cada uma faz uma pergunta.</p></li></ul><p><b class="lead">Writing extra:</b> um cartão de apresentação de 5 linhas pra colar na parede. Começa com "¡Hola! Me llamo…" e termina com "¿Y tú?".</p></div>
+<div class="card vi" id="e-checkpoint-do-modulo"><p><span class="tag v">SLIDE 13</span></p><h3>Checkpoint do módulo</h3><p>É a sua folha pra decidir se ela segue pro Módulo 2. Marque enquanto ela fala. Não mostre como prova: é uma conversa.</p><div class="rola"><table><thead><tr><th>Ela consegue…</th><th>Sozinha</th><th>Com ajuda</th><th>Ainda não</th></tr></thead><tbody><tr><td>cumprimentar e dizer como está</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>dizer e soletrar o nome</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>dizer de onde é, com país e nacionalidade</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>dizer a idade e um telefone</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>ditar um e-mail</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>apresentar outra pessoa</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>fazer 3 perguntas pra você</td><td>☐</td><td>☐</td><td>☐</td></tr><tr><td>continuar depois de errar</td><td>☐</td><td>☐</td><td>☐</td></tr></tbody></table></div><p class="rot sub">Como ler</p><ul><li><p>Seis ou mais em "sozinha": pode ir pro Módulo 2 tranquila.</p></li><li><p>Três a cinco: vá pro Módulo 2 e use o aquecimento das primeiras aulas pra reforçar o que faltou.</p></li><li><p>Menos de três: faça mais um encontro de revisão com os jogos e os diálogos extras.</p></li></ul><p>Conte pra ela duas coisas que melhoraram muito e uma pra treinar. Nessa ordem.</p></div>
+<div class="card " id="e-mais-jogos-de-revisao"><p><span class="tag v">BÔNUS 15</span></p><h3>Mais jogos de revisão</h3><ul><li><p>Sim ou não proibido: vocês conversam um minuto e ninguém pode dizer sí nem no. Quem disser, paga com uma frase completa.</p></li><li><p>Eco: você diz uma frase sua, ela transforma em frase dela. "Soy de São Paulo." "Soy de Recife."</p></li><li><p>Duas ligadas, uma solta: diga três palavras (sesenta, italiana, setenta). Ela acha a que não combina e faz uma frase com cada uma.</p></li></ul></div>
+<div class="card az" id="e-roteiro-de-escuta-da-maria-e-do-pablo"><p><span class="tag v">BÔNUS 16</span></p><h3>Roteiro de escuta da María e do Pablo</h3><p>As falas aparecem escritas em balões, um assunto por vez. Pause antes de cada resposta aparecer: a aluna responde primeiro.</p><div class="rola"><table><thead><tr><th>Tempo</th><th>O que acontece, em espanhol fácil</th><th>Palavras pra caçar</th></tr></thead><tbody><tr><td>0:14</td><td>Dicen su nombre.</td><td>te llamas · me llamo</td></tr><tr><td>0:31</td><td>Hablan de la edad.</td><td>cuántos años · tengo</td></tr><tr><td>0:46</td><td>María pregunta dónde vive Pablo.</td><td>vives · vivo · Madrid</td></tr><tr><td>0:58</td><td>Pablo dice de dónde es.</td><td>de dónde · español</td></tr><tr><td>1:10</td><td>Hablan del trabajo de María.</td><td>te dedicas · profesora</td></tr><tr><td>1:22</td><td>Se despiden.</td><td>encantado · encantada</td></tr></tbody></table></div><p>Dois presentes da cena: "¿A qué te dedicas?" pergunta a profissão, e "encantada" é outro jeito de dizer mucho gusto. Mulher diz encantada; homem diz encantado.</p></div>
+</section>
+<section class="bloco" id="s-gabaritos-erros-comuns-e-adaptacoes">
+<img class="tiraimg" src="img/35c7a2fd8544.png" alt="">
+<div class="cab"><div class="tags"><span class="tag o">PRA VOCÊ</span></div><h2>Gabaritos, erros <span class="hl">comuns e adaptações</span></h2></div>
+<div class="card vi"><p><b class="lead">Slide 2 · La mesa equivocada:</b> 1 Está un poco nerviosa. · 2 Es la mesa 60. · 3 Tiene 92 años. · 4 Es una compañera de la clase de español. · 5 resposta livre.</p><p><b class="lead">Slide 3 · cena do Sam:</b> ele diz "me llama"; o certo é me llamo. Depois ele conta pra mãe que está na Espanha e que se apresentou em espanhol.</p><p><b class="lead">Slide 3 · professora por um minuto:</b> 1 Me llamo Sam. · 2 Soy americano. ou Soy de Estados Unidos. · 3 Tengo 25 años. · 4 Mi amiga es Lola. · 5 ¿Cómo te llamas? · 6 Mucho gusto.</p><p><b class="lead">Slide 4 · bingo:</b> 1 ¿Cómo se escribe? · 2 Ella es mi amiga. · 3 Tengo treinta y cuatro años. · 4 ¡Hola! ¡Mucho gusto! · 5 Mi correo es… · 6 ¡Estoy emocionada! · 7 Soy de Brasil. ou Soy brasileña. · 8 Mi teléfono es…</p><p><b class="lead">Slide 5 · três versões:</b> 1 encontro rápido · 2 trabalho novo · 3 festa ou encontro de amigos.</p><p><b class="lead">Slides 8 e 9 · a fila do café:</b> 1 Be, e, dos eles, a. · 2 Cuesta nueve euros. · 3 No, son amigas. · 4 Es de Salvador, en Brasil. · 5 Filosofía.</p><p><b class="lead">Slide 11 · caça aos erros:</b> 1 ¡Buenas noches! · 2 Tengo 52 años. · 3 Ella es de Brasil. ou Ella es brasileña. · 4 ¿Cuánto cuesta el café? · 5 Yo soy Ana. · 6 ¿Cuál es tu correo? · 7 Mi apodo es Bia. · 8 Mucho gusto. · 9 Estoy cansada hoy. · 10 Mi dirección es calle Sol, 14.</p><p><b class="lead">Slide 12 · E se precisar improvisar?:</b> Sí, es el 45. ¡Hola! Me llamo (nome). · Soy de (país). Soy (nacionalidade). ¿Y tú?</p><p><b class="lead">Bônus 16 · María y Pablo:</b> ela tem 20 anos e ele tem 23. O Pablo mora em Madri. A María é professora de espanhol.</p></div>
+<div class="card "><p class="rot">Erros comuns de brasileiras nesta aula</p><div class="rola"><table><thead><tr><th>Errado</th><th>Certo</th><th>Como corrigir</th></tr></thead><tbody><tr><td>Falar tudo de uma vez, sem respirar</td><td>Uma frase, uma pausa</td><td>Conte os pontos finais com os dedos.</td></tr><tr><td>"Soy 34 años."</td><td>"Tengo 34 años."</td><td>Igual ao português: a gente tem idade.</td></tr><tr><td>"Me llama Ana."</td><td>"Me llamo Ana."</td><td>Lembre do Sam na porta.</td></tr><tr><td>"Soy cansada."</td><td>"Estoy cansada."</td><td>Hoje eu estou: estoy. Sempre eu sou: soy.</td></tr><tr><td>"Muito gusto"</td><td>"Mucho gusto"</td><td>Peça o "tch" bem forte: MÚ-tcho.</td></tr><tr><td>"Mi apellido es Bia."</td><td>"Mi apodo es Bia."</td><td>Apellido é o sobrenome.</td></tr><tr><td>Parar e pedir desculpa a cada erro</td><td>Seguir em frente</td><td>Combine um sinal: você sorri, ela continua.</td></tr></tbody></table></div></div>
+<div class="card az"><p class="rot">Adaptações por formato</p><div class="rola"><table><thead><tr><th>Formato</th><th>Como adaptar os extras</th></tr></thead><tbody><tr><td>Individual</td><td>Você é a plateia e também a repórter: depois da apresentação, faça três perguntas.</td></tr><tr><td>Dupla</td><td>Uma se apresenta, a outra reapresenta ela: "Ella es Ana. Es de…"</td></tr><tr><td>Grupo (até 4)</td><td>Façam uma roda de apresentações. Quem escuta anota um dado de cada uma e confere no final.</td></tr></tbody></table></div></div>
+</section>
+<footer>Clack School | Idiomas · Aula 6</footer>
+</main>
+<a class="volta" href="#inicio">↑ Início</a>
+<script>(function(){var K='clack-extra-hola-aula6',d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}document.querySelectorAll('[data-save]').forEach(function(c){c.checked=!!d[c.dataset.save];c.addEventListener('change',function(){d[c.dataset.save]=c.checked;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}})})})()</script></body></html>

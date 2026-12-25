@@ -10,7 +10,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const $ = (id) => document.getElementById(id);
-const TELAS = ['carregando', 'config', 'login', 'verificar', 'bloqueada', 'inicio', 'admin', 'ebook', 'ficha', 'gostos'];
+const TELAS = ['carregando', 'config', 'login', 'verificar', 'bloqueada', 'inicio', 'admin', 'ebook', 'ficha', 'gostos', 'filme'];
 function mostrar(nome) {
   TELAS.forEach((t) => { $('tela-' + t).hidden = t !== nome; });
   window.scrollTo(0, 0);
@@ -233,6 +233,99 @@ $('btnJaConfirmei').onclick = async () => {
 };
 $('btnTentarDeNovo').onclick = () => { if (auth.currentUser) entrar(auth.currentUser); };
 
+// ---------- meus filmes: o joguinho de cada módulo ----------
+// a cena 1 abre junto com a Aula 1, a cena 2 com a Aula 2… a professora só libera a aula
+const FILMES = [
+  { id: 'hello', idioma: 'ingles', f: 'en', nivel: 'A1', modulo: 1, titulo: 'Hello! The movie' },
+  { id: 'hola', idioma: 'espanhol', f: 'es', nivel: 'A1', modulo: 1, titulo: '¡Hola! La película' },
+  { id: 'ola', idioma: 'libras', f: 'li', nivel: 'A1', modulo: 1, titulo: 'Olá! O filme' },
+];
+const filmesSalvos = {};
+let filmeAberto = null, timerFilme = null;
+function chaveFilme(F, jw) { return 'filme-' + F.id + (jw ? '-jw' : ''); }
+function filmesDa(f) { return FILMES.filter((F) => idiomasDe(f).includes(F.idioma)); }
+async function carregarFilme(F, jw) {
+  const k = chaveFilme(F, jw);
+  if (filmesSalvos[k]) return filmesSalvos[k];
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem(chaveLocal(k)) || '{}'); } catch (e) { d = {}; }
+  if (ficha) {
+    try {
+      const s = await getDoc(doc(db, 'usuarias', usuaria.uid, 'ebooks', k));
+      if (s.exists()) { const n = s.data(), q = (x) => ((x.estado || {}).feitas || []).length; if (q(n) >= q(d)) d = { estado: n.estado || {}, capa: n.capa || '' }; }
+    } catch (e) { /* fica com a cópia do aparelho */ }
+  }
+  return (filmesSalvos[k] = d);
+}
+async function gravarFilme() {
+  const x = filmeAberto; if (!x || !x.mudou) return;
+  clearTimeout(timerFilme); x.mudou = false;
+  if (!ficha) return;
+  try {
+    await setDoc(doc(db, 'usuarias', usuaria.uid, 'ebooks', x.k), { estado: x.d.estado || {}, capa: x.d.capa || '', email: meuEmail(), atualizadoEm: serverTimestamp() });
+    $('statusFilme').textContent = 'Salvo ✓';
+  } catch (e) { x.mudou = true; $('statusFilme').textContent = 'Sem internet · salvo no aparelho'; }
+}
+async function abrirFilme(F, jw, comeco) {
+  const k = chaveFilme(F, jw), d = await carregarFilme(F, jw), x = filmeAberto = { k, d, mudou: false };
+  // a bonequinha é a mesma em todos os filmes dela
+  if (!(d.estado || {}).b) {
+    const outro = Object.values(filmesSalvos).find((o) => o !== d && o.estado && o.estado.b);
+    d.estado = Object.assign({}, d.estado, outro ? { b: outro.estado.b, nome: outro.estado.nome } : {});
+  }
+  const guarda = () => {
+    try { localStorage.setItem(chaveLocal(k), JSON.stringify(d)); } catch (e) {}
+    x.mudou = true; $('statusFilme').textContent = ficha ? 'Salvando…' : 'Salvo neste aparelho';
+    clearTimeout(timerFilme); timerFilme = setTimeout(gravarFilme, 900);
+  };
+  window.CLACK_FILME = {
+    estado: d.estado, nome: ficha ? chamar(ficha) : ehAdmin ? 'Lari' : fichaProf ? chamar(fichaProf) : '', comeco, livre: !ficha,
+    aberta: (n) => !ficha || liberadasDe(ficha).includes(F.id + '-aula' + n),
+    salvar: (e) => { d.estado = e; guarda(); },
+    capa: (c) => { d.capa = c; guarda(); },
+  };
+  $('statusFilme').textContent = '';
+  $('filmeHost').innerHTML = '<iframe title="' + esc(F.titulo) + '" allow="autoplay; web-share; clipboard-write" src="filmes/index.html?f=' + F.f + (jw ? '&jw=1' : '') + '"></iframe>';
+  mostrar('filme');
+}
+async function fecharFilme() {
+  if (!filmeAberto) return;
+  $('filmeHost').innerHTML = ''; window.CLACK_FILME = null;
+  await gravarFilme(); filmeAberto = null;
+}
+$('btnVoltarFilme').onclick = async () => { await fecharFilme(); abrirInicio(); };
+window.addEventListener('pagehide', () => { gravarFilme(); });
+
+function capaDe(F, d, jw) { return /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d.capa || '') ? d.capa : 'filmes/' + F.id + (jw ? '-jw' : '') + '.jpg'; }
+function cartoesFilmes(onde, lista) {
+  const jw = !!ficha.jw, s = sec(onde, 'Meus filmes', 'meusFilmes'), g = document.createElement('div');
+  g.className = 'n-mfs'; s.appendChild(g);
+  lista.forEach(({ F, d }) => {
+    const feitas = ((d.estado || {}).feitas || []), n = feitas.length, fim = n >= 6, prox = [1, 2, 3, 4, 5, 6].find((q) => !feitas.includes(q - 1)), ab = !fim && liberadasDe(ficha).includes(F.id + '-aula' + prox);
+    const el = document.createElement('div'); el.className = 'n-mf';
+    el.innerHTML = '<div class="ct' + (fim ? ' fim' : '') + '"><img alt="" src="' + capaDe(F, d, jw) + '">' + (fim ? '' : '<i>' + (n ? n + ' de 6<br>cenas' : 'A estrela<br>é você') + '</i>') + '</div>' +
+      '<div>' + (ab ? '<span class="nv">' + (n ? 'Cena nova!' : 'Estreia!') + '</span>' : fim ? '<span class="nv ok">Filme pronto!</span>' : '') + '<b>' + esc(F.titulo) + '</b><p>Módulo ' + F.modulo + (idiomasDe(ficha).length > 1 ? ' · ' + nomeIdioma(F.idioma) : '') + '</p>' +
+      '<div class="bl" aria-hidden="true">' + [0, 1, 2, 3, 4, 5].map((q) => '<u' + (feitas.includes(q) ? ' class="s"' : '') + '></u>').join('') + '</div>' +
+      (ab ? '<button type="button" class="n-btn">Jogar a cena ' + prox + '</button>' : fim ? '<button type="button" class="n-btn l">Jogar de novo</button>' : '<p class="ep">A cena ' + prox + ' abre depois da Aula ' + prox + '.</p>' + (n ? '<button type="button" class="n-lk">Ver o meu filme</button>' : '')) + '</div>';
+    const b = el.querySelector('button'); if (b) b.onclick = () => abrirFilme(F, jw, ab ? 'cena' : 'mapa');
+    g.appendChild(el);
+  });
+}
+function paredePosteres(onde, lista) {
+  const jw = !!ficha.jw, s = sec(onde, 'Meus pôsteres', 'meusPosteres'), prontos = lista.filter((x) => ((x.d.estado || {}).feitas || []).length >= 6), vagas = [];
+  const varios = idiomasDe(ficha).length > 1;
+  for (let m = 1; m <= 6; m++) idiomasDe(ficha).forEach((i) => { const nomes = ((MODULOS[i] || {}).A1 || []); if (nomes[m - 1] && !prontos.some((x) => x.F.idioma === i && x.F.modulo === m)) vagas.push([nomes[m - 1], 'Módulo ' + m + (varios ? ' · ' + nomeIdioma(i) : '')]); });
+  let falta = Math.max(4, prontos.length + 1) - prontos.length; if ((prontos.length + falta) % 2) falta++;
+  s.insertAdjacentHTML('beforeend', '<div class="n-mural"><div class="g"></div></div>');
+  const g = s.querySelector('.g');
+  prontos.forEach(({ F, d }) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Abrir o pôster ' + F.titulo);
+    b.innerHTML = '<span class="q"><img alt="" src="' + capaDe(F, d, jw) + '"></span><b>' + esc(F.titulo) + '</b><small>Módulo ' + F.modulo + (varios ? ' · ' + nomeIdioma(F.idioma) : '') + '</small>';
+    b.onclick = () => abrirFilme(F, jw, 'poster'); g.appendChild(b);
+  });
+  vagas.slice(0, falta).forEach(([a1, b1]) => g.insertAdjacentHTML('beforeend', '<div><span class="q v">' + SV.cad + '</span><b>' + esc(a1) + '</b><small>' + b1 + '</small></div>'));
+}
+
 // ---------- estado de login ----------
 onAuthStateChanged(auth, (u) => {
   usuaria = u;
@@ -240,6 +333,8 @@ onAuthStateChanged(auth, (u) => {
   if (pararFicha) { pararFicha(); pararFicha = null; }
   Object.keys(cadernos).forEach((k) => delete cadernos[k]);
   ebookAberto = null;
+  if (filmeAberto) { $('filmeHost').innerHTML = ''; window.CLACK_FILME = null; clearTimeout(timerFilme); filmeAberto = null; }
+  Object.keys(filmesSalvos).forEach((k) => delete filmesSalvos[k]);
   ['secPag', 'listaAlunas', 'listaProfs', 'fichaHost', 'casa'].forEach((k) => { $(k).innerHTML = ''; }); turma = []; fechados = {};
   if ($('ebookHost')) $('ebookHost').innerHTML = '';
   if (!u) { ficha = null; ehAdmin = false; ehProf = false; fichaProf = null; mostrar('login'); return; }
@@ -284,6 +379,7 @@ async function entrar(u) {
       const resumo = (f) => JSON.stringify([f.liberadas, f.cursos, f.idiomas, f.ultimaAula]);
       const antes = resumo(ficha);
       ficha = { ...s.data(), reposicoes: ficha.reposicoes || [], conf: ficha.conf, gostos: ficha.gostos };
+      if (antes !== resumo(ficha) && window.CLACK_FILME && window.CLACK_FILME.voltei) window.CLACK_FILME.voltei();
       if (antes !== resumo(ficha) && !$('tela-inicio').hidden) { if (verMat) desenharPastasAluna(); else casaAluna(); }
     }, () => {});
   }
@@ -1955,6 +2051,7 @@ async function casaAluna() {
   if (ficha.gostos === undefined) await carregarGostos(ficha, usuaria.uid);
   const abertas = cadernosDa(ficha).filter((k) => estaLiberada(ficha, k));
   const st = await Promise.all(abertas.map(async (id) => ({ id, pct: Math.min(100, Math.round((contar(await carregarCaderno(id)) / EBOOKS[id].total) * 100)) })));
+  const meusFs = await Promise.all(filmesDa(ficha).map(async (F) => ({ F, d: await carregarFilme(F, !!ficha.jw) })));
   if (!ficha || verMat || $('tela-inicio').hidden) return;
   const cont = st.find((x) => x.pct > 0 && x.pct < 100) || st.find((x) => x.pct === 0);
   porFrase(fraseAluna(cont));
@@ -2016,12 +2113,13 @@ async function casaAluna() {
   if (depois) coisa(sec(colB, ''), '#F2DADF', 'st', 'Me conta do que você gosta<small>A sua professora usa nos exemplos das aulas</small>', abrirGostos);
   if (!colA.firstChild) colA.innerHTML = '<p class="n-vazio">A sua primeira aula aparece aqui assim que a Clack marcar o dia e o horário.</p>';
   if (!responder || depois) cartaoAvisos(colA);
-  // o filme: as aulas do módulo em que ela está, em cada idioma
+  if (meusFs.length) cartoesFilmes(colF, meusFs);
+  // a tira: as aulas do módulo em que ela está, em cada idioma
   const cores = ['#669BBC', '#E0BC58', '#F2DADF', '#BFD3DF', '#E9A45B', '#A9C7A0'], idis = idiomasDe(ficha);
   idis.forEach((idi) => {
     const tr = trilhaDe(idi, !!ficha.jw); if (!tr.length) return;
     const lib = tr.filter((k) => estaLiberada(ficha, k)), ult = lib[lib.length - 1] || tr[0], E = EBOOKS[ult], doMod = tr.filter((k) => EBOOKS[k].nivel === E.nivel && EBOOKS[k].modulo === E.modulo);
-    const s = sec(colF, (lib.length ? 'Seu filme até aqui' : 'Seu filme vai começar') + (idis.length > 1 ? ' · ' + nomeIdioma(idi) : '')), q = [];
+    const s = sec(colF, (lib.length ? 'Suas aulas até aqui' : 'Suas aulas vão começar') + (idis.length > 1 ? ' · ' + nomeIdioma(idi) : '')), q = [];
     for (let n = 0; n < Math.max(6, doMod.length); n++) {
       const k = doMod[n], ab = k && estaLiberada(ficha, k), pr = ab && ((st.find((x) => x.id === k) || {}).pct === 100 || doMod.slice(n + 1).some((y) => estaLiberada(ficha, y)));
       q.push('<button type="button" class="n-q' + (ab ? '' : ' f') + '"' + (ab ? ' style="background:' + cores[n % cores.length] + '" data-k="' + k + '"' : ' disabled') + '><b>' + (k ? EBOOKS[k].aula : n + 1) + '</b><span>' + (k ? esc(EBOOKS[k].aulaNome) : 'Em breve') + '</span><i>' + (ab ? (pr ? SV.ok : SV.toca) : SV.cad) + '</i></button>');
@@ -2030,6 +2128,7 @@ async function casaAluna() {
     s.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { irMat(true); pastaAluna = [idi, E.nivel, E.modulo]; desenharPastasAluna(); window.scrollTo(0, 0); }; });
     const f = s.querySelector('.n-filme'), at = [...s.querySelectorAll('[data-k]')].pop(); if (at) f.scrollLeft = Math.max(0, at.offsetLeft - f.clientWidth / 2 + at.offsetWidth / 2);
   });
+  if (meusFs.length) paredePosteres(colF, meusFs);
   atalhos('Tudo seu', [['#669BBC', 'pasta', 'Todas as aulas', 'atMat', abrirMateriais], ['#F2DADF', 'amor', 'Do que eu gosto', 'atGosto', abrirGostos]]);
   // na primeira vez, a ficha vem antes do mini tutorial
   if (!viuTutorial() && (!responder || depois)) fimAbertura.then(() => { if (!$('tela-inicio').hidden && !verMat) abrirTutorial('aluna', true); });
@@ -2256,6 +2355,7 @@ const TUTORIAIS = {
     [null, 'Não vai conseguir ir?', 'Avisa até 1 hora antes da aula. Na individual, a sua professora te manda um horário pra repor. Na dupla e no grupo, a aula fica gravada pra você.'],
     [null, 'Ficou vermelho? Olha lá!', 'Vermelho é recado importante: uma aula que você avisou que não vem, ou um horário de reposição esperando a sua resposta. Toca em “Pode ser!” ou “Não consigo”.'],
     ['#atMat', 'Todas as aulas', 'Aqui ficam as suas aulas, separadas por módulo. Cada uma tem o caderno e os slides.'],
+    ['#meusFilmes', 'Meus filmes', 'Cada módulo tem um filme, e a estrela é você. A cena 1 abre depois da Aula 1, a cena 2 depois da Aula 2, e no final você ganha o seu pôster.'],
     ['#atGosto', 'Do que eu gosto', 'São as suas respostas sobre séries, comidas, lugares… A sua professora usa nos exemplos das aulas. Muda quando quiser.'],
     [null, 'Uma aula de cada vez', 'A aula que aparece como “em breve” ainda vai chegar. Quem libera é a sua professora, conforme vocês avançam.'],
     [null, 'Tudo fica salvo', 'Respondeu no caderno? Já salvou. Pode fechar e voltar quando quiser.'],
@@ -2596,6 +2696,12 @@ function desenharPastas() {
   }
   // aulas do módulo
   grade.className = 'lista-aulas';
+  FILMES.filter((F) => F.idioma === idi && F.nivel === niv && F.modulo === mod).forEach((F) => {
+    const c = document.createElement('div'); c.className = 'aula-card';
+    c.innerHTML = '<span class="num" style="background:var(--navy);color:var(--creme)">🎬</span><div class="info"><small>O JOGO DO MÓDULO</small><b>' + esc(F.titulo) + '</b><p style="margin:4px 0 0;font-size:15px">A cena 1 abre pra aluna junto com a Aula 1, a cena 2 com a Aula 2, e assim por diante. Você não precisa liberar nada a mais.</p><div class="botoes"><button type="button" class="mini">Jogar</button><button type="button" class="mini jw">Jogar JW</button></div></div>';
+    const b = c.querySelectorAll('button'); b[0].onclick = () => abrirFilme(F, false, 'mapa'); b[1].onclick = () => abrirFilme(F, true, 'mapa');
+    grade.appendChild(c);
+  });
   const aulas = {};
   itensDe((e) => e.idioma === idi && e.nivel === niv && e.modulo === mod).forEach((k) => {
     const e = EBOOKS[k];
@@ -2627,6 +2733,7 @@ function desenharPastas() {
 document.querySelectorAll('[data-home]').forEach((b) => {
   b.onclick = () => {
     if ($('slidesOverlay')) { $('slidesOverlay').hidden = true; document.body.style.overflow = ''; }
+    if (filmeAberto) fecharFilme();
     pasta = [];
     pastaAluna = [];
     irMat(false);

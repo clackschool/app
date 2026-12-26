@@ -239,11 +239,14 @@ const FILMES = [
   { id: 'hello', idioma: 'ingles', f: 'en', nivel: 'A1', modulo: 1, titulo: 'Hello! The movie' },
   { id: 'hola', idioma: 'espanhol', f: 'es', nivel: 'A1', modulo: 1, titulo: '¡Hola! La película' },
   { id: 'ola', idioma: 'libras', f: 'li', nivel: 'A1', modulo: 1, titulo: 'Olá! O filme' },
+  { id: 'myworld', idioma: 'ingles', f: 'en', nivel: 'A1', modulo: 2, titulo: 'My World! The movie', pasta: 'm2/' },
+  { id: 'mimundo', idioma: 'espanhol', f: 'es', nivel: 'A1', modulo: 2, titulo: '¡Mi mundo! La película', pasta: 'm2/' },
+  { id: 'meumundo', idioma: 'libras', f: 'li', nivel: 'A1', modulo: 2, titulo: 'Meu mundo! O filme', pasta: 'm2/' },
 ];
 const filmesSalvos = {};
 let filmeAberto = null, timerFilme = null;
 function chaveFilme(F, jw) { return 'filme-' + F.id + (jw ? '-jw' : ''); }
-function filmesDa(f) { return FILMES.filter((F) => idiomasDe(f).includes(F.idioma)); }
+function filmesDa(f) { return FILMES.filter((F) => idiomasDe(f).includes(F.idioma) && (F.modulo === 1 || liberadasDe(f).some((k) => k.startsWith(F.id + '-')))).sort((a, b) => b.modulo - a.modulo); } // o filme do módulo novo aparece quando a primeira aula dele é liberada
 async function carregarFilme(F, jw) {
   const k = chaveFilme(F, jw);
   if (filmesSalvos[k]) return filmesSalvos[k];
@@ -285,7 +288,7 @@ async function abrirFilme(F, jw, comeco) {
     capa: (c) => { d.capa = c; guarda(); },
   };
   $('statusFilme').textContent = '';
-  $('filmeHost').innerHTML = '<iframe title="' + esc(F.titulo) + '" allow="autoplay; web-share; clipboard-write" src="filmes/index.html?f=' + F.f + (jw ? '&jw=1' : '') + '"></iframe>';
+  $('filmeHost').innerHTML = '<iframe title="' + esc(F.titulo) + '" allow="autoplay; web-share; clipboard-write" src="filmes/' + (F.pasta || '') + 'index.html?f=' + F.f + (jw ? '&jw=1' : '') + '"></iframe>';
   mostrar('filme');
 }
 async function fecharFilme() {
@@ -329,7 +332,7 @@ function paredePosteres(onde, lista) {
 // ---------- estado de login ----------
 onAuthStateChanged(auth, (u) => {
   usuaria = u;
-  pastaAluna = []; pasta = []; verMat = false; if (pulaAbertura) pulaAbertura(); $('menuEu').hidden = true; $('gostosHost').innerHTML = '';
+  pastaAluna = []; pasta = []; verMat = false; if (pulaAbertura) pulaAbertura(); $('menuEu').hidden = true; $('gostosHost').innerHTML = ''; limparBusca(); interBusca = null;
   if (pararFicha) { pararFicha(); pararFicha = null; }
   Object.keys(cadernos).forEach((k) => delete cadernos[k]);
   ebookAberto = null;
@@ -400,7 +403,7 @@ async function abrirInicio() {
   $('btnProf').hidden = !(ehProf && ficha);
   $('avisoAdmin').hidden = !ehAdmin;
   $('avisoAdmin').textContent = 'No caderno aberto pela conta da escola, as respostas ficam só neste aparelho.';
-  irMat(verMat);
+  irMat(verMat); prepararBusca();
   mostrar('inicio');
   abertura();
   if (equipe) { if (verMat) desenharPastas(); else casaEquipe(); return; }
@@ -1828,7 +1831,7 @@ function abrirMateriais() {
   if (ficha && !ehAdmin) { const l = idiomasDe(ficha); pastaAluna = l.length === 1 ? [l[0]] : []; desenharPastasAluna(); } else desenharPastas();
   window.scrollTo(0, 0);
 }
-function irInicio() { pasta = []; pastaAluna = []; irMat(false); abrirInicio(); }
+function irInicio() { limparBusca(); pasta = []; pastaAluna = []; irMat(false); abrirInicio(); }
 function trilhaInicio(trilha) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '← Início'; b.onclick = irInicio; trilha.appendChild(b); trilha.appendChild(document.createTextNode(' › ')); }
 let colA = null, colB = null, colF = null;
 function montaCasa() {
@@ -2729,6 +2732,185 @@ function desenharPastas() {
   });
 }
 
+// ---------- busca: palavras, aulas, cenas, músicas, exercícios (e alunas, pra equipe) ----------
+const semAc = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const lerTxt = (el) => { const c = el.cloneNode(true); c.querySelectorAll('button,a,svg,script').forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
+// o caderno explica quando usar estas, mas não traduz: assim a aluna acha em português também
+const EM_PT = { 'good morning': 'bom dia', 'good afternoon': 'boa tarde', 'good evening': 'boa noite', 'good night': 'boa noite', 'hello hi': 'oi, olá', hello: 'oi, olá', hi: 'oi, olá', goodbye: 'tchau', bye: 'tchau', 'see you': 'até mais', 'thank you': 'obrigada, obrigado', thanks: 'obrigada, obrigado', please: 'por favor', sorry: 'desculpa', 'how are you': 'tudo bem, como você está', 'nice to meet you': 'prazer em conhecer', 'buenos dias': 'bom dia', 'buenas tardes': 'boa tarde', 'buenas noches': 'boa noite', hola: 'oi, olá', adios: 'tchau', chao: 'tchau', gracias: 'obrigada, obrigado', 'como estas': 'tudo bem, como você está', 'mucho gusto': 'prazer em conhecer' };
+// "alto, alta" vira duas palavras em português; serve pra juntar a mesma palavra nos 3 idiomas
+const pedacos = (s) => [...new Set(String(s || '').replace(/\([^)]*\)/g, '').split(/[,;\/·]| ou /).map((x) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()).filter(Boolean))];
+const comAc = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/^(o|os|as|um|uma) (?=.)/, ''); // "avó" e "avô" são palavras diferentes
+const semArtigo = (s) => semAc(s).replace(/^(the|a|an|el|la|los|las|un|una|o|os|as|um|uma) (?=.)/, '');
+const indices = {}; let interBusca = null, somBusca = null, timerBusca = null;
+// lê o caderno uma vez só e guarda o que dá pra encontrar nele
+function indiceDe(id) {
+  if (indices[id]) return indices[id];
+  const l = [], tpl = $('tpl-' + id), cola = tpl && tpl.content.querySelector('#cola');
+  if (!cola) return (indices[id] = l);
+  const jaTem = new Set(), add = (o) => { o.id = id; o.alvo = o.alvo || o.t; o.k = ' ' + semAc([o.t, o.s, o.extra].join(' ')) + ' '; o.kt = ' ' + semAc(o.t) + ' '; l.push(o); };
+  const palavra = (o) => { const c = semAc(o.t); o.extra = Object.keys(EM_PT).filter((k) => (' ' + c + ' ').includes(' ' + k + ' ')).map((k) => EM_PT[k]).join(' '); o.pts = pedacos((o.pt || '') + ',' + (EM_PT[c] || '') + (o.libras ? ',' + o.t : '')); if (c && !jaTem.has(c)) { jaTem.add(c); add(Object.assign(o, { g: 'pal' })); } };
+  cola.querySelectorAll('.ouvir[data-som]').forEach((b) => {
+    const td = b.closest('td'), tr = b.closest('tr'), t = b.dataset.say || ''; let pron = '', pt = '';
+    if (t.length > 90) return;
+    if (td) {
+      const p = td.querySelector('.p'), sp = [...td.querySelectorAll('span')].filter((x) => !x.classList.contains('p')).pop(), tds = [...tr.children].filter((x) => x !== td);
+      pron = p ? lerTxt(p) : ''; pt = sp ? lerTxt(sp) : '';
+      tds.forEach((x) => { if (x.querySelector('.ouvir')) return; if (x.classList.contains('p') && !pron && tr.firstElementChild === td) pron = lerTxt(x); else if (!pt) pt = lerTxt(x); });
+    } else { const p = b.closest('p'); if (p && p.querySelectorAll('.ouvir').length === 1) { pt = lerTxt(p); if (pt.startsWith(t)) pt = pt.slice(t.length); pt = pt.replace(/^[\s·=:→.-]+/, ''); if (pt.length > 110) pt = ''; } }
+    palavra({ t, pt, s: [pron, pt].filter(Boolean).join(' · '), som: b.dataset.som, sel: '[data-som="' + b.dataset.som + '"]' });
+  });
+  cola.querySelectorAll('.grid2 p').forEach((p) => { const b = p.querySelector('b'); if (b && !p.querySelector('.ouvir') && lerTxt(p).includes('·')) palavra({ t: lerTxt(b), pt: lerTxt(p).split('·').pop(), s: lerTxt(p).split('·').slice(1).map((x) => x.trim()).join(' · '), achaTxt: lerTxt(p) }); });
+  cola.querySelectorAll('.sinais a').forEach((a) => { const t = (a.firstChild.textContent || '').replace(/^[^\p{L}]+/u, '').trim(); palavra({ t, libras: true, s: 'sinal em Libras', ver: a.href, achaTxt: t }); });
+  cola.querySelectorAll('td.glosa').forEach((d) => { const a = d.querySelector('a.ouvir'); palavra({ t: lerTxt(d), libras: true, s: [...d.parentNode.children].slice(1).map(lerTxt).join(' · '), ver: a ? a.href : '', achaTxt: lerTxt(d) }); });
+  cola.querySelectorAll('td .glosa').forEach((d) => { const pt = d.closest('tr').firstElementChild; palavra({ t: lerTxt(d), libras: true, pt: pt.contains(d) ? '' : lerTxt(pt), s: pt.contains(d) ? '' : lerTxt(pt), achaTxt: lerTxt(d) }); });
+  // sinais que ainda não têm vídeo: "SOFÁ, CADEIRA e GELADEIRA você aprende ao vivo"
+  cola.querySelectorAll('p').forEach((p) => { const m = lerTxt(p).match(/([\p{Lu}][\p{Lu}\s,/-]*(?: e [\p{Lu}][\p{Lu}\s/-]*)?)\s+você aprende ao vivo/u); if (m) m[1].split(/,| e /).map((x) => x.trim()).filter((x) => x.length > 1).forEach((t) => palavra({ t, libras: true, s: 'aprende ao vivo, com a professora', achaTxt: m[0].slice(0, 30) })); });
+  cola.querySelectorAll('.card p').forEach((p) => {
+    const m = p.textContent.trim().match(/^(🎬|🎵|📺|▶)/u), b = p.querySelector('b'); if (!m || !b || p.classList.contains('rot')) return;
+    const mus = m[1] === '🎵', a = p.querySelector('a[href]') || (p.nextElementSibling && p.nextElementSibling.querySelector('a[href]'));
+    const t = lerTxt(b), s = lerTxt(p).replace(/^[^\p{L}¿¡“"]+/u, '').replace(t, '').replace(/^[\s,.·:]+/, '').trim();
+    add({ g: 'cena', t, s, ver: a ? a.href : '', achaTxt: t, extra: (mus ? 'musica musicas cancao cantar letra' : 'cena cenas video videos serie filme assistir') });
+  });
+  cola.querySelectorAll('.card > .rot').forEach((r) => { const t = lerTxt(r); if (/^CENA|^VÍDEO|MÚSICA/.test(t)) return; add({ g: 'ex', t: t.charAt(0) + t.slice(1).toLowerCase(), s: 'Resumo da aula', achaTxt: t, extra: 'cola resumo ' + (/ERROS/.test(t) ? 'cuidado erro' : '') }); });
+  tpl.content.querySelectorAll('section.bloco[id^="ex"]').forEach((x) => { const h = x.querySelector('h2'); if (!h) return; const tags = [...x.querySelectorAll('.tags .tag')].map(lerTxt); add({ g: 'ex', t: lerTxt(h), s: tags.map((y) => y.charAt(0) + y.slice(1).toLowerCase()).join(' · '), sel: '#' + x.id, extra: 'exercicio exercicios atividade' }); });
+  return (indices[id] = l);
+}
+const pedacosBonitos = (o) => ((o.pt || '') + (o.libras ? ',' + o.t.toLowerCase() : '')).replace(/\([^)]*\)/g, '').split(/[,;\/·]| ou /).map((x) => x.trim()).filter(Boolean);
+function bate2(k, ps) { return ps.every((p) => k.includes(' ' + p + (/^\d+$/.test(p) ? ' ' : ''))); }
+function pinta(txt, ps) {
+  const a = String(txt || ''); let r = '', i = 0;
+  a.replace(/[\p{L}\p{N}]+/gu, (w, pos) => { const n = semAc(w), p = ps.find((x) => n.startsWith(x)); r += esc(a.slice(i, pos)); r += p ? '<mark>' + esc(w) + '</mark>' : esc(w); i = pos + w.length; return w; });
+  return r + esc(a.slice(i));
+}
+async function irPraAula(x) {
+  await abrirEbook(x.id);
+  const host = $('ebookHost'); let el = x.sel ? host.querySelector(x.sel) : null;
+  if (!el && x.achaTxt) el = [...host.querySelectorAll('#cola td,#cola p,#cola .sinais a,#cola .glosa')].filter((y) => lerTxt(y).includes(x.achaTxt) || y.textContent.includes(x.achaTxt)).sort((p, q) => p.textContent.length - q.textContent.length)[0];
+  if (!el) return;
+  const m = el.closest('td,p') || el;
+  setTimeout(() => { m.scrollIntoView({ block: el.matches('section') ? 'start' : 'center' }); m.classList.remove('achou'); void m.offsetWidth; m.classList.add('achou'); }, 120);
+}
+function tocarBusca(b, url) {
+  document.querySelectorAll('.n-ac .som.on').forEach((x) => x.classList.remove('on'));
+  if (somBusca) { const era = somBusca.dono === b && !somBusca.a.paused; somBusca.a.pause(); if (era) { somBusca = null; return; } }
+  const a = new Audio(url); somBusca = { a, dono: b }; b.classList.add('on'); a.onended = a.onerror = () => b.classList.remove('on'); a.play().catch(() => b.classList.remove('on'));
+}
+function equipeBusca() { return (ehAdmin || ehProf) && !(ficha && !ehAdmin); }
+function cadernosBusca() {
+  if (!equipeBusca()) return cadernosDa(ficha).filter((k) => estaLiberada(ficha, k));
+  const so = !ehAdmin && fichaProf && fichaProf.idioma;
+  return Object.keys(EBOOKS).filter((k) => !so || EBOOKS[k].idioma === so).sort((a, b) => IDIOMAS.findIndex((I) => I.id === EBOOKS[a].idioma) - IDIOMAS.findIndex((I) => I.id === EBOOKS[b].idioma) || ordemCaderno(a, b) || (EBOOKS[a].versao === 'jw') - (EBOOKS[b].versao === 'jw'));
+}
+function ondeFica(id) { const e = EBOOKS[id]; return 'Módulo ' + e.modulo + ' · Aula ' + e.aula + (equipeBusca() || idiomasDe(ficha).length > 1 ? ' · ' + nomeIdioma(e.idioma) : ''); }
+function pessoasBusca(ps) {
+  const l = []; if (!equipeBusca()) return l;
+  turma.forEach(({ a }) => { const idi = idiomasMeus(a)[0] || idiomasDe(a)[0]; if (bate2(' ' + semAc([a.nome, a.apelido, a.email].join(' ')) + ' ', ps)) l.push({ t: a.nome || a.email, s: 'Aluna · ' + idiomasDe(a).map(nomeIdioma).join(' e '), o: ehAdmin && cursoDe(a, idi).profNome ? 'prof. ' + cursoDe(a, idi).profNome : '', cor: '#E0BC58', ir: () => { voltaFicha = 'inicio'; abrirFicha(a, idi); } }); });
+  if (ehAdmin) {
+    professoras.forEach((p) => { if (bate2(' ' + semAc([p.nome, p.email].join(' ')) + ' ', ps)) l.push({ t: p.nome || p.email, s: 'Professora' + (p.idioma ? ' · ' + nomeIdioma(p.idioma) : ''), cor: '#56061D', ir: () => { abrirPainel('admin'); trocarAba('profs'); } }); });
+    (interBusca || []).forEach((x) => { if (bate2(' ' + semAc([x.nome, x.email].join(' ')) + ' ', ps)) l.push({ t: x.nome || x.email, s: 'Interessada · ' + (STATUS_INT[x.status || 'nova'] || ''), cor: '#669BBC', ir: () => { filtroInt = 'todas'; abrirPainel('admin'); trocarAba('inter'); } }); });
+  }
+  return l;
+}
+// só pra gestão: a mesma palavra lado a lado em inglês, espanhol e Libras
+function nosTresIdiomas(q, ids, escrito) {
+  const tudo = [], vistos = new Set();
+  ids.forEach((id) => indiceDe(id).forEach((o) => { if (o.g !== 'pal' || !o.pts.length) return; const c = EBOOKS[id].idioma + semAc(o.t); if (!vistos.has(c)) { vistos.add(c); tudo.push(o); } }));
+  const alvo = semArtigo(q), cand = new Map(), raiz = (s) => (s.length > 4 ? s.replace(/[ao]$/, '') : s);
+  tudo.forEach((o) => {
+    const tit = semArtigo(o.t);
+    o.pts.forEach((p) => { const pp = comAc(p), pa = semArtigo(p), n = pa === alvo || tit === alvo ? 0 : pa.startsWith(alvo) || tit.startsWith(alvo) ? 1 : 9; if (n < 9 && !(cand.get(pp) <= n)) cand.set(pp, n); });
+  });
+  const acha = (idi, p) => {
+    const l = tudo.filter((o) => EBOOKS[o.id].idioma === idi), curta = (a, b) => a.t.length - b.t.length;
+    return l.filter((o) => o.pts.some((x) => comAc(x) === p)).sort(curta)[0] || (idi === 'libras' ? l.filter((o) => o.pts.some((x) => raiz(semArtigo(x)) === raiz(semArtigo(p)))).sort(curta)[0] : null);
+  };
+  const l = [...cand].map(([p, n]) => ({ p, n, tr: IDIOMAS.map((I) => [I, acha(I.id, p)]) })), usados = new Set();
+  l.forEach((x) => { x.k = x.tr.map((y) => (y[1] ? y[1].t : '')).join('|'); x.q = x.tr.filter((y) => y[1]).length; });
+  l.sort((a, b) => a.n - b.n || b.q - a.q || a.p.length - b.p.length);
+  const so = l.filter((x) => (l[0].n ? x.q > 1 : x.n === 0) && !usados.has(x.k) && usados.add(x.k));
+  const certinha = so.filter((x) => x.p === comAc(escrito));
+  return certinha.length && semAc(escrito) !== comAc(escrito) ? certinha : so.slice(0, 3);
+}
+function lugaresBusca(ps) {
+  const L = [];
+  if (equipeBusca()) L.push(['Slides e material extra', 'materiais pastas aulas', abrirMateriais], ['Guia da professora', 'como conduzir a aula', () => abrirSlides('extras/guia.html')]);
+  if (ehAdmin && equipeBusca()) L.push(['Pagamentos', 'pagar professoras dinheiro salario', () => { abrirPainel('admin'); trocarAba('pag'); }], ['Vagas dos horários', 'horarios turmas', () => { abrirPainel('admin'); trocarAba('vagas'); }], ['Alunas interessadas', 'quero estudar', () => { filtroInt = 'todas'; abrirPainel('admin'); trocarAba('inter'); }], ['Cadastrar aluna', 'alunas nova gestao', () => abrirPainel('admin')]);
+  return L.filter((x) => bate2(' ' + semAc(x[0] + ' ' + x[1]) + ' ', ps)).map((x) => ({ t: x[0], s: 'Abrir esta página', cor: '#022E4C', ir: x[2] }));
+}
+function buscar() {
+  const q = semAc($('busca').value), ps = q.split(' ').filter(Boolean), onde = $('achados'), tela = $('tela-inicio');
+  $('limpaBusca').hidden = !$('busca').value; $('ideiasBusca').hidden = !!$('busca').value || document.activeElement !== $('busca');
+  const vale = q.length >= 2 || /^\d$/.test(q); tela.classList.toggle('buscando', vale); onde.innerHTML = '';
+  if (!vale) return;
+  const ids = cadernosBusca(), eq = equipeBusca(), nota = (o) => (o.kt === ' ' + q + ' ' ? 0 : (' ' + semAc(o.s) + ' ').includes(' ' + q + ' ') ? 1 : o.kt.startsWith(' ' + q) ? 2 : bate2(o.kt, ps) ? 3 : 4) * 100 + Math.min(99, o.t.length);
+  const G = { pal: [], cena: [], ex: [] }, vistos = new Set();
+  ids.forEach((id) => indiceDe(id).forEach((o) => { if (!bate2(o.k, ps)) return; const c = o.g + chaveAula(id) + semAc(o.t); if (vistos.has(c)) return; vistos.add(c); G[o.g].push(o); }));
+  Object.values(G).forEach((l) => l.sort((a, b) => nota(a) - nota(b)));
+  const aulas = [], ja = new Set(), nAula = q.match(/\baula (\d+)/), nMod = q.match(/\bmodulo (\d+)/); if (nAula || nMod) G.ex.length = G.cena.length = G.pal.length = 0;
+  ids.forEach((id) => { const e = EBOOKS[id], c = chaveAula(id); if (ja.has(c) || (nAula && e.aula !== Number(nAula[1])) || (nMod && e.modulo !== Number(nMod[1])) || !bate2(' ' + semAc(['aula ' + e.aula, 'modulo ' + e.modulo, e.moduloNome, e.aulaNome, nomeIdioma(e.idioma), eq ? 'slides caderno material extra' : 'slides caderno'].join(' ')) + ' ', ps)) return; ja.add(c); aulas.push(id); });
+  const filmes = (eq ? FILMES.filter((F) => ids.some((k) => EBOOKS[k].idioma === F.idioma)) : filmesDa(ficha)).filter((F) => bate2(' ' + semAc(F.titulo + ' filme jogo cena poster modulo ' + F.modulo + ' ' + nomeIdioma(F.idioma)) + ' ', ps));
+  const grupo = (titulo, l, cada, max) => {
+    if (!l.length) return; const s = document.createElement('section'), g = document.createElement('div'); s.innerHTML = '<h2>' + titulo + (titulo === 'Nos 3 idiomas' ? '' : ' <small>' + l.length + '</small>') + '</h2>'; g.className = 'n-ach'; s.appendChild(g); onde.appendChild(s);
+    l.slice(0, max).forEach((x) => g.appendChild(cada(x)));
+    if (l.length > max) { const b = document.createElement('button'); b.type = 'button'; b.className = 'n-lk'; b.textContent = 'Ver mais ' + (l.length - max); b.onclick = () => { l.slice(max).forEach((x) => g.appendChild(cada(x))); b.remove(); }; s.appendChild(b); }
+  };
+  const cartao = (cor, t, s, o, ir, som, ver) => {
+    const d = document.createElement('div'); d.className = 'n-ac'; d.style.setProperty('--cor', cor);
+    d.innerHTML = '<button type="button" class="t"><b>' + pinta(t, ps) + '</b>' + (s ? '<span class="s">' + pinta(s, ps) + '</span>' : '') + (o ? '<span class="o">' + esc(o) + '</span>' : '') + '</button>' + (som ? '<button type="button" class="som" aria-label="Ouvir ' + esc(t) + '">' + SV.toca + '</button>' : /^https?:/.test(ver || '') ? '<a class="som" target="_blank" rel="noopener" aria-label="Ver ' + esc(t) + '">' + SV.toca + '</a>' : '');
+    d.querySelector('.t').onclick = ir; if (som) d.querySelector('.som').onclick = (ev) => tocarBusca(ev.currentTarget, som); else if (d.querySelector('a.som')) d.querySelector('a.som').href = ver;
+    return d;
+  };
+  const cor = (id) => (IDIOMAS.find((I) => I.id === EBOOKS[id].idioma) || {}).cor, item = (x) => cartao(cor(x.id), x.t, x.s, ondeFica(x.id), () => irPraAula(x), x.som, x.ver), pessoa = (x) => cartao(x.cor, x.t, x.s, x.o, x.ir);
+  const deAula = /^(aula|modulo|slide|caderno|material)/.test(q);
+  const gAulas = () => grupo('Aulas', aulas, (id) => {
+    const e = EBOOKS[id], d = cartao(cor(id), 'Aula ' + e.aula + ' · ' + e.aulaNome, 'Módulo ' + e.modulo + ' · ' + e.moduloNome + (eq || idiomasDe(ficha).length > 1 ? ' · ' + nomeIdioma(e.idioma) : ''), '', () => abrirEbook(id)), b = document.createElement('div'); b.className = 'bt';
+    const base = chaveAula(id), vs = eq ? [[base, ''], [base + '-jw', ' JW']].filter((v) => EBOOKS[v[0]]) : [[id, '']];
+    vs.forEach(([k, n]) => { if (EBOOKS[k].slides) b.insertAdjacentHTML('beforeend', eq ? '<a class="mini' + (n ? ' jw' : '') + '" target="_blank" rel="noopener" href="' + EBOOKS[k].slides + '?prof=1">▶ Slides' + n + '</a><a class="mini extra' + (n ? ' jw' : '') + '" target="_blank" rel="noopener" href="extras/' + k + '.html">📋 Extra' + n + '</a>' : '<button type="button" class="mini">▶ Slides da aula</button>'); });
+    if (!eq && b.querySelector('button')) b.querySelector('button').onclick = () => abrirSlides(e.slides);
+    const caixa = document.createElement('div'); caixa.style.cssText = 'flex:1;min-width:0'; d.prepend(caixa); caixa.appendChild(d.querySelector('.t')); caixa.appendChild(b); return d;
+  }, 4);
+  const pessoas = pessoasBusca(ps), tres = ehAdmin && eq && !nAula && !nMod ? nosTresIdiomas(q, ids, $('busca').value) : [];
+  const poeTres = () => { if (!tres.length) return; grupo('Nos 3 idiomas', tres, (x) => {
+    const d = document.createElement('div'), pt = x.tr.map((y) => y[1]).filter(Boolean).map((o) => pedacosBonitos(o).find((z) => comAc(z) === x.p)).find(Boolean) || x.p; d.className = 'n-tres';
+    d.innerHTML = '<h3>' + esc(pt) + '</h3>';
+    x.tr.forEach(([I, o]) => {
+      const c = o ? cartao(I.cor, o.t, o.libras ? (o.ver ? '' : o.s.startsWith('aprende') ? o.s : '') : o.s.split(' · ')[0] === o.pt ? '' : o.s.split(' · ')[0], 'Módulo ' + EBOOKS[o.id].modulo + ' · Aula ' + EBOOKS[o.id].aula, () => irPraAula(o), o.som, o.ver) : document.createElement('div');
+      if (!o) { c.className = 'n-ac falta'; c.innerHTML = '<span class="t">Ainda não está no caderno de nenhuma aula</span>'; }
+      c.querySelector('.t').insertAdjacentHTML('afterbegin', '<i class="idi" style="background:' + I.cor + ';color:' + I.tinta + '">' + I.nome + '</i>'); d.appendChild(c);
+    });
+    return d;
+  }, 3); };
+  if (tres.length && !tres[0].n) poeTres();
+  grupo('Pessoas', pessoas, pessoa, 6);
+  if (tres.length && tres[0].n) poeTres();
+  const jaFoi = new Set(tres.flatMap((x) => x.tr.map((y) => y[1])).filter(Boolean)); G.pal = G.pal.filter((o) => ![...jaFoi].some((z) => semAc(z.t) === semAc(o.t) && EBOOKS[z.id].idioma === EBOOKS[o.id].idioma));
+  grupo('Páginas', lugaresBusca(ps), pessoa, 4);
+  if (deAula) gAulas();
+  grupo(ids.every((k) => EBOOKS[k].idioma === 'libras') ? 'Sinais' : tres.length ? 'Em outras frases' : 'Palavras e frases', G.pal, item, 5);
+  if (!deAula) gAulas();
+  grupo('Cenas e músicas', G.cena, item, 4);
+  grupo('Exercícios e resumos', G.ex, item, 4);
+  grupo('Filmes', filmes, (F) => cartao('#022E4C', F.titulo, 'O jogo do Módulo ' + F.modulo, '', () => abrirFilme(F, !!(ficha && ficha.jw), 'mapa')), 3);
+  if (!onde.children.length) { const d = document.createElement('div'); d.className = 'n-nada'; d.innerHTML = '<b>Não achei “' + esc($('busca').value.trim()) + '”</b>' + (eq ? 'Tenta com outra palavra ou só o comecinho dela.' : 'Tenta em português ou só o comecinho da palavra. Aqui aparece tudo das aulas que a sua professora já liberou.'); onde.appendChild(d); }
+}
+function limparBusca() { if (somBusca) { somBusca.a.pause(); somBusca = null; } $('busca').value = ''; buscar(); $('ideiasBusca').hidden = true; }
+function prepararBusca() {
+  const eq = equipeBusca();
+  $('busca').placeholder = !eq ? 'O que você quer achar?' : ehAdmin ? 'Buscar aluna, aula, palavra…' : 'Buscar aluna, aula, palavra…';
+  const id0 = cadernosBusca().slice(-1)[0], lib = id0 && EBOOKS[id0].idioma === 'libras';
+  $('ideiasBusca').innerHTML = (eq ? ['aula 3', 'música', 'família', ehAdmin ? 'pagamentos' : 'guia'] : ['música', 'cena', 'família', lib ? 'bom dia' : 'números']).map((x) => '<button type="button">' + x + '</button>').join('');
+  $('ideiasBusca').querySelectorAll('button').forEach((b) => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { $('busca').value = b.textContent; buscar(); }; });
+  buscar();
+}
+$('busca').oninput = () => { clearTimeout(timerBusca); timerBusca = setTimeout(buscar, 140); };
+$('busca').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('busca').blur(); buscar(); } if (e.key === 'Escape') limparBusca(); };
+$('busca').onfocus = async () => {
+  buscar();
+  if (ehAdmin && equipeBusca() && !interBusca) { interBusca = []; try { (await getDocs(collection(db, 'interessadas'))).forEach((s) => interBusca.push(s.data())); buscar(); } catch (e) { interBusca = null; } }
+};
+$('busca').onblur = () => setTimeout(() => { $('ideiasBusca').hidden = true; }, 200);
+$('limpaBusca').onclick = () => { limparBusca(); $('busca').focus(); };
+
 // ---------- botão "Clack School" lá em cima: volta pra página inicial ----------
 document.querySelectorAll('[data-home]').forEach((b) => {
   b.onclick = () => {
@@ -2736,7 +2918,7 @@ document.querySelectorAll('[data-home]').forEach((b) => {
     if (filmeAberto) fecharFilme();
     pasta = [];
     pastaAluna = [];
-    irMat(false);
+    limparBusca(); irMat(false);
     if (usuaria) abrirInicio();
   };
 });

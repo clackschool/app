@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My World · Aula 4 — Clack School</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600..900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap">
+<style>
+html,body{margin:0;height:100%;background:#1b2833;overflow:hidden;font-family:Raleway,Arial,sans-serif}
+#palco{position:fixed;inset:0 0 64px 0;display:flex;align-items:center;justify-content:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+#deck > section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none}
+#deck > section.on{display:flex}
+#barra{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:14px;background:#022E4C;color:#F8F3E8}
+#barra button{font-family:inherit;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#F8F3E8;color:#022E4C}
+#barra button:disabled{opacity:.35;cursor:default}
+#barra .fechar{position:absolute;left:12px;background:#E0BC58}
+#barra .cheia{position:absolute;right:12px;background:#669BBC;color:#F8F3E8}
+#barra .extra{position:absolute;right:170px;background:#E0BC58;color:#022E4C}
+@media (max-width:900px){#barra .extra{position:static}}
+@media (max-width:560px){#barra .cheia{display:none}#barra button{padding:9px 12px;font-size:14px}}
+#cont{font-weight:800;min-width:70px;text-align:center}
+#girar{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#E0BC58;color:#022E4C;font-weight:800;font-size:14px;border-radius:999px;padding:8px 14px;display:none;z-index:5}
+@media (orientation:portrait) and (max-width:700px){#girar{display:block}}
+:root{
+  --azure-escuro:#022E4C;
+  --azure:#669BBC;
+  --creme:#F8F3E8;
+  --carmim:#56061D;
+  --laranja:#E0BC58;
+  --papel:#FFFDF8;
+}
+/* base: creme com textura de papel */
+section{
+  padding:96px 120px 128px;
+  box-sizing:border-box;
+  background-color:#F8F3E8;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(224,188,88,0.16), transparent 38%),
+    radial-gradient(circle at 88% 85%, rgba(86,6,29,0.08), transparent 42%),
+    radial-gradient(circle at 70% 10%, rgba(102,155,188,0.10), transparent 35%),
+    radial-gradient(rgba(86,6,29,0.08) 1px, transparent 1.5px),
+    radial-gradient(rgba(2,46,76,0.07) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(120,90,50,0.045) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-63deg, rgba(120,90,50,0.035) 0 1px, transparent 1px 13px);
+  background-size:auto, auto, auto, 7px 7px, 11px 11px, auto, auto;
+  background-position:0 0, 0 0, 0 0, 0 0, 3px 5px, 0 0, 0 0;
+  color:#022E4C;
+  font-family:Raleway, Arial, sans-serif;
+  font-weight:500;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+/* tira de cinema translúcida na diagonal */
+section::before{
+  content:"";
+  position:absolute;
+  left:-240px;
+  bottom:150px;
+  width:2500px;
+  height:120px;
+  transform:rotate(-7deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(248,243,232,0.95) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(248,243,232,0.95) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.08);
+}
+section.azul{
+  background-color:#669BBC;
+  background-image:
+    radial-gradient(rgba(2,46,76,0.10) 1px, transparent 1.5px),
+    radial-gradient(rgba(248,243,232,0.08) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(2,46,76,0.04) 0 2px, transparent 2px 9px);
+  background-size:7px 7px, 11px 11px, auto;
+  background-position:0 0, 3px 5px, 0 0;
+}
+section.azul::before{background:
+    repeating-linear-gradient(90deg, rgba(102,155,188,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(102,155,188,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.16)}
+section.vinho{
+  background-color:#56061D;
+  background-image:
+    radial-gradient(rgba(248,243,232,0.07) 1px, transparent 1.5px),
+    radial-gradient(rgba(224,188,88,0.06) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(248,243,232,0.025) 0 2px, transparent 2px 9px);
+  background-size:7px 7px, 11px 11px, auto;
+  background-position:0 0, 3px 5px, 0 0;
+  color:#F8F3E8;
+}
+section.vinho::before{background:
+    repeating-linear-gradient(90deg, rgba(86,6,29,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(86,6,29,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(248,243,232,0.10)}
+
+
+section.rosa{background-color:#F2DADF}
+section.azul-claro{
+  background-color:#9EC0D6;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(248,243,232,0.30), transparent 40%),
+    radial-gradient(rgba(2,46,76,0.09) 1px, transparent 1.5px),
+    radial-gradient(rgba(248,243,232,0.12) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(2,46,76,0.04) 0 2px, transparent 2px 9px);
+  background-size:auto, 7px 7px, 11px 11px, auto;
+  background-position:0 0, 0 0, 3px 5px, 0 0;
+}
+section.azul-claro::before{background:
+    repeating-linear-gradient(90deg, rgba(158,192,214,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(158,192,214,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.14)}
+section.rosa::before{background:
+    repeating-linear-gradient(90deg, rgba(242,218,223,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(242,218,223,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(86,6,29,0.10)}
+.cine{position:absolute}
+.star{position:absolute;opacity:0.4}
+section.vinho .star, section.azul .star{opacity:0.3}
+.stk{position:absolute;width:64px;height:64px;opacity:1}
+
+/* etiquetas: selo vinho pontilhado + ingresso */
+.tags{display:flex;gap:16px;align-items:center}
+.etapa{margin:0;background:#56061D;color:#F8F3E8;border:3px dashed #F8F3E8;outline:3px solid #56061D;font-weight:800;font-size:24px;letter-spacing:0.1em;padding:8px 22px;border-radius:12px}
+.pilar{margin:0;background:#E0BC58;color:#022E4C;border:3px dashed #022E4C;font-weight:800;font-size:24px;letter-spacing:0.1em;padding:8px 22px;border-radius:6px}
+section.vinho .etapa{background:#F8F3E8;color:#56061D;border-color:#56061D;outline-color:#F8F3E8}
+
+/* tipografia */
+h1{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:210px;line-height:0.95;text-transform:uppercase;color:#F8F3E8}
+h2{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:80px;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;color:#56061D}
+section.azul h2, section.vinho h2{color:#F8F3E8}
+h3{margin:0;font-family:Fraunces, Georgia, serif;font-weight:800;font-size:46px;line-height:1.15;color:#022E4C}
+.hl{display:inline-block;color:#022E4C;background:#E0BC58;padding:0 18px;transform:rotate(-1.5deg)}
+.hl-azul{display:inline-block;color:#F8F3E8;background:#669BBC;padding:0 18px;transform:rotate(1deg)}
+.vinho-t{color:#56061D}
+.ouro-t{color:#E0BC58}
+.lead{margin:0;font-size:42px;line-height:1.45}
+.txt{margin:0;font-size:36px;line-height:1.45}
+.mini{margin:0;font-size:28px;line-height:1.4}
+.script{margin:0;font-family:Caveat, 'Brush Script MT', cursive;font-weight:700;font-size:72px;line-height:1;color:#56061D}
+section.azul .script, section.vinho .script{color:#F8F3E8}
+
+.foot{position:absolute;left:0;bottom:48px;width:1920px;margin:0;text-align:center;font-weight:800;font-size:24px;letter-spacing:0.04em;color:#022E4C}
+section.vinho .foot, section.azul .foot{color:#F8F3E8}
+
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column;gap:28px}
+.grow{flex:1}
+
+/* cards em papel com fita adesiva */
+.card{position:relative;color:#022E4C;background:#FFFDF8;border-radius:10px;padding:48px 48px 44px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 26px rgba(2,46,76,0.14)}
+.card::before{content:"";position:absolute;top:-16px;left:50%;width:150px;height:34px;margin-left:-75px;background:rgba(224,188,88,0.85);transform:rotate(-3deg)}
+.card.fita-azul::before{background:rgba(102,155,188,0.85);transform:rotate(2deg)}
+.card.fita-vinho::before{background:rgba(86,6,29,0.75);transform:rotate(-2deg)}
+.rot{margin:0;font-size:26px;font-weight:800;letter-spacing:0.12em;color:#56061D}
+.num{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:96px;line-height:1;color:#56061D}
+
+.btn{display:inline-block;background:#56061D;color:#F8F3E8;font-weight:800;font-size:36px;padding:26px 48px;border-radius:999px;text-decoration:none;box-shadow:0 8px 0 #2E0310}
+section.vinho .btn{background:#E0BC58;color:#022E4C;box-shadow:0 8px 0 #9A7E2E}
+.btnrow{margin:0}
+
+.polaroid{background:#FFFDF8;padding:24px 24px 28px;box-shadow:0 18px 36px rgba(2,46,76,0.25);display:flex;flex-direction:column;gap:14px;position:relative}
+.polaroid::before{content:"";position:absolute;top:-18px;left:50%;width:170px;height:38px;margin-left:-85px;background:rgba(224,188,88,0.85);transform:rotate(3deg)}
+.foto{background:#669BBC;color:#F8F3E8;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;box-sizing:border-box}
+.foto p{margin:0;font-size:30px;font-weight:700}
+.legenda{margin:0;font-family:Caveat, 'Brush Script MT', cursive;font-weight:700;font-size:52px;text-align:center;color:#56061D}
+
+/* bilhete / selo */
+.nota{background:#FFFDF8;border:4px dashed #56061D;outline:10px solid #FFFDF8;border-radius:6px;padding:32px 36px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 28px rgba(2,46,76,0.16)}
+.nota .tit{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:36px;letter-spacing:0.06em;text-transform:uppercase;color:#56061D}
+
+/* balões de conversa */
+.fala{display:flex;flex-direction:column;gap:4px;max-width:1060px;padding:14px 32px;border-radius:30px;box-shadow:0 6px 14px rgba(2,46,76,0.10)}
+.fala .quem{margin:0;font-size:24px;font-weight:800;letter-spacing:0.12em}
+.fala .frase{margin:0;font-size:40px;line-height:1.3;font-weight:600}
+.fala.a{align-self:flex-start;background:#FFFDF8;color:#022E4C;border:4px solid #022E4C;border-bottom-left-radius:8px}
+.fala.a .quem{color:#2C5F80}
+.fala.b{align-self:flex-end;background:#56061D;color:#F8F3E8;border:4px solid #56061D;border-bottom-right-radius:8px}
+.fala.b .quem{color:#E0BC58}
+.narr{margin:0;font-size:32px;font-style:italic;font-weight:600}
+
+table.t{border-collapse:collapse;width:100%;font-size:38px;box-shadow:0 12px 26px rgba(2,46,76,0.12)}
+table.t th{background:#022E4C;color:#F8F3E8;text-align:left;padding:18px 28px;font-size:26px;letter-spacing:0.12em}
+table.t td{padding:16px 28px;border-bottom:3px dashed #E6D9C3;background:#FFFDF8}
+table.t .p{color:#56061D;font-weight:800}
+
+.letras{display:grid;grid-template-columns:repeat(7, 1fr);gap:16px}
+.letra{background:#FFFDF8;border-radius:10px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 14px rgba(2,46,76,0.12)}
+.letra .L{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:64px;line-height:1.05;color:#022E4C}
+.letra .P{margin:0;font-size:28px;font-weight:800;color:#56061D}
+.letra.ok{background:#E0BC58}
+.cuid{grid-column:span 2;background:#56061D;color:#F8F3E8;border-radius:10px;padding:14px 22px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.cuid .tit{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:30px;letter-spacing:0.06em;text-transform:uppercase;color:#E0BC58}
+.cuid .txt2{margin:0;font-size:26px;line-height:1.3;font-weight:600}
+
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.emo{background:#FFFDF8;border-radius:10px;padding:30px 24px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 10px 22px rgba(2,46,76,0.12);border-top:12px solid #E0BC58}
+.emo .w{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:56px;color:#56061D}
+.emo .pr{margin:0;font-size:30px;font-weight:800;color:#022E4C}
+.emo .pt{margin:0;font-size:28px;color:#022E4C}
+.emoji{margin:0;font-size:72px;line-height:1;flex:none}
+
+.check{margin:0;font-size:40px;line-height:1.4;font-weight:700;display:flex;gap:22px;align-items:center}
+.box{display:inline-block;width:44px;height:44px;border:5px solid #E0BC58;border-radius:8px;flex:none;background:#FFFDF8}
+.box.on{background:#E0BC58}
+
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}}
+@keyframes gira{from{opacity:0;transform:rotate(-10deg) scale(0.92)}}
+.anim{animation:sobe .6s ease-out both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+.polaroid.anim{animation:gira .7s ease-out both .2s}
+
+/* trecho de mídia: onde começa e onde para */
+.trecho{margin:0;display:inline-flex;align-items:center;gap:14px;background:#FFFDF8;color:#022E4C;border:3px dashed #56061D;border-radius:12px;padding:10px 22px;font-size:28px;font-weight:800;letter-spacing:0.02em}
+.trecho b{color:#56061D}
+section.vinho .trecho, section.azul .trecho{background:#FFFDF8;color:#022E4C}
+.midia{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.btn.sm{font-size:30px;padding:18px 36px}
+
+section.vinho .nota{color:#022E4C}
+section.vinho .nota .txt, section.vinho .nota b{color:#022E4C}
+
+/* tabela com mais linhas (Aula 3) */
+table.t.comp th{padding:14px 20px;font-size:24px}
+table.t.comp td{padding:12px 20px}
+
+/* conteúdo sempre acima da tira de cinema */
+section>*{position:relative}
+.t.cheia td,.t.cheia th{padding-top:13px;padding-bottom:13px}
+</style>
+</head>
+<body>
+<div id="girar">Vire o celular de lado pra ver maior ↻</div>
+<div id="palco"><div id="deck">
+<section id="cover" class="vinho" style="justify-content:center">
+<svg class="star" style="left:-120px;top:-140px;width:560px;height:560px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="star" style="left:1000px;top:780px;width:240px;height:240px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#669BBC"></polygon></svg>
+<div class="row" style="align-items:center;gap:96px">
+<div class="col grow" style="gap:24px">
+<p class="script anim d1">inglês · módulo 2</p>
+<h1 class="anim d2">My World</h1>
+<p class="lead anim d3" style="font-size:50px;font-weight:800"><span class="hl">Aula 4 · this and that</span></p>
+<p class="txt anim d4" style="font-weight:700">Com o Phil, de <i>Modern Family</i>, e uma bicicleta que não é dele</p>
+</div>
+<div class="polaroid anim" style="width:642px;transform:rotate(4deg)">
+<img src="img/m2a4-phil.jpg" alt="Phil, da série Modern Family, com cara de quem aprontou" style="width:642px;height:400px;object-fit:cover;object-position:center">
+<p class="legenda">hey, that’s my bike!</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="recado" class="rosa">
+<svg class="star" style="left:1600px;top:-100px;width:420px;height:420px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="pilar">ANTES DE COMEÇAR</p></div><h2 class="anim d1">Lembra <span class="hl">da casa?</span></h2>
+<p class="lead anim d2">Você já sabe o que tem na casa e onde está. Hoje você aponta: este aqui, aquele lá!</p>
+<div class="row grow anim d3" style="align-items:stretch;gap:32px">
+<div class="col grow" style="gap:28px">
+<div class="row" style="gap:28px;align-items:stretch">
+<div class="card fita-vinho grow" style="padding:40px 40px 36px;gap:10px">
+<p class="rot">VOCÊ JÁ SABE</p>
+<h3 style="font-size:46px">O que tem e onde está</h3>
+<p class="mini"><b>There’s a lamp on the table. It’s next to the sofa.</b></p>
+</div>
+<div class="card fita-azul grow" style="padding:40px 40px 36px;gap:10px">
+<p class="rot">HOJE VOCÊ VAI</p>
+<h3 style="font-size:46px">Apontar pro mundo</h3>
+<p class="mini">1. Dar nome a 12 coisas da bolsa · 2. Mostrar o que está perto e o que está longe · 3. Abrir o seu museu</p>
+</div>
+</div>
+<div class="nota" style="padding:24px 32px;gap:6px">
+<p class="tit" style="font-size:30px">Aquecimento</p>
+<p class="txt" style="font-size:32px;font-weight:700">Olhe a foto por 10 segundos e conte o que tem: <i>“There’s a… There are…”</i> <span class="hl">Go!</span></p>
+</div>
+</div>
+<div class="polaroid" style="width:430px;transform:rotate(-3deg);align-self:center">
+<img src="img/m2a4-antigo.jpg" alt="Estante de loja antiga, com abajur de cavalo, quadros e potes" style="width:430px;height:300px;object-fit:cover;object-position:center">
+<p class="legenda" style="font-size:42px">so many things!</p>
+</div>
+</div>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="cena" class="azul-claro">
+<svg class="star" style="left:-100px;top:700px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">C · CENA REAL</p><p class="pilar">LISTENING + CONVERSA</p></div>
+<div class="row grow" style="align-items:center;gap:88px">
+<div class="col grow" style="gap:32px">
+<h2 class="anim d1">De quem é <span class="hl">a bicicleta?</span></h2>
+<p class="lead anim d2" style="font-size:40px">O Phil vê uma bicicleta sozinha na rua. Ele acha que é do filho, o Luke, e leva embora pra dar uma lição nele. Só que não era do Luke! Na hora de devolver, alguém grita: <b>“Hey! That’s my ___!”</b></p>
+<p class="lead anim d3" style="font-weight:700;font-size:40px">E você? Já pegou uma coisa achando que era sua? Mala, guarda-chuva, carrinho do mercado?</p>
+<div class="anim d4"><div class="midia"><p class="btnrow"><a target="_blank" rel="noopener" class="btn " href="https://clip.cafe/modern-family-2009/hey-thats-my-bike-oh-i-dont-uh-well-you-i-was-giving-it-back-s1/">▶ Ver a cena</a></p>
+<p class="trecho">Clip Cafe · <b>vídeo inteiro (14 s)</b> · 💬 legenda: CC</p></div></div>
+</div>
+<div class="polaroid anim" style="width:492px;transform:rotate(-4deg)">
+<img src="img/m2a4-philbike.jpg" alt="Phil, de Modern Family, de capacete, na bicicleta" style="width:492px;height:400px;object-fit:cover;object-position:50% 0%">
+<p class="legenda">is that my bike?</p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="numeros">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">LISTENING + CONVERSA</p></div><h2 class="anim d1">A bolsa <span class="hl">em 12 palavras</span></h2>
+<table class="t comp anim d2" style="font-size:32px">
+<tr><th>INGLÊS</th><th>COMO SE FALA</th><th>PORTUGUÊS</th><th>INGLÊS</th><th>COMO SE FALA</th><th>PORTUGUÊS</th></tr>
+<tr><td><b>phone</b></td><td class="p" style="font-weight:700">FÔUN</td><td>celular</td><td><b>glasses</b></td><td class="p" style="font-weight:700">GLÉ-sez</td><td>óculos</td></tr>
+<tr><td><b>charger</b></td><td class="p" style="font-weight:700">TCHÁR-djâr</td><td>carregador</td><td><b>watch</b></td><td class="p" style="font-weight:700">UÓTCH</td><td>relógio de pulso</td></tr>
+<tr><td><b>keys</b></td><td class="p" style="font-weight:700">KÍIZ</td><td>chaves</td><td><b>book</b></td><td class="p" style="font-weight:700">BÚK</td><td>livro</td></tr>
+<tr><td><b>wallet</b></td><td class="p" style="font-weight:700">UÓ-lêt</td><td>carteira</td><td><b>pen</b></td><td class="p" style="font-weight:700">PÉN</td><td>caneta</td></tr>
+<tr><td><b>bag</b></td><td class="p" style="font-weight:700">BÉG</td><td>bolsa</td><td><b>cup</b></td><td class="p" style="font-weight:700">KÂP</td><td>xícara, caneca</td></tr>
+<tr><td><b>umbrella</b></td><td class="p" style="font-weight:700">âm-BRÉ-la</td><td>guarda-chuva</td><td><b>hat</b></td><td class="p" style="font-weight:700">HÉT</td><td>chapéu</td></tr>
+</table>
+<p class="lead anim d4" style="font-size:36px;font-weight:700"><b>Jogo:</b> a professora diz a palavra e conta até cinco. Você tem que achar a sua e mostrar na câmera: <i>“Here!”</i></p>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="dezenas">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">LISTENING + WRITING</p></div><h2 class="anim d1">Este aqui, <span class="hl">aquele lá</span></h2>
+<div class="row grow" style="gap:44px;align-items:flex-start">
+<table class="t comp anim d2 cheia" style="font-size:31px;flex:1.15">
+<tr><th>PORTUGUÊS</th><th>INGLÊS</th><th>COMO SE FALA</th></tr>
+<tr><td class="p">este celular (aqui)</td><td><b>this phone</b></td><td class="p">dhis FÔUN</td></tr>
+<tr><td class="p">estes óculos (aqui)</td><td><b>these glasses</b></td><td class="p">dhíz GLÉ-sez</td></tr>
+<tr><td class="p">aquele guarda-chuva (lá)</td><td><b>that umbrella</b></td><td class="p">dhét âm-BRÉ-la</td></tr>
+<tr><td class="p">aquelas chaves (lá)</td><td><b>those keys</b></td><td class="p">dhôuz KÍIZ</td></tr>
+<tr><td class="p">O que é isto?</td><td><b>What’s this?</b></td><td class="p">uóts DHIS</td></tr>
+<tr><td class="p">O que é aquilo?</td><td><b>What’s that?</b></td><td class="p">uóts DHÉT</td></tr>
+<tr><td class="p">O que são aquelas coisas?</td><td><b>What are those?</b></td><td class="p">uót ár DHÔUZ</td></tr>
+</table>
+<div class="col" style="width:720px;gap:36px">
+<div class="card fita-vinho  anim d3" style="gap:6px;padding:34px 40px 28px">
+<p class="rot">PERTO OU LONGE?</p>
+<p class="txt" style="font-size:32px">Perto de você: <b>this</b> (um) e <b>these</b> (vários).</p>
+<p class="txt" style="font-size:32px">Longe: <b>that</b> (um) e <b>those</b> (vários).</p>
+<p class="txt" style="font-size:32px">“Esse” e “aquele” são um só: <b>that</b>.</p>
+</div>
+<div class="nota anim d4" style="width:640px">
+<p class="tit">O truque da mão</p>
+<p class="txt" style="font-size:32px">Dá pra pegar? <b>This, these.</b></p>
+<p class="txt" style="font-size:32px">Só dá pra apontar? <b>That, those.</b></p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="perguntas" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">O que é isso? <span class="hl">É seu?</span></h2>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="card  grow anim d2" style="gap:30px;">
+<p class="rot">PERGUNTAR</p>
+<p class="txt" style="font-size:38px"><b>What’s this?</b></p>
+<p class="txt" style="font-size:38px"><b>What are those?</b></p>
+<p class="txt" style="font-size:38px"><b>Is that your phone?</b></p>
+<p class="txt" style="font-size:38px"><b>Are these your glasses?</b></p>
+</div>
+<div class="card fita-azul grow anim d3" style="gap:30px;">
+<p class="rot">RESPONDER</p>
+<p class="txt" style="font-size:38px"><b>It’s</b> a charger.</p>
+<p class="txt" style="font-size:38px"><b>They’re</b> my keys.</p>
+<p class="txt" style="font-size:38px"><b>Yes, it is!</b> / <b>No, it isn’t.</b></p>
+<p class="txt" style="font-size:38px"><b>No, they aren’t!</b> They’re your glasses!</p>
+</div>
+</div>
+<p class="lead anim d4" style="font-size:38px;font-weight:700">Agora com você: a professora mostra três coisas da mesa dela, uma bem de pertinho da câmera. <span class="hl">What’s this?</span></p>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="rua" style="gap:24px">
+<svg class="star" style="left:1620px;top:-80px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Perto <span class="hl">ou longe?</span></h2>
+<div class="row" style="gap:36px;justify-content:space-between">
+<div class="polaroid anim" style="width:360px;transform:rotate(-2deg)">
+<img src="img/m2a4-caneca.jpg" alt="Mulher sorrindo, mostrando uma caneca branca bem perto da câmera" style="width:360px;height:190px;object-fit:cover;object-position:50% 42%">
+<p class="legenda">foto 1</p>
+</div>
+<div class="polaroid anim" style="width:360px;transform:rotate(1.5deg)">
+<img src="img/m2a4-casa2.jpg" alt="Casinha vermelha do outro lado da água, no pé da montanha" style="width:360px;height:190px;object-fit:cover;object-position:center">
+<p class="legenda">foto 2</p>
+</div>
+<div class="polaroid anim" style="width:360px;transform:rotate(-1.5deg)">
+<img src="img/m2a4-chaves.jpg" alt="Molho de chaves em cima da mesa, bem de perto" style="width:360px;height:190px;object-fit:cover;object-position:50% 59%">
+<p class="legenda">foto 3</p>
+</div>
+<div class="polaroid anim" style="width:360px;transform:rotate(2deg)">
+<img src="img/m2a4-passaros2.jpg" alt="Três pássaros cor-de-rosa voando no céu" style="width:360px;height:190px;object-fit:cover;object-position:center">
+<p class="legenda">foto 4</p>
+</div>
+</div>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="card  grow anim d3" style="gap:12px;">
+<p class="rot">COMPLETE: THIS, THAT, THESE, THOSE</p>
+<p class="txt" style="font-size:32px"><b>1. “Hi! ___ is my cup.”</b></p>
+<p class="txt" style="font-size:32px"><b>2. “Wow! Look at ___ house!”</b></p>
+<p class="txt" style="font-size:32px"><b>3. “Are ___ your keys?”</b> · <b>4. “Look at ___ birds!”</b></p>
+</div>
+<div class="card fita-azul grow anim d4" style="gap:12px;">
+<p class="rot">AGORA AÍ, ONDE VOCÊ ESTÁ</p>
+<p class="txt" style="font-size:32px"><b>This is my ___.</b> <i>(pegue e mostre)</i></p>
+<p class="txt" style="font-size:32px"><b>That’s my ___.</b> <i>(aponte)</i></p>
+<p class="txt" style="font-size:32px"><b>These are my ___. Those are my ___!</b></p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="dialogo" class="rosa" style="gap:22px">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">READING + LISTENING</p></div><h2 class="anim d1">Cena 1: <span class="hl">isso não é um chapéu</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:7px">
+<p class="narr anim d1">Domingo de manhã. A Olivia e o George estão numa feirinha de coisas usadas. Ela está do lado de uma mesa; ele, um pouco longe.</p>
+<div class="fala a anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">GEORGE</p><p class="frase" style="font-size:34px;line-height:1.22">Look at this hat, Olivia! It’s only five dollars!</p></div>
+<div class="fala b anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">OLIVIA</p><p class="frase" style="font-size:34px;line-height:1.22">George… that isn’t a hat. That’s a lamp!</p></div>
+<div class="fala a anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">GEORGE</p><p class="frase" style="font-size:34px;line-height:1.22">A lamp? Oh! And what are those, on that table?</p></div>
+<div class="fala b anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">OLIVIA</p><p class="frase" style="font-size:34px;line-height:1.22">These? They’re old glasses, and they’re pink!</p></div>
+<div class="fala a anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">GEORGE</p><p class="frase" style="font-size:34px;line-height:1.22">Perfect! This lamp and those glasses are for me!</p></div>
+<div class="fala b anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">OLIVIA</p><p class="frase" style="font-size:34px;line-height:1.22">OK, but George… that’s my wallet!</p></div>
+</div>
+<div class="col" style="gap:30px;align-items:center">
+<div class="polaroid anim" style="width:422px;transform:rotate(2deg)">
+<img src="img/m2a4-lojinha.jpg" alt="Mesa de loja antiga com dois abajures, pratos e jarras" style="width:422px;height:170px;object-fit:cover;object-position:50% 30%">
+<p class="legenda">is this a hat?</p>
+</div>
+<div class="nota anim d4" style="width:470px">
+<p class="tit">Leia em dupla</p>
+<p class="txt" style="font-size:32px"><b>1.</b> Is it a hat?</p>
+<p class="txt" style="font-size:32px"><b>2.</b> What color are the glasses?</p>
+<p class="txt" style="font-size:32px"><b>3.</b> What’s in George’s hand?</p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="atuacao" class="vinho">
+<svg class="star" style="left:-100px;top:760px;width:340px;height:340px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">A · ATUAÇÃO GUIADA</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Cena 2: <span class="ouro-t">a loja do George</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:8px">
+<p class="narr anim d1">Mais tarde, a Olivia e a Amelia abrem a porta de casa. E a sala…</p>
+<div class="fala a anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">AMELIA</p><p class="frase" style="font-size:34px;line-height:1.22">Wow! What are all these things?</p></div>
+<div class="fala b anim d2" style="background:#022E4C;border-color:#022E4C;padding:9px 28px;gap:0;max-width:1130px"><p class="quem">GEORGE</p><p class="frase" style="font-size:34px;line-height:1.22">This is a lamp, and that’s… I don’t know!</p></div>
+<div class="fala a anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">OLIVIA</p><p class="frase" style="font-size:34px;line-height:1.22">George, what’s that on my sofa?</p></div>
+<div class="fala b anim d3" style="background:#022E4C;border-color:#022E4C;padding:9px 28px;gap:0;max-width:1130px"><p class="quem">GEORGE</p><p class="frase" style="font-size:34px;line-height:1.22">That? It’s a chair for cats!</p></div>
+<div class="fala a anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">AMELIA</p><p class="frase" style="font-size:34px;line-height:1.22">But there isn’t a cat in this house!</p></div>
+<div class="fala b anim d4" style="background:#022E4C;border-color:#022E4C;padding:9px 28px;gap:0;max-width:1130px"><p class="quem">GEORGE</p><p class="frase" style="font-size:34px;line-height:1.22">Not today… but look in that box!</p></div>
+</div>
+<div class="nota anim d4" style="width:520px">
+<p class="tit">Agora a cena é sua</p>
+<p class="txt" style="font-size:32px"><b>1.</b> Faça a cena com a professora.</p>
+<p class="txt" style="font-size:32px"><b>2.</b> Troque: agora você é o George.</p>
+<p class="txt" style="font-size:32px"><b>3.</b> Continue: o que tem naquela caixa?</p>
+</div>
+</div>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="elastica" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">A · ATUAÇÃO GUIADA</p><p class="pilar">CONVERSA LIVRE</p></div><h2 class="anim d1">Bora <span class="hl">conversar</span></h2>
+<div class="chips grow anim d2" style="gap:28px">
+<div class="card " style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">👜</p><p class="txt" style="font-weight:700">What’s in your bag today? Show me three things!</p></div>
+<div class="card fita-azul" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">👀</p><p class="txt" style="font-weight:700">What’s that next to you? And that? And that?</p></div>
+<div class="card fita-vinho" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">🕰️</p><p class="txt" style="font-weight:700">Is there an old thing in your house? What is it?</p></div>
+<div class="card " style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">😅</p><p class="txt" style="font-weight:700">Look at your table now. Which things aren’t yours?</p></div>
+</div>
+<p class="mini anim d3" style="font-weight:700">Travou? Comece com <span class="hl">This is…</span> <span class="hl">These are…</span> ou <span class="hl">That’s…</span> E mostre a coisa na câmera: o gesto ajuda a frase a sair.</p>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="cuidado" class="rosa">
+<div class="tags"><p class="etapa">C · CORREÇÃO E CONSOLIDAÇÃO</p><p class="pilar">CUIDADO!</p></div><h2 class="anim d1">Os 3 erros <span class="hl">mais comuns</span></h2>
+<div class="col grow" style="gap:28px;justify-content:center">
+<div class="card  anim d2" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:38px;flex:1"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">This are my keys.</span></p>
+<p class="txt grow" style="font-size:38px;font-weight:800;flex:1">✓ <b>These are</b> my keys.</p>
+</div>
+<div class="card fita-azul anim d3" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:38px;flex:1"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">That books are old.</span></p>
+<p class="txt grow" style="font-size:38px;font-weight:800;flex:1">✓ <b>Those</b> books are old.</p>
+</div>
+<div class="card fita-vinho anim d4" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:38px;flex:1"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">What is those?</span></p>
+<p class="txt grow" style="font-size:38px;font-weight:800;flex:1">✓ <b>What are</b> those?</p>
+</div>
+</div>
+<p class="mini anim d4" style="font-weight:700"><b>This</b> e <b>these</b> não são iguais! <b>This</b> é curtinho, com som de s. <b>These</b> é comprido, com som de z: <i>dhíiiz</i>. Abra um sorriso.</p>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="correcao">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">C · CORREÇÃO E CONSOLIDAÇÃO</p><p class="pilar">WRITING</p></div><h2 class="anim d1">E se precisar <span class="hl">improvisar?</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:14px">
+<p class="narr anim d1">Aeroporto! A sua mala não apareceu na esteira. Você vai falar com a moça do balcão.</p>
+<div class="fala a anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SUSAN</p><p class="frase" style="font-size:34px;line-height:1.22">Hello! Is this your bag?</p></div>
+<div class="fala b anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">VOCÊ</p><p class="frase" style="font-size:34px;line-height:1.22">No, that isn’t my bag. My bag is ________ and ________.</p></div>
+<div class="fala a anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SUSAN</p><p class="frase" style="font-size:34px;line-height:1.22">OK. Look at those bags, next to the door!</p></div>
+<div class="fala b anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">VOCÊ</p><p class="frase" style="font-size:34px;line-height:1.22">Yes! That ________ bag is my bag!</p></div>
+<div class="fala a anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SUSAN</p><p class="frase" style="font-size:34px;line-height:1.22">Great! But… what’s this in your bag?</p></div>
+</div>
+<div class="col" style="gap:28px;align-items:center">
+<div class="polaroid anim" style="width:432px;transform:rotate(2deg)">
+<img src="img/m2a4-mala2.jpg" alt="Mala laranja cheia de adesivos, sozinha na beira do mar" style="width:432px;height:190px;object-fit:cover;object-position:center">
+<p class="legenda">that one is my bag!</p>
+</div>
+<div class="nota anim d4" style="width:480px">
+<p class="tit">Agora é com você</p>
+<p class="txt" style="font-size:32px"><b>1.</b> Escreva as respostas.</p>
+<p class="txt" style="font-size:32px"><b>2.</b> Leia em voz alta.</p>
+<p class="txt" style="font-size:32px"><b>3.</b> Nova tomada: o que ela achou lá dentro? Explique!</p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="knowhow" class="rosa">
+<svg class="star" style="left:1500px;top:640px;width:420px;height:420px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">K · KNOW-HOW NA PRÁTICA</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Sua cena: <span class="hl">o museu da minha casa</span></h2>
+<p class="lead anim d1">Bem-vinda ao seu museu! Pegue os objetos que você separou e faça a visita guiada. A professora é a turista curiosa e pergunta de tudo. Sem colinha!</p>
+<div class="col grow" style="gap:30px;justify-content:center">
+<div class="row anim d2" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Mostre 3 coisas de perto: <i>This is my… These are my…</i></b></p></div>
+<div class="row anim d2" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Aponte 2 coisas de longe: <i>That’s my… Those are my…</i></b></p></div>
+<div class="row anim d3" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Conte como cada uma é: <i>It’s old, but it’s beautiful.</i></b></p></div>
+<div class="row anim d3" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>No fim, pergunte pra turista: <i>And what’s that, next to you?</i></b></p></div>
+</div>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="fechamento" class="azul">
+<svg class="star" style="left:-120px;top:640px;width:460px;height:460px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="pilar">FECHAMENTO</p></div><h2 class="anim d1">Review: <span class="hl">cena gravada!</span></h2>
+<div class="row grow" style="gap:72px;align-items:center">
+<div class="col grow" style="gap:30px">
+<p class="lead anim d2" style="font-weight:800;font-size:56px">Hoje você:</p>
+<p style="font-size:46px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>conheceu 12 coisas que moram na bolsa</p>
+<p style="font-size:46px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>apontou de perto e de longe: this, that, these, those</p>
+<p style="font-size:46px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>abriu o seu museu, em inglês</p>
+</div>
+<div class="card fita-vinho anim d4" style="width:620px">
+<p class="rot">PRÓXIMA CENA</p>
+<h3 style="font-size:56px">Aula 5</h3>
+<p class="txt">Você já sabe apontar. Falta dizer <b>de quem é</b>: nosso, deles, da Olivia… Separe duas coisas da sua casa que não são suas!</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="jogo" class="rosa">
+<svg class="star" style="left:-120px;top:700px;width:400px;height:400px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">BÔNUS</p><p class="pilar">JOGO</p></div><h2 class="anim d1">Jogos <span class="hl">de apontar</span></h2>
+<div class="row grow" style="gap:36px;align-items:stretch">
+<div class="card  grow anim d2" style="flex:1">
+<p class="num">1</p>
+<h3>Zoom!</h3>
+<p class="txt" style="font-size:34px">Mostre um objeto tão perto da câmera que só dê pra ver um pedacinho: <i>“What’s this?”</i> A outra tem três chances: <i>“Is it a pen?”</i></p>
+</div>
+<div class="card fita-vinho grow anim d3" style="flex:1">
+<p class="num">2</p>
+<h3>Feirinha maluca</h3>
+<p class="txt" style="font-size:34px">Venda um objeto seu com a função errada: <i>“This isn’t a cup. This is a hat! Only five dollars!”</i> A outra tenta comprar mais barato.</p>
+</div>
+<div class="card fita-azul grow anim d4" style="flex:1">
+<p class="num">3</p>
+<h3>Perto, longe!</h3>
+<p class="txt" style="font-size:34px">A professora diz uma palavra. Você responde pegando ou apontando: <i>“This cup! That door! These pens! Those books!”</i> Cada vez mais rápido.</p>
+</div>
+</div>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+<section id="bonus2" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">BÔNUS</p><p class="pilar">MÚSICA + LISTENING</p></div><h2 class="anim d1">Bônus: <span class="hl">essa é a minha casa!</span></h2>
+<div class="row grow" style="gap:72px;align-items:center">
+<div class="col grow" style="gap:24px">
+<div class="card fita-vinho anim d1" style="padding:32px 40px 28px;gap:6px">
+<p class="rot">MÚSICA</p>
+<h3 style="font-size:46px">The Family Madrigal</h3>
+<p class="mini">Do filme <i>Encanto</i>. A Mirabel abre a casa e mostra tudo.</p>
+</div>
+<p class="lead anim d2" style="font-size:36px">Primeiro <b>sem som</b>: o que ela aponta? Depois com som: ouça as duas frases que começam com <b class="vinho-t">This is…</b> (0:37 e 0:44). This is our ___. This is my ___.</p>
+<div class="anim d2"><div class="midia"><p class="btnrow"><a target="_blank" rel="noopener" class="btn sm" href="https://www.youtube.com/watch?v=Yp5nPGWWMh4&amp;t=37s">▶ Ver o clipe</a></p>
+<p class="trecho">The Family Madrigal · <b>de 0:37 a 0:51</b> · 💬 ligue a legenda</p></div></div>
+<p class="lead anim d3" style="font-size:40px">Agora você: pegue uma foto no celular e apresente. <b>This is my ___!</b></p>
+</div>
+<div class="polaroid anim" style="width:472px;transform:rotate(-3deg)">
+<img src="img/m2a4-mad.jpg" alt="A família Madrigal na frente da casa" style="width:472px;height:300px;object-fit:cover;object-position:center">
+<p class="legenda">this is my family!</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · My World · Aula 4</p>
+</section>
+
+</div></div>
+<div id="barra">
+  <button type="button" class="fechar" id="fechar">✕ Fechar</button>
+  <button type="button" id="ant" aria-label="Slide anterior">‹ Voltar</button>
+  <span id="cont">1 / 1</span>
+  <button type="button" id="prox" aria-label="Próximo slide">Próximo ›</button>
+  <button type="button" class="extra" id="extra" hidden>📋 Material extra</button>
+  <button type="button" class="cheia" id="cheia">⛶ Tela cheia</button>
+</div>
+<script>
+(function(){
+  try{ if(/[?&]prof=1/.test(location.search)){var ex=document.getElementById('extra');ex.hidden=false;ex.onclick=function(){var id=location.pathname.split('/').pop().replace('.html','');window.open('../extras/'+id+'.html','_blank','noopener')};} }catch(e){}
+  var secs=[].slice.call(document.querySelectorAll('#deck > section'));
+  var deck=document.getElementById('deck'), palco=document.getElementById('palco');
+  var i=0;
+  try{var h=parseInt(location.hash.slice(1),10);if(h>0&&h<=secs.length)i=h-1}catch(e){}
+  function show(n){
+    i=Math.max(0,Math.min(secs.length-1,n));
+    secs.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    document.getElementById('cont').textContent=(i+1)+' / '+secs.length;
+    document.getElementById('ant').disabled=i===0;
+    document.getElementById('prox').disabled=i===secs.length-1;
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  function fit(){
+    var s=Math.min(palco.clientWidth/1920,palco.clientHeight/1080);
+    deck.style.transform='scale('+s+')';
+  }
+  document.getElementById('ant').onclick=function(){show(i-1)};
+  document.getElementById('prox').onclick=function(){show(i+1)};
+  document.getElementById('fechar').onclick=function(){
+    if(window.parent!==window){window.parent.postMessage('fecharSlides','*')}else if(window.opener||history.length<2){window.close()}else{history.back()}
+  };
+  document.getElementById('cheia').onclick=function(){
+    var el=document.documentElement;
+    if(document.fullscreenElement){document.exitFullscreen()}else if(el.requestFullscreen){el.requestFullscreen()}
+  };
+  document.addEventListener('fullscreenchange',function(){setTimeout(fit,50)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '){show(i+1)} else if(e.key==='ArrowLeft'){show(i-1)}
+  });
+  var x0=null;
+  palco.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  palco.addEventListener('touchend',function(e){
+    if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50){show(dx<0?i+1:i-1)}
+  });
+  window.addEventListener('resize',fit);
+  fit(); show(i);
+})();
+</script>
+</body>
+</html>

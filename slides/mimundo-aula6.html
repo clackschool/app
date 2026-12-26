@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi mundo · Aula 6 — Clack School</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600..900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap">
+<style>
+html,body{margin:0;height:100%;background:#1b2833;overflow:hidden;font-family:Raleway,Arial,sans-serif}
+#palco{position:fixed;inset:0 0 64px 0;display:flex;align-items:center;justify-content:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+#deck > section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none}
+#deck > section.on{display:flex}
+#barra{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:14px;background:#022E4C;color:#F8F3E8}
+#barra button{font-family:inherit;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#F8F3E8;color:#022E4C}
+#barra button:disabled{opacity:.35;cursor:default}
+#barra .fechar{position:absolute;left:12px;background:#E0BC58}
+#barra .cheia{position:absolute;right:12px;background:#669BBC;color:#F8F3E8}
+#barra .extra{position:absolute;right:170px;background:#E0BC58;color:#022E4C}
+@media (max-width:900px){#barra .extra{position:static}}
+@media (max-width:560px){#barra .cheia{display:none}#barra button{padding:9px 12px;font-size:14px}}
+#cont{font-weight:800;min-width:70px;text-align:center}
+#girar{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#E0BC58;color:#022E4C;font-weight:800;font-size:14px;border-radius:999px;padding:8px 14px;display:none;z-index:5}
+@media (orientation:portrait) and (max-width:700px){#girar{display:block}}
+:root{
+  --azure-escuro:#022E4C;
+  --azure:#669BBC;
+  --creme:#F8F3E8;
+  --carmim:#56061D;
+  --laranja:#E0BC58;
+  --papel:#FFFDF8;
+}
+/* base: creme com textura de papel */
+section{
+  padding:96px 120px 128px;
+  box-sizing:border-box;
+  background-color:#F8F3E8;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(224,188,88,0.16), transparent 38%),
+    radial-gradient(circle at 88% 85%, rgba(86,6,29,0.08), transparent 42%),
+    radial-gradient(circle at 70% 10%, rgba(102,155,188,0.10), transparent 35%),
+    radial-gradient(rgba(86,6,29,0.08) 1px, transparent 1.5px),
+    radial-gradient(rgba(2,46,76,0.07) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(120,90,50,0.045) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-63deg, rgba(120,90,50,0.035) 0 1px, transparent 1px 13px);
+  background-size:auto, auto, auto, 7px 7px, 11px 11px, auto, auto;
+  background-position:0 0, 0 0, 0 0, 0 0, 3px 5px, 0 0, 0 0;
+  color:#022E4C;
+  font-family:Raleway, Arial, sans-serif;
+  font-weight:500;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+/* tira de cinema translúcida na diagonal */
+section::before{
+  content:"";
+  position:absolute;
+  left:-240px;
+  bottom:150px;
+  width:2500px;
+  height:120px;
+  transform:rotate(-7deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(248,243,232,0.95) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(248,243,232,0.95) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.08);
+}
+section.azul{
+  background-color:#669BBC;
+  background-image:
+    radial-gradient(rgba(2,46,76,0.10) 1px, transparent 1.5px),
+    radial-gradient(rgba(248,243,232,0.08) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(2,46,76,0.04) 0 2px, transparent 2px 9px);
+  background-size:7px 7px, 11px 11px, auto;
+  background-position:0 0, 3px 5px, 0 0;
+}
+section.azul::before{background:
+    repeating-linear-gradient(90deg, rgba(102,155,188,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(102,155,188,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.16)}
+section.vinho{
+  background-color:#56061D;
+  background-image:
+    radial-gradient(rgba(248,243,232,0.07) 1px, transparent 1.5px),
+    radial-gradient(rgba(224,188,88,0.06) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(248,243,232,0.025) 0 2px, transparent 2px 9px);
+  background-size:7px 7px, 11px 11px, auto;
+  background-position:0 0, 3px 5px, 0 0;
+  color:#F8F3E8;
+}
+section.vinho::before{background:
+    repeating-linear-gradient(90deg, rgba(86,6,29,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(86,6,29,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(248,243,232,0.10)}
+
+
+section.rosa{background-color:#F2DADF}
+section.azul-claro{
+  background-color:#9EC0D6;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(248,243,232,0.30), transparent 40%),
+    radial-gradient(rgba(2,46,76,0.09) 1px, transparent 1.5px),
+    radial-gradient(rgba(248,243,232,0.12) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(2,46,76,0.04) 0 2px, transparent 2px 9px);
+  background-size:auto, 7px 7px, 11px 11px, auto;
+  background-position:0 0, 0 0, 3px 5px, 0 0;
+}
+section.azul-claro::before{background:
+    repeating-linear-gradient(90deg, rgba(158,192,214,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(158,192,214,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.14)}
+section.rosa::before{background:
+    repeating-linear-gradient(90deg, rgba(242,218,223,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(242,218,223,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(86,6,29,0.10)}
+.cine{position:absolute}
+.star{position:absolute;opacity:0.4}
+section.vinho .star, section.azul .star{opacity:0.3}
+.stk{position:absolute;width:64px;height:64px;opacity:1}
+
+/* etiquetas: selo vinho pontilhado + ingresso */
+.tags{display:flex;gap:16px;align-items:center}
+.etapa{margin:0;background:#56061D;color:#F8F3E8;border:3px dashed #F8F3E8;outline:3px solid #56061D;font-weight:800;font-size:24px;letter-spacing:0.1em;padding:8px 22px;border-radius:12px}
+.pilar{margin:0;background:#E0BC58;color:#022E4C;border:3px dashed #022E4C;font-weight:800;font-size:24px;letter-spacing:0.1em;padding:8px 22px;border-radius:6px}
+section.vinho .etapa{background:#F8F3E8;color:#56061D;border-color:#56061D;outline-color:#F8F3E8}
+
+/* tipografia */
+h1{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:210px;line-height:0.95;text-transform:uppercase;color:#F8F3E8}
+h2{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:80px;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;color:#56061D}
+section.azul h2, section.vinho h2{color:#F8F3E8}
+h3{margin:0;font-family:Fraunces, Georgia, serif;font-weight:800;font-size:46px;line-height:1.15;color:#022E4C}
+.hl{display:inline-block;color:#022E4C;background:#E0BC58;padding:0 18px;transform:rotate(-1.5deg)}
+.hl-azul{display:inline-block;color:#F8F3E8;background:#669BBC;padding:0 18px;transform:rotate(1deg)}
+.vinho-t{color:#56061D}
+.ouro-t{color:#E0BC58}
+.lead{margin:0;font-size:42px;line-height:1.45}
+.txt{margin:0;font-size:36px;line-height:1.45}
+.mini{margin:0;font-size:28px;line-height:1.4}
+.script{margin:0;font-family:Caveat, 'Brush Script MT', cursive;font-weight:700;font-size:72px;line-height:1;color:#56061D}
+section.azul .script, section.vinho .script{color:#F8F3E8}
+
+.foot{position:absolute;left:0;bottom:48px;width:1920px;margin:0;text-align:center;font-weight:800;font-size:24px;letter-spacing:0.04em;color:#022E4C}
+section.vinho .foot, section.azul .foot{color:#F8F3E8}
+
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column;gap:28px}
+.grow{flex:1}
+
+/* cards em papel com fita adesiva */
+.card{position:relative;color:#022E4C;background:#FFFDF8;border-radius:10px;padding:48px 48px 44px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 26px rgba(2,46,76,0.14)}
+.card::before{content:"";position:absolute;top:-16px;left:50%;width:150px;height:34px;margin-left:-75px;background:rgba(224,188,88,0.85);transform:rotate(-3deg)}
+.card.fita-azul::before{background:rgba(102,155,188,0.85);transform:rotate(2deg)}
+.card.fita-vinho::before{background:rgba(86,6,29,0.75);transform:rotate(-2deg)}
+.rot{margin:0;font-size:26px;font-weight:800;letter-spacing:0.12em;color:#56061D}
+.num{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:96px;line-height:1;color:#56061D}
+
+.btn{display:inline-block;background:#56061D;color:#F8F3E8;font-weight:800;font-size:36px;padding:26px 48px;border-radius:999px;text-decoration:none;box-shadow:0 8px 0 #2E0310}
+section.vinho .btn{background:#E0BC58;color:#022E4C;box-shadow:0 8px 0 #9A7E2E}
+.btnrow{margin:0}
+
+.polaroid{background:#FFFDF8;padding:24px 24px 28px;box-shadow:0 18px 36px rgba(2,46,76,0.25);display:flex;flex-direction:column;gap:14px;position:relative}
+.polaroid::before{content:"";position:absolute;top:-18px;left:50%;width:170px;height:38px;margin-left:-85px;background:rgba(224,188,88,0.85);transform:rotate(3deg)}
+.foto{background:#669BBC;color:#F8F3E8;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;box-sizing:border-box}
+.foto p{margin:0;font-size:30px;font-weight:700}
+.legenda{margin:0;font-family:Caveat, 'Brush Script MT', cursive;font-weight:700;font-size:52px;text-align:center;color:#56061D}
+
+/* bilhete / selo */
+.nota{background:#FFFDF8;border:4px dashed #56061D;outline:10px solid #FFFDF8;border-radius:6px;padding:32px 36px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 28px rgba(2,46,76,0.16)}
+.nota .tit{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:36px;letter-spacing:0.06em;text-transform:uppercase;color:#56061D}
+
+/* balões de conversa */
+.fala{display:flex;flex-direction:column;gap:4px;max-width:1060px;padding:14px 32px;border-radius:30px;box-shadow:0 6px 14px rgba(2,46,76,0.10)}
+.fala .quem{margin:0;font-size:24px;font-weight:800;letter-spacing:0.12em}
+.fala .frase{margin:0;font-size:40px;line-height:1.3;font-weight:600}
+.fala.a{align-self:flex-start;background:#FFFDF8;color:#022E4C;border:4px solid #022E4C;border-bottom-left-radius:8px}
+.fala.a .quem{color:#2C5F80}
+.fala.b{align-self:flex-end;background:#56061D;color:#F8F3E8;border:4px solid #56061D;border-bottom-right-radius:8px}
+.fala.b .quem{color:#E0BC58}
+.narr{margin:0;font-size:32px;font-style:italic;font-weight:600}
+
+table.t{border-collapse:collapse;width:100%;font-size:38px;box-shadow:0 12px 26px rgba(2,46,76,0.12)}
+table.t th{background:#022E4C;color:#F8F3E8;text-align:left;padding:18px 28px;font-size:26px;letter-spacing:0.12em}
+table.t td{padding:16px 28px;border-bottom:3px dashed #E6D9C3;background:#FFFDF8}
+table.t .p{color:#56061D;font-weight:800}
+
+.letras{display:grid;grid-template-columns:repeat(7, 1fr);gap:16px}
+.letra{background:#FFFDF8;border-radius:10px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 14px rgba(2,46,76,0.12)}
+.letra .L{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:64px;line-height:1.05;color:#022E4C}
+.letra .P{margin:0;font-size:28px;font-weight:800;color:#56061D}
+.letra.ok{background:#E0BC58}
+.cuid{grid-column:span 2;background:#56061D;color:#F8F3E8;border-radius:10px;padding:14px 22px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.cuid .tit{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:30px;letter-spacing:0.06em;text-transform:uppercase;color:#E0BC58}
+.cuid .txt2{margin:0;font-size:26px;line-height:1.3;font-weight:600}
+
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.emo{background:#FFFDF8;border-radius:10px;padding:30px 24px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 10px 22px rgba(2,46,76,0.12);border-top:12px solid #E0BC58}
+.emo .w{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:56px;color:#56061D}
+.emo .pr{margin:0;font-size:30px;font-weight:800;color:#022E4C}
+.emo .pt{margin:0;font-size:28px;color:#022E4C}
+.emoji{margin:0;font-size:72px;line-height:1;flex:none}
+
+.check{margin:0;font-size:40px;line-height:1.4;font-weight:700;display:flex;gap:22px;align-items:center}
+.box{display:inline-block;width:44px;height:44px;border:5px solid #E0BC58;border-radius:8px;flex:none;background:#FFFDF8}
+.box.on{background:#E0BC58}
+
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}}
+@keyframes gira{from{opacity:0;transform:rotate(-10deg) scale(0.92)}}
+.anim{animation:sobe .6s ease-out both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+.polaroid.anim{animation:gira .7s ease-out both .2s}
+
+/* trecho de mídia: onde começa e onde para */
+.trecho{margin:0;display:inline-flex;align-items:center;gap:14px;background:#FFFDF8;color:#022E4C;border:3px dashed #56061D;border-radius:12px;padding:10px 22px;font-size:28px;font-weight:800;letter-spacing:0.02em}
+.trecho b{color:#56061D}
+section.vinho .trecho, section.azul .trecho{background:#FFFDF8;color:#022E4C}
+.midia{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.btn.sm{font-size:30px;padding:18px 36px}
+
+section.vinho .nota{color:#022E4C}
+section.vinho .nota .txt, section.vinho .nota b{color:#022E4C}
+
+/* tabela com mais linhas (Aula 3) */
+table.t.comp th{padding:14px 20px;font-size:24px}
+table.t.comp td{padding:12px 20px}
+
+/* conteúdo sempre acima da tira de cinema */
+section>*{position:relative}
+.t.cheia td,.t.cheia th{padding-top:13px;padding-bottom:13px}
+</style>
+</head>
+<body>
+<div id="girar">Vire o celular de lado pra ver maior ↻</div>
+<div id="palco"><div id="deck">
+<section id="cover" class="vinho" style="justify-content:center">
+<svg class="star" style="left:-120px;top:-140px;width:560px;height:560px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="star" style="left:1000px;top:780px;width:240px;height:240px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#669BBC"></polygon></svg>
+<div class="row" style="align-items:center;gap:96px">
+<div class="col grow" style="gap:24px">
+<p class="script anim d1">espanhol · módulo 2</p>
+<h1 class="anim d2">Mi mundo</h1>
+<p class="lead anim d3" style="font-size:50px;font-weight:800"><span class="hl">Aula 6 · cena final</span></p>
+<p class="txt anim d4" style="font-weight:700">A família, a casa e a bagunça toda numa cena só</p>
+</div>
+<div class="polaroid anim" style="width:470px;margin-right:90px;transform:rotate(4deg)">
+<img src="img/m2a6-dunphy.jpg" alt="A família Dunphy, de Modern Family: pai, mãe e três filhos" style="width:470px;height:438px;object-fit:cover;object-position:center">
+<p class="legenda">¡esta es mi familia!</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="recado" class="rosa">
+<svg class="star" style="left:1600px;top:-100px;width:420px;height:420px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="pilar">ANTES DE COMEÇAR</p></div><h2 class="anim d1">É hoje: <span class="hl">cena final!</span></h2>
+<p class="lead anim d2">Hoje não tem matéria nova. Tudo o que vai aparecer, você já sabe.</p>
+<div class="row grow anim d3" style="align-items:stretch;gap:32px">
+<div class="col grow" style="gap:28px">
+<div class="row" style="gap:28px;align-items:stretch">
+<div class="card fita-vinho grow" style="padding:40px 40px 36px;gap:10px">
+<p class="rot">VOCÊ JÁ SABE</p>
+<h3 style="font-size:46px">O seu mundo inteiro</h3>
+<p class="mini">Quem é quem, como cada um é, o que tem na casa e de quem é cada coisa.</p>
+</div>
+<div class="card fita-azul grow" style="padding:40px 40px 36px;gap:10px">
+<p class="rot">HOJE VOCÊ VAI</p>
+<h3 style="font-size:46px">Receber visita</h3>
+<p class="mini">1. Juntar as cinco aulas · 2. Fazer o tour da casa com a família dentro · 3. Gravar a sua cena final, sem roteiro</p>
+</div>
+</div>
+<div class="nota" style="padding:24px 32px;gap:6px">
+<p class="tit" style="font-size:30px">Aquecimento</p>
+<p class="txt" style="font-size:32px;font-weight:700">Mostre a foto da sua casa cheia de gente. Você tem 30 segundos pra apontar e contar quem é todo mundo: <i>“Esta es… Ese es…”</i> <span class="hl">¡Ya!</span></p>
+</div>
+</div>
+<div class="polaroid" style="width:430px;transform:rotate(-3deg);align-self:center">
+<img src="img/m2a6-quadros.jpg" alt="Parede cheia de porta-retratos de família" style="width:430px;height:300px;object-fit:cover;object-position:center">
+<p class="legenda" style="font-size:42px">¡mi gente!</p>
+</div>
+</div>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="cena" class="azul-claro">
+<svg class="star" style="left:-100px;top:700px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">C · CENA REAL</p><p class="pilar">LISTENING + CONVERSA</p></div>
+<div class="row grow" style="align-items:center;gap:88px">
+<div class="col grow" style="gap:32px">
+<h2 class="anim d1">Pequeña, <span class="hl">pero perfecta</span></h2>
+<p class="lead anim d2" style="font-size:40px">A Catalina abre a porta e mostra a casa dela. Em que dois lugares ela entra primeiro? E como é a cozinha? Complete: <b>“Mi cocina es ___, pero ___.”</b></p>
+<p class="lead anim d3" style="font-weight:700;font-size:40px">E a sua? Qual é o seu lugar favorito da casa? <b>Mi parte favorita es ___.</b></p>
+<div class="anim d4"><div class="midia"><p class="btnrow"><a target="_blank" rel="noopener" class="btn " href="https://www.youtube.com/watch?v=kfnaRLxzrhc">▶ Ver a cena</a></p>
+<p class="trecho">Teacher Catalina · <b>de 0:01 a 1:18</b> · 💬 ligue a legenda (espanhol)</p></div></div>
+</div>
+<div class="polaroid anim" style="width:492px;transform:rotate(-4deg)">
+<img src="img/m2a6-cozinha.jpg" alt="Cozinha pequena e arrumada" style="width:492px;height:400px;object-fit:cover;object-position:center">
+<p class="legenda">¡bienvenida!</p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="numeros">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">LISTENING + CONVERSA</p></div><h2 class="anim d1">O módulo <span class="hl">em 12 frases</span></h2>
+<table class="t comp anim d2 cheia" style="font-size:27px">
+<tr><th style="white-space:nowrap">ESPANHOL</th><th style="white-space:nowrap">COMO SE FALA</th><th style="white-space:nowrap">PORTUGUÊS</th><th style="white-space:nowrap">ESPANHOL</th><th style="white-space:nowrap">COMO SE FALA</th><th style="white-space:nowrap">PORTUGUÊS</th></tr>
+<tr><td><b>Esta es mi familia.</b></td><td class="p" style="font-weight:700"><span style="white-space:nowrap">ÊS-ta</span> és mi <span style="white-space:nowrap">fa-MÍ-lia</span></td><td>Esta é a minha família.</td><td><b>Hay dos camas.</b></td><td class="p" style="font-weight:700">ái dos <span style="white-space:nowrap">CÁ-mas</span></td><td>Tem duas camas.</td></tr>
+<tr><td><b>Se llama Diego.</b></td><td class="p" style="font-weight:700">se <span style="white-space:nowrap">YÁ-ma</span> <span style="white-space:nowrap">di-Ê-go</span></td><td>Ele se chama Diego.</td><td><b>Está al lado de la puerta.</b></td><td class="p" style="font-weight:700"><span style="white-space:nowrap">es-TÁ</span> al <span style="white-space:nowrap">LÁ-do</span> de la <span style="white-space:nowrap">PUÉR-ta</span></td><td>Está do lado da porta.</td></tr>
+<tr><td><b>¿Cómo es ella?</b></td><td class="p" style="font-weight:700"><span style="white-space:nowrap">CÔ-mo</span> és <span style="white-space:nowrap">Ê-ya</span></td><td>Como ela é?</td><td><b>Estas son mis llaves.</b></td><td class="p" style="font-weight:700"><span style="white-space:nowrap">ÊS-tas</span> son mis <span style="white-space:nowrap">YÁ-ves</span></td><td>Estas são as minhas chaves.</td></tr>
+<tr><td><b>Es tímida, pero divertida.</b></td><td class="p" style="font-weight:700">és <span style="white-space:nowrap">TÍ-mi-da,</span> <span style="white-space:nowrap">PÊ-ro</span> <span style="white-space:nowrap">di-ver-TÍ-da</span></td><td>Ela é tímida, mas divertida.</td><td><b>Aquella es su casa.</b></td><td class="p" style="font-weight:700"><span style="white-space:nowrap">a-KÊ-ya</span> és su <span style="white-space:nowrap">CÁ-ssa</span></td><td>Aquela é a casa deles.</td></tr>
+<tr><td><b>¡No es serio!</b></td><td class="p" style="font-weight:700">no és <span style="white-space:nowrap">SÊ-rio</span></td><td>Ele não é sério!</td><td><b>¿De quién es esta chaqueta?</b></td><td class="p" style="font-weight:700">de KIÉN és <span style="white-space:nowrap">ÊS-ta</span> <span style="white-space:nowrap">tcha-KÊ-ta</span></td><td>De quem é esta jaqueta?</td></tr>
+<tr><td><b>Hay una mesa grande.</b></td><td class="p" style="font-weight:700">ái <span style="white-space:nowrap">Ú-na</span> <span style="white-space:nowrap">MÊ-ssa</span> <span style="white-space:nowrap">GRÁN-de</span></td><td>Tem uma mesa grande.</td><td><b>Es de mi hermana.</b></td><td class="p" style="font-weight:700">és de mi <span style="white-space:nowrap">er-MÁ-na</span></td><td>É da minha irmã.</td></tr>
+</table>
+<p class="lead anim d4" style="font-size:36px;font-weight:700"><b>Jogo:</b> a professora fala em português, você responde em espanhol. Depois troquem!</p>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="dezenas">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">LISTENING + WRITING</p></div><h2 class="anim d1">Monte o <span class="hl">seu tour</span></h2>
+<div class="row grow" style="gap:44px;align-items:flex-start">
+<table class="t comp anim d2 cheia" style="font-size:29px;flex:1.75">
+<tr><th>PASSO</th><th>DIGA</th><th>COMO SE FALA</th></tr>
+<tr><td class="p" style="white-space:nowrap">1 · abra a porta</td><td><b>¡Bienvenida a mi casa!</b></td><td class="p"><span style="white-space:nowrap">bien-ve-NÍ-da</span> a mi <span style="white-space:nowrap">CÁ-ssa</span></td></tr>
+<tr><td class="p" style="white-space:nowrap">2 · apresente</td><td><b>Este es mi hermano.</b></td><td class="p"><span style="white-space:nowrap">ÊS-te</span> és mi <span style="white-space:nowrap">er-MÁ-no</span></td></tr>
+<tr><td class="p" style="white-space:nowrap">3 · como é</td><td><b>Es alto y muy divertido.</b></td><td class="p">és <span style="white-space:nowrap">ÁL-to</span> i múi <span style="white-space:nowrap">di-ver-TÍ-do</span></td></tr>
+<tr><td class="p" style="white-space:nowrap">4 · a casa</td><td><b>Esta es nuestra cocina.</b></td><td class="p"><span style="white-space:nowrap">ÊS-ta</span> és <span style="white-space:nowrap">nu-ÊS-tra</span> <span style="white-space:nowrap">co-CÍ-na</span></td></tr>
+<tr><td class="p" style="white-space:nowrap">5 · o que tem</td><td><b>Hay una mesa al lado de la puerta.</b></td><td class="p">ái <span style="white-space:nowrap">Ú-na</span> <span style="white-space:nowrap">MÊ-ssa</span> al <span style="white-space:nowrap">LÁ-do…</span></td></tr>
+<tr><td class="p" style="white-space:nowrap">6 · de quem é</td><td><b>¡Esa silla es de mi madre!</b></td><td class="p"><span style="white-space:nowrap">Ê-ssa</span> <span style="white-space:nowrap">SÍ-ya</span> és de mi <span style="white-space:nowrap">MÁ-dre</span></td></tr>
+<tr><td class="p" style="white-space:nowrap">7 · devolva</td><td><b>¿Y cómo es tu familia?</b></td><td class="p">i <span style="white-space:nowrap">CÔ-mo</span> és tu <span style="white-space:nowrap">fa-MÍ-lia</span></td></tr>
+</table>
+<div class="col" style="width:600px;gap:32px">
+<div class="card fita-vinho  anim d3" style="gap:6px;padding:34px 40px 28px">
+<p class="rot">LIGUE AS FRASES</p>
+<p class="txt" style="font-size:32px">Es divertido <b>y</b> desordenado. <i>(e)</i></p>
+<p class="txt" style="font-size:32px">Es pequeña, <b>pero</b> ¡me encanta! <i>(mas)</i></p>
+<p class="txt" style="font-size:32px">Me gusta <b>porque</b> es tranquila. <i>(porque)</i></p>
+</div>
+<div class="nota anim d4" style="width:540px">
+<p class="tit">Deu branco?</p>
+<p class="txt" style="font-size:32px">Aponte pra qualquer coisa e diga <b>Y esto es…</b></p>
+<p class="txt" style="font-size:32px">Enquanto o dedo anda, a frase chega.</p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="perguntas" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Pergunta <span class="hl">relâmpago</span></h2>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="card  grow anim d2" style="gap:30px;">
+<p class="rot">PERGUNTAR</p>
+<p class="txt" style="font-size:38px"><b>¿Quién hay en tu familia?</b></p>
+<p class="txt" style="font-size:38px"><b>¿Cómo es tu madre?</b></p>
+<p class="txt" style="font-size:38px"><b>¿Qué hay en tu cocina?</b></p>
+<p class="txt" style="font-size:38px"><b>¿Eso de quién es?</b></p>
+</div>
+<div class="card fita-azul grow anim d3" style="gap:30px;">
+<p class="rot">RESPONDER</p>
+<p class="txt" style="font-size:38px">Mis <b>padres</b>, mi <b>hermana</b> y mi <b>perro</b>.</p>
+<p class="txt" style="font-size:38px">Es <b>amable</b>, pero un poco <b>terca</b>.</p>
+<p class="txt" style="font-size:38px"><b>Hay</b> una mesa y <b>hay</b> cuatro sillas.</p>
+<p class="txt" style="font-size:38px">¡Es <b>de mi hermano</b>!</p>
+</div>
+</div>
+<p class="lead anim d4" style="font-size:38px;font-weight:700">A professora pergunta fora de ordem, cada vez mais rápido. E você devolve sempre: <span class="hl">¿Y tú?</span></p>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="rua" style="gap:24px">
+<svg class="star" style="left:1620px;top:-80px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Que família <span class="hl">é essa?</span></h2>
+<div class="row" style="gap:36px;justify-content:space-between">
+<div class="polaroid anim" style="width:360px;transform:rotate(-2deg)">
+<img src="img/m2a6-almofada.jpg" alt="Menino e avô numa guerra de almofadas no sofá, dando risada" style="width:360px;height:190px;object-fit:cover;object-position:50% 30%">
+<p class="legenda">foto 1</p>
+</div>
+<div class="polaroid anim" style="width:360px;transform:rotate(1.5deg)">
+<img src="img/m2a6-maefilha.jpg" alt="Menina e mãe rindo na cozinha, com croissants na mesa" style="width:360px;height:190px;object-fit:cover;object-position:50% 35%">
+<p class="legenda">foto 2</p>
+</div>
+<div class="polaroid anim" style="width:360px;transform:rotate(-1.5deg)">
+<img src="img/m2a6-caoes.jpg" alt="Dois cachorros no sofá, um deitado e o outro de língua de fora" style="width:360px;height:190px;object-fit:cover;object-position:50% 30%">
+<p class="legenda">foto 3</p>
+</div>
+<div class="polaroid anim" style="width:360px;transform:rotate(2deg)">
+<img src="img/m2a6-antiga.jpg" alt="Foto antiga de uma família de cinco pessoas à mesa, todo mundo muito sério" style="width:360px;height:190px;object-fit:cover;object-position:50% 45%">
+<p class="legenda">foto 4</p>
+</div>
+</div>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="card  grow anim d3" style="gap:12px;">
+<p class="rot">OLHE E COMPLETE</p>
+<p class="txt" style="font-size:32px"><b>1. “Mi abuelo es viejo, ¡pero muy ___!”</b></p>
+<p class="txt" style="font-size:32px"><b>2. “Mi ___ y yo estamos en la ___.”</b></p>
+<p class="txt" style="font-size:32px"><b>3. “¡___ dos perros en el sofá! ¡Es ___ sofá!”</b></p>
+<p class="txt" style="font-size:32px"><b>4. “Son muy ___. ¿Es una foto o un examen?”</b></p>
+</div>
+<div class="card fita-azul grow anim d4" style="gap:12px;">
+<p class="rot">ESCOLHA UMA E INVENTE</p>
+<p class="txt" style="font-size:32px"><b>Esta es la familia ___. Su casa es ___.</b></p>
+<p class="txt" style="font-size:32px"><b>El ___ es muy ___, pero la ___ es ___.</b></p>
+<p class="txt" style="font-size:32px"><b>Hay una ___ al lado de ___.</b></p>
+<p class="txt" style="font-size:32px"><b>¿De quién es ese ___? ¡Es de ___!</b></p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="dialogo" class="rosa" style="gap:22px">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">READING + LISTENING</p></div><h2 class="anim d1">Cena 1: <span class="hl">eles já chegaram!</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:7px">
+<p class="narr anim d1">Domingo. A família inteira da Lucía vem almoçar e conhecer a casa.</p>
+<div class="fala a anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">LUCÍA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Mi familia está en el carro! ¿De quién es ese zapato del sofá?</p></div>
+<div class="fala b anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">JORGE</p><p class="frase" style="font-size:34px;line-height:1.22">¡Es mío! El otro está en la cocina.</p></div>
+<div class="fala a anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SOFÍA</p><p class="frase" style="font-size:34px;line-height:1.22">¿En la cocina? ¡Jorge, eres muy desordenado!</p></div>
+<div class="fala b anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">JORGE</p><p class="frase" style="font-size:34px;line-height:1.22">¡Desordenado, pero divertido! Mira, ¡qué bonita está la mesa!</p></div>
+<div class="fala a anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">LUCÍA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Es verdad! Un momento… ¿quién es esa mujer de la puerta?</p></div>
+<div class="fala b anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">JORGE</p><p class="frase" style="font-size:34px;line-height:1.22">Es baja, es muy linda… ¡Lucía, es tu madre!</p></div>
+</div>
+<div class="col" style="gap:30px;align-items:center">
+<div class="polaroid anim" style="width:422px;transform:rotate(2deg)">
+<img src="img/m2a6-porta10.jpg" alt="Porta amarela com o número 10" style="width:422px;height:170px;object-fit:cover;object-position:center">
+<p class="legenda">¿quién es?</p>
+</div>
+<div class="nota anim d4" style="width:470px">
+<p class="tit">Leia em dupla</p>
+<p class="txt" style="font-size:32px"><b>1.</b> ¿Dónde está el otro zapato?</p>
+<p class="txt" style="font-size:32px"><b>2.</b> ¿Cómo es Jorge?</p>
+<p class="txt" style="font-size:32px"><b>3.</b> ¿Quién está en la puerta?</p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="atuacao" class="vinho">
+<svg class="star" style="left:-100px;top:760px;width:340px;height:340px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">A · ATUAÇÃO GUIADA</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Cena 2: <span class="ouro-t">a foto da família</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:8px">
+<p class="narr anim d1">Chegou todo mundo: a Carmen, o Diego, a Elena e o bebê Leo. Hora da foto!</p>
+<div class="fala a anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">CARMEN</p><p class="frase" style="font-size:34px;line-height:1.22">¡Hora de la foto! ¡Todos al sofá, por favor!</p></div>
+<div class="fala b anim d2" style="background:#022E4C;border-color:#022E4C;padding:9px 28px;gap:0;max-width:1130px"><p class="quem">JORGE</p><p class="frase" style="font-size:34px;line-height:1.22">Tía, tu familia es grande, ¡y este sofá es pequeño!</p></div>
+<div class="fala a anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">CARMEN</p><p class="frase" style="font-size:34px;line-height:1.22">¡Leo también es pequeño! ¿Y dónde está Sofía?</p></div>
+<div class="fala b anim d3" style="background:#022E4C;border-color:#022E4C;padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SOFÍA</p><p class="frase" style="font-size:34px;line-height:1.22">Aquí, en la puerta. ¡Es la foto de su familia!</p></div>
+<div class="fala a anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">CARMEN</p><p class="frase" style="font-size:34px;line-height:1.22">No, es nuestra foto. ¡Tú eres de la familia!</p></div>
+<div class="fala b anim d4" style="background:#022E4C;border-color:#022E4C;padding:9px 28px;gap:0;max-width:1130px"><p class="quem">JORGE</p><p class="frase" style="font-size:34px;line-height:1.22">¡Un momento! ¿De quién es ese perro de la mesa?</p></div>
+</div>
+<div class="nota anim d4" style="width:520px">
+<p class="tit">Agora a cena é sua</p>
+<p class="txt" style="font-size:32px"><b>1.</b> Faça a cena com a professora.</p>
+<p class="txt" style="font-size:32px"><b>2.</b> Troque: agora você é a Carmen.</p>
+<p class="txt" style="font-size:32px"><b>3.</b> Continue: o Rocky está do lado do bolo!</p>
+</div>
+</div>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="elastica" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">A · ATUAÇÃO GUIADA</p><p class="pilar">CONVERSA LIVRE</p></div><h2 class="anim d1">¡A <span class="hl">conversar!</span></h2>
+<div class="chips grow anim d2" style="gap:28px">
+<div class="card " style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">🏠</p><p class="txt" style="font-weight:700">Tu familia está en tu casa ahora. ¿Dónde están? ¿Cómo son?</p></div>
+<div class="card fita-azul" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">🪑</p><p class="txt" style="font-weight:700">¿Hay una silla con dueño en tu casa? ¿De quién es?</p></div>
+<div class="card fita-vinho" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">🤝</p><p class="txt" style="font-weight:700">¿Quién no es de tu familia, pero es como de la familia?</p></div>
+<div class="card " style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">🎬</p><p class="txt" style="font-weight:700">¿En qué familia de película quieres vivir: con los Madrigal o con los Dunphy? ¿Por qué?</p></div>
+</div>
+<p class="mini anim d3" style="font-weight:700">Travou? Comece com <span class="hl">Esta es…</span> <span class="hl">Hay una…</span> ou <span class="hl">Es muy…</span> E pergunte de volta: <i>¿Y tu familia?</i></p>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="cuidado" class="rosa">
+<div class="tags"><p class="etapa">C · CORREÇÃO E CONSOLIDAÇÃO</p><p class="pilar">CUIDADO!</p></div><h2 class="anim d1">Os 3 erros <span class="hl">mais comuns</span></h2>
+<div class="col grow" style="gap:28px;justify-content:center">
+<div class="card  anim d2" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:38px;flex:1"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">En mi habitación <b>tiene</b> dos camas.</span></p>
+<p class="txt grow" style="font-size:38px;font-weight:800;flex:1">✓ En mi habitación <b>hay</b> dos camas.</p>
+</div>
+<div class="card fita-azul anim d3" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:38px;flex:1"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">¿Dónde <b>hay</b> mi celular?</span></p>
+<p class="txt grow" style="font-size:38px;font-weight:800;flex:1">✓ ¿Dónde <b>está</b> mi celular?</p>
+</div>
+<div class="card fita-vinho anim d4" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:38px;flex:1"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">Esta es la casa <b>dos</b> meus padres.</span></p>
+<p class="txt grow" style="font-size:38px;font-weight:800;flex:1">✓ Esta es la casa <b>de mis</b> padres.</p>
+</div>
+</div>
+<p class="mini anim d4" style="font-weight:700">São os três que mais voltam no módulo. Leu e já sabe explicar por quê? Então pode ir pra cena final!</p>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="correcao">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">C · CORREÇÃO E CONSOLIDAÇÃO</p><p class="pilar">WRITING</p></div><h2 class="anim d1">E se precisar <span class="hl">improvisar?</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:14px">
+<p class="narr anim d1">Chamada de vídeo! A Valentina, a sua amiga colombiana, quer ver a sua casa e a sua família.</p>
+<div class="fala a anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">VALENTINA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Hola! ¿Esta es tu casa? ¿Y quién es esa persona?</p></div>
+<div class="fala b anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">VOCÊ</p><p class="frase" style="font-size:34px;line-height:1.22">¡Sí! ________ es mi ________. Se llama ________.</p></div>
+<div class="fala a anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">VALENTINA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Mucho gusto! ¿Y qué parte de la casa es esta?</p></div>
+<div class="fala b anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">VOCÊ</p><p class="frase" style="font-size:34px;line-height:1.22">Es nuestra ________. Hay ________ al lado de ________.</p></div>
+<div class="fala a anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">VALENTINA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Me encanta! Eh… ¿de quién es eso que hay en la silla?</p></div>
+</div>
+<div class="col" style="gap:28px;align-items:center">
+<div class="polaroid anim" style="width:432px;transform:rotate(2deg)">
+<img src="img/m2a6-chamada.jpg" alt="Moça de óculos rindo numa chamada de vídeo no notebook" style="width:432px;height:190px;object-fit:cover;object-position:60% 50%">
+<p class="legenda">¡hola, Vale!</p>
+</div>
+<div class="nota anim d4" style="width:480px">
+<p class="tit">Agora é com você</p>
+<p class="txt" style="font-size:32px"><b>1.</b> Escreva as respostas.</p>
+<p class="txt" style="font-size:32px"><b>2.</b> Leia em voz alta.</p>
+<p class="txt" style="font-size:32px"><b>3.</b> Nova tomada: o que está na cadeira? Explique!</p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="knowhow" class="rosa">
+<svg class="star" style="left:1500px;top:640px;width:420px;height:420px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">K · KNOW-HOW NA PRÁTICA</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Cena final: <span class="hl">a visita</span></h2>
+<p class="lead anim d1">A professora toca a campainha: é a primeira vez dela na sua casa! Receba, mostre os cômodos e apresente quem estiver por aí, de verdade ou inventado. Dois minutos, sem roteiro. Se quiser, grave: é a sua lembrança do Módulo 2!</p>
+<div class="col grow" style="gap:30px;justify-content:center">
+<div class="row anim d2" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Abra a porta e apresente 2 pessoas: <i>Esta es mi… Se llama…</i></b></p></div>
+<div class="row anim d2" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Diga como cada uma é: <i>Es tímida, pero muy divertida.</i></b></p></div>
+<div class="row anim d3" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Mostre 2 cômodos: <i>Hay una… al lado de…</i></b></p></div>
+<div class="row anim d3" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Conte de quem é uma coisa esquisita: <i>Eso es de mi hermano…</i></b></p></div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="fechamento" class="azul">
+<svg class="star" style="left:-120px;top:640px;width:460px;height:460px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="pilar">FECHAMENTO</p></div><h2 class="anim d1">Review: <span class="hl">cena gravada!</span></h2>
+<div class="row grow" style="gap:72px;align-items:center">
+<div class="col grow" style="gap:30px">
+<p class="lead anim d2" style="font-weight:800;font-size:56px">Hoje você:</p>
+<p style="font-size:46px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>juntou o módulo inteiro</p>
+<p style="font-size:46px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>recebeu visita, em espanhol</p>
+<p style="font-size:46px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>apresentou o seu mundo, sem roteiro</p>
+</div>
+<div class="card fita-vinho anim d4" style="width:620px">
+<p class="rot">PRÓXIMA CENA</p>
+<h3 style="font-size:56px">¡Felicidades!</h3>
+<p class="txt">A próxima cena já é no Módulo 3: <b>Mi día</b>, a sua rotina em espanhol.</p>
+<p class="txt" style="font-size:30px;margin-top:14px">🎵 E a música do módulo agora é sua, do começo ao fim:</p>
+<p class="btnrow"><a target="_blank" rel="noopener" class="btn sm" href="https://www.youtube.com/watch?v=sqtMQCQS6xE">▶ La familia Madrigal</a></p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="jogo" class="rosa">
+<svg class="star" style="left:-120px;top:700px;width:400px;height:400px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">BÔNUS</p><p class="pilar">JOGO</p></div><h2 class="anim d1">Ronda <span class="hl">final</span></h2>
+<div class="row grow" style="gap:36px;align-items:stretch">
+<div class="card  grow anim d2" style="flex:1">
+<p class="num">1</p>
+<h3>Tema da sorte</h3>
+<p class="txt" style="font-size:34px">Diga um número de 1 a 6, sem pensar. <b>1</b> familia · <b>2</b> ¿cómo es? · <b>3</b> casa · <b>4</b> esto y eso · <b>5</b> ¿de quién? · <b>6</b> ¡sorpresa! Fale 3 frases sobre o que saiu.</p>
+</div>
+<div class="card fita-vinho grow anim d3" style="flex:1">
+<p class="num">2</p>
+<h3>A casa maluca</h3>
+<p class="txt" style="font-size:34px">Descreva uma casa impossível, e a professora desenha: <i>“¡Hay una nevera debajo de la cama!”</i> Depois troquem. Quem fez a mais doida?</p>
+</div>
+<div class="card fita-azul grow anim d4" style="flex:1">
+<p class="num">3</p>
+<h3>60 segundos</h3>
+<p class="txt" style="font-size:34px">Tudo o que você lembra do módulo, em espanhol, sem parar. A professora conta as frases. Dá pra bater o seu recorde do Módulo 1?</p>
+</div>
+</div>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+<section id="bonus2" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">BÔNUS</p><p class="pilar">VÍDEO + CONVERSA</p></div><h2 class="anim d1">Bônus: <span class="hl">a família do Stitch</span></h2>
+<div class="row grow" style="gap:72px;align-items:center">
+<div class="col grow" style="gap:28px">
+<p class="lead anim d2" style="font-size:40px">O Stitch, de <i>Lilo y Stitch</i>, precisa ir embora e pede pra se despedir. Aí perguntam quem são elas. Ligue a legenda em espanhol e complete: <b class="vinho-t">“Esta es mi ___. Es ___… pero aun así es ___.”</b></p>
+<div class="anim d2"><div class="midia"><p class="btnrow"><a target="_blank" rel="noopener" class="btn sm" href="https://clip.cafe/lilo-andamp-stitch-2002/youre-the-cause-of-all-this/">▶ Ver a cena</a></p>
+<p class="trecho">Clip Cafe · <b>de 0:18 até o fim (0:52)</b> · 💬 botão CC: Spanish</p></div></div>
+<p class="lead anim d3" style="font-size:40px">E a sua? <b>Esta es mi familia. Es ___, ___ y muy ___.</b></p>
+</div>
+<div class="polaroid anim" style="width:472px;transform:rotate(-3deg)">
+<img src="img/m2a6-stitch.jpg" alt="Stitch, Lilo e Nani abraçados na praia, ao pôr do sol" style="width:472px;height:400px;object-fit:cover;object-position:center">
+<p class="legenda">¡mi familia!</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi mundo · Aula 6</p>
+</section>
+
+</div></div>
+<div id="barra">
+  <button type="button" class="fechar" id="fechar">✕ Fechar</button>
+  <button type="button" id="ant" aria-label="Slide anterior">‹ Voltar</button>
+  <span id="cont">1 / 1</span>
+  <button type="button" id="prox" aria-label="Próximo slide">Próximo ›</button>
+  <button type="button" class="extra" id="extra" hidden>📋 Material extra</button>
+  <button type="button" class="cheia" id="cheia">⛶ Tela cheia</button>
+</div>
+<script>
+(function(){
+  try{ if(/[?&]prof=1/.test(location.search)){var ex=document.getElementById('extra');ex.hidden=false;ex.onclick=function(){var id=location.pathname.split('/').pop().replace('.html','');window.open('../extras/'+id+'.html','_blank','noopener')};} }catch(e){}
+  var secs=[].slice.call(document.querySelectorAll('#deck > section'));
+  var deck=document.getElementById('deck'), palco=document.getElementById('palco');
+  var i=0;
+  try{var h=parseInt(location.hash.slice(1),10);if(h>0&&h<=secs.length)i=h-1}catch(e){}
+  function show(n){
+    i=Math.max(0,Math.min(secs.length-1,n));
+    secs.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    document.getElementById('cont').textContent=(i+1)+' / '+secs.length;
+    document.getElementById('ant').disabled=i===0;
+    document.getElementById('prox').disabled=i===secs.length-1;
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  function fit(){
+    var s=Math.min(palco.clientWidth/1920,palco.clientHeight/1080);
+    deck.style.transform='scale('+s+')';
+  }
+  document.getElementById('ant').onclick=function(){show(i-1)};
+  document.getElementById('prox').onclick=function(){show(i+1)};
+  document.getElementById('fechar').onclick=function(){
+    if(window.parent!==window){window.parent.postMessage('fecharSlides','*')}else if(window.opener||history.length<2){window.close()}else{history.back()}
+  };
+  document.getElementById('cheia').onclick=function(){
+    var el=document.documentElement;
+    if(document.fullscreenElement){document.exitFullscreen()}else if(el.requestFullscreen){el.requestFullscreen()}
+  };
+  document.addEventListener('fullscreenchange',function(){setTimeout(fit,50)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '){show(i+1)} else if(e.key==='ArrowLeft'){show(i-1)}
+  });
+  var x0=null;
+  palco.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  palco.addEventListener('touchend',function(e){
+    if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50){show(dx<0?i+1:i-1)}
+  });
+  window.addEventListener('resize',fit);
+  fit(); show(i);
+})();
+</script>
+</body>
+</html>

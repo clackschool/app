@@ -2,7 +2,7 @@ document.head.insertAdjacentHTML('beforeend','<style>'+CSSB+'</style>');
 const U=L.ui;
 const $=s=>document.querySelector(s),pal=$('#palco');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const PAD={nome:'',b:{corte:'ondas',cabelo:'#4A2A1B',pele:PELE[1],roupa:'trench',cor:'#D9BE93',olho:'#6B4024',brinco:1},feitas:[],gatos:[]};
+const PAD={nome:'',b:{corte:'ondas',cabelo:'#4A2A1B',pele:PELE[1],roupa:'jardineira',cor:'#669BBC',olho:'#6B4024',brinco:1},feitas:[],gatos:[]};
 /* dentro do app: a conta da aluna guarda o filme, e a cena abre quando a professora libera a aula */
 let CASA=null;try{CASA=window.parent!==window&&window.parent.CLACK_FILME||null}catch(e){}
 let S=JSON.parse(JSON.stringify(PAD));
@@ -122,7 +122,7 @@ function capa(){limpa();fundo('festa');$('#topo').hidden=true;
 const OPC={
  [U.abas[0]]:['Cabelo',[['ondas','liso','bob','coque','rabo','cacheado','trancas'],'corte'],[['#1D1720','#4A2A1B','#6B4024','#B4552D','#D9A95B','#9a9594','#B65C7E'],'cabelo']],
  [U.abas[1]]:['Rosto',[PELE,'pele'],[['#4a2a18','#6B4024','#5d6b2f','#3E7A6A','#5c87a6'],'olho']],
- [U.abas[2]]:['Roupa',[['trench','vestido','blazer','trico'],'roupa'],[['#D9BE93','#56061D','#022E4C','#669BBC','#E3A9B4','#B23A48','#1F5C57','#E0BC58'],'cor']],
+ [U.abas[2]]:['Roupa',[['jardineira','vestido','blazer','social'],'roupa'],[['#D9BE93','#56061D','#022E4C','#669BBC','#E3A9B4','#B23A48','#1F5C57','#E0BC58'],'cor']],
  [U.abas[3]]:['Acessórios',[['oculos','brinco','lenco','bolsa','boina','tiara'],'ex']]};
 const EXV={oculos:'#3A241C',brinco:1,lenco:'#E0BC58',bolsa:'#56061D',boina:'#B23A48',tiara:'#E0BC58'};
 let aba=U.abas[0];

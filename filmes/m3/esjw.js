@@ -1,0 +1,25 @@
+/* ===== versão JW: muda a história, com vida normal ===== */
+L.chave='clackfilme3esjw';
+const _pos=(c,t)=>{const i=CENAS[c].passos.findIndex(s=>(s.t||s.l||s.p)===t||s.f===t);if(i<0)throw Error('JW: '+t);return i},_poe=(c,t,n)=>CENAS[c].passos.splice(_pos(c,t),1,...n);
+CENAS[0].passos[0]={l:"Es sábado, son las seis de la mañana. Hoy tú y Lucía predican juntas, y ella está muy... feliz. ¡Acción!",pt:'É sábado, seis da manhã. Hoje você e a Lucía vão juntas pro campo, e ela está muito... feliz. Ação!'};
+CENAS[1].passos[0]={l:"El congreso empieza hoy, y el tren sale pronto. ¿Y Jorge? Buena pregunta. ¡Acción!",pt:'O congresso começa hoje, e o trem sai daqui a pouco. E o Jorge? Boa pergunta. Ação!'};
+CENAS[1].passos.find(s=>s.d==='toque').r[2]={t:"El almuerzo del congreso es a las doce en punto.",pt:'O almoço do congresso é ao meio-dia em ponto.',c:'h1200',dica:"Las doce en punto: ¡un doce y dos ceros!",dpt:'Meio-dia: um doze e dois zeros!'};
+CENAS[2].passos[0]={l:"Es sábado, después de la predicación. Cuatro amigos, una noche de juegos y ningún día libre. ¡Acción!",pt:'É sábado, depois do campo. Quatro amigos, uma noite de jogos e nenhum dia livre. Ação!'};
+{const r=CENAS[2].passos.find(s=>s.d==='toque').r;r[0]={t:"Nuestra reunión es el jueves por la noche.",pt:'A nossa reunião é na quinta à noite.',c:'d3n',i:'biblia',dica:"Jueves, ¡no martes! Y la noche es la luna.",dpt:'Jueves é quinta; martes é terça. De noite é a lua.'};r[1]={t:"El sábado por la mañana vamos a predicar.",pt:'No sábado de manhã, a gente vai pro campo.',c:'d5m',i:'sapato',dica:"Sábado, por la mañana: mira el sol.",dpt:'Sábado, de manhã: olhe o sol.'}}
+CENAS[3].passos[0]={l:"Es domingo, después de la reunión. Elena tiene una gata. No, espera. ¡La gata tiene una Elena! Haz un documental. ¡Acción!",pt:'É domingo, depois da reunião. A Elena tem uma gata. Não, espera. A gata tem uma Elena! Faça um documentário. Ação!'};
+_poe(3,"Mira los pájaros. No le gustan los pájaros, y no le gusta Jorge.",[{q:'elena',t:"Yo estudio para la reunión, y ella se sienta en mi Biblia. ¡Y no le gusta Jorge!",pt:'Eu estudo pra reunião, e ela senta na minha Bíblia. E ela não gosta do Jorge!'}]);
+CENAS[4].passos[0]={l:"Es viernes por la noche. Sofía hace un pastel para el domingo, después de la reunión. ¡Pero hay un misterio! Detective, ¡acción!",pt:'É sexta à noite. A Sofía faz um bolo pra domingo, depois da reunião. Mas tem um mistério! Detetive, ação!'};
+_poe(5,"Primero desayunas. Luego tomas el autobús. Después estudias. ¡Y a las once te acuestas!",[{d:'ordem',q:'susana',t:'Un jueves normal',pt:'Uma quinta normal. Escute e toque nas ações, na ordem certa.',f:"Primero desayunas. Luego tomas el autobús. Después vas a la reunión. ¡Y a las once te acuestas!",fpt:'Primeiro, você toma café. Em seguida, pega o ônibus. Depois, vai à reunião. E às onze, vai dormir!',g:[['xicara','desayunas'],['onibus','tomas el autobús'],['biblia','vas a la reunión'],['lua','te acuestas']],dica:"Primero... Luego... Después...",dpt:'Primeiro... Em seguida... Depois...'}]);
+_poe(5,"¡Hola! ¡Soy Susana, de Un Día Contigo! ¿A qué hora empieza tu día?",[{q:'susana',t:"¡Hola! ¡Soy Susana! Soy nueva en tu congregación. ¿A qué hora empieza tu día?",pt:'Olá! Eu sou a Susana! Sou nova na sua congregação. Que horas o seu dia começa?',cara:'feliz'}]);
+CENAS[5].passos[0]={l:"¡La última escena! Una amiga nueva quiere hacer un video de tu día, y la estrella eres tú. ¡Acción!",pt:'A última cena! Uma amiga nova quer fazer um vídeo do seu dia, e a estrela é você. Ação!'};
+_poe(5,"¡Hola, tele! Soy Jorge. ¡Nunca llego tarde!",[{q:'jorge',t:"¡Hola! Soy Jorge. ¡Nunca llego tarde a la reunión!",pt:'Oi! Eu sou o Jorge. Eu nunca chego atrasado na reunião!',em:['p','susana','jorge'],cara:'feliz',gato:1}]);
+_poe(5,"¡Sorpresa! ¡Es viernes! ¡Hoy la noche de juegos es en tu casa!",[{q:'sofia',t:"¡Juego de la Biblia! Se levanta temprano y ora. ¡Los leones duermen a su lado!",pt:'Jogo da Bíblia! Ele se levanta cedo e ora. Os leões dormem do lado dele!',em:['sofia','p','lucia'],cara:'feliz'},
+ {d:'certa',t:"¿Quién es? Ora tres veces al día.",pt:'Quem é? Ele ora três vezes por dia.',o:['Jonás','Daniel','David'],certo:1,dica:"¡Leones, un rey y tres oraciones todos los días!",dpt:'Leões, um rei e três orações todo dia!'},
+ {p:"¡Es Daniel! ¡Tres veces al día, todos los días!",pt:'É o Daniel! Três vezes por dia, todos os dias!',cara:'feliz'}]);
+CENAS[5].passos.splice(_pos(5,"¿Hoy? ¡Pero es mi día libre!"),1);
+L.final.o[1][1]=["Luego estudio la Biblia. ¡Nunca paro!",'Depois eu estudo a Bíblia. Eu nunca paro!'];
+L.final.o[3][0]=["Los jueves voy a la reunión. ¡Y este es mi día!",'Às quintas, eu vou à reunião. E este é o meu dia!'];
+CENAS[5].leva[1]=["Ora tres veces al día.",'Ele ora três vezes por dia.'];
+/* saia nas irmãs, terno nos irmãos */
+L.jw=1;for(const k in ELENCO){const e=ELENCO[k];if(!e.homem&&!e.cao)e.saia=1}
+{const T={george:['#1F5C57','#E0BC58'],jorge:['#33303a','#C9A04A'],rafa:['#4A4038','#B23A48']};for(const k in T)Object.assign(ELENCO[k],{roupa:'terno',cor:T[k][0],cor2:T[k][1]})}

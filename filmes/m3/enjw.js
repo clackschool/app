@@ -1,0 +1,25 @@
+/* ===== versão JW: muda a história, com vida normal ===== */
+L.chave='clackfilme3jw';
+const _pos=(c,t)=>{const i=CENAS[c].passos.findIndex(s=>(s.t||s.l||s.p)===t||s.f===t);if(i<0)throw Error('JW: '+t);return i},_poe=(c,t,n)=>CENAS[c].passos.splice(_pos(c,t),1,...n);
+CENAS[0].passos[0]={l:"It's Saturday, six in the morning. You and Olivia go in the ministry together today, and she's very... happy. Action!",pt:'É sábado, seis da manhã. Hoje você e a Olivia vão juntas pro campo, e ela está muito... feliz. Ação!'};
+CENAS[1].passos[0]={l:"The convention starts today, and your train leaves soon. And George? Good question. Action!",pt:'O congresso começa hoje, e o trem de vocês sai daqui a pouco. E o George? Boa pergunta. Ação!'};
+{const r=CENAS[1].passos.find(s=>s.d==='toque').r;r[2]={t:"The convention lunch is at twelve o'clock.",pt:'O almoço do congresso é ao meio-dia.',c:'h1200',dica:"Twelve o'clock: a twelve and two zeros!",dpt:'Meio-dia: um doze e dois zeros!'}}
+CENAS[2].passos[0]={l:"It's Saturday, after field service. Four friends, one game night, and zero free days. Action!",pt:'É sábado, depois do campo. Quatro amigos, uma noite de jogos e nenhum dia livre. Ação!'};
+{const r=CENAS[2].passos.find(s=>s.d==='toque').r;r[0]={t:"Our meeting is on Thursday night.",pt:'A nossa reunião é na quinta à noite.',c:'d3n',i:'biblia',dica:"Thursday, not Tuesday! And night is the moon.",dpt:'Thursday é quinta; Tuesday é terça. De noite é a lua.'};r[1]={t:"On Saturday morning, we go in the ministry!",pt:'No sábado de manhã, a gente vai pro campo!',c:'d5m',i:'sapato',dica:"Saturday, in the morning: look at the sun.",dpt:'Sábado, de manhã: olhe o sol.'}}
+CENAS[3].passos[0]={l:"It's Sunday, after the meeting. Emma has a cat. No, wait. The cat has an Emma! Make a documentary. Action!",pt:'É domingo, depois da reunião. A Emma tem uma gata. Não, espera. A gata tem uma Emma! Faça um documentário. Ação!'};
+_poe(3,"She watches the birds. She doesn't like the birds, and she doesn't like George.",[{q:'emma',t:"When I study for the meeting, she sits on my Bible. And she doesn't like George.",pt:'Quando eu estudo pra reunião, ela senta na minha Bíblia. E ela não gosta do George.'}]);
+CENAS[4].passos[0]={l:"It's Friday night. Amelia makes a cake for Sunday, after the meeting. But there's a mystery! Detective, action!",pt:'É sexta à noite. A Amelia faz um bolo pra domingo, depois da reunião. Mas tem um mistério! Detetive, ação!'};
+_poe(5,"First, you have breakfast. Then you take the bus. After that, you study. And at eleven, you go to bed!",[{d:'ordem',q:'susan',t:'A normal Thursday',pt:'Uma quinta normal. Escute e toque nas ações, na ordem certa.',f:"First, you have breakfast. Then you take the bus. After that, you go to the meeting. And at eleven, you go to bed!",fpt:'Primeiro, você toma café. Depois, pega o ônibus. Depois disso, vai pra reunião. E às onze, vai dormir!',g:[['xicara','have breakfast'],['onibus','take the bus'],['biblia','go to the meeting'],['lua','go to bed']],dica:"First... Then... After that...",dpt:'Primeiro... Depois... Depois disso...'}]);
+_poe(5,"Hello! I'm Susan, from A Day with You! What time does your day start?",[{q:'susan',t:"Hello! I'm Susan! I'm new in your congregation. What time does your day start?",pt:'Olá! Eu sou a Susan! Sou nova na sua congregação. Que horas o seu dia começa?',cara:'feliz'}]);
+CENAS[5].passos[0]={l:"The last scene! A new friend is here for a video about your day, and the star is you. Action!",pt:'A última cena! Uma amiga nova veio gravar um vídeo sobre o seu dia, e a estrela é você. Ação!'};
+_poe(5,"Hi, TV! I'm George. I'm never late!",[{q:'george',t:"Hi! I'm George. I'm never late for the meeting!",pt:'Oi! Eu sou o George. Eu nunca me atraso pra reunião!',em:['p','susan','george'],cara:'feliz',gato:1}]);
+_poe(5,"Surprise! It's Friday! Game night is at your house today!",[{q:'amelia',t:"Bible game! He wakes up early, and he prays. The lions sleep next to him!",pt:'Jogo da Bíblia! Ele acorda cedo e ora. Os leões dormem do lado dele!',em:['amelia','p','olivia'],cara:'feliz'},
+ {d:'certa',t:"Who is it? He prays three times a day.",pt:'Quem é? Ele ora três vezes por dia.',o:['Jonah','Daniel','David'],certo:1,dica:"Lions, a king, and three prayers every day!",dpt:'Leões, um rei e três orações todo dia!'},
+ {p:"It's Daniel! Three times a day, every day!",pt:'É o Daniel! Três vezes por dia, todos os dias!',cara:'feliz'}]);
+CENAS[5].passos.splice(_pos(5,"Today? But it's my day off!"),1);
+L.final.o[1][1]=["Then I study the Bible. I never stop!",'Depois eu estudo a Bíblia. Eu nunca paro!'];
+L.final.o[3][0]=["On Thursdays, I go to the meeting. And this is my day!",'Às quintas, eu vou à reunião. E este é o meu dia!'];
+CENAS[5].leva[1]=["He prays three times a day.",'Ele ora três vezes por dia.'];
+/* saia nas irmãs, terno nos irmãos */
+L.jw=1;for(const k in ELENCO){const e=ELENCO[k];if(!e.homem&&!e.cao)e.saia=1}
+{const T={george:['#1F5C57','#E0BC58'],jorge:['#33303a','#C9A04A'],rafa:['#4A4038','#B23A48']};for(const k in T)Object.assign(ELENCO[k],{roupa:'terno',cor:T[k][0],cor2:T[k][1]})}

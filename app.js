@@ -242,6 +242,9 @@ const FILMES = [
   { id: 'myworld', idioma: 'ingles', f: 'en', nivel: 'A1', modulo: 2, titulo: 'My World! The movie', pasta: 'm2/' },
   { id: 'mimundo', idioma: 'espanhol', f: 'es', nivel: 'A1', modulo: 2, titulo: '¡Mi mundo! La película', pasta: 'm2/' },
   { id: 'meumundo', idioma: 'libras', f: 'li', nivel: 'A1', modulo: 2, titulo: 'Meu mundo! O filme', pasta: 'm2/' },
+  { id: 'myday', idioma: 'ingles', f: 'en', nivel: 'A1', modulo: 3, titulo: 'My Day! The movie', pasta: 'm3/' },
+  { id: 'midia', idioma: 'espanhol', f: 'es', nivel: 'A1', modulo: 3, titulo: '¡Mi día! La película', pasta: 'm3/' },
+  { id: 'meudia', idioma: 'libras', f: 'li', nivel: 'A1', modulo: 3, titulo: 'Meu dia! O filme', pasta: 'm3/' },
 ];
 const filmesSalvos = {};
 let filmeAberto = null, timerFilme = null;

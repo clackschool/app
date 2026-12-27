@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi día · Aula 1 — Clack School</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600..900&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap">
+<style>
+html,body{margin:0;height:100%;background:#1b2833;overflow:hidden;font-family:Raleway,Arial,sans-serif}
+#palco{position:fixed;inset:0 0 64px 0;display:flex;align-items:center;justify-content:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+#deck > section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none}
+#deck > section.on{display:flex}
+#barra{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:14px;background:#022E4C;color:#F8F3E8}
+#barra button{font-family:inherit;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#F8F3E8;color:#022E4C}
+#barra button:disabled{opacity:.35;cursor:default}
+#barra .fechar{position:absolute;left:12px;background:#E0BC58}
+#barra .cheia{position:absolute;right:12px;background:#669BBC;color:#F8F3E8}
+#barra .extra{position:absolute;right:170px;background:#E0BC58;color:#022E4C}
+@media (max-width:900px){#barra .extra{position:static}}
+@media (max-width:560px){#barra .cheia{display:none}#barra button{padding:9px 12px;font-size:14px}}
+#cont{font-weight:800;min-width:70px;text-align:center}
+#girar{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#E0BC58;color:#022E4C;font-weight:800;font-size:14px;border-radius:999px;padding:8px 14px;display:none;z-index:5}
+@media (orientation:portrait) and (max-width:700px){#girar{display:block}}
+:root{
+  --azure-escuro:#022E4C;
+  --azure:#669BBC;
+  --creme:#F8F3E8;
+  --carmim:#56061D;
+  --laranja:#E0BC58;
+  --papel:#FFFDF8;
+}
+/* base: creme com textura de papel */
+section{
+  padding:96px 120px 128px;
+  box-sizing:border-box;
+  background-color:#F8F3E8;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(224,188,88,0.16), transparent 38%),
+    radial-gradient(circle at 88% 85%, rgba(86,6,29,0.08), transparent 42%),
+    radial-gradient(circle at 70% 10%, rgba(102,155,188,0.10), transparent 35%),
+    radial-gradient(rgba(86,6,29,0.08) 1px, transparent 1.5px),
+    radial-gradient(rgba(2,46,76,0.07) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(120,90,50,0.045) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-63deg, rgba(120,90,50,0.035) 0 1px, transparent 1px 13px);
+  background-size:auto, auto, auto, 7px 7px, 11px 11px, auto, auto;
+  background-position:0 0, 0 0, 0 0, 0 0, 3px 5px, 0 0, 0 0;
+  color:#022E4C;
+  font-family:Raleway, Arial, sans-serif;
+  font-weight:500;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+/* tira de cinema translúcida na diagonal */
+section::before{
+  content:"";
+  position:absolute;
+  left:-240px;
+  bottom:150px;
+  width:2500px;
+  height:120px;
+  transform:rotate(-7deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(248,243,232,0.95) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(248,243,232,0.95) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.08);
+}
+section.azul{
+  background-color:#669BBC;
+  background-image:
+    radial-gradient(rgba(2,46,76,0.10) 1px, transparent 1.5px),
+    radial-gradient(rgba(248,243,232,0.08) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(2,46,76,0.04) 0 2px, transparent 2px 9px);
+  background-size:7px 7px, 11px 11px, auto;
+  background-position:0 0, 3px 5px, 0 0;
+}
+section.azul::before{background:
+    repeating-linear-gradient(90deg, rgba(102,155,188,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(102,155,188,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.16)}
+section.vinho{
+  background-color:#56061D;
+  background-image:
+    radial-gradient(rgba(248,243,232,0.07) 1px, transparent 1.5px),
+    radial-gradient(rgba(224,188,88,0.06) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(248,243,232,0.025) 0 2px, transparent 2px 9px);
+  background-size:7px 7px, 11px 11px, auto;
+  background-position:0 0, 3px 5px, 0 0;
+  color:#F8F3E8;
+}
+section.vinho::before{background:
+    repeating-linear-gradient(90deg, rgba(86,6,29,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(86,6,29,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(248,243,232,0.10)}
+
+
+section.rosa{background-color:#F2DADF}
+section.azul-claro{
+  background-color:#9EC0D6;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(248,243,232,0.30), transparent 40%),
+    radial-gradient(rgba(2,46,76,0.09) 1px, transparent 1.5px),
+    radial-gradient(rgba(248,243,232,0.12) 1px, transparent 1.5px),
+    repeating-linear-gradient(17deg, rgba(2,46,76,0.04) 0 2px, transparent 2px 9px);
+  background-size:auto, 7px 7px, 11px 11px, auto;
+  background-position:0 0, 0 0, 3px 5px, 0 0;
+}
+section.azul-claro::before{background:
+    repeating-linear-gradient(90deg, rgba(158,192,214,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(158,192,214,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(2,46,76,0.14)}
+section.rosa::before{background:
+    repeating-linear-gradient(90deg, rgba(242,218,223,1) 0 24px, transparent 24px 52px) left 0 top 16px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, rgba(242,218,223,1) 0 24px, transparent 24px 52px) left 0 bottom 16px / 100% 20px no-repeat,
+    rgba(86,6,29,0.10)}
+.cine{position:absolute}
+.star{position:absolute;opacity:0.4}
+section.vinho .star, section.azul .star{opacity:0.3}
+.stk{position:absolute;width:64px;height:64px;opacity:1}
+
+/* etiquetas: selo vinho pontilhado + ingresso */
+.tags{display:flex;gap:16px;align-items:center}
+.etapa{margin:0;background:#56061D;color:#F8F3E8;border:3px dashed #F8F3E8;outline:3px solid #56061D;font-weight:800;font-size:24px;letter-spacing:0.1em;padding:8px 22px;border-radius:12px}
+.pilar{margin:0;background:#E0BC58;color:#022E4C;border:3px dashed #022E4C;font-weight:800;font-size:24px;letter-spacing:0.1em;padding:8px 22px;border-radius:6px}
+section.vinho .etapa{background:#F8F3E8;color:#56061D;border-color:#56061D;outline-color:#F8F3E8}
+
+/* tipografia */
+h1{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:210px;line-height:0.95;text-transform:uppercase;color:#F8F3E8}
+h2{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:80px;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;color:#56061D}
+section.azul h2, section.vinho h2{color:#F8F3E8}
+h3{margin:0;font-family:Fraunces, Georgia, serif;font-weight:800;font-size:46px;line-height:1.15;color:#022E4C}
+.hl{display:inline-block;color:#022E4C;background:#E0BC58;padding:0 18px;transform:rotate(-1.5deg)}
+.hl-azul{display:inline-block;color:#F8F3E8;background:#669BBC;padding:0 18px;transform:rotate(1deg)}
+.vinho-t{color:#56061D}
+.ouro-t{color:#E0BC58}
+.lead{margin:0;font-size:42px;line-height:1.45}
+.txt{margin:0;font-size:36px;line-height:1.45}
+.mini{margin:0;font-size:28px;line-height:1.4}
+.script{margin:0;font-family:Caveat, 'Brush Script MT', cursive;font-weight:700;font-size:72px;line-height:1;color:#56061D}
+section.azul .script, section.vinho .script{color:#F8F3E8}
+
+.foot{position:absolute;left:0;bottom:48px;width:1920px;margin:0;text-align:center;font-weight:800;font-size:24px;letter-spacing:0.04em;color:#022E4C}
+section.vinho .foot, section.azul .foot{color:#F8F3E8}
+
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column;gap:28px}
+.grow{flex:1}
+
+/* cards em papel com fita adesiva */
+.card{position:relative;color:#022E4C;background:#FFFDF8;border-radius:10px;padding:48px 48px 44px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 26px rgba(2,46,76,0.14)}
+.card::before{content:"";position:absolute;top:-16px;left:50%;width:150px;height:34px;margin-left:-75px;background:rgba(224,188,88,0.85);transform:rotate(-3deg)}
+.card.fita-azul::before{background:rgba(102,155,188,0.85);transform:rotate(2deg)}
+.card.fita-vinho::before{background:rgba(86,6,29,0.75);transform:rotate(-2deg)}
+.rot{margin:0;font-size:26px;font-weight:800;letter-spacing:0.12em;color:#56061D}
+.num{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:96px;line-height:1;color:#56061D}
+
+.btn{display:inline-block;background:#56061D;color:#F8F3E8;font-weight:800;font-size:36px;padding:26px 48px;border-radius:999px;text-decoration:none;box-shadow:0 8px 0 #2E0310}
+section.vinho .btn{background:#E0BC58;color:#022E4C;box-shadow:0 8px 0 #9A7E2E}
+.btnrow{margin:0}
+
+.polaroid{background:#FFFDF8;padding:24px 24px 28px;box-shadow:0 18px 36px rgba(2,46,76,0.25);display:flex;flex-direction:column;gap:14px;position:relative}
+.polaroid::before{content:"";position:absolute;top:-18px;left:50%;width:170px;height:38px;margin-left:-85px;background:rgba(224,188,88,0.85);transform:rotate(3deg)}
+.foto{background:#669BBC;color:#F8F3E8;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;box-sizing:border-box}
+.foto p{margin:0;font-size:30px;font-weight:700}
+.legenda{margin:0;font-family:Caveat, 'Brush Script MT', cursive;font-weight:700;font-size:52px;text-align:center;color:#56061D}
+
+/* bilhete / selo */
+.nota{background:#FFFDF8;border:4px dashed #56061D;outline:10px solid #FFFDF8;border-radius:6px;padding:32px 36px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 28px rgba(2,46,76,0.16)}
+.nota .tit{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:36px;letter-spacing:0.06em;text-transform:uppercase;color:#56061D}
+
+/* balões de conversa */
+.fala{display:flex;flex-direction:column;gap:4px;max-width:1060px;padding:14px 32px;border-radius:30px;box-shadow:0 6px 14px rgba(2,46,76,0.10)}
+.fala .quem{margin:0;font-size:24px;font-weight:800;letter-spacing:0.12em}
+.fala .frase{margin:0;font-size:40px;line-height:1.3;font-weight:600}
+.fala.a{align-self:flex-start;background:#FFFDF8;color:#022E4C;border:4px solid #022E4C;border-bottom-left-radius:8px}
+.fala.a .quem{color:#2C5F80}
+.fala.b{align-self:flex-end;background:#56061D;color:#F8F3E8;border:4px solid #56061D;border-bottom-right-radius:8px}
+.fala.b .quem{color:#E0BC58}
+.narr{margin:0;font-size:32px;font-style:italic;font-weight:600}
+
+table.t{border-collapse:collapse;width:100%;font-size:38px;box-shadow:0 12px 26px rgba(2,46,76,0.12)}
+table.t th{background:#022E4C;color:#F8F3E8;text-align:left;padding:18px 28px;font-size:26px;letter-spacing:0.12em}
+table.t td{padding:16px 28px;border-bottom:3px dashed #E6D9C3;background:#FFFDF8}
+table.t .p{color:#56061D;font-weight:800}
+
+.letras{display:grid;grid-template-columns:repeat(7, 1fr);gap:16px}
+.letra{background:#FFFDF8;border-radius:10px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 14px rgba(2,46,76,0.12)}
+.letra .L{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:64px;line-height:1.05;color:#022E4C}
+.letra .P{margin:0;font-size:28px;font-weight:800;color:#56061D}
+.letra.ok{background:#E0BC58}
+.cuid{grid-column:span 2;background:#56061D;color:#F8F3E8;border-radius:10px;padding:14px 22px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.cuid .tit{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:30px;letter-spacing:0.06em;text-transform:uppercase;color:#E0BC58}
+.cuid .txt2{margin:0;font-size:26px;line-height:1.3;font-weight:600}
+
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.emo{background:#FFFDF8;border-radius:10px;padding:30px 24px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 10px 22px rgba(2,46,76,0.12);border-top:12px solid #E0BC58}
+.emo .w{margin:0;font-family:Fraunces, Georgia, serif;font-weight:900;font-size:56px;color:#56061D}
+.emo .pr{margin:0;font-size:30px;font-weight:800;color:#022E4C}
+.emo .pt{margin:0;font-size:28px;color:#022E4C}
+.emoji{margin:0;font-size:72px;line-height:1;flex:none}
+
+.check{margin:0;font-size:40px;line-height:1.4;font-weight:700;display:flex;gap:22px;align-items:center}
+.box{display:inline-block;width:44px;height:44px;border:5px solid #E0BC58;border-radius:8px;flex:none;background:#FFFDF8}
+.box.on{background:#E0BC58}
+
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}}
+@keyframes gira{from{opacity:0;transform:rotate(-10deg) scale(0.92)}}
+.anim{animation:sobe .6s ease-out both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+.polaroid.anim{animation:gira .7s ease-out both .2s}
+
+.sinal{display:inline-block;background:#56061D;color:#F8F3E8;font-family:Raleway,Arial,sans-serif;font-weight:800;font-size:24px;padding:6px 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.vinho .sinal,.azul .sinal{background:#E0BC58;color:#022E4C}
+.emo .sinal{margin-top:12px}
+
+/* trecho de mídia: onde começa e onde para */
+.trecho{margin:0;display:inline-flex;align-items:center;gap:14px;background:#FFFDF8;color:#022E4C;border:3px dashed #56061D;border-radius:12px;padding:10px 22px;font-size:28px;font-weight:800;letter-spacing:0.02em}
+.trecho b{color:#56061D}
+section.vinho .trecho, section.azul .trecho{background:#FFFDF8;color:#022E4C}
+.midia{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.btn.sm{font-size:30px;padding:18px 36px}
+
+section.vinho .nota{color:#022E4C}
+section.vinho .nota .txt, section.vinho .nota b{color:#022E4C}
+
+/* tabela com mais linhas (Aula 3) */
+table.t.comp th{padding:14px 20px;font-size:24px}
+table.t.comp td{padding:12px 20px}
+
+/* conteúdo sempre acima da tira de cinema */
+section>*{position:relative}
+.t.cheia td,.t.cheia th{padding-top:13px;padding-bottom:13px}
+</style>
+</head>
+<body>
+<div id="girar">Vire o celular de lado pra ver maior ↻</div>
+<div id="palco"><div id="deck">
+<section id="cover" class="vinho" style="justify-content:center">
+<svg class="star" style="left:-120px;top:-140px;width:560px;height:560px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg><svg class="star" style="left:1000px;top:780px;width:240px;height:240px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#669BBC"></polygon></svg>
+<div class="row" style="align-items:center;gap:96px">
+<div class="col grow" style="gap:24px">
+<p class="script anim d1">espanhol · módulo 3</p>
+<h1 class="anim d2" style="font-size:210px">Mi día</h1>
+<p class="lead anim d3" style="font-size:50px;font-weight:800"><span class="hl">Aula 1 · mi rutina</span></p>
+<p class="txt anim d4" style="font-weight:700">Do despertador ao travesseiro: o seu dia inteiro, em espanhol.</p>
+</div>
+<div class="polaroid anim" style="width:642px;transform:rotate(4deg)">
+<img src="img/m3-f1.jpg" alt="A família Cooper sentada no sofá, em Young Sheldon" style="width:642px;height:440px;object-fit:cover">
+<p class="legenda">¡buenos días!</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="recado" class="rosa">
+<svg class="star" style="left:1600px;top:-100px;width:420px;height:420px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg><svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="pilar">ANTES DE COMEÇAR</p></div><h2 class="anim d1">Módulo novo, <span class="hl">dia novo!</span></h2>
+<p class="lead anim d2" style="font-size:38px">Você vai encontrar <i>El joven Sheldon</i> e a Rapunzel, cantando a rotina dela em <i>Enredados</i>. Não conhece? Sem problema, ficam de dica pra sua lista!</p>
+<div class="row grow anim d3" style="align-items:stretch;gap:32px">
+<div class="col grow" style="gap:28px">
+<div class="row" style="gap:28px;align-items:stretch">
+<div class="card fita-vinho grow anim " style="padding:40px 40px 36px;gap:10px">
+<p class="rot">VOCÊ JÁ SABE</p>
+<h3 style="font-size:44px">Quem é e de quem é</h3>
+<p class="mini"><b>Soy de Brasil. Esta es nuestra casa. Es la taza de mi hermana.</b></p>
+</div>
+<div class="card fita-azul grow anim " style="padding:40px 40px 36px;gap:10px">
+<p class="rot">HOJE VOCÊ VAI</p>
+<h3 style="font-size:44px">Contar o que você faz</h3>
+<p class="mini">1. Dizer 12 coisas do seu dia · 2. Dizer o que você não faz · 3. Perguntar pra amiga: <b>¿Tú…?</b></p>
+</div>
+</div>
+<div class="nota" style="padding:24px 32px;gap:6px">
+<p class="tit" style="font-size:30px">Aquecimento</p>
+<p class="txt" style="font-size:32px;font-weight:700">Mostre uma coisa que você usa toda manhã. De quem é? Como ela é? <i>“Esta es mi taza. ¡Es vieja, pero me gusta!”</i> <span class="hl">¡Vamos!</span></p>
+</div>
+</div>
+<div style="align-self:center"><div class="polaroid anim" style="width:400px;transform:rotate(-3deg)">
+<img src="img/m3-f2.jpg" alt="O camaleão Pascal com cara de sono no ombro da Rapunzel" style="width:400px;height:270px;object-fit:cover">
+<p class="legenda">¡un día nuevo!</p>
+</div></div>
+</div>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="cena" class="azul-claro">
+<svg class="star" style="left:-100px;top:700px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg><svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">C · CENA REAL</p><p class="pilar">LISTENING + CONVERSA</p></div>
+<div class="row grow" style="align-items:center;gap:88px">
+<div class="col grow" style="gap:32px">
+<h2 class="anim d1">Só mais <span class="hl">um pouquinho…</span></h2>
+<p class="lead anim d2" style="font-size:40px">Um rapaz conta como começa o dia dele, bem devagar e com mímica. A que horas ele abre os olhos: <b>“A las ___ de la mañana me despierto.”</b> E o que ele faz logo depois? Levanta ou…?</p>
+<p class="lead anim d3" style="font-weight:700;font-size:40px">E você? Levanta no primeiro despertador, igual ao Sheldon, ou pede mais cinco minutinhos?</p>
+<div class="anim d4"><div class="midia"><p class="btnrow"><a class="btn " href="https://www.youtube.com/watch?v=4tUEXGXmTng&amp;t=36s">▶ Ver a cena</a></p>
+<p class="trecho"><i>Dreaming Spanish</i> · <b>de 0:36 a 1:12</b> · 💬 legenda em espanhol no CC</p></div></div>
+</div>
+<div class="polaroid anim" style="width:492px;transform:rotate(-4deg)">
+<img src="img/m3-f3.jpg" alt="Sheldon na cama, de pijama, lendo um gibi, em Young Sheldon" style="width:492px;height:346px;object-fit:cover">
+<p class="legenda">cinco minutos más…</p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="numeros">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">LISTENING + CONVERSA</p></div><h2 class="anim d1">Um dia <span class="hl">em 12 ações</span></h2>
+<table class="t comp anim d2" style="font-size:30px">
+<tr><th>ESPANHOL</th><th>COMO SE FALA</th><th>PORTUGUÊS</th><th>ESPANHOL</th><th>COMO SE FALA</th><th>PORTUGUÊS</th></tr>
+<tr><td><b>me despierto</b></td><td class="p" style="font-weight:700">me des-PIÉR-to</td><td>acordo</td><td><b>voy al trabajo</b></td><td class="p" style="font-weight:700">BÓI al tra-BÁ-rro</td><td>vou pro trabalho</td></tr>
+<tr><td><b>me levanto</b></td><td class="p" style="font-weight:700">me le-BÁN-to</td><td>me levanto</td><td><b>estudio</b></td><td class="p" style="font-weight:700">es-TÚ-dio</td><td>estudo</td></tr>
+<tr><td><b>me ducho</b></td><td class="p" style="font-weight:700">me DÚ-tcho</td><td>tomo banho</td><td><b>almuerzo</b></td><td class="p" style="font-weight:700">al-muÉR-ço</td><td>almoço</td></tr>
+<tr><td><b>me visto</b></td><td class="p" style="font-weight:700">me BÍS-to</td><td>me visto</td><td><b>vuelvo a casa</b></td><td class="p" style="font-weight:700">buÉL-bo a CÁ-ssa</td><td>volto pra casa</td></tr>
+<tr><td><b>desayuno</b></td><td class="p" style="font-weight:700">de-ssa-YÚ-no</td><td>tomo café da manhã</td><td><b>ceno</b></td><td class="p" style="font-weight:700">CÊ-no</td><td>janto</td></tr>
+<tr><td><b>me cepillo los dientes</b></td><td class="p" style="font-weight:700">me ce-PÍ-yo los DIÉN-tes</td><td>escovo os dentes</td><td><b>me acuesto</b></td><td class="p" style="font-weight:700">me a-cuÊS-to</td><td>vou pra cama</td></tr>
+</table>
+<p class="lead anim d4" style="font-size:32px;font-weight:700"><b>Jogo da mímica:</b> faça uma ação sem falar. A professora adivinha: <i>“¡Me ducho!”</i> <b>Me</b> = em mim mesma.</p>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="dezenas" style="gap:30px">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">LISTENING + WRITING</p></div><h2 class="anim d1">Uma frase, <span class="hl">três jeitos</span></h2>
+<table class="t anim d2" style="font-size:36px">
+<tr><th>✓ AFIRMAR</th><th>✗ NEGAR</th><th>? PERGUNTAR</th></tr>
+<tr><td style="font-weight:600">Me levanto temprano.</td><td style="font-weight:600"><b class="vinho-t">No</b> me levanto temprano.</td><td style="font-weight:600"><b class="vinho-t">¿</b>Te levantas temprano<b class="vinho-t">?</b></td></tr>
+<tr><td style="font-weight:600">Estudio por la noche.</td><td style="font-weight:600"><b class="vinho-t">No</b> estudio por la noche.</td><td style="font-weight:600"><b class="vinho-t">¿</b>Estudias por la noche<b class="vinho-t">?</b></td></tr>
+<tr><td style="font-weight:600">Almorzamos en casa.</td><td style="font-weight:600"><b class="vinho-t">No</b> almorzamos en casa.</td><td style="font-weight:600"><b class="vinho-t">¿</b>Almorzamos en casa<b class="vinho-t">?</b></td></tr>
+<tr><td style="font-weight:600">Ellas trabajan aquí.</td><td style="font-weight:600">Ellas <b class="vinho-t">no</b> trabajan aquí.</td><td style="font-weight:600"><b class="vinho-t">¿</b>Ellas trabajan aquí<b class="vinho-t">?</b></td></tr>
+</table>
+<div class="row anim d3" style="gap:32px;align-items:stretch">
+<div class="card  grow anim " style="padding:34px 34px 28px;gap:6px">
+<p class="rot">✓ AFIRMAR</p>
+<p class="txt" style="font-size:31px">A pessoa mora no final da ação: <b>estudio</b> (yo), <b>estudias</b> (tú).</p>
+</div><div class="card fita-vinho grow anim " style="padding:34px 34px 28px;gap:6px">
+<p class="rot">✗ NEGAR</p>
+<p class="txt" style="font-size:31px"><b>No</b> vem antes de tudo, até do <b>me</b>. <b>No me levanto.</b></p>
+</div><div class="card fita-azul grow anim " style="padding:34px 34px 28px;gap:6px">
+<p class="rot">? PERGUNTAR</p>
+<p class="txt" style="font-size:31px">A ordem não muda: muda a voz, e entra <b>¿</b> no começo.</p>
+</div>
+</div>
+<p class="lead anim d4" style="font-size:34px;font-weight:700">Agora com você: transforme <span class="hl">Me acuesto tarde.</span> nos outros dois jeitos.</p>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="perguntas" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">¿Y tú? <span class="hl">¿Qué haces?</span></h2>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="card  grow anim d2" style="gap:30px">
+<p class="rot">PERGUNTAR</p>
+<p class="txt" style="font-size:38px"><b>¿Te despiertas temprano?</b></p>
+<p class="txt" style="font-size:38px"><b>¿Desayunas en casa?</b></p>
+<p class="txt" style="font-size:38px"><b>¿Ellas trabajan contigo?</b></p>
+<p class="txt" style="font-size:38px"><b>¿Qué haces por la mañana?</b></p>
+</div><div class="card fita-azul grow anim d3" style="gap:30px">
+<p class="rot">RESPONDER</p>
+<p class="txt" style="font-size:38px"><b>¡Sí! <span style="font-weight:500">/</span> No, me despierto tarde.</b></p>
+<p class="txt" style="font-size:38px"><b>Sí, desayuno café con pan.</b></p>
+<p class="txt" style="font-size:38px"><b>No, trabajan en casa.</b></p>
+<p class="txt" style="font-size:38px"><b>Me ducho y voy al trabajo.</b></p>
+</div>
+</div>
+<p class="lead anim d4" style="font-size:36px;font-weight:700">Perguntou <b>te</b>? Responda <b>me</b>: <i>¿Te duchas? Sí, me ducho.</i> Pergunte três coisas pra professora: <span class="hl">¿Te…?</span></p>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="musica" class="rosa" style="gap:28px">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">MÚSICA + LISTENING</p></div><h2 class="anim d1">A rotina <span class="hl">da Rapunzel</span></h2>
+<div class="row grow" style="gap:64px;align-items:center">
+<div class="col grow" style="gap:26px">
+<p class="lead anim d2" style="font-size:38px">A Rapunzel canta tudo o que faz de manhã na torre. Assista duas vezes e coloque na ordem:</p>
+<div class="chips anim d2" style="gap:30px 28px">
+<div class="card " style="flex-direction:row;align-items:center;gap:22px;padding:26px 32px"><div class="box"></div><p class="txt" style="font-size:34px;font-weight:700">📖 leer un libro</p></div>
+<div class="card fita-azul" style="flex-direction:row;align-items:center;gap:22px;padding:26px 32px"><div class="box"></div><p class="txt" style="font-size:34px;font-weight:700">🎨 pintar</p></div>
+<div class="card fita-vinho" style="flex-direction:row;align-items:center;gap:22px;padding:26px 32px"><div class="box"></div><p class="txt" style="font-size:34px;font-weight:700">🧹 barrer</p></div>
+<div class="card " style="flex-direction:row;align-items:center;gap:22px;padding:26px 32px"><div class="box"></div><p class="txt" style="font-size:34px;font-weight:700">🧺 lavar</p></div>
+</div>
+<div class="anim d3"><div class="midia"><p class="btnrow"><a class="btn sm" href="https://www.youtube.com/watch?v=HC87GGoWh4U&amp;t=14s">▶ Ver com a letra</a></p>
+<p class="trecho"><i>¿Cuándo empezaré a vivir?</i> · <b>de 0:14 a 0:45</b> · letra na tela</p></div></div>
+<p class="lead anim d4" style="font-size:36px;font-weight:700">E você? <b>Yo ___ todos los días. ¡Yo no ___!</b></p>
+</div>
+<div class="polaroid anim" style="width:440px;transform:rotate(3deg)">
+<img src="img/m3-f4.jpg" alt="Rapunzel varrendo a torre" style="width:440px;height:380px;object-fit:cover">
+<p class="legenda">¡todos los días!</p>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="dialogo" class="rosa" style="gap:22px">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">L · LINGUAGEM EM CONTEXTO</p><p class="pilar">READING + LISTENING</p></div><h2 class="anim d1">Cena 1: <span class="hl">antes del café</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:7px">
+<p class="narr anim d1">Segunda de manhã, na casa da Lucía e da Sofía. Uma acorda bem mais animada que a outra.</p>
+<div class="fala a anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">LUCÍA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Buenos días, Sofía! ¿Quieres café?</p></div>
+<div class="fala b anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SOFÍA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Sí, por favor! No hablo antes del café.</p></div>
+<div class="fala a anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">LUCÍA</p><p class="frase" style="font-size:34px;line-height:1.22">Yo me levanto temprano, me ducho ¡y canto!</p></div>
+<div class="fala b anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SOFÍA</p><p class="frase" style="font-size:34px;line-height:1.22">Lo sé, Lucía. Me despierto con tus canciones.</p></div>
+<div class="fala a anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">LUCÍA</p><p class="frase" style="font-size:34px;line-height:1.22">¿Desayunas antes del trabajo?</p></div>
+<div class="fala b anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SOFÍA</p><p class="frase" style="font-size:34px;line-height:1.22">Sí. Desayuno en el autobús. ¡Chao!</p></div>
+</div>
+<div class="col" style="gap:30px;align-items:center">
+<div class="polaroid anim" style="width:422px;transform:rotate(2deg)">
+<img src="img/m3-f5.jpg" alt="A família Cooper à mesa" style="width:422px;height:170px;object-fit:cover">
+<p class="legenda">café, por favor</p>
+</div>
+<div class="nota anim d4" style="width:500px">
+<p class="tit">Leia em dupla</p>
+<p class="txt" style="font-size:32px"><b>1.</b> Sofía: “No ___ antes del café.”</p>
+<p class="txt" style="font-size:32px"><b>2.</b> Lucía: “Me ___ temprano.”</p>
+<p class="txt" style="font-size:32px"><b>3.</b> ¿Y tú? ¿Cantas por la mañana?</p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="atuacao" class="vinho">
+<svg class="star" style="left:-100px;top:760px;width:340px;height:340px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg><svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">A · ATUAÇÃO GUIADA</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Cena 2: <span class="ouro-t">la compañera nueva</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:8px">
+<p class="narr anim d1">Sobrou um quarto na casa. A Elena quer morar com elas, e as meninas fazem uma entrevista!</p>
+<div class="fala a anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SOFÍA</p><p class="frase" style="font-size:34px;line-height:1.22">Elena, ¿te levantas temprano?</p></div>
+<div class="fala b anim d2" style="background:#022E4C;border-color:#022E4C;padding:9px 28px;gap:0;max-width:1130px"><p class="quem">ELENA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Sí! Me levanto y canto.</p></div>
+<div class="fala a anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">LUCÍA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Me encanta! ¿Cantas en la ducha?</p></div>
+<div class="fala b anim d3" style="background:#022E4C;border-color:#022E4C;padding:9px 28px;gap:0;max-width:1130px"><p class="quem">ELENA</p><p class="frase" style="font-size:34px;line-height:1.22">No. ¡Canto en la cocina, con mi guitarra!</p></div>
+<div class="fala a anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SOFÍA</p><p class="frase" style="font-size:34px;line-height:1.22">Ay, no. ¿Y te acuestas temprano?</p></div>
+<div class="fala b anim d4" style="background:#022E4C;border-color:#022E4C;padding:9px 28px;gap:0;max-width:1130px"><p class="quem">ELENA</p><p class="frase" style="font-size:34px;line-height:1.22">No. ¡Por la noche también canto!</p></div>
+</div>
+<div class="nota anim d4" style="width:520px">
+<p class="tit">Agora a cena é sua</p>
+<p class="txt" style="font-size:32px"><b>1.</b> Faça a cena com a professora.</p>
+<p class="txt" style="font-size:32px"><b>2.</b> Troque: agora você é a Elena.</p>
+<p class="txt" style="font-size:32px"><b>3.</b> Continue: faça mais duas perguntas. Ela fica com o quarto?</p>
+</div>
+</div>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="elastica" class="azul-claro">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">A · ATUAÇÃO GUIADA</p><p class="pilar">CONVERSA LIVRE</p></div><h2 class="anim d1">Bora <span class="hl">conversar</span></h2>
+<div class="chips grow anim d2" style="gap:28px">
+<div class="card " style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">☕</p><p class="txt" style="font-weight:700">¿Hablas antes del café? ¿Qué desayunas?</p></div>
+<div class="card fita-azul" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">🚿</p><p class="txt" style="font-weight:700">¿Cantas en la ducha? ¿Qué canciones?</p></div>
+<div class="card fita-vinho" style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">📱</p><p class="txt" style="font-weight:700">Te despiertas. ¿Primero el celular o primero el baño?</p></div>
+<div class="card " style="flex-direction:row;align-items:center;gap:28px;padding:36px 44px"><p class="emoji">🌙</p><p class="txt" style="font-weight:700">¿Qué haces antes de dormir? ¿Te acuestas tarde?</p></div>
+</div>
+<p class="mini anim d3" style="font-weight:700">Travou? Comece com <span class="hl">Yo…</span> <span class="hl">Yo no…</span> ou devolva: <span class="hl">¿Y tú?</span></p>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="cuidado" class="rosa">
+
+<div class="tags"><p class="etapa">C · CORREÇÃO E CONSOLIDAÇÃO</p><p class="pilar">CUIDADO!</p></div><h2 class="anim d1">Os 3 erros <span class="hl">mais comuns</span></h2>
+<div class="col grow" style="gap:28px;justify-content:center">
+<div class="card  anim d2" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:37px;flex:1"><b class="vinho-t">✗</b> <span style="text-decoration:line-through"><b>Yo despierto</b> temprano.</span></p>
+<p class="txt grow" style="font-size:37px;font-weight:800;flex:1">✓ <b>Me</b> despierto temprano.</p>
+</div>
+<div class="card fita-azul anim d3" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:37px;flex:1"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">Me <b>no</b> levanto tarde.</span></p>
+<p class="txt grow" style="font-size:37px;font-weight:800;flex:1">✓ <b>No me</b> levanto tarde.</p>
+</div>
+<div class="card fita-vinho anim d4" style="flex-direction:row;align-items:center;gap:40px;padding:36px 48px">
+<p class="txt grow" style="font-size:37px;flex:1"><b class="vinho-t">✗</b> <span style="text-decoration:line-through">Yo <b>almorzo</b> en casa.</span></p>
+<p class="txt grow" style="font-size:37px;font-weight:800;flex:1">✓ Yo <b>almuerzo</b> en casa.</p>
+</div>
+</div>
+<p class="mini anim d4" style="font-weight:700">Algumas ações mudam no meio: <b>almorzar, almuerzo</b> · <b>volver, vuelvo</b> · <b>despertar, despierto</b> · <b>acostar, acuesto</b>. No <b>nosotras</b> elas voltam ao normal: almorzamos.</p>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="correcao">
+<svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">C · CORREÇÃO E CONSOLIDAÇÃO</p><p class="pilar">WRITING</p></div><h2 class="anim d1">E se precisar <span class="hl">improvisar?</span></h2>
+<div class="row grow" style="gap:56px;align-items:center">
+<div class="col grow" style="gap:14px">
+<p class="narr anim d1">Você está na rua, e a Susana, repórter da TV, para bem na sua frente com o microfone.</p>
+<div class="fala a anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SUSANA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Buenos días! ¡En vivo! ¿Te levantas temprano?</p></div>
+<div class="fala b anim d2" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">VOCÊ</p><p class="frase" style="font-size:34px;line-height:1.22">________, me levanto ________.</p></div>
+<div class="fala a anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SUSANA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Qué bien! ¿Y qué haces por la mañana?</p></div>
+<div class="fala b anim d3" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">VOCÊ</p><p class="frase" style="font-size:34px;line-height:1.22">________ y ________, pero no ________.</p></div>
+<div class="fala a anim d4" style="padding:9px 28px;gap:0;max-width:1130px"><p class="quem">SUSANA</p><p class="frase" style="font-size:34px;line-height:1.22">¡Interesante! ¿Y bailas en la cocina?</p></div>
+</div>
+<div class="col" style="gap:28px;align-items:center">
+<div class="polaroid anim" style="width:432px;transform:rotate(2deg)">
+<img src="img/m3-microfone.jpg" alt="Microfone de mão contra um fundo amarelo" style="width:432px;height:180px;object-fit:cover;object-position:80% 60%">
+<p class="legenda">¡en vivo!</p>
+</div>
+<div class="nota anim d4" style="width:480px">
+<p class="tit">Agora é com você</p>
+<p class="txt" style="font-size:32px"><b>1.</b> Escreva as respostas.</p>
+<p class="txt" style="font-size:32px"><b>2.</b> Leia em voz alta.</p>
+<p class="txt" style="font-size:32px"><b>3.</b> Nova tomada: agora pergunte você!</p>
+</div>
+</div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="knowhow" class="rosa">
+<svg class="star" style="left:1600px;top:-100px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">K · KNOW-HOW NA PRÁTICA</p><p class="pilar">CONVERSA</p></div><h2 class="anim d1">Sua cena: <span class="hl">un día conmigo</span></h2>
+<p class="lead anim d1">Uma equipe de TV vai filmar um dia inteiro da sua vida. A professora é a diretora e precisa saber tudo antes de gravar. Sem colinha!</p>
+<div class="col grow" style="gap:30px;justify-content:center">
+<div class="row anim d2" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Conte três coisas da sua manhã: <i>Me despierto, me…</i></b></p></div>
+<div class="row anim d2" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Diga duas coisas que você não faz: <i>No…</i></b></p></div>
+<div class="row anim d3" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>Fale de alguém junto com você: <i>Cenamos…</i></b></p></div>
+<div class="row anim d3" style="gap:22px;align-items:center"><div class="box"></div><p class="txt" style="font-size:40px;line-height:1.4"><b>No fim, pergunte dela: <i>¿Y tú? ¿Te…?</i></b></p></div>
+</div>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="fechamento" class="azul">
+<svg class="star" style="left:1500px;top:-120px;width:460px;height:460px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="pilar">FECHAMENTO</p></div><h2 class="anim d1" style="color:#022E4C">Review: <span class="hl">cena gravada!</span></h2>
+<div class="row grow" style="gap:72px;align-items:center">
+<div class="col grow" style="gap:30px">
+<p class="lead anim d2" style="font-weight:800;font-size:56px">Hoje você:</p>
+<p style="font-size:43px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>contou o seu dia com 12 ações</p>
+<p style="font-size:43px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>disse o que você não faz, com no</p>
+<p style="font-size:43px" class="check anim d3"><span class="box on" style="width:56px;height:56px"></span>perguntou e respondeu: ¿Te…? Sí, me…</p>
+</div>
+<div class="card fita-vinho anim d4" style="width:620px">
+<p class="rot">PRÓXIMA CENA</p>
+<h3 style="font-size:56px">Aula 2</h3>
+<p class="txt"><b>¿Qué hora es?</b> As horas, do jeito mais fácil! Até lá, repare: a que horas você acorda, almoça e vai dormir?</p>
+</div>
+</div>
+<p class="foot" style="color:#022E4C">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="jogo" class="rosa">
+<svg class="star" style="left:-100px;top:700px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg><svg class="stk" style="right:150px;top:70px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<svg class="stk" style="right:110px;top:140px;width:40px;height:40px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">BÔNUS</p><p class="pilar">JOGO</p></div><h2 class="anim d1">Jogos <span class="hl">da rotina</span></h2>
+<div class="row grow" style="gap:36px;align-items:stretch">
+<div class="card  grow anim d2" style="flex:1">
+<p class="num">1</p>
+<h3>Duas verdades e uma mentira</h3>
+<p class="txt" style="font-size:34px">Diga três coisas da sua rotina. Uma é mentira! <i>“Me levanto temprano. No tomo café. Estudio por la noche.”</i> Qual é?</p>
+</div>
+<div class="card fita-vinho grow anim d3" style="flex:1">
+<p class="num">2</p>
+<h3>Sim e não proibidos</h3>
+<p class="txt" style="font-size:34px">A professora pergunta sem parar: <i>“¿Te duchas por la mañana?”</i> Você responde com a frase inteira. Falou só <i>sí</i> ou <i>no</i>? Perdeu!</p>
+</div>
+<div class="card fita-azul grow anim d4" style="flex:1">
+<p class="num">3</p>
+<h3>Vire a frase</h3>
+<p class="txt" style="font-size:34px">A professora diz uma ação e mostra um sinal: ✓, ✗ ou ?. Você faz: <i>“Desayuno. No desayuno. ¿Desayunas?”</i></p>
+</div>
+</div>
+<svg class="cine" style="right:22px;bottom:22px;width:130px;height:108px;transform:rotate(8deg)" viewBox="0 0 120 100" aria-label="adesivo de claquete"><rect x="10" y="40" width="100" height="54" rx="6" fill="#022E4C"></rect><g transform="rotate(-16 10 38)"><rect x="10" y="20" width="100" height="16" rx="3" fill="#022E4C"></rect><path d="M24 20 l10 16 M46 20 l10 16 M68 20 l10 16 M90 20 l10 16" stroke="#F8F3E8" stroke-width="7"></path></g><rect x="10" y="40" width="100" height="14" fill="#022E4C"></rect><path d="M26 40 l-8 14 M48 40 l-8 14 M70 40 l-8 14 M92 40 l-8 14" stroke="#F8F3E8" stroke-width="7"></path></svg>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+<section id="bonus2" style="gap:24px">
+<svg class="star" style="left:1620px;top:-80px;width:380px;height:380px" viewBox="0 0 100 100" aria-label="estrela decorativa"><polygon points="50,4 61,37 96,37 68,58 79,92 50,72 21,92 32,58 4,37 39,37" fill="#E0BC58"></polygon></svg>
+<div class="tags"><p class="etapa">BÔNUS</p><p class="pilar">WRITING + CONVERSA</p></div><h2 class="anim d1">Bônus: <span class="hl">eu faço, eu não faço</span></h2>
+<div class="row" style="gap:36px;justify-content:space-between">
+<div class="polaroid anim" style="width:360px;transform:rotate(-2deg)">
+<img src="img/m3-chuveiro.jpg" alt="Chuveiro dourado soltando água" style="width:360px;height:190px;object-fit:cover;object-position:60% 50%">
+<p class="legenda">foto 1</p>
+</div>
+<div class="polaroid anim" style="width:360px;transform:rotate(1.5deg)">
+<img src="img/m3-cafe.jpg" alt="Torrada com geleia num prato azul e uma caneca de café" style="width:360px;height:190px;object-fit:cover;object-position:50% 60%">
+<p class="legenda">foto 2</p>
+</div>
+<div class="polaroid anim" style="width:360px;transform:rotate(-1.5deg)">
+<img src="img/m3-onibus.jpg" alt="Ônibus branco e laranja passando na rua" style="width:360px;height:190px;object-fit:cover;object-position:center">
+<p class="legenda">foto 3</p>
+</div>
+<div class="polaroid anim" style="width:360px;transform:rotate(2deg)">
+<img src="img/m3-cama.jpg" alt="Cama desarrumada com lençol branco, num quarto ainda escuro" style="width:360px;height:190px;object-fit:cover;object-position:50% 85%">
+<p class="legenda">foto 4</p>
+</div>
+</div>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="card  grow anim d3" style="gap:12px">
+<p class="rot">COMPLETE: ME, NO, TE, DESAYUNAS</p>
+<p class="txt" style="font-size:32px"><b>1. “___ ducho por la mañana.”</b></p>
+<p class="txt" style="font-size:32px"><b>2. “¿___ en casa?”</b></p>
+<p class="txt" style="font-size:32px"><b>3. “___ voy al trabajo en autobús. ¡Camino!”</b></p>
+<p class="txt" style="font-size:32px"><b>4. “¿___ acuestas temprano?”</b></p>
+</div><div class="card fita-azul grow anim d4" style="gap:12px">
+<p class="rot">AGORA DE VERDADE</p>
+<p class="txt" style="font-size:32px">Escolha uma foto e conte: você faz isso de manhã, à tarde ou à noite?</p>
+<p class="txt" style="font-size:32px"><b>Yo ___ por la mañana.</b></p>
+<p class="txt" style="font-size:32px"><b>Yo no ___ por la noche.</b></p>
+</div>
+</div>
+<svg class="cine" style="left:22px;bottom:18px;width:110px;height:110px" viewBox="0 0 100 100" aria-label="adesivo de rolo de filme"><circle cx="50" cy="50" r="44" fill="#022E4C"></circle><circle cx="50" cy="50" r="8" fill="#F8F3E8"></circle><circle cx="50" cy="24" r="11" fill="#F8F3E8"></circle><circle cx="50" cy="76" r="11" fill="#F8F3E8"></circle><circle cx="24" cy="50" r="11" fill="#F8F3E8"></circle><circle cx="76" cy="50" r="11" fill="#F8F3E8"></circle></svg>
+<p class="foot">Clack School | Idiomas · Mi día · Aula 1</p>
+</section>
+
+</div></div>
+<div id="barra">
+  <button type="button" class="fechar" id="fechar">✕ Fechar</button>
+  <button type="button" id="ant" aria-label="Slide anterior">‹ Voltar</button>
+  <span id="cont">1 / 1</span>
+  <button type="button" id="prox" aria-label="Próximo slide">Próximo ›</button>
+  <button type="button" class="extra" id="extra" hidden>📋 Material extra</button>
+  <button type="button" class="cheia" id="cheia">⛶ Tela cheia</button>
+</div>
+<script>
+(function(){
+  try{ if(/[?&]prof=1/.test(location.search)){var ex=document.getElementById('extra');ex.hidden=false;ex.onclick=function(){var id=location.pathname.split('/').pop().replace('.html','');window.open('../extras/'+id+'.html','_blank','noopener')};} }catch(e){}
+  var secs=[].slice.call(document.querySelectorAll('#deck > section'));
+  var deck=document.getElementById('deck'), palco=document.getElementById('palco');
+  var i=0;
+  try{var h=parseInt(location.hash.slice(1),10);if(h>0&&h<=secs.length)i=h-1}catch(e){}
+  function show(n){
+    i=Math.max(0,Math.min(secs.length-1,n));
+    secs.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    document.getElementById('cont').textContent=(i+1)+' / '+secs.length;
+    document.getElementById('ant').disabled=i===0;
+    document.getElementById('prox').disabled=i===secs.length-1;
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  function fit(){
+    var s=Math.min(palco.clientWidth/1920,palco.clientHeight/1080);
+    deck.style.transform='scale('+s+')';
+  }
+  document.getElementById('ant').onclick=function(){show(i-1)};
+  document.getElementById('prox').onclick=function(){show(i+1)};
+  document.getElementById('fechar').onclick=function(){
+    if(window.parent!==window){window.parent.postMessage('fecharSlides','*')}else if(window.opener||history.length<2){window.close()}else{history.back()}
+  };
+  document.getElementById('cheia').onclick=function(){
+    var el=document.documentElement;
+    if(document.fullscreenElement){document.exitFullscreen()}else if(el.requestFullscreen){el.requestFullscreen()}
+  };
+  document.addEventListener('fullscreenchange',function(){setTimeout(fit,50)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '){show(i+1)} else if(e.key==='ArrowLeft'){show(i-1)}
+  });
+  var x0=null;
+  palco.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  palco.addEventListener('touchend',function(e){
+    if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50){show(dx<0?i+1:i-1)}
+  });
+  window.addEventListener('resize',fit);
+  fit(); show(i);
+})();
+</script>
+</body>
+</html>

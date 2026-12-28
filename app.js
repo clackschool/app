@@ -864,6 +864,21 @@ function ordemFila(a, b) {
   const s = (t) => (t.criadoEm && t.criadoEm.seconds) || 0;
   return (b.ocupadas || 0) - (a.ocupadas || 0) || (a.fila ? 1 : 0) - (b.fila ? 1 : 0) || s(a) - s(b) || String(a.prof).localeCompare(String(b.prof));
 }
+// trava: a mesma professora não pode ter duas turmas na mesma hora
+function batidaDaProf(t, turmas) {
+  return turmas.find((o) => o.id !== t.id && noAr(o) && mesmaProf(o.prof, t.prof) && (t.horarios || []).some((x) => cruza(o, x.d + 1, horaApp(x.h))));
+}
+// horário de reposição só vira turma se a Clack confirmar
+function ehReposicao(t) {
+  return professoras.some((p) => mesmaProf(p.nome, t.prof) && !mesmaProf(p.nome, 'Lari') && (p.livres || []).some((h) => cruza(t, h.dia, h.hora)));
+}
+// se ela confirmar, o horário sai da reposição
+async function tirarDaReposicao(t) {
+  for (const p of professoras.filter((q) => mesmaProf(q.nome, t.prof))) {
+    const fica = (p.livres || []).filter((h) => !cruza(t, h.dia, h.hora));
+    if (fica.length !== (p.livres || []).length) { await updateDoc(doc(db, 'professoras', p.email), { livres: fica }); p.livres = fica; }
+  }
+}
 async function arrumarFila(turmas) {
   const grupos = {};
   turmas.filter((t) => t.tipo !== 'clube' && noAr(t)).forEach((t) => { (grupos[chaveTurma(t)] = grupos[chaveTurma(t)] || []).push(t); });
@@ -972,7 +987,15 @@ function cardTurma(t) {
   const muda = async (dados) => { try { await updateDoc(doc(db, 'turmas', t.id), dados); listarVagas(); } catch (e) { aviso(msg, 'Não deu pra salvar. Tenta de novo.'); } };
   if (el.querySelector('[data-m]')) el.querySelector('[data-m]').onclick = () => { if (oc > 0) muda({ ocupadas: oc - 1, avisoVisto: false }); };
   if (el.querySelector('[data-p]')) el.querySelector('[data-p]').onclick = () => { if (oc < t.vagas) muda({ ocupadas: oc + 1 }); };
-  if (el.querySelector('[data-at]')) el.querySelector('[data-at]').onclick = () => muda({ ativo: pausada, fila: false });
+  if (el.querySelector('[data-at]')) el.querySelector('[data-at]').onclick = async () => {
+    if (pausada) {
+      let bateu; try { bateu = batidaDaProf(t, await buscarTurmas());
+        if (!bateu && ehReposicao(t) && !el.dataset.sim) { el.dataset.sim = '1'; aviso(msg, 'Esse horário é de reposição da ' + t.prof + '. Se quiser usar pra turma mesmo assim, toque de novo.'); return; }
+        if (!bateu) await tirarDaReposicao(t); } catch (e) { aviso(msg, 'Não deu pra salvar. Tenta de novo.'); return; }
+      if (bateu) { aviso(msg, 'A ' + t.prof + ' já tem aula nesse horário: ' + nomeTurma(bateu) + ', ' + horasTurma(bateu) + '.'); return; }
+    }
+    muda({ ativo: pausada, fila: false });
+  };
   botaoTirar(el.querySelector('[data-del]'), 'apagar o horário ' + horasTurma(t), async () => { await deleteDoc(doc(db, 'turmas', t.id)); listarVagas(); });
   return el;
 }
@@ -1004,6 +1027,11 @@ function formTurma() {
     horarios.sort((a, b) => a.d - b.d);
     const tipo = v('tipo').value;
     try {
+      const nova = { prof: v('prof').value, horarios }, bateu = batidaDaProf(nova, await buscarTurmas());
+      if (bateu) { aviso(f.querySelector('.msg'), 'A ' + nova.prof + ' já tem aula nesse horário: ' + nomeTurma(bateu) + ', ' + horasTurma(bateu) + '. Escolha outra hora ou outra professora.'); return; }
+      const chave = nova.prof + JSON.stringify(horarios);
+      if (ehReposicao(nova) && f.dataset.sim !== chave) { f.dataset.sim = chave; aviso(f.querySelector('.msg'), 'Esse horário é de reposição da ' + nova.prof + '. Se quiser usar pra turma mesmo assim, toque de novo em "Colocar no site".'); return; }
+      await tirarDaReposicao(nova);
       await setDoc(doc(collection(db, 'turmas')), { idioma: v('idioma').value, tipo, nivel: tipo === 'grupo' ? v('nivel').value : '', horarios, prof: v('prof').value, vagas: Math.max(1, Number(v('vagas').value) || VAGAS_PADRAO[tipo]), ocupadas: 0, ativo: true, criadoEm: serverTimestamp() });
       filtroVagas = v('idioma').value; listarVagas();
     } catch (e) { aviso(f.querySelector('.msg'), 'Não deu pra salvar. Tenta de novo.'); }
@@ -1054,7 +1082,7 @@ async function olharLotados(turmas) {
   return cheias.map((t) => {
     const comVaga = turmas.filter((o) => o.id !== t.id && o.ativo !== false && !lotada(o) && mesmoTipo(o, t));
     const juntas = comVaga.filter((o) => o.horarios.every((x, i) => x.d === t.horarios[i].d && x.h === t.horarios[i].h));
-    let livres = professoras.filter((p) => p.idioma === LANGID[t.idioma] && !mesmaProf(p.nome, 'Lari') && profLivrePara(p, t, turmas, fixas));
+    let livres = []; // os livres das professoras são só reposição: o app não sugere abrir turma neles
     if (!livres.length && t.idioma === 'en' && profLivrePara(eu, t, turmas, fixas)) livres = [eu]; // a Lari só em último caso
     const dist = (o) => Math.abs(o.horarios[0].d - t.horarios[0].d) * 3 + Math.abs(hNumSite(o.horarios[0].h) - hNumSite(t.horarios[0].h));
     return { t, juntas, livres, perto: comVaga.filter((o) => !juntas.includes(o)).sort((a, b) => dist(a) - dist(b)).slice(0, 3) };
@@ -1434,9 +1462,14 @@ function editorLivres(box, prof) {
   }).join('') + '</div>' + (!ehAdmin ? '<p style="margin:14px 0 0"><b>Precisa mudar algum horário?</b> Fala com a Lari, que ela arruma pra você.</p>' : '<div class="form-repo"><div class="campo"><label>DIA<select data-nd>' + [1, 2, 3, 4, 5].map((d) => '<option value="' + d + '">' + DIAS[d] + '</option>').join('') + '</select></label></div><div class="campo"><label>HORÁRIO<input type="time" data-nh></label></div><button type="button" class="mini on" data-mais>Adicionar horário</button></div>');
   if (!ehAdmin) return;
   box.querySelectorAll('[data-tira]').forEach((b) => { b.onclick = () => { const [d, h] = b.dataset.tira.split('_'); guardar(livres.filter((x) => !(x.dia === Number(d) && x.hora === h))); }; });
-  box.querySelector('[data-mais]').onclick = () => {
+  box.querySelector('[data-mais]').onclick = async () => {
     const dia = Number(box.querySelector('[data-nd]').value), hora = box.querySelector('[data-nh]').value;
     if (!hora) { box.querySelector('[data-nh]').focus(); return; }
+    const quem = professoras.find((p) => p.email === prof);
+    if (quem) {
+      let t; try { t = (await buscarTurmas()).find((o) => noAr(o) && mesmaProf(o.prof, quem.nome) && cruza(o, dia, hora)); } catch (e) {}
+      if (t) { box.querySelectorAll('.erro').forEach((x) => x.remove()); box.insertAdjacentHTML('beforeend', '<p class="msg erro">Esse horário já é de aula: ' + esc(nomeTurma(t) + ', ' + horasTurma(t)) + '. Reposição é só hora que sobra.</p>'); return; }
+    }
     if (!livres.some((x) => x.dia === dia && x.hora === hora)) guardar(livres.concat({ dia, hora }));
   };
 }

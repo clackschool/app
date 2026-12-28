@@ -140,7 +140,7 @@ function boneca(o){
   d('</g></g>');
   return `<svg class="bon ${o.cara||'riso'}" viewBox="30 -50 340 930" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${S.join('')}</svg>`;
 }
-const CSSB=`.bon .sobrq{display:none}.bon.qual .sobrq{display:inline}.bon.qual .sobr{display:none}.bon.sim .sobr{transform:translateY(-10px)}.bon .fechado,.bon .sono,.bon .b-fala,.bon .b-oh{display:none}.bon.feliz .aberto{display:none}.bon.feliz .fechado{display:inline}.bon.sonoo .aberto .iris{display:inline}.bon.sonoo .sono{display:inline}.bon.oh .b-riso,.bon.fala .b-riso{display:none}.bon.oh .b-oh,.bon.fala .b-fala{display:inline}.bon.feliz .b-riso{display:none}.bon.feliz .b-fala{display:inline}`;
+const CSSB=`.bon .sobrq{display:none}.bon.qual .sobrq{display:inline}.bon.qual .sobr{display:none}.bon.sim .sobr{transform:translateY(-10px)}.bon .fechado,.bon .sono,.bon .b-fala,.bon .b-oh{display:none}.bon.feliz .aberto{display:none}.bon.feliz .fechado{display:inline}.bon.sonoo .aberto .iris{display:inline}.bon.sonoo .sono{display:inline}.bon.oh .b-riso,.bon.fala .b-riso{display:none}.bon.oh .b-oh,.bon.fala .b-fala{display:inline}.bon.oh.fala .b-oh{display:none}.bon.feliz .b-riso{display:none}.bon.feliz .b-fala{display:inline}.bon.feliz.falando:not(.fala) .b-fala{display:none}.bon.feliz.falando:not(.fala) .b-riso{display:inline}`;
 const XICARA='<g transform="translate(24 352)"><path d="M-20 0h40l-4 42q-16 8-32 0Z" fill="#FFFDF8"/><path d="M19 8q18 2 12 16-4 8-15 6" stroke="#FFFDF8" stroke-width="6" fill="none"/><path d="M-20 0h40l-1 9h-38Z" fill="#7a4a2b"/></g>';
 const ELENCO={
  lucia:{corte:'ondas',cabelo:'#1D1720',pele:PELE[2],roupa:'vestido',cor:'#B23A48',cor2:'#FFFDF8',cor3:'#022E4C',brinco:1,olho:'#4a2a18'},

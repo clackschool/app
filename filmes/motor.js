@@ -22,10 +22,10 @@ const IC={cad:'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11
 let ctx,mudo=false,toca=null,fala=null;
 const bip=(f,t=.12,tipo='sine',v=.12,q=0)=>{if(mudo)return;try{ctx=ctx||new (window.AudioContext||webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime+q;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ctx.destination);o.start(n);o.stop(n+t)}catch(e){}};
 const claque=()=>{bip(1700,.05,'square',.16);bip(420,.09,'square',.12,.02)},ok=()=>{[523,659,784].forEach((f,i)=>bip(f,.22,'triangle',.13,i*.09))},quase=()=>{bip(330,.16,'triangle',.1);bip(277,.2,'triangle',.1,.13)},miau=()=>{[700,900,620].forEach((f,i)=>bip(f,.14,'sine',.1,i*.09))};
-function para(){mz++;if($('#letra'))$('#letra').hidden=true;if(toca){toca.pause();toca=null}clearInterval(fala);document.querySelectorAll('.bon.fala').forEach(b=>{b.classList.remove('fala')})}
+function para(){mz++;if($('#letra'))$('#letra').hidden=true;if(toca){toca.pause();toca=null}clearInterval(fala);document.querySelectorAll('.bon.fala,.bon.falando').forEach(b=>{b.classList.remove('fala','falando')})}
 function som(a,quem){return new Promise(r=>{para();const e=quem&&$(`.pers[data-q="${quem}"] .bon`);const au=new Audio(CASA?`../audio/${L.som}-aula${a.replace('-','/')}.mp3`:`a/${a}.mp3`);au.muted=mudo;toca=au;let k=0;
-  const fim=()=>{if(toca===au){clearInterval(fala);e&&e.classList.remove('fala');toca=null}r()};
-  au.onplay=()=>{if(e)fala=setInterval(()=>e.classList.toggle('fala',++k%2),150)};au.onended=au.onerror=fim;au.play().catch(fim)})}
+  const fim=()=>{if(toca===au){clearInterval(fala);e&&e.classList.remove('fala','falando');toca=null}r()};
+  au.onplay=()=>{if(e)fala=setInterval(()=>{e.classList.add('falando');e.classList.toggle('fala',++k%2)},150)};au.onended=au.onerror=fim;au.play().catch(fim)})}
 
 /* em Libras não tem som: a personagem mostra uma letra ou número por vez */
 let mz=0;async function mostra(t,q){const v=++mz;let d=$('#letra');if(!d){d=document.createElement('div');d.id='letra';pal.append(d)}d.hidden=false;for(const w of t.split(' ')){for(const c of w){if(v!==mz)return;d.innerHTML=`<b>${esc(c)}</b><small>${NOMES[q]}</small>`;await new Promise(r=>setTimeout(r,820))}if(v!==mz)return;d.innerHTML=`<i>·</i><small>${NOMES[q]}</small>`;await new Promise(r=>setTimeout(r,420))}if(v===mz)d.hidden=true}

@@ -839,7 +839,7 @@ const HORARIOS_INICIAIS = [
   ['lb','dupla','',[[3,'9h']],'Eduarda'],['lb','dupla','',[[3,'17h']],'Eduarda'],['lb','dupla','',[[4,'17h']],'Eduarda'],['lb','dupla','',[[3,'18h'],[4,'18h']],'Eduarda'],
   ['lb','individual','',[[0,'20h']],'Eduarda'],['lb','individual','',[[3,'11h']],'Eduarda'],['lb','individual','',[[4,'9h']],'Eduarda'],
 ];
-function hNumSite(h) { return parseFloat(String(h).replace('h30', '.5').replace('h', '')); }
+function hNumSite(h) { const [a, b] = String(h).split('h'); return Number(a) + (Number(b) || 0) / 60; }
 function horasTurma(t) {
   const hs = t.horarios || [];
   if (hs.length === 2 && hs[0].h === hs[1].h) return DSITE[hs[0].d] + ' e ' + DSITE[hs[1].d].toLowerCase() + ' ' + hs[0].h;
@@ -1018,9 +1018,9 @@ function formTurma() {
   v('tipo').onchange = () => { v('vagas').value = VAGAS_PADRAO[v('tipo').value]; v('nivel').disabled = v('tipo').value !== 'grupo'; };
   f.onsubmit = async (ev) => {
     ev.preventDefault();
-    let h = v('h').value.trim().toLowerCase().replace(/\s/g, '').replace(':00', 'h').replace(':30', 'h30');
+    let h = v('h').value.trim().toLowerCase().replace(/\s/g, '').replace(':', 'h').replace(/h00$/, 'h');
     if (/^\d{1,2}$/.test(h)) h += 'h';
-    if (!/^\d{1,2}h(30)?$/.test(h)) { aviso(f.querySelector('.msg'), 'Escreve a hora assim: 19h ou 19h30.'); return; }
+    if (!/^([01]?\d|2[0-3])h([0-5]\d)?$/.test(h)) { aviso(f.querySelector('.msg'), 'Escreve a hora assim: 19h, 19h30 ou 20h10.'); return; }
     const d1 = Number(v('d1').value), d2 = v('d2').value;
     const horarios = [{ d: d1, h }];
     if (d2 !== '' && Number(d2) !== d1) horarios.push({ d: Number(d2), h });
